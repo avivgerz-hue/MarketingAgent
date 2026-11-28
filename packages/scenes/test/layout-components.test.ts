@@ -13,7 +13,7 @@ import {
   resolveStyle,
 } from "../src/index.js";
 
-const style = resolveStyle("paper-bold");
+const style = resolveStyle("swiss-minimal");
 
 function ctxFor(
   aspect: "16:9" | "9:16" | "1:1",

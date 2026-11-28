@@ -192,11 +192,23 @@ export function resolveTiming(video: VideoJson, fps: number): ResolvedTiming {
         frameToSeconds(startFrame, fps) +
         resolveDuration(scene.duration, markers, [...base, "duration"]);
     } else {
-      throw new TimingError(
-        `Scene "${scene.id}" has no length.`,
-        base,
-        'Give it "end" or "duration".',
-      );
+      // A scene with no length of its own runs until the next scene starts, plus the overlap of
+      // the transition between them. That keeps scene starts fixed whatever transition a style
+      // pack picks, so the film keeps its length.
+      const next = video.scenes[index + 1];
+      if (next && typeof next.start === "number") {
+        const link = next.transitionIn ?? scene.transitionOut;
+        const linkType: TransitionType = link?.type ?? "cut";
+        const overlap =
+          linkType === "cut" ? 0 : (link?.duration ?? DEFAULT_TRANSITION_SEC[linkType]);
+        endSeconds = next.start + overlap;
+      } else {
+        throw new TimingError(
+          `Scene "${scene.id}" has no length.`,
+          base,
+          'Give it "end" or "duration", or give the next scene a "start".',
+        );
+      }
     }
     const endFrame = toFrame(endSeconds, fps);
     if (endFrame <= startFrame) {

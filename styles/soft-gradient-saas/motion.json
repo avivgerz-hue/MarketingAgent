@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "duration": {
+    "fast": 0.4,
+    "base": 0.9,
+    "slow": 1.4
+  },
+  "ease": {
+    "enter": "outSoft",
+    "exit": "in",
+    "move": "inOut"
+  },
+  "stagger": {
+    "chars": 0.02,
+    "words": 0.07,
+    "lines": 0.12,
+    "items": 0.12
+  },
+  "overshoot": 0.15,
+  "entrance": {
+    "display": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 1.0,
+      "blur": 30,
+      "stagger": 0.12
+    },
+    "headline": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.9,
+      "blur": 24
+    },
+    "subhead": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.8
+    },
+    "body": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.8
+    },
+    "label": {
+      "preset": "blur",
+      "duration": 0.6,
+      "blur": 12
+    },
+    "caption": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.5
+    },
+    "list": {
+      "preset": "rise",
+      "unit": "items",
+      "stagger": 0.14,
+      "duration": 0.8
+    },
+    "shape": {
+      "preset": "pop",
+      "duration": 0.9
+    },
+    "icon": {
+      "preset": "pop",
+      "duration": 0.8
+    },
+    "image": {
+      "preset": "blur",
+      "duration": 1.0,
+      "blur": 26
+    }
+  },
+  "exit": {
+    "display": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.5,
+      "blur": 20
+    },
+    "headline": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.5,
+      "blur": 16
+    },
+    "subhead": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.45,
+      "blur": 12
+    },
+    "body": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.45,
+      "blur": 12
+    },
+    "label": {
+      "preset": "blur",
+      "duration": 0.35,
+      "blur": 8
+    },
+    "caption": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.35,
+      "blur": 8
+    },
+    "list": {
+      "preset": "blur",
+      "unit": "items",
+      "duration": 0.45,
+      "blur": 12
+    },
+    "shape": {
+      "preset": "pop",
+      "duration": 0.4
+    },
+    "icon": {
+      "preset": "pop",
+      "duration": 0.35
+    },
+    "image": {
+      "preset": "blur",
+      "duration": 0.6,
+      "blur": 20
+    }
+  },
+  "transitions": ["luma-dissolve", "mask-wipe", "zoom-through", "light-sweep", "dissolve"],
+  "transitionSec": 0.8,
+  "camera": {
+    "drift": 0.03,
+    "pushIn": 0.04,
+    "parallax": 0.6
+  },
+  "hold": {
+    "beat": 0.5,
+    "wordsPerSecond": 2.8
+  },
+  "shutter": 150
+}

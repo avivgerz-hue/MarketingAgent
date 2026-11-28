@@ -31,11 +31,11 @@ export function primaryFamily(value: string): string | undefined {
   return first;
 }
 
-export const maxTwoTypefaces: Rule = {
-  id: "max-two-typefaces",
+export const maxThreeTypefaces: Rule = {
+  id: "max-three-typefaces",
   severity: "error",
-  summary: "At most two typefaces in one video.",
-  why: "More than two families reads as unplanned. One display face and one text face is enough.",
+  summary: "At most three typefaces in one video.",
+  why: "More than three families reads as unplanned. A style pack has a display face, a text face and one accent face for labels and notes, and that is all a video needs.",
   check: (project) => {
     const families = new Map<string, { file: string; line: number }>();
     for (const file of project.files) {
@@ -55,16 +55,16 @@ export const maxTwoTypefaces: Rule = {
         }
       });
     }
-    if (families.size <= 2) return [];
+    if (families.size <= 3) return [];
     const entries = [...families.entries()];
-    const third = entries[2]?.[1] as { file: string; line: number };
+    const fourth = entries[3]?.[1] as { file: string; line: number };
     const hits: Hit[] = [
       {
-        file: third.file,
-        line: third.line,
+        file: fourth.file,
+        line: fourth.line,
         column: 1,
-        message: `${families.size} typefaces are used (${entries.map(([name]) => name).join(", ")}). The limit is 2.`,
-        fix: "Pick one display face and one text face, and drop the rest.",
+        message: `${families.size} typefaces are used (${entries.map(([name]) => name).join(", ")}). The limit is 3.`,
+        fix: "Keep the pack's display, text and accent faces, and drop the rest.",
       },
     ];
     return hits;

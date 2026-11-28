@@ -2,7 +2,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { PRODUCT } from "@marketingagent/engine";
-import { formatIssues, type Issue, parseVideo, type VideoJson } from "@marketingagent/schema";
+import {
+  formatIssues,
+  type Issue,
+  parseVideo,
+  type StyleMix,
+  type VideoJson,
+} from "@marketingagent/schema";
 
 export class ProjectError extends Error {
   override name = "ProjectError";
@@ -66,7 +72,14 @@ export function safeReadAsset(root: string, path: string): Uint8Array {
   return readFileSync(full);
 }
 
-export async function loadProject(dir: string): Promise<Project> {
+export interface LoadOptions {
+  /** Use this style pack instead of the one in video.json, for this run only. Nothing is written. */
+  pack?: string | undefined;
+  /** Take parts of the look from other packs, for this run only. */
+  mix?: StyleMix | undefined;
+}
+
+export async function loadProject(dir: string, options: LoadOptions = {}): Promise<Project> {
   const paths = projectPaths(dir);
   if (!existsSync(paths.videoJson)) {
     throw new ProjectError(
@@ -91,7 +104,37 @@ export async function loadProject(dir: string): Promise<Project> {
       parsed.issues,
     );
   }
-  return { paths, video: parsed.video, readAsset: (path) => safeReadAsset(paths.root, path) };
+  const video =
+    options.pack || options.mix
+      ? {
+          ...parsed.video,
+          style: {
+            ...parsed.video.style,
+            ...(options.pack ? { pack: options.pack } : {}),
+            ...(options.mix ? { mix: options.mix } : {}),
+          },
+        }
+      : parsed.video;
+  return { paths, video, readAsset: (path) => safeReadAsset(paths.root, path) };
+}
+
+/** The same project with another style pack, or a mix of packs, for this run only. */
+export function withStyle(
+  project: Project,
+  style: { pack?: string | undefined; mix?: StyleMix | undefined },
+): Project {
+  return {
+    ...project,
+    video: {
+      ...project.video,
+      style: {
+        ...project.video.style,
+        ...(style.pack ? { pack: style.pack } : {}),
+        // A new pack replaces the old mix: a mix describes parts of the previous pack.
+        ...(style.mix ? { mix: style.mix } : { mix: undefined }),
+      },
+    },
+  };
 }
 
 function slug(text: string): string {
@@ -148,7 +191,7 @@ export function starterVideo(name: string): VideoJson {
   return {
     schema: 1,
     meta: { id, title: name, fps: 30, aspects: ["16:9", "9:16", "1:1"], seed: 1 },
-    style: { pack: "paper-bold" },
+    style: { pack: "swiss-minimal" },
     scenes: [
       beat("beat-one", "01 / 03", "One idea.", "push"),
       beat("beat-two", "02 / 03", "Then **another**.", "wipe"),

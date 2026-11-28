@@ -4,7 +4,7 @@ import { noTimers, noUnseededRandom, noWallClock } from "./determinism.js";
 import { noEmojiDesign } from "./emoji.js";
 import { noBannedLibraries } from "./libraries.js";
 import { noNetwork } from "./network.js";
-import { maxTwoTypefaces } from "./typography.js";
+import { maxThreeTypefaces } from "./typography.js";
 
 /** Every rule, in the order findings are reported. */
 export const RULES: readonly Rule[] = [
@@ -16,6 +16,6 @@ export const RULES: readonly Rule[] = [
   noCssTransitions,
   noCssAnimations,
   noLinearEasing,
-  maxTwoTypefaces,
+  maxThreeTypefaces,
   noEmojiDesign,
 ];

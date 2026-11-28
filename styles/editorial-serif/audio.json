@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "voice": "bf_alice",
+  "voiceSpeed": 0.96,
+  "mood": "warm-acoustic",
+  "bpm": 84,
+  "energy": "calm",
+  "sfx": {
+    "density": "sparse",
+    "set": "paper"
+  }
+}

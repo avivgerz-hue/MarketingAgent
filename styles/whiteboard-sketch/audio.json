@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "voice": "af_sarah",
+  "voiceSpeed": 1.0,
+  "mood": "lo-fi",
+  "bpm": 88,
+  "energy": "calm",
+  "sfx": {
+    "density": "sparse",
+    "set": "pen"
+  }
+}

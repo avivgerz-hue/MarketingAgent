@@ -1,4 +1,4 @@
-import type { FontFile } from "./fonts.js";
+import { type FontFile, variationSettings } from "./fonts.js";
 import type { PlacedWord, TextLayout } from "./text-layout.js";
 import { px, round } from "./types.js";
 import { escapeHtml } from "./util.js";
@@ -51,7 +51,10 @@ function wordHtml(
   let body: string;
   if (word.counter) {
     const c = word.counter;
-    body = `${escapeHtml(c.prefix)}<span data-n class="nn" style="width:${px(c.numberWidth)}">${escapeHtml(c.number)}</span>${escapeHtml(c.suffix)}`;
+    const proportional = o.tabularNumbers
+      ? ""
+      : `font-variant-numeric:normal;font-feature-settings:'liga' 0,'clig' 0,'calt' 0;`;
+    body = `${escapeHtml(c.prefix)}<span data-n class="nn" style="width:${px(c.numberWidth)};${proportional}">${escapeHtml(c.number)}</span>${escapeHtml(c.suffix)}`;
   } else if (o.wantChars || word.mixed) {
     // Characters are placed one by one when they animate, or when only some of them have a color.
     body = word.chars
@@ -120,8 +123,10 @@ export function fontCss(
   trackingEm: number,
   lineHeightPx: number,
 ): string {
+  const variation = variationSettings(font);
   return (
     `font-family:'${font.family}',sans-serif;font-weight:${font.weight};font-size:${round(sizePx, 2)}px;` +
-    `line-height:${round(lineHeightPx, 2)}px;letter-spacing:${round(trackingEm, 4)}em`
+    `line-height:${round(lineHeightPx, 2)}px;letter-spacing:${round(trackingEm, 4)}em` +
+    (variation ? `;font-variation-settings:${variation}` : "")
   );
 }

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "voice": "am_echo",
+  "voiceSpeed": 1.02,
+  "mood": "minimal-tech",
+  "bpm": 100,
+  "energy": "steady",
+  "sfx": {
+    "density": "sparse",
+    "set": "digital"
+  }
+}

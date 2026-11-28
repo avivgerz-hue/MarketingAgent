@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { type Font, openSync } from "fontkit";
-import { type FontFile, fontFileUrl, fontKey } from "./fonts.js";
+import { type FontFile, fontFileUrl, fontKey, resolveAxes } from "./fonts.js";
 
 /**
  * Text measurement with the real font files, so layout is decided at compile time and does
@@ -28,7 +28,11 @@ export class MeasuredFont {
   private readonly font: Font;
 
   private constructor(file: FontFile) {
-    this.font = openSync(fileURLToPath(fontFileUrl(file))) as Font;
+    const base = openSync(fileURLToPath(fontFileUrl(file))) as Font;
+    // A variable font is measured at the exact weight and axes it will be drawn at.
+    this.font = file.variable
+      ? (base.getVariation(resolveAxes(file, file.weight, file.axes)) as Font)
+      : base;
     const upm = this.font.unitsPerEm;
     this.metrics = {
       unitsPerEm: upm,

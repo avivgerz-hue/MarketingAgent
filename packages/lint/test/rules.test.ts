@@ -118,11 +118,13 @@ describe("typography and emoji", () => {
   const faces = (...names: string[]) =>
     names.map((n) => `.${n.replace(/\W/g, "")}{font-family:"${n}", sans-serif}`).join("");
 
-  it("allows two typefaces and rejects three", () => {
+  it("allows three typefaces and rejects four", () => {
     expect(rulesFor({ "a.html": page(faces("Inter", "Bricolage Grotesque")) })).toEqual([]);
     expect(
-      rulesFor({ "a.html": page(faces("Inter", "Bricolage Grotesque", "Playfair Display")) }),
-    ).toEqual(["max-two-typefaces"]);
+      rulesFor({
+        "a.html": page(faces("Inter", "Bricolage Grotesque", "Playfair Display", "Caveat")),
+      }),
+    ).toEqual(["max-three-typefaces"]);
   });
 
   it("counts a font-face family and its usage once", () => {

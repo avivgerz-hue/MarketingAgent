@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "voice": "am_onyx",
+  "voiceSpeed": 0.92,
+  "mood": "cinematic-tension",
+  "bpm": 72,
+  "energy": "build",
+  "sfx": {
+    "density": "sparse",
+    "set": "soft"
+  }
+}

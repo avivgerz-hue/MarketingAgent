@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "duration": {
+    "fast": 0.35,
+    "base": 0.7,
+    "slow": 1.1
+  },
+  "ease": {
+    "enter": "outExpo",
+    "exit": "in",
+    "move": "inOut"
+  },
+  "stagger": {
+    "chars": 0.02,
+    "words": 0.06,
+    "lines": 0.08,
+    "items": 0.08
+  },
+  "overshoot": 0,
+  "entrance": {
+    "display": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.8
+    },
+    "headline": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.7
+    },
+    "subhead": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.6
+    },
+    "body": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.55
+    },
+    "label": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.45
+    },
+    "caption": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.45
+    },
+    "list": {
+      "preset": "rise",
+      "unit": "items",
+      "stagger": 0.09,
+      "duration": 0.6
+    },
+    "shape": {
+      "preset": "grow",
+      "direction": "right",
+      "duration": 0.7
+    },
+    "icon": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.5
+    },
+    "image": {
+      "preset": "wipe",
+      "direction": "left",
+      "duration": 0.8
+    }
+  },
+  "exit": {
+    "display": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.4
+    },
+    "headline": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.4
+    },
+    "subhead": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.35
+    },
+    "body": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.35
+    },
+    "label": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.3
+    },
+    "caption": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.3
+    },
+    "list": {
+      "preset": "rise",
+      "unit": "items",
+      "stagger": 0.04,
+      "duration": 0.35
+    },
+    "shape": {
+      "preset": "grow",
+      "direction": "right",
+      "duration": 0.4
+    },
+    "icon": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.3
+    },
+    "image": {
+      "preset": "wipe",
+      "direction": "left",
+      "duration": 0.45
+    }
+  },
+  "transitions": ["push", "wipe", "split-open", "blinds", "cover"],
+  "transitionSec": 0.6,
+  "camera": {
+    "drift": 0,
+    "pushIn": 0.02,
+    "parallax": 0.1
+  },
+  "hold": {
+    "beat": 0.4,
+    "wordsPerSecond": 3.2
+  },
+  "shutter": 90
+}

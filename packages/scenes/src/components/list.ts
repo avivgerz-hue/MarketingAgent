@@ -1,7 +1,7 @@
 import type { Layer } from "@marketingagent/schema";
-import { findFont } from "../fonts.js";
 import { layoutText } from "../text-layout.js";
 import { fontCss, MASK_PAD, renderLines } from "../text-markup.js";
+import { roleType } from "../type-engine.js";
 import { type Built, px, type Rect, round } from "../types.js";
 import { type BuildContext, diagnostic, elementId, resolveColor } from "../util.js";
 import { isReadable } from "./text.js";
@@ -14,9 +14,8 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
   const props = layer.props;
   const role = props.role ?? "subhead";
   const spec = style.type[role];
-  const slot = style.fonts[spec.font];
-  const font = findFont(slot.family, slot.weight);
-  const sizePx = spec.size * canvas.unit;
+  const rt = roleType(style, role, canvas);
+  const { font, sizePx } = rt;
   const lineHeight = sizePx * spec.leading;
   const marker = props.marker ?? "dot";
   const gutter = marker === "none" ? 0 : sizePx * (marker === "number" ? 1.5 : 0.9);
@@ -31,7 +30,7 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
       text,
       font,
       sizePx,
-      trackingEm: spec.tracking,
+      trackingEm: rt.trackingEm,
       leading: spec.leading,
       upper: spec.case === "upper",
       maxWidth: rect.w - gutter,
@@ -121,7 +120,7 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
     })
     .join("");
 
-  const html = `<div id="${id}" class="tb" style="left:${px(blockX)};top:${px(rect.y)};width:${px(blockW)};height:${px(rect.h)};color:${color};${fontCss(font, sizePx, spec.tracking, lineHeight)}">${items}</div>`;
+  const html = `<div id="${id}" class="tb" style="left:${px(blockX)};top:${px(rect.y)};width:${px(blockW)};height:${px(rect.h)};color:${color};${fontCss(font, sizePx, rt.trackingEm, lineHeight)}">${items}</div>`;
   const ink: Rect = { x: blockX, y: startY, w: blockW, h: Math.max(0, totalInk) };
   const words = props.items.join(" ").replace(/\*\*/g, "").split(/\s+/).filter(isReadable).length;
   return {

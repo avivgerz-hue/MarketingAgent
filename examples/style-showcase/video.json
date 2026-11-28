@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "style-showcase",
+    "title": "One prompt. Twelve styles.",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 12
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "kicker",
+          "component": "text",
+          "props": {
+            "text": "Introducing",
+            "role": "label",
+            "color": "muted"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 6,
+              "row": 1,
+              "rows": 1
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.05
+          }
+        },
+        {
+          "id": "title",
+          "component": "title",
+          "props": {
+            "text": "Make it **move.**",
+            "scale": 2.6,
+            "fit": "fill",
+            "color": "ink",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 10,
+              "row": 2,
+              "rows": 8
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.2
+          }
+        },
+        {
+          "id": "rule",
+          "component": "shape",
+          "props": {
+            "kind": "line",
+            "stroke": "accent",
+            "strokeWidth": 10
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 3,
+              "row": 11,
+              "rows": 1
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.7
+          },
+          "depth": -0.4
+        },
+        {
+          "id": "spark",
+          "component": "icon",
+          "props": {
+            "name": "zap",
+            "color": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 11,
+              "span": 2,
+              "row": 1,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.6
+          },
+          "depth": 0.8
+        }
+      ],
+      "transitionOut": {
+        "type": "auto"
+      }
+    },
+    {
+      "id": "craft",
+      "start": 2.6,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "kicker2",
+          "component": "text",
+          "props": {
+            "text": "Craft",
+            "role": "label",
+            "color": "muted"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 6,
+              "row": 1,
+              "rows": 1
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.05
+          }
+        },
+        {
+          "id": "headline",
+          "component": "text",
+          "props": {
+            "text": "Every frame, **designed.**",
+            "role": "headline",
+            "scale": 2.0,
+            "fit": "fill",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 8,
+              "row": 2,
+              "rows": 6
+            },
+            "valign": "start"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.15
+          }
+        },
+        {
+          "id": "support",
+          "component": "text",
+          "props": {
+            "text": "One brief.",
+            "role": "subhead",
+            "color": "muted",
+            "fit": "fill"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 7,
+              "row": 9,
+              "rows": 2
+            },
+            "valign": "start"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.5
+          }
+        },
+        {
+          "id": "card",
+          "component": "shape",
+          "props": {
+            "kind": "rect",
+            "fill": "surface",
+            "stroke": "line"
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 4,
+              "row": 2,
+              "rows": 9
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.3
+          },
+          "depth": -0.5
+        },
+        {
+          "id": "sparkle",
+          "component": "icon",
+          "props": {
+            "name": "star",
+            "color": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 2,
+              "row": 5,
+              "rows": 3
+            },
+            "valign": "center",
+            "overlap": true
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.7
+          },
+          "depth": 0.6
+        }
+      ],
+      "transitionIn": {
+        "type": "auto"
+      },
+      "transitionOut": {
+        "type": "auto"
+      }
+    },
+    {
+      "id": "count",
+      "start": 5.0,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "number",
+          "component": "title",
+          "props": {
+            "text": "{n}",
+            "scale": 3.4,
+            "fit": "fill",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 6,
+              "row": 1,
+              "rows": 8
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "count",
+            "at": 0.1,
+            "duration": 1.2,
+            "count": {
+              "from": 0,
+              "to": 12
+            }
+          }
+        },
+        {
+          "id": "unit",
+          "component": "text",
+          "props": {
+            "text": "styles",
+            "role": "subhead",
+            "color": "muted",
+            "fit": "fill"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 6,
+              "row": 10,
+              "rows": 2
+            },
+            "valign": "start"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.7
+          }
+        },
+        {
+          "id": "dot-a",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 8,
+              "span": 2,
+              "row": 2,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.2
+          },
+          "depth": 0.5
+        },
+        {
+          "id": "dot-b",
+          "component": "shape",
+          "props": {
+            "kind": "rect",
+            "fill": "accent2",
+            "radius": 0.3
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 3,
+              "row": 5,
+              "rows": 4
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.35
+          },
+          "depth": -0.3
+        },
+        {
+          "id": "dot-c",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "stroke": "ink",
+            "strokeWidth": 8
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 3,
+              "row": 7,
+              "rows": 4
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.5
+          },
+          "depth": 0.2
+        }
+      ],
+      "transitionIn": {
+        "type": "auto"
+      },
+      "transitionOut": {
+        "type": "auto"
+      }
+    },
+    {
+      "id": "ship",
+      "start": 7.2,
+      "end": 10,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "final",
+          "component": "text",
+          "props": {
+            "text": "Pick one. **Ship it.**",
+            "role": "headline",
+            "scale": 1.6,
+            "fit": "fill",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 9,
+              "row": 1,
+              "rows": 4
+            },
+            "valign": "start"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.1
+          },
+          "out": {
+            "preset": "auto"
+          }
+        },
+        {
+          "id": "points",
+          "component": "list",
+          "props": {
+            "items": ["Type", "Color", "Motion"],
+            "role": "subhead",
+            "marker": "dash",
+            "gap": 0.35
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 7,
+              "row": 6,
+              "rows": 4
+            },
+            "valign": "start"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.5
+          },
+          "out": {
+            "preset": "auto"
+          }
+        },
+        {
+          "id": "free",
+          "component": "text",
+          "props": {
+            "text": "Free. Local.",
+            "role": "label",
+            "color": "muted"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 8,
+              "row": 12,
+              "rows": 1
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.9
+          },
+          "out": {
+            "preset": "auto"
+          }
+        },
+        {
+          "id": "button",
+          "component": "shape",
+          "props": {
+            "kind": "rect",
+            "fill": "accent",
+            "radius": 0.5
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 4,
+              "row": 6,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.6
+          },
+          "out": {
+            "preset": "auto"
+          },
+          "depth": 0.3
+        },
+        {
+          "id": "go",
+          "component": "icon",
+          "props": {
+            "name": "arrow-right",
+            "color": "ground"
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 2,
+              "row": 6,
+              "rows": 3
+            },
+            "valign": "center",
+            "overlap": true
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.9
+          },
+          "out": {
+            "preset": "auto"
+          },
+          "depth": 0.7
+        }
+      ],
+      "transitionIn": {
+        "type": "auto"
+      }
+    }
+  ]
+}

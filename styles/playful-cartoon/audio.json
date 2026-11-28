@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "voice": "af_jessica",
+  "voiceSpeed": 1.05,
+  "mood": "playful",
+  "bpm": 132,
+  "energy": "peak-early",
+  "sfx": {
+    "density": "rich",
+    "set": "soft"
+  }
+}

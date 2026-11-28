@@ -51,20 +51,69 @@ export const EASE_NAMES = [
   "springSoft",
   "springBouncy",
   "drift",
+  "stepped",
 ] as const;
 export type EaseName = (typeof EASE_NAMES)[number];
 
-export const TRANSITION_TYPES = ["cut", "push", "wipe", "cover", "reveal", "dissolve"] as const;
+/**
+ * Every transition. `cut` is no transition, `auto` takes the next one from the style pack's own
+ * list (see motion.json), cycling in scene order. The rest are implemented in packages/motion.
+ */
+export const TRANSITION_TYPES = [
+  "cut",
+  "auto",
+  "push",
+  "wipe",
+  "cover",
+  "reveal",
+  "dissolve",
+  "match-cut",
+  "mask-wipe",
+  "zoom-through",
+  "shape-morph",
+  "whip-pan",
+  "ink-reveal",
+  "paper-reveal",
+  "light-sweep",
+  "glitch",
+  "iris",
+  "split-open",
+  "luma-dissolve",
+  "blinds",
+  "flip",
+  "dip",
+  "flash",
+] as const;
 export type TransitionType = (typeof TRANSITION_TYPES)[number];
+
+/** The transitions a style pack can list: everything except cut and auto. */
+export const PACK_TRANSITIONS = TRANSITION_TYPES.filter((t) => t !== "cut" && t !== "auto");
 
 /** How long a transition lasts when neither the transition nor the scene overlap says. */
 export const DEFAULT_TRANSITION_SEC: Record<TransitionType, number> = {
   cut: 0,
+  auto: 0.6,
   push: 0.6,
   wipe: 0.55,
   cover: 0.6,
   reveal: 0.6,
   dissolve: 0.5,
+  "match-cut": 0.4,
+  "mask-wipe": 0.7,
+  "zoom-through": 0.7,
+  "shape-morph": 0.75,
+  "whip-pan": 0.45,
+  "ink-reveal": 0.9,
+  "paper-reveal": 0.8,
+  "light-sweep": 0.7,
+  glitch: 0.45,
+  iris: 0.7,
+  "split-open": 0.65,
+  "luma-dissolve": 0.8,
+  blinds: 0.7,
+  flip: 0.75,
+  dip: 0.7,
+  flash: 0.4,
 };
 
 export const DIRECTIONS = ["left", "right", "up", "down"] as const;
@@ -76,6 +125,7 @@ export type Direction = (typeof DIRECTIONS)[number];
  * at the time given and are for ambient and emphasis motion.
  */
 export const ENTRANCE_PRESETS = [
+  "auto",
   "rise",
   "slide",
   "pop",
@@ -84,8 +134,13 @@ export const ENTRANCE_PRESETS = [
   "grow",
   "draw",
   "count",
+  "reveal",
+  "punch",
+  "blur",
+  "type",
+  "swap",
 ] as const;
-export const AMBIENT_PRESETS = ["drift", "push-in", "bump", "tween", "highlight"] as const;
+export const AMBIENT_PRESETS = ["drift", "push-in", "bump", "tween", "highlight", "axis"] as const;
 export const ANIMATION_PRESETS = [...ENTRANCE_PRESETS, ...AMBIENT_PRESETS] as const;
 export type AnimationPreset = (typeof ANIMATION_PRESETS)[number];
 
@@ -138,5 +193,7 @@ export const MUSIC_PROVIDERS = ["auto", "procedural", "acestep"] as const;
 export const ENERGY_PRESETS = ["arc", "steady", "build", "peak-early", "calm"] as const;
 export const LOUDNESS_TARGET_NAMES = ["social", "streaming", "broadcast", "podcast"] as const;
 export const SFX_DENSITIES = ["off", "sparse", "normal", "rich"] as const;
+/** The character of the sound effects. A style pack picks one, and `sfx` honors it. */
+export const SFX_SETS = ["clean", "soft", "punchy", "paper", "digital", "glitch", "pen"] as const;
 export const CAPTION_STYLES = ["word-highlight", "static"] as const;
 export const CAPTION_POSITIONS = ["lower-third", "center", "upper"] as const;

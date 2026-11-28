@@ -1,8 +1,8 @@
 import type { Layer } from "@marketingagent/schema";
-import { findFont } from "../fonts.js";
 import { anchorIn } from "../layout.js";
 import { layoutText } from "../text-layout.js";
 import { fontCss, renderLines } from "../text-markup.js";
+import { roleType } from "../type-engine.js";
 import { type Built, px, type Rect } from "../types.js";
 import {
   alignToText,
@@ -12,6 +12,7 @@ import {
   resolveColor,
   textToAlign,
 } from "../util.js";
+import { buildPathText } from "./path-text.js";
 
 /** A word a viewer has to read: it has a letter in it. Step counters like "01 / 03" do not count. */
 export function isReadable(token: string): boolean {
@@ -22,15 +23,20 @@ type TextLayer = Extract<Layer, { component: "text" | "title" }>;
 
 /** Text and title share one implementation. A title is text whose role defaults to display. */
 export function buildText(layer: TextLayer, ctx: BuildContext): Built {
+  if (layer.props.path) return buildPathText(layer, ctx);
   const { style, canvas, layout } = ctx;
   const props = layer.props;
   const role = props.role ?? (layer.component === "title" ? "display" : "body");
   const spec = style.type[role];
-  const slot = style.fonts[spec.font];
-  const font = findFont(slot.family, props.weight ?? slot.weight);
-  const sizePx = spec.size * canvas.unit * (props.scale ?? 1);
-  const tracking = props.tracking ?? spec.tracking;
-  const leading = props.leading ?? spec.leading;
+  const rt = roleType(style, role, canvas, {
+    slot: props.font,
+    weight: props.weight,
+    scale: props.scale,
+    tracking: props.tracking,
+    leading: props.leading,
+  });
+  const { font, sizePx, leading } = rt;
+  const tracking = rt.trackingEm;
   const upper = (props.case ?? spec.case) === "upper";
   const align = props.align ?? alignToText(layout.align);
   const balance = props.balance ?? (role === "display" || role === "headline");
@@ -63,6 +69,8 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
     fit: props.fit ?? "none",
     align,
     counterText: ctx.counterText,
+    hanging: style.typography.hangingPunctuation,
+    tabularNumbers: sizePx < 90 * canvas.unit,
   });
   for (const problem of result.problems) {
     diagnostics.push(
@@ -75,7 +83,7 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
       ),
     );
   }
-  if (result.scale < 1) {
+  if (result.scale < 1 && props.fit !== "fill") {
     diagnostics.push(
       diagnostic(
         ctx,
@@ -113,7 +121,8 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
     wantWords: ctx.needs.words || ctx.needs.chars,
     wantChars: ctx.needs.chars,
     maskUnit: ctx.needs.maskUnit === "items" ? undefined : ctx.needs.maskUnit,
-    tabularNumbers: true,
+    // Big numbers keep their natural spacing: tabular digits leave a wide gap around a narrow 1.
+    tabularNumbers: sizePx < 90 * canvas.unit,
   });
   const html =
     `<div id="${id}" class="tb" style="left:${px(block.x)};top:${px(block.y)};width:${px(block.w)};height:${px(block.h)};` +

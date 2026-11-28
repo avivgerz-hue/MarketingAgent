@@ -44,7 +44,8 @@ export function frameRect(canvas: Canvas, frame: FrameName, style: StylePack): R
   const fraction = FRAME_FRACTION[frame];
   const w = canvas.width * fraction;
   const h = canvas.height * fraction;
-  const inset = frame === "full" ? 0 : style.space.margin * Math.min(canvas.width, canvas.height);
+  const inset =
+    frame === "full" ? 0 : style.grid[canvas.aspect].margin * Math.min(canvas.width, canvas.height);
   return {
     x: (canvas.width - w) / 2 + inset,
     y: (canvas.height - h) / 2 + inset,
@@ -93,7 +94,11 @@ export function resolveLayout(
     row: override?.box?.row ?? base.row,
     rows: override?.box?.rows ?? base.rows,
   };
-  const rect = gridRect(frameRect(canvas, frame, style), box, style.space.gutter * canvas.unit);
+  const rect = gridRect(
+    frameRect(canvas, frame, style),
+    box,
+    style.grid[canvas.aspect].gutter * canvas.unit,
+  );
   return {
     frame,
     box,

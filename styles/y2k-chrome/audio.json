@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "voice": "af_sky",
+  "voiceSpeed": 1.02,
+  "mood": "playful",
+  "bpm": 128,
+  "energy": "arc",
+  "sfx": {
+    "density": "rich",
+    "set": "digital"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "duration": {
+    "fast": 0.2,
+    "base": 0.5,
+    "slow": 0.9
+  },
+  "ease": {
+    "enter": "out",
+    "exit": "in",
+    "move": "inOut"
+  },
+  "stagger": {
+    "chars": 0.03,
+    "words": 0.05,
+    "lines": 0.1,
+    "items": 0.12
+  },
+  "overshoot": 0,
+  "entrance": {
+    "display": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.04
+    },
+    "headline": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.025
+    },
+    "subhead": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.014
+    },
+    "body": {
+      "preset": "type",
+      "unit": "words",
+      "stagger": 0.05
+    },
+    "label": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.02
+    },
+    "caption": {
+      "preset": "type",
+      "unit": "words",
+      "stagger": 0.04
+    },
+    "list": {
+      "preset": "type",
+      "unit": "items",
+      "stagger": 0.3
+    },
+    "shape": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.5
+    },
+    "icon": {
+      "preset": "type"
+    },
+    "image": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.6
+    }
+  },
+  "exit": {
+    "display": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.01
+    },
+    "headline": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.008
+    },
+    "subhead": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.005
+    },
+    "body": {
+      "preset": "type",
+      "unit": "words",
+      "stagger": 0.02
+    },
+    "label": {
+      "preset": "type",
+      "unit": "chars",
+      "stagger": 0.008
+    },
+    "caption": {
+      "preset": "type",
+      "unit": "words",
+      "stagger": 0.015
+    },
+    "list": {
+      "preset": "type",
+      "unit": "items",
+      "stagger": 0.08
+    },
+    "shape": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.3
+    },
+    "icon": {
+      "preset": "type"
+    },
+    "image": {
+      "preset": "wipe",
+      "direction": "right",
+      "duration": 0.4
+    }
+  },
+  "transitions": ["glitch", "wipe", "blinds", "luma-dissolve", "flash"],
+  "transitionSec": 0.4,
+  "camera": {
+    "drift": 0,
+    "pushIn": 0,
+    "parallax": 0
+  },
+  "hold": {
+    "beat": 0.4,
+    "wordsPerSecond": 3.4
+  },
+  "shutter": 0
+}

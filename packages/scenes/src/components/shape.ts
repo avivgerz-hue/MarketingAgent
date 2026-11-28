@@ -11,7 +11,13 @@ export function buildShape(layer: ShapeLayer, ctx: BuildContext): Built {
   const rect = layout.rect;
   const id = elementId(ctx);
   const diagnostics = [];
-  const strokeWidth = (props.strokeWidth ?? (props.kind === "line" ? 6 : 0)) * canvas.unit;
+  const strokeWidth =
+    (props.strokeWidth ??
+      (props.kind === "line"
+        ? 6
+        : props.stroke && props.kind !== "path"
+          ? style.shape.stroke
+          : 0)) * canvas.unit;
   const fill = props.fill ? resolveColor(props.fill, style, "ink") : "none";
   const stroke = props.stroke
     ? resolveColor(props.stroke, style, "ink")
@@ -37,7 +43,7 @@ export function buildShape(layer: ShapeLayer, ctx: BuildContext): Built {
   let ink: Rect = rect;
   switch (props.kind) {
     case "rect": {
-      const r = ((props.radius ?? 0) * Math.min(w, h)) / 2;
+      const r = ((props.radius ?? style.shape.radius) * Math.min(w, h)) / 2;
       body = `<rect x="${round(half)}" y="${round(half)}" width="${round(w - strokeWidth)}" height="${round(h - strokeWidth)}" rx="${round(r)}" ${common}/>`;
       break;
     }
@@ -66,8 +72,23 @@ export function buildShape(layer: ShapeLayer, ctx: BuildContext): Built {
       ink = { x: rect.x + ox, y: rect.y + oy, w: 100 * scale, h: 100 * scale };
     }
   }
+  // Raised look of filled shapes comes from the pack unless the layer says otherwise.
+  const depth = props.depth ?? style.shape.depth;
+  const u = canvas.unit;
+  const lift =
+    fill === "none" || props.kind === "line"
+      ? ""
+      : depth === "hard"
+        ? `filter:drop-shadow(${round(Math.min(18, Math.max(8, Math.min(w, h) * 0.03)) * u)}px ${round(Math.min(18, Math.max(8, Math.min(w, h) * 0.03)) * u)}px 0 ${style.colors.ink});`
+        : depth === "soft"
+          ? `filter:drop-shadow(0 ${round(16 * u)}px ${round(30 * u)}px rgba(0,0,0,${style.mode === "dark" ? 0.5 : 0.2}));`
+          : depth === "glow"
+            ? `filter:drop-shadow(0 0 ${round(28 * u)}px ${resolveColor("accent", style, "ink")}aa);`
+            : "";
+  const opacity =
+    props.opacity !== undefined && props.opacity < 1 ? `opacity:${props.opacity};` : "";
   const html =
-    `<div id="${id}" class="sh" style="left:${px(rect.x)};top:${px(rect.y)};width:${px(w)};height:${px(h)}">` +
+    `<div id="${id}" class="sh" style="left:${px(rect.x)};top:${px(rect.y)};width:${px(w)};height:${px(h)};${lift}${opacity}">` +
     `<svg xmlns="http://www.w3.org/2000/svg" width="${round(w)}" height="${round(h)}" viewBox="0 0 ${round(w)} ${round(h)}" overflow="visible">${body}</svg></div>`;
   return {
     html,

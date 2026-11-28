@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StyleOverridesSchema } from "./style.js";
+import { StyleMixSchema, StyleOverridesSchema } from "./style.js";
 import {
   ANIMATION_PRESETS,
   ASPECTS,
@@ -191,7 +191,10 @@ export const CaptionsSchema = z
     enabled: z.boolean().optional().describe("Default: on when captions have been generated."),
     style: z.enum(CAPTION_STYLES).optional(),
     position: z.enum(CAPTION_POSITIONS).optional(),
-    role: z.enum(ROLES).optional().describe("Type role. Default: subhead."),
+    role: z
+      .enum(ROLES)
+      .optional()
+      .describe("Type role. Default: the pack's own caption size and font."),
     color: ColorRefSchema.optional().describe("Words not yet spoken. Default: muted."),
     highlight: ColorRefSchema.optional().describe("The word being spoken. Default: accent."),
   })
@@ -309,6 +312,22 @@ export const AnimationSchema = z
       .strict()
       .optional()
       .describe("End state for the tween preset. x and y are shares of the layer's size."),
+    blur: z
+      .number()
+      .min(0)
+      .max(200)
+      .optional()
+      .describe("For blur: starting blur radius in pixels at a 1080 pixel short side."),
+    axes: z
+      .object({
+        from: z.record(z.string().regex(/^[A-Za-z]{4}$/), z.number()),
+        to: z.record(z.string().regex(/^[A-Za-z]{4}$/), z.number()),
+      })
+      .strict()
+      .optional()
+      .describe(
+        "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+      ),
     count: z
       .object({
         from: z.number().default(0),
@@ -336,6 +355,10 @@ const textProps = {
   color: ColorRefSchema.optional(),
   emphasis: ColorRefSchema.optional().describe("Color for **emphasized** words. Default: accent."),
   weight: z.number().int().min(100).max(900).optional(),
+  font: z
+    .enum(["display", "text", "accent"])
+    .optional()
+    .describe("Which of the pack's three font slots to use. Default: the role's own."),
   case: z.enum(["none", "upper"]).optional(),
   align: z.enum(["left", "center", "right"]).optional(),
   tracking: z.number().min(-0.2).max(0.5).optional(),
@@ -346,10 +369,18 @@ const textProps = {
     .optional()
     .describe("Even out line lengths. Default: on for display and headline."),
   fit: z
-    .enum(["none", "shrink"])
+    .enum(["none", "shrink", "fill"])
     .optional()
-    .describe("shrink lowers the size until the text fits its box."),
-  scale: z.number().min(0.3).max(3).optional().describe("Multiplier on the role's size."),
+    .describe(
+      "shrink lowers the size until the text fits its box and warns when it had to. fill is the same without the warning: give it a large scale and it takes the biggest size that fits.",
+    ),
+  scale: z.number().min(0.3).max(4).optional().describe("Multiplier on the role's size."),
+  path: z
+    .string()
+    .optional()
+    .describe(
+      "SVG path data in a 0 to 100 box (M, L, Q, C only). The text is set along the path, one character at a time.",
+    ),
 };
 
 const TextProps = z.object(textProps).strict();
@@ -367,6 +398,10 @@ const ListProps = z
       .optional()
       .describe("Space between items as a multiple of the line height."),
     maxLines: z.number().int().min(1).max(4).optional().describe("Per item."),
+    stack: z
+      .boolean()
+      .optional()
+      .describe("Put every item in the same place, for the swap preset to cycle through them."),
   })
   .strict();
 const ShapeProps = z
@@ -387,6 +422,11 @@ const ShapeProps = z
       .optional()
       .describe("Corner radius as a share of the shorter side."),
     d: z.string().optional().describe("SVG path data in a 0 to 100 box. Required for kind path."),
+    opacity: z.number().min(0).max(1).optional().describe("Whole shape opacity. Default 1."),
+    depth: z
+      .enum(["flat", "soft", "hard", "glow"])
+      .optional()
+      .describe("Raised look of filled shapes. Default: the pack's shape.depth."),
   })
   .strict();
 const IconProps = z
@@ -406,7 +446,10 @@ const ImageProps = z
   .strict();
 const BackgroundProps = z
   .object({
-    kind: z.enum(["solid", "duotone"]).optional(),
+    kind: z
+      .enum(["pack", "solid", "duotone"])
+      .optional()
+      .describe("pack (default) draws the style pack's own ground and pattern."),
     color: ColorRefSchema.optional(),
     to: ColorRefSchema.optional().describe("Second tone for duotone. Keep it close to the first."),
     angle: z.number().optional(),
@@ -427,6 +470,14 @@ const layerBase = {
     .boolean()
     .optional()
     .describe("Whether the scene camera moves this layer. Default: true except backgrounds."),
+  depth: z
+    .number()
+    .min(-1)
+    .max(1)
+    .optional()
+    .describe(
+      "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+    ),
   hidden: z.boolean().optional(),
 };
 
@@ -526,7 +577,13 @@ export const VideoSchema = z
     schema: z.literal(SCHEMA_VERSION),
     meta: MetaSchema,
     style: z
-      .object({ pack: z.string().min(1), overrides: StyleOverridesSchema.optional() })
+      .object({
+        pack: z.string().min(1),
+        mix: StyleMixSchema.optional().describe(
+          "Take parts of the look from other packs, for example { type: 'editorial-serif' }.",
+        ),
+        overrides: StyleOverridesSchema.optional(),
+      })
       .strict(),
     audio: z
       .object({

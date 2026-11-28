@@ -1,4 +1,4 @@
-import type { Layer } from "@marketingagent/schema";
+import type { GroundPattern, Layer } from "@marketingagent/schema";
 import { type Built, round } from "../types.js";
 import { type BuildContext, elementId, resolveColor } from "../util.js";
 
@@ -13,17 +13,86 @@ function mixWithBlack(hex: string, amount: number): string {
   return `rgb(${channel(16)}, ${channel(8)}, ${channel(0)})`;
 }
 
+function rgba(hex: string, alpha: number): string {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${round(alpha, 3)})`;
+}
+
 /**
- * A full canvas ground: a flat color or a quiet two tone, with a vignette and fine grain. The
- * grain also keeps encoders from banding dark gradients.
+ * The pack's ground pattern as CSS. Patterns are deterministic gradients and tiny SVG tiles, so
+ * they are identical on every machine and cost nothing at render time. Strength is the share of
+ * the ink color that shows.
+ */
+function patternLayers(
+  pattern: GroundPattern,
+  style: BuildContext["style"],
+  cell: number,
+  strength: number,
+): string[] {
+  const c = style.colors;
+  const line = (alpha: number) => rgba(style.mode === "dark" ? c.ink : c.ink, alpha * strength);
+  switch (pattern) {
+    case "none":
+      return [];
+    case "grid":
+      return [
+        `background-image:linear-gradient(${line(0.5)} 1px, transparent 1px), linear-gradient(90deg, ${line(0.5)} 1px, transparent 1px);background-size:${cell}px ${cell}px`,
+      ];
+    case "blueprint":
+      return [
+        `background-image:linear-gradient(${rgba(c.accent, 0.5 * strength)} 1px, transparent 1px), linear-gradient(90deg, ${rgba(c.accent, 0.5 * strength)} 1px, transparent 1px), linear-gradient(${rgba(c.accent, 0.22 * strength)} 1px, transparent 1px), linear-gradient(90deg, ${rgba(c.accent, 0.22 * strength)} 1px, transparent 1px);background-size:${cell * 4}px ${cell * 4}px, ${cell * 4}px ${cell * 4}px, ${cell}px ${cell}px, ${cell}px ${cell}px`,
+      ];
+    case "dots":
+      return [
+        `background-image:radial-gradient(${line(0.9)} ${Math.max(1.5, cell * 0.06)}px, transparent ${Math.max(2, cell * 0.07)}px);background-size:${cell}px ${cell}px`,
+      ];
+    case "halftone":
+      return [
+        `background-image:radial-gradient(circle at 50% 50%, ${rgba(c.accent, 0.55 * strength)} ${cell * 0.2}px, transparent ${cell * 0.22}px);background-size:${cell}px ${cell}px;-webkit-mask-image:linear-gradient(160deg, #000 0%, transparent 62%);mask-image:linear-gradient(160deg, #000 0%, transparent 62%)`,
+      ];
+    case "scanlines":
+      return [
+        `background-image:repeating-linear-gradient(0deg, ${rgba("#000000", 0.5 * strength)} 0px, ${rgba("#000000", 0.5 * strength)} 1px, transparent 1px, transparent ${Math.max(3, cell)}px)`,
+      ];
+    case "stripes":
+      return [
+        `background-image:repeating-linear-gradient(135deg, ${rgba(c.accent, 0.5 * strength)} 0px, ${rgba(c.accent, 0.5 * strength)} ${cell * 0.25}px, transparent ${cell * 0.25}px, transparent ${cell}px)`,
+      ];
+    case "sunburst":
+      return [
+        `background-image:repeating-conic-gradient(from 0deg at 50% 62%, ${rgba(c.accent, 0.35 * strength)} 0deg ${360 / 28}deg, transparent ${360 / 28}deg ${360 / 14}deg)`,
+      ];
+    case "mesh":
+      return [
+        `background-image:radial-gradient(ellipse 60% 55% at 18% 22%, ${rgba(c.accent, 0.5 * strength)} 0%, transparent 70%), radial-gradient(ellipse 55% 60% at 85% 30%, ${rgba(c.accent2, 0.42 * strength)} 0%, transparent 70%), radial-gradient(ellipse 70% 55% at 55% 95%, ${rgba(c.accent, 0.3 * strength)} 0%, transparent 72%)`,
+      ];
+    case "horizon":
+      return [
+        `background-image:linear-gradient(180deg, transparent 0%, transparent 52%, ${rgba(c.accent2, 0.55 * strength)} 52.4%, ${rgba(c.accent, 0.18 * strength)} 100%), repeating-linear-gradient(90deg, ${rgba(c.accent2, 0.5 * strength)} 0px, ${rgba(c.accent2, 0.5 * strength)} 2px, transparent 2px, transparent ${cell * 1.6}px);background-position:0 0, 0 0;-webkit-mask-image:linear-gradient(180deg, transparent 0%, transparent 50%, #000 52%, #000 100%);mask-image:linear-gradient(180deg, transparent 0%, transparent 50%, #000 52%, #000 100%)`,
+      ];
+    case "chrome":
+      return [
+        `background-image:linear-gradient(115deg, transparent 20%, ${rgba("#ffffff", 0.16 * strength)} 34%, transparent 44%, ${rgba("#ffffff", 0.1 * strength)} 62%, transparent 72%)`,
+      ];
+    case "paper":
+      return [
+        `background-image:radial-gradient(${rgba("#000000", 0.05 * strength)} 1px, transparent 1.4px), radial-gradient(${rgba("#000000", 0.035 * strength)} 1px, transparent 1.6px);background-size:${cell}px ${cell}px, ${Math.round(cell * 1.7)}px ${Math.round(cell * 1.7)}px;background-position:0 0, ${Math.round(cell * 0.5)}px ${Math.round(cell * 0.3)}px`,
+      ];
+  }
+}
+
+/**
+ * A full canvas ground: the pack's color and pattern (or a flat color or two tone when the layer
+ * asks), with a vignette and fine grain. The grain also keeps encoders from banding dark gradients.
  */
 export function buildBackground(layer: BackgroundLayer, ctx: BuildContext): Built {
   const { style, canvas } = ctx;
   const props = layer.props;
   const id = elementId(ctx);
   const base = resolveColor(props.color, style, "ground");
-  const kind = props.kind ?? "solid";
-  const lift = kind === "duotone" ? resolveColor(props.to, style, "groundLift") : undefined;
+  const kind = props.kind ?? "pack";
+  const lift =
+    kind === "duotone" || kind === "pack" ? resolveColor(props.to, style, "groundLift") : undefined;
   const grain = props.grain ?? style.texture.grain;
   const vignette = props.vignette ?? style.texture.vignette;
 
@@ -31,8 +100,18 @@ export function buildBackground(layer: BackgroundLayer, ctx: BuildContext): Buil
     ? `background:radial-gradient(ellipse 70% 62% at 50% 46%, ${lift} 0%, ${base} 100%)`
     : `background:${base}`;
   const shade = style.mode === "dark" ? mixWithBlack(base, 0.5) : mixWithBlack(base, 0.22);
+  const pattern =
+    kind === "pack"
+      ? patternLayers(
+          style.ground.pattern,
+          style,
+          Math.max(4, Math.round(style.ground.scale * canvas.unit)),
+          style.ground.strength,
+        )
+      : [];
   const html =
     `<div id="${id}" class="bg" style="${ground}">` +
+    pattern.map((css) => `<div class="fx" style="${css}"></div>`).join("") +
     (vignette > 0
       ? `<div class="fx" style="background:radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 45%, ${shade.replace("rgb(", "rgba(").replace(")", `, ${round(vignette, 3)})`)} 100%)"></div>`
       : "") +

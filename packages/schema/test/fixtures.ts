@@ -5,7 +5,7 @@ export function sampleVideo(): VideoJson {
   return {
     schema: 1,
     meta: { id: "sample", fps: 30, aspects: ["16:9", "9:16", "1:1"], seed: 7 },
-    style: { pack: "editorial-warm" },
+    style: { pack: "cinematic-dark" },
     markers: {
       tempo: { bpm: 120, offset: 0 },
       words: [

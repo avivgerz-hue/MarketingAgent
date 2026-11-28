@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "voice": "am_liam",
+  "voiceSpeed": 1.08,
+  "mood": "playful",
+  "bpm": 124,
+  "energy": "build",
+  "sfx": {
+    "density": "rich",
+    "set": "punchy"
+  }
+}

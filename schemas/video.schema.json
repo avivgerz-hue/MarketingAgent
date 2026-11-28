@@ -145,6 +145,17 @@
                       "type": "integer",
                       "minimum": 100,
                       "maximum": 900
+                    },
+                    "axes": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      },
+                      "description": "Variable font axes, for example { SOFT: 50, WONK: 1 }."
                     }
                   },
                   "additionalProperties": false
@@ -161,6 +172,44 @@
                       "type": "integer",
                       "minimum": 100,
                       "maximum": 900
+                    },
+                    "axes": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      },
+                      "description": "Variable font axes, for example { SOFT: 50, WONK: 1 }."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "accent": {
+                  "type": "object",
+                  "properties": {
+                    "family": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Family name, as bundled in styles/fonts."
+                    },
+                    "weight": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 900
+                    },
+                    "axes": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      },
+                      "description": "Variable font axes, for example { SOFT: 50, WONK: 1 }."
                     }
                   },
                   "additionalProperties": false
@@ -178,7 +227,8 @@
                       "type": "string",
                       "enum": [
                         "display",
-                        "text"
+                        "text",
+                        "accent"
                       ],
                       "description": "Which font slot the role uses."
                     },
@@ -205,6 +255,17 @@
                         "none",
                         "upper"
                       ]
+                    },
+                    "axes": {
+                      "description": "Variable font axes for this role, on top of the slot.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      }
                     }
                   },
                   "additionalProperties": false
@@ -216,7 +277,8 @@
                       "type": "string",
                       "enum": [
                         "display",
-                        "text"
+                        "text",
+                        "accent"
                       ],
                       "description": "Which font slot the role uses."
                     },
@@ -243,6 +305,17 @@
                         "none",
                         "upper"
                       ]
+                    },
+                    "axes": {
+                      "description": "Variable font axes for this role, on top of the slot.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      }
                     }
                   },
                   "additionalProperties": false
@@ -254,7 +327,8 @@
                       "type": "string",
                       "enum": [
                         "display",
-                        "text"
+                        "text",
+                        "accent"
                       ],
                       "description": "Which font slot the role uses."
                     },
@@ -281,6 +355,17 @@
                         "none",
                         "upper"
                       ]
+                    },
+                    "axes": {
+                      "description": "Variable font axes for this role, on top of the slot.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      }
                     }
                   },
                   "additionalProperties": false
@@ -292,7 +377,8 @@
                       "type": "string",
                       "enum": [
                         "display",
-                        "text"
+                        "text",
+                        "accent"
                       ],
                       "description": "Which font slot the role uses."
                     },
@@ -319,6 +405,17 @@
                         "none",
                         "upper"
                       ]
+                    },
+                    "axes": {
+                      "description": "Variable font axes for this role, on top of the slot.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      }
                     }
                   },
                   "additionalProperties": false
@@ -330,7 +427,8 @@
                       "type": "string",
                       "enum": [
                         "display",
-                        "text"
+                        "text",
+                        "accent"
                       ],
                       "description": "Which font slot the role uses."
                     },
@@ -357,6 +455,17 @@
                         "none",
                         "upper"
                       ]
+                    },
+                    "axes": {
+                      "description": "Variable font axes for this role, on top of the slot.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      }
                     }
                   },
                   "additionalProperties": false
@@ -368,7 +477,8 @@
                       "type": "string",
                       "enum": [
                         "display",
-                        "text"
+                        "text",
+                        "accent"
                       ],
                       "description": "Which font slot the role uses."
                     },
@@ -395,6 +505,17 @@
                         "none",
                         "upper"
                       ]
+                    },
+                    "axes": {
+                      "description": "Variable font axes for this role, on top of the slot.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{4}$"
+                      },
+                      "additionalProperties": {
+                        "type": "number"
+                      }
                     }
                   },
                   "additionalProperties": false
@@ -402,17 +523,120 @@
               },
               "additionalProperties": false
             },
-            "space": {
+            "grid": {
               "type": "object",
               "properties": {
-                "margin": {
+                "16:9": {
+                  "type": "object",
+                  "properties": {
+                    "margin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.2,
+                      "description": "Extra inset inside a frame, as a share of the short side."
+                    },
+                    "gutter": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Grid gutter in pixels at a 1080 pixel short side."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "9:16": {
+                  "type": "object",
+                  "properties": {
+                    "margin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.2,
+                      "description": "Extra inset inside a frame, as a share of the short side."
+                    },
+                    "gutter": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Grid gutter in pixels at a 1080 pixel short side."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "1:1": {
+                  "type": "object",
+                  "properties": {
+                    "margin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.2,
+                      "description": "Extra inset inside a frame, as a share of the short side."
+                    },
+                    "gutter": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Grid gutter in pixels at a 1080 pixel short side."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "shape": {
+              "type": "object",
+              "properties": {
+                "radius": {
                   "type": "number",
                   "minimum": 0,
-                  "maximum": 0.2
+                  "maximum": 1,
+                  "description": "Corner radius of rectangles, 0 square, 1 pill."
                 },
-                "gutter": {
+                "stroke": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 0,
+                  "description": "Default stroke width in pixels at 1080."
+                },
+                "depth": {
+                  "type": "string",
+                  "enum": [
+                    "flat",
+                    "soft",
+                    "hard",
+                    "glow"
+                  ],
+                  "description": "How raised surfaces look."
+                }
+              },
+              "additionalProperties": false
+            },
+            "ground": {
+              "type": "object",
+              "properties": {
+                "pattern": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "grid",
+                    "dots",
+                    "paper",
+                    "scanlines",
+                    "halftone",
+                    "sunburst",
+                    "stripes",
+                    "mesh",
+                    "blueprint",
+                    "horizon",
+                    "chrome"
+                  ]
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Pattern cell size in pixels at 1080."
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "How visible the pattern is."
                 }
               },
               "additionalProperties": false
@@ -458,7 +682,8 @@
                         "spring",
                         "springSoft",
                         "springBouncy",
-                        "drift"
+                        "drift",
+                        "stepped"
                       ]
                     },
                     "exit": {
@@ -478,7 +703,8 @@
                         "spring",
                         "springSoft",
                         "springBouncy",
-                        "drift"
+                        "drift",
+                        "stepped"
                       ]
                     },
                     "move": {
@@ -498,7 +724,8 @@
                         "spring",
                         "springSoft",
                         "springBouncy",
-                        "drift"
+                        "drift",
+                        "stepped"
                       ]
                     }
                   },
@@ -530,6 +757,11 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 0.6
+                },
+                "shutter": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
                 }
               },
               "additionalProperties": false
@@ -546,6 +778,101 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "finish": {
+              "type": "object",
+              "properties": {
+                "grain": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Film grain strength in the master finishing pass."
+                },
+                "vignette": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "aberration": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Chromatic aberration, 0 off."
+                },
+                "leaks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Light leak strength, 0 off."
+                },
+                "depthOfField": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Blur of layers away from the focus plane."
+                },
+                "grade": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "How much of the pack's LUT is applied."
+                },
+                "look": {
+                  "type": "object",
+                  "properties": {
+                    "shadows": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "Tint pushed into the shadows."
+                    },
+                    "highlights": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "Tint pushed into the highlights."
+                    },
+                    "split": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Strength of the two tints."
+                    },
+                    "contrast": {
+                      "type": "number",
+                      "minimum": -0.4,
+                      "maximum": 0.6
+                    },
+                    "saturation": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 1.6
+                    },
+                    "warmth": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1,
+                      "description": "Negative cools, positive warms."
+                    },
+                    "fade": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.2,
+                      "description": "Lifts the blacks for a faded print look."
+                    }
+                  },
+                  "required": [
+                    "shadows",
+                    "highlights",
+                    "split",
+                    "contrast",
+                    "saturation",
+                    "warmth",
+                    "fade"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The recipe the pack's grade.cube is generated from."
                 }
               },
               "additionalProperties": false
@@ -1561,6 +1888,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -1569,11 +1897,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -1705,7 +2039,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -1795,6 +2130,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -1842,6 +2214,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -1850,11 +2223,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -1986,7 +2365,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -2076,6 +2456,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -2125,6 +2542,7 @@
                           "preset": {
                             "type": "string",
                             "enum": [
+                              "auto",
                               "rise",
                               "slide",
                               "pop",
@@ -2133,11 +2551,17 @@
                               "grow",
                               "draw",
                               "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
                               "drift",
                               "push-in",
                               "bump",
                               "tween",
-                              "highlight"
+                              "highlight",
+                              "axis"
                             ]
                           },
                           "at": {
@@ -2269,7 +2693,8 @@
                               "spring",
                               "springSoft",
                               "springBouncy",
-                              "drift"
+                              "drift",
+                              "stepped"
                             ]
                           },
                           "unit": {
@@ -2361,6 +2786,43 @@
                             },
                             "additionalProperties": false
                           },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
                           "count": {
                             "description": "For the count preset.",
                             "type": "object",
@@ -2403,6 +2865,12 @@
                     "camera": {
                       "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
                       "type": "boolean"
+                    },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
                     },
                     "hidden": {
                       "type": "boolean"
@@ -2478,6 +2946,15 @@
                           "minimum": 100,
                           "maximum": 900
                         },
+                        "font": {
+                          "description": "Which of the pack's three font slots to use. Default: the role's own.",
+                          "type": "string",
+                          "enum": [
+                            "display",
+                            "text",
+                            "accent"
+                          ]
+                        },
                         "case": {
                           "type": "string",
                           "enum": [
@@ -2513,18 +2990,23 @@
                           "type": "boolean"
                         },
                         "fit": {
-                          "description": "shrink lowers the size until the text fits its box.",
+                          "description": "shrink lowers the size until the text fits its box and warns when it had to. fill is the same without the warning: give it a large scale and it takes the biggest size that fits.",
                           "type": "string",
                           "enum": [
                             "none",
-                            "shrink"
+                            "shrink",
+                            "fill"
                           ]
                         },
                         "scale": {
                           "description": "Multiplier on the role's size.",
                           "type": "number",
                           "minimum": 0.3,
-                          "maximum": 3
+                          "maximum": 4
+                        },
+                        "path": {
+                          "description": "SVG path data in a 0 to 100 box (M, L, Q, C only). The text is set along the path, one character at a time.",
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -2702,6 +3184,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -2710,11 +3193,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -2846,7 +3335,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -2936,6 +3426,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -2983,6 +3510,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -2991,11 +3519,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -3127,7 +3661,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -3217,6 +3752,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -3266,6 +3838,7 @@
                           "preset": {
                             "type": "string",
                             "enum": [
+                              "auto",
                               "rise",
                               "slide",
                               "pop",
@@ -3274,11 +3847,17 @@
                               "grow",
                               "draw",
                               "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
                               "drift",
                               "push-in",
                               "bump",
                               "tween",
-                              "highlight"
+                              "highlight",
+                              "axis"
                             ]
                           },
                           "at": {
@@ -3410,7 +3989,8 @@
                               "spring",
                               "springSoft",
                               "springBouncy",
-                              "drift"
+                              "drift",
+                              "stepped"
                             ]
                           },
                           "unit": {
@@ -3502,6 +4082,43 @@
                             },
                             "additionalProperties": false
                           },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
                           "count": {
                             "description": "For the count preset.",
                             "type": "object",
@@ -3544,6 +4161,12 @@
                     "camera": {
                       "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
                       "type": "boolean"
+                    },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
                     },
                     "hidden": {
                       "type": "boolean"
@@ -3619,6 +4242,15 @@
                           "minimum": 100,
                           "maximum": 900
                         },
+                        "font": {
+                          "description": "Which of the pack's three font slots to use. Default: the role's own.",
+                          "type": "string",
+                          "enum": [
+                            "display",
+                            "text",
+                            "accent"
+                          ]
+                        },
                         "case": {
                           "type": "string",
                           "enum": [
@@ -3654,18 +4286,23 @@
                           "type": "boolean"
                         },
                         "fit": {
-                          "description": "shrink lowers the size until the text fits its box.",
+                          "description": "shrink lowers the size until the text fits its box and warns when it had to. fill is the same without the warning: give it a large scale and it takes the biggest size that fits.",
                           "type": "string",
                           "enum": [
                             "none",
-                            "shrink"
+                            "shrink",
+                            "fill"
                           ]
                         },
                         "scale": {
                           "description": "Multiplier on the role's size.",
                           "type": "number",
                           "minimum": 0.3,
-                          "maximum": 3
+                          "maximum": 4
+                        },
+                        "path": {
+                          "description": "SVG path data in a 0 to 100 box (M, L, Q, C only). The text is set along the path, one character at a time.",
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -3843,6 +4480,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -3851,11 +4489,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -3987,7 +4631,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -4077,6 +4722,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -4124,6 +4806,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -4132,11 +4815,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -4268,7 +4957,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -4358,6 +5048,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -4407,6 +5134,7 @@
                           "preset": {
                             "type": "string",
                             "enum": [
+                              "auto",
                               "rise",
                               "slide",
                               "pop",
@@ -4415,11 +5143,17 @@
                               "grow",
                               "draw",
                               "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
                               "drift",
                               "push-in",
                               "bump",
                               "tween",
-                              "highlight"
+                              "highlight",
+                              "axis"
                             ]
                           },
                           "at": {
@@ -4551,7 +5285,8 @@
                               "spring",
                               "springSoft",
                               "springBouncy",
-                              "drift"
+                              "drift",
+                              "stepped"
                             ]
                           },
                           "unit": {
@@ -4643,6 +5378,43 @@
                             },
                             "additionalProperties": false
                           },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
                           "count": {
                             "description": "For the count preset.",
                             "type": "object",
@@ -4685,6 +5457,12 @@
                     "camera": {
                       "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
                       "type": "boolean"
+                    },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
                     },
                     "hidden": {
                       "type": "boolean"
@@ -4778,6 +5556,10 @@
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 4
+                        },
+                        "stack": {
+                          "description": "Put every item in the same place, for the swap preset to cycle through them.",
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -4955,6 +5737,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -4963,11 +5746,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -5099,7 +5888,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -5189,6 +5979,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -5236,6 +6063,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -5244,11 +6072,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -5380,7 +6214,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -5470,6 +6305,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -5519,6 +6391,7 @@
                           "preset": {
                             "type": "string",
                             "enum": [
+                              "auto",
                               "rise",
                               "slide",
                               "pop",
@@ -5527,11 +6400,17 @@
                               "grow",
                               "draw",
                               "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
                               "drift",
                               "push-in",
                               "bump",
                               "tween",
-                              "highlight"
+                              "highlight",
+                              "axis"
                             ]
                           },
                           "at": {
@@ -5663,7 +6542,8 @@
                               "spring",
                               "springSoft",
                               "springBouncy",
-                              "drift"
+                              "drift",
+                              "stepped"
                             ]
                           },
                           "unit": {
@@ -5755,6 +6635,43 @@
                             },
                             "additionalProperties": false
                           },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
                           "count": {
                             "description": "For the count preset.",
                             "type": "object",
@@ -5797,6 +6714,12 @@
                     "camera": {
                       "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
                       "type": "boolean"
+                    },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
                     },
                     "hidden": {
                       "type": "boolean"
@@ -5874,6 +6797,22 @@
                         "d": {
                           "description": "SVG path data in a 0 to 100 box. Required for kind path.",
                           "type": "string"
+                        },
+                        "opacity": {
+                          "description": "Whole shape opacity. Default 1.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "depth": {
+                          "description": "Raised look of filled shapes. Default: the pack's shape.depth.",
+                          "type": "string",
+                          "enum": [
+                            "flat",
+                            "soft",
+                            "hard",
+                            "glow"
+                          ]
                         }
                       },
                       "required": [
@@ -6051,6 +6990,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -6059,11 +6999,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -6195,7 +7141,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -6285,6 +7232,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -6332,6 +7316,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -6340,11 +7325,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -6476,7 +7467,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -6566,6 +7558,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -6615,6 +7644,7 @@
                           "preset": {
                             "type": "string",
                             "enum": [
+                              "auto",
                               "rise",
                               "slide",
                               "pop",
@@ -6623,11 +7653,17 @@
                               "grow",
                               "draw",
                               "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
                               "drift",
                               "push-in",
                               "bump",
                               "tween",
-                              "highlight"
+                              "highlight",
+                              "axis"
                             ]
                           },
                           "at": {
@@ -6759,7 +7795,8 @@
                               "spring",
                               "springSoft",
                               "springBouncy",
-                              "drift"
+                              "drift",
+                              "stepped"
                             ]
                           },
                           "unit": {
@@ -6851,6 +7888,43 @@
                             },
                             "additionalProperties": false
                           },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
                           "count": {
                             "description": "For the count preset.",
                             "type": "object",
@@ -6893,6 +7967,12 @@
                     "camera": {
                       "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
                       "type": "boolean"
+                    },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
                     },
                     "hidden": {
                       "type": "boolean"
@@ -7111,6 +8191,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -7119,11 +8200,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -7255,7 +8342,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -7345,6 +8433,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -7392,6 +8517,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -7400,11 +8526,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -7536,7 +8668,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -7626,6 +8759,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -7675,6 +8845,7 @@
                           "preset": {
                             "type": "string",
                             "enum": [
+                              "auto",
                               "rise",
                               "slide",
                               "pop",
@@ -7683,11 +8854,17 @@
                               "grow",
                               "draw",
                               "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
                               "drift",
                               "push-in",
                               "bump",
                               "tween",
-                              "highlight"
+                              "highlight",
+                              "axis"
                             ]
                           },
                           "at": {
@@ -7819,7 +8996,8 @@
                               "spring",
                               "springSoft",
                               "springBouncy",
-                              "drift"
+                              "drift",
+                              "stepped"
                             ]
                           },
                           "unit": {
@@ -7911,6 +9089,43 @@
                             },
                             "additionalProperties": false
                           },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
                           "count": {
                             "description": "For the count preset.",
                             "type": "object",
@@ -7953,6 +9168,12 @@
                     "camera": {
                       "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
                       "type": "boolean"
+                    },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
                     },
                     "hidden": {
                       "type": "boolean"
@@ -8161,6 +9382,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -8169,11 +9391,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -8305,7 +9533,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -8395,6 +9624,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -8442,6 +9708,7 @@
                         "preset": {
                           "type": "string",
                           "enum": [
+                            "auto",
                             "rise",
                             "slide",
                             "pop",
@@ -8450,11 +9717,17 @@
                             "grow",
                             "draw",
                             "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
                             "drift",
                             "push-in",
                             "bump",
                             "tween",
-                            "highlight"
+                            "highlight",
+                            "axis"
                           ]
                         },
                         "at": {
@@ -8586,7 +9859,8 @@
                             "spring",
                             "springSoft",
                             "springBouncy",
-                            "drift"
+                            "drift",
+                            "stepped"
                           ]
                         },
                         "unit": {
@@ -8676,6 +9950,43 @@
                               "type": "string"
                             }
                           },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
                           "additionalProperties": false
                         },
                         "count": {
@@ -8725,6 +10036,7 @@
                           "preset": {
                             "type": "string",
                             "enum": [
+                              "auto",
                               "rise",
                               "slide",
                               "pop",
@@ -8733,11 +10045,17 @@
                               "grow",
                               "draw",
                               "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
                               "drift",
                               "push-in",
                               "bump",
                               "tween",
-                              "highlight"
+                              "highlight",
+                              "axis"
                             ]
                           },
                           "at": {
@@ -8869,7 +10187,8 @@
                               "spring",
                               "springSoft",
                               "springBouncy",
-                              "drift"
+                              "drift",
+                              "stepped"
                             ]
                           },
                           "unit": {
@@ -8961,6 +10280,43 @@
                             },
                             "additionalProperties": false
                           },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
                           "count": {
                             "description": "For the count preset.",
                             "type": "object",
@@ -9004,6 +10360,12 @@
                       "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
                       "type": "boolean"
                     },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    },
                     "hidden": {
                       "type": "boolean"
                     },
@@ -9016,8 +10378,10 @@
                       "type": "object",
                       "properties": {
                         "kind": {
+                          "description": "pack (default) draws the style pack's own ground and pattern.",
                           "type": "string",
                           "enum": [
+                            "pack",
                             "solid",
                             "duotone"
                           ]
@@ -9266,7 +10630,8 @@
                         "spring",
                         "springSoft",
                         "springBouncy",
-                        "drift"
+                        "drift",
+                        "stepped"
                       ]
                     },
                     "focus": {
@@ -9313,11 +10678,28 @@
                 "type": "string",
                 "enum": [
                   "cut",
+                  "auto",
                   "push",
                   "wipe",
                   "cover",
                   "reveal",
-                  "dissolve"
+                  "dissolve",
+                  "match-cut",
+                  "mask-wipe",
+                  "zoom-through",
+                  "shape-morph",
+                  "whip-pan",
+                  "ink-reveal",
+                  "paper-reveal",
+                  "light-sweep",
+                  "glitch",
+                  "iris",
+                  "split-open",
+                  "luma-dissolve",
+                  "blinds",
+                  "flip",
+                  "dip",
+                  "flash"
                 ]
               },
               "direction": {
@@ -9352,7 +10734,8 @@
                   "spring",
                   "springSoft",
                   "springBouncy",
-                  "drift"
+                  "drift",
+                  "stepped"
                 ]
               }
             },
@@ -9368,11 +10751,28 @@
                 "type": "string",
                 "enum": [
                   "cut",
+                  "auto",
                   "push",
                   "wipe",
                   "cover",
                   "reveal",
-                  "dissolve"
+                  "dissolve",
+                  "match-cut",
+                  "mask-wipe",
+                  "zoom-through",
+                  "shape-morph",
+                  "whip-pan",
+                  "ink-reveal",
+                  "paper-reveal",
+                  "light-sweep",
+                  "glitch",
+                  "iris",
+                  "split-open",
+                  "luma-dissolve",
+                  "blinds",
+                  "flip",
+                  "dip",
+                  "flash"
                 ]
               },
               "direction": {
@@ -9407,7 +10807,8 @@
                   "spring",
                   "springSoft",
                   "springBouncy",
-                  "drift"
+                  "drift",
+                  "stepped"
                 ]
               }
             },

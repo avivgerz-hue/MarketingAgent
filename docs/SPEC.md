@@ -258,7 +258,7 @@ severity, a file and line, and a concrete fix. Findings can be silenced on a lin
 | `no-css-transitions` | error | any CSS `transition` |
 | `no-css-animations` | warning | CSS `animation` and `@keyframes` use |
 | `no-linear-easing` | error | `ease: "linear"` and CSS `linear` timing functions |
-| `max-two-typefaces` | error | more than two font families in a project |
+| `max-three-typefaces` | error | more than three font families in a project |
 | `no-emoji-design` | warning | emoji in visible text |
 | `script-syntax`, `css-syntax` | error | code that cannot be parsed, so cannot be checked |
 

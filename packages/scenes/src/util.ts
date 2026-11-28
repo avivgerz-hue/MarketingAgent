@@ -73,7 +73,8 @@ export function textToAlign(align: "left" | "center" | "right"): "start" | "cent
 export function uniqueFonts(fonts: FontFile[]): FontFile[] {
   const seen = new Set<string>();
   return fonts.filter((f) => {
-    const key = `${f.family}@${f.weight}`;
+    // One @font-face per file: a variable file serves every weight and axis setting.
+    const key = f.source;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;

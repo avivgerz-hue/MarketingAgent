@@ -129,14 +129,23 @@ export interface TextLayoutInput {
   maxHeight?: number | undefined;
   maxLines?: number | undefined;
   balance: boolean;
-  fit: "none" | "shrink";
+  /** shrink lowers the size until it fits. fill does the same and says so is intended. */
+  fit: "none" | "shrink" | "fill";
   align: "left" | "center" | "right";
   /** The final text of the counter, used for measuring words that hold {n}. */
   counterText?: string | undefined;
+  /** Opening quotes and brackets hang outside the left edge of left aligned text. */
+  hanging?: boolean | undefined;
+  /** Counter digits are tabular so the number does not jitter while it counts. Default: true. */
+  tabularNumbers?: boolean | undefined;
 }
+
+/** Characters that hang: opening quotes and brackets. */
+const HANGING = new Set(["\u201c", "\u2018", "\u00ab", "\u201e", '"', "'", "(", "[", "{"]);
 
 const DESCENDER_EM = 0.22;
 const MIN_SHRINK = 0.45;
+const MIN_FILL = 0.2;
 
 interface Measured {
   token: WordToken;
@@ -151,7 +160,9 @@ function layoutOnce(
 ): Omit<TextLayout, "scale" | "fits" | "problems"> & { tooWide: string[] } {
   // Between two words the pen moves by the space glyph plus the tracking of the last character.
   const space = measureRun(font, " ", size, input.trackingEm);
-  const gap = (space.advances[0] ?? 0) + input.trackingEm * size;
+  // Tight display tracking would close the space between words completely, so a word gap never
+  // gets narrower than a fifth of the type size.
+  const gap = Math.max((space.advances[0] ?? 0) + input.trackingEm * size, 0.2 * size);
   const COUNTER = "{n}";
   const textOf = (token: WordToken): string => {
     const raw =
@@ -166,7 +177,7 @@ function layoutOnce(
       textOf(token),
       size,
       input.trackingEm,
-      token.text.includes(COUNTER),
+      token.text.includes(COUNTER) && input.tabularNumbers !== false,
     );
     return { token, width: run.width };
   };
@@ -200,7 +211,10 @@ function layoutOnce(
 
   const broken = paragraphs.flatMap((p) => {
     const greedy = breakParagraph(p, input.maxWidth);
-    if (!input.balance || greedy.length < 2) return greedy;
+    // A lone word on the last line (an orphan) is evened out even when balancing was not asked for.
+    const orphan =
+      greedy.length >= 2 && (greedy[greedy.length - 1]?.length ?? 0) === 1 && p.length > 2;
+    if ((!input.balance && !orphan) || greedy.length < 2) return greedy;
     // Narrowest width that keeps the same number of lines: even out the line lengths.
     let low = Math.max(...p.map((w) => w.width));
     let high = input.maxWidth;
@@ -219,7 +233,13 @@ function layoutOnce(
       if (i > 0) pen += gap;
       const text = textOf(word.token);
       const hasCounter = word.token.text.includes(COUNTER) && input.counterText !== undefined;
-      const run = measureRun(font, text, size, input.trackingEm, hasCounter);
+      const run = measureRun(
+        font,
+        text,
+        size,
+        input.trackingEm,
+        hasCounter && input.tabularNumbers !== false,
+      );
       const out: PlacedWord = {
         text,
         emphasis: word.token.emphasis,
@@ -267,6 +287,13 @@ function layoutOnce(
         : input.align === "center"
           ? (blockWidth - line.width) / 2
           : blockWidth - line.width;
+    if (input.hanging && input.align === "left") {
+      const first = line.words[0]?.chars[0];
+      if (first && HANGING.has(first.ch)) {
+        const second = line.words[0]?.chars[1]?.x ?? line.words[0]?.width ?? 0;
+        line.x -= second - first.x;
+      }
+    }
   }
 
   const m = font.metrics;
@@ -317,8 +344,9 @@ export function layoutText(input: TextLayoutInput): TextLayout {
       (input.maxHeight === undefined || inkHeight <= input.maxHeight + 0.5)
     );
   };
-  if (input.fit === "shrink") {
-    while (!fitsNow(result) && scale > MIN_SHRINK) {
+  if (input.fit === "shrink" || input.fit === "fill") {
+    const floor = input.fit === "fill" ? MIN_FILL : MIN_SHRINK;
+    while (!fitsNow(result) && scale > floor) {
       scale *= 0.96;
       result = layoutOnce(input, input.sizePx * scale, tokens, font);
     }
