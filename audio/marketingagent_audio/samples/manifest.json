@@ -1,0 +1,1864 @@
+{
+  "libraries": {
+    "vcsl": {
+      "repo": "https://github.com/sgossner/VCSL",
+      "license": "CC0-1.0",
+      "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e"
+    },
+    "vsco": {
+      "repo": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0-1.0",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+    }
+  },
+  "instruments": {
+    "piano": [
+      {
+        "file": "piano/JHPiano_NoSus_Close_C2_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C2_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "49ca04c3bbfac8e7faa49e7968fbb15292669b51c0a4a5eb156057cb7dc115e2",
+        "bytes": 152416,
+        "root": 36,
+        "cents": 1196.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_D2_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_D2_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "99df5ec92d05610b2f84cb0d21c409e970c9bf2dd817a5549ca61ea8e4ec2b70",
+        "bytes": 147752,
+        "root": 38,
+        "cents": -10.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_E2_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E2_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "7850260b76184d63ed8b3b590456a3fd0caec6e4a22d3a8c145712b83ec81c34",
+        "bytes": 151414,
+        "root": 40,
+        "cents": -7.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_F#2_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_F#2_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "cdfbe2db6e68fa942024b8fda35e98b15e93ecec2fccf588179dd08a44594c76",
+        "bytes": 158186,
+        "root": 42,
+        "cents": -6.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_G#2_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#2_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "9098363fa072da122f7dfe84409a4c88a50c7e41a2794a0a71d9739727c99219",
+        "bytes": 138622,
+        "root": 44,
+        "cents": -3.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_A#2_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_A#2_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "fe69a9ecfb1e6cb25864ba60cc0461cbae781b7453aa775c5d27a29901f9c1be",
+        "bytes": 133390,
+        "root": 46,
+        "cents": -2.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_C3_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C3_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "3b7a3780b620c8a698b41e52dd1b444ee8f648949663a26bd448fcbe8068e39e",
+        "bytes": 142311,
+        "root": 48,
+        "cents": -4.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_D3_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_D3_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "9cf0436bb941433d15bb1686b337af231d8de0b22da5d046942b12614a5498c0",
+        "bytes": 147495,
+        "root": 50,
+        "cents": -2.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_E3_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E3_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "2b70fb0d25ecceb1310ec97d1b02e95662e5c3031cdf6e5a4ab8fbf505d30720",
+        "bytes": 148422,
+        "root": 52,
+        "cents": 1201.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_F#3_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_F#3_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "d3ef8589520d933c6a0214456cd3d0b15f1520cfc6656a86d5a0254fa737ba5e",
+        "bytes": 143357,
+        "root": 54,
+        "cents": -3.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_G#3_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#3_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "6912105cb58a3cd802a8ab4b20d4d44b550375f0467338dfcf0e10cd4faca6ef",
+        "bytes": 153316,
+        "root": 56,
+        "cents": 0.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_A#3_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_A#3_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "c51e3fa1df64033a475ae3af13c7a0b9538a6201ee7071a81fb75bdbedda0d2c",
+        "bytes": 133550,
+        "root": 58,
+        "cents": 1.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_C4_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C4_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "238d6f0ed77d5696997e8be45e8d157389868cbd7396a59ad272c315fc464e5b",
+        "bytes": 153877,
+        "root": 60,
+        "cents": 1.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_D4_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_D4_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "821742374023797282d0ca15dcb525d6c4cbb074dda18494a568e445e373d405",
+        "bytes": 123177,
+        "root": 62,
+        "cents": 0.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_E4_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E4_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "b72f237661b97ed173208001cee95df9841529d980471c13a7eefb87ae8f6af2",
+        "bytes": 143369,
+        "root": 64,
+        "cents": 2.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_F#4_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_F#4_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "bd6cc480542e394575d34f7fcbbe359ab9b1f02427df77201f6f4759cdcbf569",
+        "bytes": 141553,
+        "root": 66,
+        "cents": 2.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_G#4_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#4_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "ff4f726d2d1a78972cf4b651a66f24309faf37c304b92149edf00234e659ddea",
+        "bytes": 152928,
+        "root": 68,
+        "cents": -2.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_A#4_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_A#4_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "907e10f0c97058eba735a09759277666b89d8bbc8b19d66c973ee12283d891f7",
+        "bytes": 142876,
+        "root": 70,
+        "cents": 6.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_C5_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C5_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "6635c5cfc5fcb95d476e7a6556d3e346b3ed32a85c814e953045e957c7d1217a",
+        "bytes": 161781,
+        "root": 72,
+        "cents": 3.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_D5_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_D5_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "8d94fdbf6a52fd010892b8855aeda8f6a2d605fa2b5d7b933725e768081a2f8f",
+        "bytes": 135452,
+        "root": 74,
+        "cents": 6.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_E5_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E5_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "b1dc2962d5c2e46a2788a84a7e2204400278878e87ed5a4b713756a82649ac3f",
+        "bytes": 133670,
+        "root": 76,
+        "cents": 5.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_F#5_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_F#5_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "284811ea2aeea0099ccf0af601d487e1b1a51de8545bf9388594c0579918d676",
+        "bytes": 128882,
+        "root": 78,
+        "cents": 4.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_G#5_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#5_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "3da8bb7bb50be92e91af8325184b399cb7e091d9506c1fe66028351e35ec27dc",
+        "bytes": 124338,
+        "root": 80,
+        "cents": 2.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_A#5_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_A#5_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "a1f2707d9fcbd749f69979c4327daf7f878d3ceb0f64bf68ef1b1eb807bfc68b",
+        "bytes": 131467,
+        "root": 82,
+        "cents": 3.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_C6_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C6_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "6316e80fc8acb3b4f0b844da60d1ed07989e764b5ff3d30b073be0759abd5aa1",
+        "bytes": 128287,
+        "root": 84,
+        "cents": 1.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_D6_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_D6_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "f3a943ba9c28c2305f97271d98d25a911d6ca6ba389348a05afa0d8e469b85a3",
+        "bytes": 112025,
+        "root": 86,
+        "cents": -6516.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_E6_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E6_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "480f2e11a46647e74a8a71e94bf07a45505f86437cdfe7d3ec810ec09d7dc1ff",
+        "bytes": 110777,
+        "root": 88,
+        "cents": -6781.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_F#6_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_F#6_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "6fadd3877797644b3931af5360d445f8a09f25a9900d5687cebc0c85549ec909",
+        "bytes": 64417,
+        "root": 90,
+        "cents": -6324.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_G#6_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#6_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "e1c1a7a091fc9ba280ab1ddbeb24588984af6733669d09dbbf81e6a3fd1dfc91",
+        "bytes": 73040,
+        "root": 92,
+        "cents": -7159.0
+      },
+      {
+        "file": "piano/JHPiano_NoSus_Close_A#6_vl3_rr1.flac",
+        "source": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_A#6_vl3_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "016107e6c28ba40a8be6cd3c21aac6d48ee3a80c51c3a8823f9c6e93840469f4",
+        "bytes": 56348,
+        "root": 94,
+        "cents": -7403.0
+      }
+    ],
+    "harp": [
+      {
+        "file": "harp/KSHarp_B1_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B1_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "284034807efbb429cb63f6fb744834b18e6281a4914e6460de0a5818b5d0d0e6",
+        "bytes": 70083,
+        "root": 35,
+        "cents": 1181.0
+      },
+      {
+        "file": "harp/KSHarp_D2_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D2_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "b9cbdc08e43fc0b28ac70246df991cb390f5cbd7f31519b3cc7f70d283b70566",
+        "bytes": 71283,
+        "root": 38,
+        "cents": 1898.0
+      },
+      {
+        "file": "harp/KSHarp_F2_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F2_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "d5c0fb42c176af334fd6f6d1b97858556619c51e177efb5b0c6c23bc19ce6dad",
+        "bytes": 71697,
+        "root": 41,
+        "cents": -10.0
+      },
+      {
+        "file": "harp/KSHarp_A2_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "1df9f4d138ca3931fcb458bcdf01304cadf2e5f4eef67bbc17b0e42c0e60fce6",
+        "bytes": 72212,
+        "root": 45,
+        "cents": -5.0
+      },
+      {
+        "file": "harp/KSHarp_E3_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "aafa9d41ec0f77da8f2891055af8b3f9557e0ba1f1df93d53ae6e1fda07afae5",
+        "bytes": 72731,
+        "root": 52,
+        "cents": -7.0
+      },
+      {
+        "file": "harp/KSHarp_G3_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G3_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772",
+        "bytes": 73443,
+        "root": 55,
+        "cents": -8.0
+      },
+      {
+        "file": "harp/KSHarp_B3_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4",
+        "bytes": 72415,
+        "root": 59,
+        "cents": -9.0
+      },
+      {
+        "file": "harp/KSHarp_D4_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+        "bytes": 72965,
+        "root": 62,
+        "cents": -14.0
+      },
+      {
+        "file": "harp/KSHarp_F4_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577",
+        "bytes": 71825,
+        "root": 65,
+        "cents": -2.0
+      },
+      {
+        "file": "harp/KSHarp_A4_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23",
+        "bytes": 72701,
+        "root": 69,
+        "cents": -9.0
+      },
+      {
+        "file": "harp/KSHarp_C5_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517",
+        "bytes": 72342,
+        "root": 72,
+        "cents": -9.0
+      },
+      {
+        "file": "harp/KSHarp_E5_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E5_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "95dd9ddb0bd15bee7687906e00f25aafcaa43020cc9501f0e8b6cabf0e9a53ec",
+        "bytes": 73744,
+        "root": 76,
+        "cents": -12.0
+      },
+      {
+        "file": "harp/KSHarp_G5_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G5_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "f2004dfc617997fbabc6f849add2af06f4f859361c44a8fca0f993dc7f999540",
+        "bytes": 69156,
+        "root": 79,
+        "cents": -7.0
+      },
+      {
+        "file": "harp/KSHarp_B5_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B5_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "f2757b674c6b7301bed52e17a1ae3e3d34d628b3f7edc5773ebb25798d2541f7",
+        "bytes": 62498,
+        "root": 83,
+        "cents": -8.0
+      },
+      {
+        "file": "harp/KSHarp_D6_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D6_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "b040b61fb279efa1a9b9c60dcbd8626a37f57ffb30f3b50747a2123ee4db5bd2",
+        "bytes": 55503,
+        "root": 86,
+        "cents": -7.0
+      },
+      {
+        "file": "harp/KSHarp_F6_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F6_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "7cf4c012542df737be39900af262fdd980681956e734f43af106718184f34213",
+        "bytes": 38390,
+        "root": 89,
+        "cents": -6.0
+      },
+      {
+        "file": "harp/KSHarp_A6_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A6_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "4605355d22fae6f58190bf0d033d2ebdd745d63e2e43204d6f41ad27e4f09af0",
+        "bytes": 50102,
+        "root": 93,
+        "cents": -19.0
+      },
+      {
+        "file": "harp/KSHarp_B6_mf1.flac",
+        "source": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B6_mf1.wav",
+        "library": "vcsl",
+        "sourceSha256": "720e56b99f84d4ef1b9bc8cd3c217170320f523edb68488af3da76d2217e16f7",
+        "bytes": 40135,
+        "root": 95,
+        "cents": -11.0
+      }
+    ],
+    "kalimba": [
+      {
+        "file": "kalimba/MBira3_pluck_Main_G1_k12_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G1_k12_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "6cfea58f2b7fc1112bdd05431822080b1c578a7a6637dd1f8af8384c0d0780d3",
+        "bytes": 53772,
+        "root": 43,
+        "cents": 63.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_G#1_k11_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G#1_k11_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "0b5d7ed7a2435ecb8245c95bf07348e1f9ca5474ad19e2d41171a7a3aac67be8",
+        "bytes": 79443,
+        "root": 44,
+        "cents": 2.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_B1_k13_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_B1_k13_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "ce548b5b3cb20b0306dfee89d0c6ef87cb912b898c5314bc3e19ab512e7d0c7b",
+        "bytes": 53994,
+        "root": 47,
+        "cents": -57.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_C#2_k10_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#2_k10_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "b83ae7fbeec7691e6b6dbfe3c753bca1e21dc79cc7b3379b2d3756e55846e400",
+        "bytes": 53562,
+        "root": 49,
+        "cents": -4.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_D#2_k14_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#2_k14_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "5228eeeab0af256d8943b0facb0bc1ad61f3454654b6f2c7a6c8fe30c1ba367e",
+        "bytes": 51656,
+        "root": 51,
+        "cents": 36.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_F2_k9alt_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F2_k9alt_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "7d287dc67cccfd0fa319a9c944997999ced2a0ef8143b74f1f2e4b1fcf1a8028",
+        "bytes": 65919,
+        "root": 53,
+        "cents": 43.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_G2_k15_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G2_k15_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "eb0b02df1951277ccccefdfdf7689e360c4303cbbdafce9880ddc7d1d7735c4e",
+        "bytes": 81522,
+        "root": 55,
+        "cents": 31.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_A#2_k8_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#2_k8_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "35df63d5f879097273978f00c4554d82e6c3126c0572077eebd8319d01640414",
+        "bytes": 77211,
+        "root": 58,
+        "cents": 52.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_C#3_k16_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#3_k16_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "8bf3cbb5812176bd37529babb994123667fa410a837159549795e573e59b8906",
+        "bytes": 60940,
+        "root": 61,
+        "cents": -44.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_D#3_k7_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#3_k7_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "fa56975960f9dc2dce8b092cf80fd77a18c8273e4a880d62996576a95176a7af",
+        "bytes": 69584,
+        "root": 63,
+        "cents": 52.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_F3_k17_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F3_k17_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "1dd82312d3202a7cb8e28efe0cbe9e8c1bb3bc65b6a9916da709d169e2491b14",
+        "bytes": 65147,
+        "root": 65,
+        "cents": -440.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_G3_k6_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G3_k6_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "f66bcdf337dec1ef6a73aad8dc3e3345a91e37e27679aaa60b640b26f5be1c4c",
+        "bytes": 68470,
+        "root": 67,
+        "cents": -1886.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_A#3_k18_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#3_k18_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "4982936107dca7fbe370c1f78e3a8c2c609e0700938ff4a391fc7ecdf7c3523d",
+        "bytes": 41886,
+        "root": 70,
+        "cents": -1850.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_C#4_k5_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#4_k5_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "2d2be2152d784f8013ded81ff863f4d0c5775d546bc1d61723d0c04f25426e45",
+        "bytes": 67623,
+        "root": 73,
+        "cents": 8.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_D4_k19_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D4_k19_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "c9b6034cec0ad70c483ac0db87f48f33a5421e2cf594ed590e405a126cfd43c5",
+        "bytes": 38706,
+        "root": 74,
+        "cents": -1250.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_D#4_k20_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#4_k20_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "1436da47f7a0416302c0cc423328dd08303cd850df2a4b6457de6440a270ba06",
+        "bytes": 35757,
+        "root": 75,
+        "cents": -1892.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_F4_k21_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F4_k21_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "f241c9d2a2b97561f63c455744f9ea99f70a1e7a0cc7c500a8d9161b9d5f5ab2",
+        "bytes": 37292,
+        "root": 77,
+        "cents": -1855.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_G4_k22_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G4_k22_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "59fef12af5bf667cd7b3d12454e62377ac47f6893de416fc9f6e12f30043495b",
+        "bytes": 41354,
+        "root": 79,
+        "cents": -1844.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_A#4_k2_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#4_k2_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "8b536bc1941c6a674c59cb3d6f4a3c0c1581b22df0948fa140165aaa0b8abf49",
+        "bytes": 30846,
+        "root": 82,
+        "cents": -1862.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_B4_k23_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_B4_k23_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "ae7d7acce2ea9a222f8105542ba940bb546876c3cbaa23fec790cbc9c7731fc1",
+        "bytes": 32667,
+        "root": 83,
+        "cents": -1946.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_C#5_k24_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#5_k24_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "81cad929b42f5177bbe5d09da860725d2cf5304d2d0fe32443523ef09e508ef3",
+        "bytes": 37538,
+        "root": 85,
+        "cents": -1847.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_E5_k25_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_E5_k25_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "becb36f0ad9f00ffab16f70bed644e40eada202dc839eee29bc7012953ab5bb9",
+        "bytes": 43498,
+        "root": 88,
+        "cents": -3653.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_F#5_k1_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F#5_k1_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "9f9a138e1e771db5c9a00f26955ed0b011af47cbe8c5ecf4fb24b82f2bc0e07a",
+        "bytes": 36095,
+        "root": 90,
+        "cents": -4348.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_G#5_k26_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G#5_k26_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "f16705ce5ccd540c53a2c2d88ce7c4a20b0c04cea54c003fa3ccbea4c2215f15",
+        "bytes": 33707,
+        "root": 92,
+        "cents": -4053.0
+      },
+      {
+        "file": "kalimba/MBira3_pluck_Main_C#6_k27_50_100_rr2.flac",
+        "source": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#6_k27_50_100_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "a97b6a33a266f15c387ac47e138e35f396bbfb0a407f7e01ec6e90c03c3b12cb",
+        "bytes": 38263,
+        "root": 97,
+        "cents": -4557.0
+      }
+    ],
+    "marimba": [
+      {
+        "file": "marimba/Marimba_hit_Outrigger_F1_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F1_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "484de6300831ebb267a867a4c435567bacfb77aed953f317fde5b1c312bafac4",
+        "bytes": 37330,
+        "root": 41,
+        "cents": -1892.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_C2_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C2_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "fd9c329513ed9d54c36174bbe45add471a80ffad411c686428bbf0bbc0121438",
+        "bytes": 36956,
+        "root": 48,
+        "cents": -1910.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_G2_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G2_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "e9c2d33b9f50f0689b349dc9aee20a5b621961cf8294abb5ac4ba5a4674bd7c2",
+        "bytes": 37078,
+        "root": 55,
+        "cents": -2.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_B2_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B2_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "4d0ffc47858d0c4545191eef3240d470c40df1c090841c0fb2ae2f47900794ee",
+        "bytes": 36799,
+        "root": 59,
+        "cents": 2.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_F3_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F3_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "a493b31ac2e588ed961c522a66b790acc584b59a08918bd7193d6e6fa8df4756",
+        "bytes": 36527,
+        "root": 65,
+        "cents": 0.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_C4_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+        "bytes": 32740,
+        "root": 72,
+        "cents": 4.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_G4_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G4_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "278e738d8214cdc192e63c3350b1e464a72c86dc135ddf0c5ce035569be66c71",
+        "bytes": 22458,
+        "root": 79,
+        "cents": -5949.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_B4_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B4_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "d676b76e3850d85333c85b1fc77d20f4524ff2e9e6f03551f52c5b22fbe8ab30",
+        "bytes": 20933,
+        "root": 83,
+        "cents": -6349.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_F5_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F5_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "430da3d4f0a323838b7495d9cc5a98bc3829e2f11be11335af526a48ea88b8e6",
+        "bytes": 21342,
+        "root": 89,
+        "cents": -6949.0
+      },
+      {
+        "file": "marimba/Marimba_hit_Outrigger_C6_med_01.flac",
+        "source": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C6_med_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "d93fc6f7b399ac28d1ecf91987e9eb55b34024c6033b7f0e3aaf35f49d51a2f2",
+        "bytes": 23088,
+        "root": 96,
+        "cents": -7649.0
+      }
+    ],
+    "glockenspiel": [
+      {
+        "file": "glockenspiel/glock_medium_G4_01.flac",
+        "source": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_G4_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "6c4649b13e24fa01e4634edad8fe8edf18aef33facc5d49fe53097b376bac4da",
+        "bytes": 47791,
+        "root": 79,
+        "cents": 29.0
+      },
+      {
+        "file": "glockenspiel/glock_medium_C5_01.flac",
+        "source": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C5_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "635f898e0bcb6975b96b18efd9c896f6f1b97ff12174a339ada4814e49675660",
+        "bytes": 48499,
+        "root": 84,
+        "cents": 13.0
+      },
+      {
+        "file": "glockenspiel/glock_medium_G5_01.flac",
+        "source": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_G5_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "7045c0ef7260e2f1ad11a64406cf7575ed898d1207a91104d33d78caefac63e4",
+        "bytes": 46009,
+        "root": 91,
+        "cents": 12.0
+      },
+      {
+        "file": "glockenspiel/glock_medium_C6_01.flac",
+        "source": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C6_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "e942cbf502cf6731df2925945fe3234c876cb63f047d91007b6929887f9e4904",
+        "bytes": 45850,
+        "root": 96,
+        "cents": 15.0
+      },
+      {
+        "file": "glockenspiel/glock_medium_G6_01.flac",
+        "source": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_G6_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "a2ba94e59119cd5272c1161fc8b8fbfb94c7b44de45a9a6cc5973b1c332103af",
+        "bytes": 45776,
+        "root": 103,
+        "cents": 16.0
+      },
+      {
+        "file": "glockenspiel/glock_medium_C7_01.flac",
+        "source": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C7_01.wav",
+        "library": "vcsl",
+        "sourceSha256": "b2ecbe0e60c983bbfaa49a1f45f8a11559f7dba27b8c8a032eb2cb7366a36910",
+        "bytes": 34773,
+        "root": 108,
+        "cents": -7526.0
+      }
+    ],
+    "vibraphone": [
+      {
+        "file": "vibraphone/Vibes_soft_F2_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_F2_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "14c3f7a2492f6a87aecd6463611bbbbfe2094383bfa267a2df67f94766e00df5",
+        "bytes": 58184,
+        "root": 53,
+        "cents": 4143.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_A2_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_A2_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "683d2b5a9ece5e5bcf421a9ae62d74e5004b40493e1b5893f125bb96fd52cb64",
+        "bytes": 57823,
+        "root": 57,
+        "cents": 0.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_C3_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C3_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "83950902ab4323f372bbf81b924fc05c6bd0ea42c9742db44464d562c20414bf",
+        "bytes": 58853,
+        "root": 60,
+        "cents": -1.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_E3_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E3_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "268f0a703ca5e394533913bce3760e8c06661a5d72841601ade887ea72a00312",
+        "bytes": 59946,
+        "root": 64,
+        "cents": 1.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_G3_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_G3_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "ecd350b0fec96ce465a185c44a9c3b2ee966d6b56784c27c17d42e9b5d887882",
+        "bytes": 59238,
+        "root": 67,
+        "cents": 0.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_B3_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_B3_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "9d2466c4d3375f2eb24c57f17e15736052a5492d6c84b876c1d0a4997eea99a0",
+        "bytes": 59653,
+        "root": 71,
+        "cents": 0.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_D4_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_D4_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "aa5626038a653de08057e1dae8a7160b12f2ce26c85a525bc545b8d14843ce80",
+        "bytes": 59873,
+        "root": 74,
+        "cents": 0.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_F4_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_F4_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "76c2813ea1e87870dfbf3035360af46aee54214eda5e95b03bffb83f64a89b1c",
+        "bytes": 59074,
+        "root": 77,
+        "cents": 0.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_A4_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_A4_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "fb507c5cb2f2023289fdf1384092f3c5e13f03a2b5b1c39f6792cc57aa77d58d",
+        "bytes": 59333,
+        "root": 81,
+        "cents": 0.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_C5_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C5_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "129c5661e386f3c08a4f777c108815f174d96e02f5fb4b4026a9437905327847",
+        "bytes": 59205,
+        "root": 84,
+        "cents": 0.0
+      },
+      {
+        "file": "vibraphone/Vibes_soft_E5_v2_rr1_Main.flac",
+        "source": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E5_v2_rr1_Main.wav",
+        "library": "vcsl",
+        "sourceSha256": "7e854b01269cd206cd863025c5b61416bba90362fa965597a7b174851d07648e",
+        "bytes": 60266,
+        "root": 88,
+        "cents": 0.0
+      }
+    ],
+    "chimes": [
+      {
+        "file": "chimes/chimes_C3_f_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C3_f_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "76d51955e61e70e7a6b46a05865cd0f06f4948aaab97b1925f0f06f193f717f5",
+        "bytes": 121447,
+        "root": 60,
+        "cents": 2622.0
+      },
+      {
+        "file": "chimes/chimes_D3_ff_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D3_ff_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "ca1c64961ce8e96f6ea3ed3bf67bde09c0beb723b0fe346881b317695b1ce84f",
+        "bytes": 127711,
+        "root": 62,
+        "cents": 2510.0
+      },
+      {
+        "file": "chimes/chimes_E3_ff_rr2.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E3_ff_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "086a46cb560dae926014c0494965034aeecdffade7a1d6f54feda13274775a11",
+        "bytes": 119828,
+        "root": 64,
+        "cents": 2432.0
+      },
+      {
+        "file": "chimes/chimes_F#3_fff_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_F#3_fff_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "4664366c705496c3dc5ba9de75ffcd6739610dc669391cadda34a63cbcfa1251",
+        "bytes": 132359,
+        "root": 66,
+        "cents": 2419.0
+      },
+      {
+        "file": "chimes/chimes_G#3_ff_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_G#3_ff_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "ec7743ccc27b4546f51852965e7d96e97cc14270f6051040c2890fd4d34c24c2",
+        "bytes": 123594,
+        "root": 68,
+        "cents": 2227.0
+      },
+      {
+        "file": "chimes/chimes_A#3_ff_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_A#3_ff_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "55fcfdb825026629670e3486f47762e6a3c4a89e138990fbd0e65c3f0a1d6a79",
+        "bytes": 128297,
+        "root": 70,
+        "cents": 1209.0
+      },
+      {
+        "file": "chimes/chimes_C4_ff_rr2.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C4_ff_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "50d2c2bff54396a684ce9b29346bb8d43bb55d5d9adb9d736bdd5a713adc424a",
+        "bytes": 128087,
+        "root": 72,
+        "cents": 2039.0
+      },
+      {
+        "file": "chimes/chimes_D4_ff_rr2.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D4_ff_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "2657add471fc1804a29c1261df45af13c700803cfa29bd11c134400a3fbc8700",
+        "bytes": 122454,
+        "root": 74,
+        "cents": 1209.0
+      },
+      {
+        "file": "chimes/chimes_E4_ff_rr2.flac",
+        "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E4_ff_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "1bec82ee61186bf12863842251b1ec726322a649bc90f50f7bca423d30b345ac",
+        "bytes": 121399,
+        "root": 76,
+        "cents": -825.0
+      }
+    ],
+    "cello": [
+      {
+        "file": "cello/susvib_C1_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "abdcea431f384e135c469b0f3e4ac2a437f282f521dc5bcbe22abc221536e8de",
+        "bytes": 158340,
+        "root": 36,
+        "cents": 1201.0
+      },
+      {
+        "file": "cello/susvib_E1_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "de31a61b02d4e1d5a79b8bc432b0f35fe2e434290ad34402cc0f2dd7dc278cde",
+        "bytes": 137292,
+        "root": 40,
+        "cents": 1190.0
+      },
+      {
+        "file": "cello/susvib_G1_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "9e5d24e8e28d6c7f650f9bb2b33d43c13e341a8bd33124c64e23881378b181ba",
+        "bytes": 150234,
+        "root": 43,
+        "cents": 4.0
+      },
+      {
+        "file": "cello/susvib_B1_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee",
+        "bytes": 146870,
+        "root": 47,
+        "cents": 0.0
+      },
+      {
+        "file": "cello/susvib_D2_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+        "bytes": 150781,
+        "root": 50,
+        "cents": 6.0
+      },
+      {
+        "file": "cello/susvib_F2_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901",
+        "bytes": 147421,
+        "root": 53,
+        "cents": 3.0
+      },
+      {
+        "file": "cello/susvib_A2_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+        "bytes": 145943,
+        "root": 57,
+        "cents": 6.0
+      },
+      {
+        "file": "cello/susvib_C3_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1",
+        "bytes": 179493,
+        "root": 60,
+        "cents": 3.0
+      },
+      {
+        "file": "cello/susvib_E3_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e",
+        "bytes": 172070,
+        "root": 64,
+        "cents": 2.0
+      },
+      {
+        "file": "cello/susvib_G3_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "8d658346b8d2054fd534b3222b5d7a23196d22a83a68c3a04ffb76b21853a3db",
+        "bytes": 194768,
+        "root": 67,
+        "cents": 0.0
+      },
+      {
+        "file": "cello/susvib_B3_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "bd25d66c1c4e73f5827bf3b931244e51ec8388594d8004529a762be81258097f",
+        "bytes": 175012,
+        "root": 71,
+        "cents": 0.0
+      },
+      {
+        "file": "cello/susvib_D4_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_D4_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "b4aa3a7fec1f0e783fa560f493868c17045feb271738e3d6834d1b00594b1c38",
+        "bytes": 186974,
+        "root": 74,
+        "cents": 11.0
+      },
+      {
+        "file": "cello/susvib_F4_v1_1.flac",
+        "source": "Strings/Cello Section/susvib/susvib_F4_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "a9888547b4b684c7649a882e693d61964848f18401a18e4646a8449b40c08bad",
+        "bytes": 183359,
+        "root": 77,
+        "cents": 2.0
+      }
+    ],
+    "viola": [
+      {
+        "file": "viola/ViolaEns_susvib_C2_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "8b4e0e0985d245ac9ddc39cdd06cec5bd74fa80056c074736d6eb38fdccfe636",
+        "bytes": 125517,
+        "root": 48,
+        "cents": 1196.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_D2_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "49b09bcaec177f67382644913da5ca5582fe1d1d74a9f097edb6e0b5db43d35f",
+        "bytes": 135333,
+        "root": 50,
+        "cents": 1206.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_E2_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "5c4c636583ce43b694583e8cbf7a14d1f3efcb0e871fe7dedff8a6b354c432bf",
+        "bytes": 131973,
+        "root": 52,
+        "cents": 1208.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_G2_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "557c2e033951015c30765bf18266bce0dd0412e3ca646dd1a225c32422c60662",
+        "bytes": 147870,
+        "root": 55,
+        "cents": -2.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_B2_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "ad96d747c5125adec8f069c49091ee3ba937efd4a5b909d3c4938f17e3c8513d",
+        "bytes": 139544,
+        "root": 59,
+        "cents": -2.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_D3_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "61ab4cfc0ea90c683433a7c50b3bb4fa86a81c9d4854589562707d54ed028349",
+        "bytes": 146929,
+        "root": 62,
+        "cents": -2.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_F3_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "7a37f00ecb58fcaa5c32427a5ffb30950787b40c247409a8e18cfe0880955fd8",
+        "bytes": 156415,
+        "root": 65,
+        "cents": 5.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_A3_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "7cea6482a8f67536e3108f01b688d54d198e5820ffcd0ac5a49652d38f6ec065",
+        "bytes": 168060,
+        "root": 69,
+        "cents": 0.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_C4_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "144ec7666be1b3b4da50937db4b1fc3675ca34bc2e871264707d83b8a0d526e6",
+        "bytes": 213454,
+        "root": 72,
+        "cents": 2.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_E4_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "b70d7b94014a9fc40f0e8cc12542fa85e0304386fe411ef4305b55b7f194afcb",
+        "bytes": 189981,
+        "root": 76,
+        "cents": 1.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_G4_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "624a70ef842744cb7847a07fba3115ace5689746a107da91f237bf2534d42b03",
+        "bytes": 225711,
+        "root": 79,
+        "cents": 4.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_B4_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "abb1fe57a4a3175e1e243ceba0c0c0052ec5af5c3061e4f446266b9c832d6d02",
+        "bytes": 184092,
+        "root": 83,
+        "cents": -5.0
+      },
+      {
+        "file": "viola/ViolaEns_susvib_D5_v1_1.flac",
+        "source": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v1_1.wav",
+        "library": "vsco",
+        "sourceSha256": "801bcea9c53c2521900cbbbe70ff2fe4f66a1c182f26744f608144905ec5f880",
+        "bytes": 213575,
+        "root": 86,
+        "cents": 12.0
+      }
+    ],
+    "violin": [
+      {
+        "file": "violin/VlnEns_susVib_G2_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "feb96c5064fbef43087c495d61a9cab9f70ff1be5b22905147c1f86d5f89547c",
+        "bytes": 161619,
+        "root": 55,
+        "cents": 1206.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_A2_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "5b3ff9f991642a6dc2fdad56a7d94f581077d2c4082cc1ed89156737716ff22c",
+        "bytes": 168812,
+        "root": 57,
+        "cents": 1191.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_B2_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "1a873970a86da78ed8c9aa068303958496c34eee6fa94fcab39d499dbdfb7826",
+        "bytes": 160085,
+        "root": 59,
+        "cents": -5.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_D3_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "583e660bc5daa4e094aef5fc014fbb92751040be8741ed7a16847306a1fe0a99",
+        "bytes": 168705,
+        "root": 62,
+        "cents": 0.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_F#3_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "8dc13d197373f0d1fe1b0744de57796800bde372906d3667398c55d473a383ea",
+        "bytes": 198169,
+        "root": 66,
+        "cents": -6.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_A3_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "72817a53dfd2eb61eca94658c14e1cab6017629ca2f27bab8e394c6675bfaad7",
+        "bytes": 202785,
+        "root": 69,
+        "cents": -1.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_C4_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "c07edd5b2119fa1da2207aba996961b50dd616f69bbcf2300ab271bc6c16239f",
+        "bytes": 217564,
+        "root": 72,
+        "cents": 5.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_E4_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "787fb4bcfb47d5c88ee1573c8db15f32d345386301be4a8eea6a825847413ae2",
+        "bytes": 218447,
+        "root": 76,
+        "cents": 1.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_G4_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "ed2a89cf254432d2af073699fa43ebfa16cfbc5552c7fc964a184fc434eaaa39",
+        "bytes": 248051,
+        "root": 79,
+        "cents": 4.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_B4_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "ec4cea41ac77f251bf5f4158fe9cbeeae13755e3785106e505808de18fdddc0d",
+        "bytes": 210947,
+        "root": 83,
+        "cents": 6.0
+      },
+      {
+        "file": "violin/VlnEns_susVib_D5_v1.flac",
+        "source": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav",
+        "library": "vsco",
+        "sourceSha256": "f8d870457826c94270b9c3ead8e8ec02cb7e6c4a3481cded055641b7fab7df62",
+        "bytes": 233442,
+        "root": 86,
+        "cents": 3.0
+      }
+    ],
+    "bass-pizz": [
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_E0_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "7901d4aa056d2a6057a264ce98fc9e66a7ce48575d077a30f14083aa798cd188",
+        "bytes": 31358,
+        "root": 28,
+        "cents": 1201.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_F#0_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "8d1337d6ba2b8e65e52d0623df7afa66b4b8d1863116cc6f798f629b7e27634b",
+        "bytes": 24381,
+        "root": 30,
+        "cents": -6.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_G0_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "6c8ed06c816b2aee6443a3df4d8c24dd05d1e6fa72595d47b0e3755cd251e60f",
+        "bytes": 18871,
+        "root": 31,
+        "cents": -20.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_A#0_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe",
+        "bytes": 29659,
+        "root": 34,
+        "cents": -2.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_C1_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "5591160a867b21ba193d601390c9e1f35ec8d5deb0de686a410d25a98a103b06",
+        "bytes": 25401,
+        "root": 36,
+        "cents": 5.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_D1_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2",
+        "bytes": 31419,
+        "root": 38,
+        "cents": -1186.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_E1_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "818fd3e7cc5200774333fc5dbb37e021ed0f155918cafe129acc0e90d37f9d49",
+        "bytes": 27449,
+        "root": 40,
+        "cents": -14.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_F#1_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6",
+        "bytes": 31628,
+        "root": 42,
+        "cents": 1.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_G#1_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "bf377a41759c17794901957edc89ff48fb405f98879549916d9b228492f7f8d1",
+        "bytes": 31209,
+        "root": 44,
+        "cents": 13.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_A1_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac",
+        "bytes": 31730,
+        "root": 45,
+        "cents": 16.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_C#2_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "41804fc70cf82bd1c475611e315b14b1adf5effbd3369028302a681b54064b3f",
+        "bytes": 32504,
+        "root": 49,
+        "cents": 5.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_E2_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "b5c3dd4943ea9a3f1aa23ed07c827ec8851e28a7254bab7811b706c09fceb231",
+        "bytes": 31355,
+        "root": 52,
+        "cents": 1.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_G#2_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#2_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "f5d495c2184e6dacec7783719fbe3f6c1254995abb95ccf307026ef3dd7d5439",
+        "bytes": 29808,
+        "root": 56,
+        "cents": -1934.0
+      },
+      {
+        "file": "bass-pizz/BKCtbss_Pizz_B2_v1_rr1.flac",
+        "source": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "58d70398829e87b9bd3b43fb3d384d9bc3e0aa9bfe70175ec2f4e7a914226c8b",
+        "bytes": 32874,
+        "root": 59,
+        "cents": -9.0
+      }
+    ],
+    "cello-pizz": [
+      {
+        "file": "cello-pizz/pizzT_C1_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_C1_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "eb757d0688c447d609e9583c3943b9b51f5dee3c8b309ef6e03cac0c36910f15",
+        "bytes": 29001,
+        "root": 36,
+        "cents": 1210.0
+      },
+      {
+        "file": "cello-pizz/pizzT_E1_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_E1_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "e5dc2a92063c0d2262336239a227e686c4977b6f8aaf65a2dda13c71ffe982df",
+        "bytes": 26735,
+        "root": 40,
+        "cents": -7.0
+      },
+      {
+        "file": "cello-pizz/pizzT_G1_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_G1_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "a12366cff3dd68c4a1622bd504161caa9ed18d23f9d03ed413936a0829188cf1",
+        "bytes": 27545,
+        "root": 43,
+        "cents": -2.0
+      },
+      {
+        "file": "cello-pizz/pizzT_B1_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_B1_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "d5898f41739b4929530aa7d4a3f1660ee2bb6096b375c1f034eb6d26cbb10623",
+        "bytes": 28952,
+        "root": 47,
+        "cents": -5.0
+      },
+      {
+        "file": "cello-pizz/pizzT_D2_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_D2_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "5f80f5fd2f8f3f2cc33b8e7cdba1c5984b5a8158d6d34cd03fe48ae46b335461",
+        "bytes": 29228,
+        "root": 50,
+        "cents": 6.0
+      },
+      {
+        "file": "cello-pizz/pizzT_F2_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_F2_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "eb5b95b1f7b22370ad00713db544f2eb3cae6b70a29fcaf673c54d485e73c8a3",
+        "bytes": 27496,
+        "root": 53,
+        "cents": 3.0
+      },
+      {
+        "file": "cello-pizz/pizzT_A2_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_A2_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "187df4d1d5621877d32cbfb3d174dcacb85aa59caf3359d9ce398bec4f7ccf56",
+        "bytes": 30010,
+        "root": 57,
+        "cents": 6.0
+      },
+      {
+        "file": "cello-pizz/pizzT_C3_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_C3_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "fbc86686ef092e92e473dce4d1ff5f1e351dcc76ed2d94b0d336c1346f314e59",
+        "bytes": 33361,
+        "root": 60,
+        "cents": 10.0
+      },
+      {
+        "file": "cello-pizz/pizzT_E3_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_E3_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "ad072009df18f24c4ae0b2fd4b8cbf803a1ba1d195fcae5ea8c882111e9555b3",
+        "bytes": 28673,
+        "root": 64,
+        "cents": 6.0
+      },
+      {
+        "file": "cello-pizz/pizzT_G3_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_G3_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "6c2baf71b5fd733bc8c86e7eed625f3eefae85dedd7952f0d1e9fd812c75347a",
+        "bytes": 31404,
+        "root": 67,
+        "cents": -2.0
+      },
+      {
+        "file": "cello-pizz/pizzT_B3_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_B3_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "016e6cc084ae4e60eb52b0a60ffada2314211f1eb5bcc95c6a73b64ac0afbde8",
+        "bytes": 24598,
+        "root": 71,
+        "cents": -1899.0
+      },
+      {
+        "file": "cello-pizz/pizzT_D4_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_D4_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "286d0e59972bb575c54a7be68865874908e93ed3e928637905308f5b6d0a531f",
+        "bytes": 25652,
+        "root": 74,
+        "cents": -1914.0
+      },
+      {
+        "file": "cello-pizz/pizzT_F4_v2_RR1.flac",
+        "source": "Strings/Cello Section/pizzT/pizzT_F4_v2_RR1.wav",
+        "library": "vsco",
+        "sourceSha256": "a0d172b71a6f33890ba5212485e9a23dcc8982bf8ba78b1031c97f3cd419c2a3",
+        "bytes": 24416,
+        "root": 77,
+        "cents": -3525.0
+      }
+    ],
+    "violin-pizz": [
+      {
+        "file": "violin-pizz/VlnEns_Pizz_G2_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_G2_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "8de544d9df9ced1fc296d8c4589d354112339802f722361f8625a604ccfd556b",
+        "bytes": 28103,
+        "root": 55,
+        "cents": -5.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_A2_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_A2_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "75a9bbd0120e03affffe89dd711e5a088507917362e0a197019ff9eff8101340",
+        "bytes": 24878,
+        "root": 57,
+        "cents": 0.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_B2_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "71aaf7c111d427e76d91a58efc4cf661880cae85ec91123f8f57d421fe36cd06",
+        "bytes": 24527,
+        "root": 59,
+        "cents": 0.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_D3_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "772b8e3bf0f0143cd9aa73dbf64607a41776c0f124c62ef3fecb835f3510ce6a",
+        "bytes": 27184,
+        "root": 62,
+        "cents": 4.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_F#3_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "2c6093daad3f6f7a977ac9775660b57227429651d35d489d6f98e617067e8ea6",
+        "bytes": 25862,
+        "root": 66,
+        "cents": -4.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_A3_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "631720219cbd7b11718b393bdacf04eb512ef5071f9e5d0d73d74b3f17179ec2",
+        "bytes": 27238,
+        "root": 69,
+        "cents": 4.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_C4_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "909eb79fc2c9076909680fa3c2dabdbbd15870f674a883ddab33bbcd0dac965a",
+        "bytes": 30775,
+        "root": 72,
+        "cents": 10.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_E4_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "1e1dcef99c3961a601ed0c8336fbf4819fd432ab783445fe4f44fc488e598993",
+        "bytes": 25074,
+        "root": 76,
+        "cents": 2.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_G4_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "46d42acdbfe83337f6c6775e03fa99ac99275fd357bdd2d4fa73702c4c7be542",
+        "bytes": 30631,
+        "root": 79,
+        "cents": 4.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_B4_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "ec6f6320f9403a5e0bbb1d0c534abe667a6a2093654343a389b26cf083d513d2",
+        "bytes": 25296,
+        "root": 83,
+        "cents": -8.0
+      },
+      {
+        "file": "violin-pizz/VlnEns_Pizz_D5_v2_rr1.flac",
+        "source": "Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v2_rr1.wav",
+        "library": "vsco",
+        "sourceSha256": "50445c5f94fe25272ed98dd03d5af1c34b555f24aa2a7803653aa3b51ed929fc",
+        "bytes": 23753,
+        "root": 86,
+        "cents": 1.0
+      }
+    ],
+    "clap": [
+      {
+        "file": "clap/Clap_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Claps/Clap_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f",
+        "bytes": 30278
+      },
+      {
+        "file": "clap/Clap_rr2.flac",
+        "source": "Idiophones/Struck Idiophones/Claps/Clap_rr2.wav",
+        "library": "vcsl",
+        "sourceSha256": "5ae64e838b76d0658cc541f07c3c7dcfd4b08815a915f32843a8279bf2c33b9a",
+        "bytes": 29459
+      },
+      {
+        "file": "clap/Clap_rr3.flac",
+        "source": "Idiophones/Struck Idiophones/Claps/Clap_rr3.wav",
+        "library": "vcsl",
+        "sourceSha256": "e8c13dc41f31b479f8e3ec49e9dfc49c17d299cce36eedb657fe170f0e6fcb44",
+        "bytes": 29141
+      },
+      {
+        "file": "clap/Clap_rr4.flac",
+        "source": "Idiophones/Struck Idiophones/Claps/Clap_rr4.wav",
+        "library": "vcsl",
+        "sourceSha256": "3415613351d0af8de674ebc3e8200784c2ffc691da60698cb81ba03704ad748a",
+        "bytes": 30847
+      },
+      {
+        "file": "clap/Clap_rr5.flac",
+        "source": "Idiophones/Struck Idiophones/Claps/Clap_rr5.wav",
+        "library": "vcsl",
+        "sourceSha256": "7117311949d6640fb0d016bfe780fe3351924c49f48e876433893f4287f692ba",
+        "bytes": 28773
+      },
+      {
+        "file": "clap/Clap_rr6.flac",
+        "source": "Idiophones/Struck Idiophones/Claps/Clap_rr6.wav",
+        "library": "vcsl",
+        "sourceSha256": "b48d77c53e31f251b4304cf68daec2a85260becd1a93b81010b93adb7cdcfb46",
+        "bytes": 25938
+      }
+    ],
+    "shaker": [
+      {
+        "file": "shaker/Mid_ShakerDouble_Down_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "0df7c271e1dba4de7304f7df81886390dd9ae698bfdd6df570026af4f2223574",
+        "bytes": 17704
+      },
+      {
+        "file": "shaker/Mid_ShakerDouble_Up_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Up_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "69a10776db0b838bc6555be2dbdb41e1521bb28bba2e89963d1bf779bfb5b61f",
+        "bytes": 12952
+      },
+      {
+        "file": "shaker/Mid_Shaker_Slap_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Shaker, Small/Mid_Shaker_Slap_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "793c21eb3afdcd68535b3b1df45a097625fc02f26fb7bc86f1dc5b1e5b28e8db",
+        "bytes": 23253
+      }
+    ],
+    "cajon": [
+      {
+        "file": "cajon/Cajon_hit1_f_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "18241c7c9f73dc9edfe6402371fefba5584ed5f9bc6fe827d3bba945841301d6",
+        "bytes": 24378
+      },
+      {
+        "file": "cajon/Cajon_hit1_mp_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_mp_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "4103c4a847a8cc8860b9449ef26619b56825e972f1bfa0427bdd3f5e36ca81aa",
+        "bytes": 23841
+      },
+      {
+        "file": "cajon/Cajon_hit2_f_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit2_f_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "ad85e345189439370fb54676813affba0e46f5d9f502aa63e995a2ea7a831960",
+        "bytes": 27282
+      },
+      {
+        "file": "cajon/Cajon_hit2_mp_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit2_mp_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "aa8836ba7ff3f79a4e6ce82b8a42e0c17321fd44300403a05a47012a5173bfc9",
+        "bytes": 24254
+      },
+      {
+        "file": "cajon/Cajon_hit3_f_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "be3abbe090a25907177796579442823e9ebb84aab4d616339fb70660eaa43800",
+        "bytes": 27175
+      },
+      {
+        "file": "cajon/Cajon_hit3_mp_rr1.flac",
+        "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr1.wav",
+        "library": "vcsl",
+        "sourceSha256": "9ec7c1b08b7e93a7f117a752ae168e23824a7d6e88e36c9d9e20f4b6672542b0",
+        "bytes": 25694
+      }
+    ],
+    "tambourine": [
+      {
+        "file": "tambourine/Tamb2_Hit_v1_rr1_Mid.flac",
+        "source": "Idiophones/Struck Idiophones/Tambourine 2/Tamb2_Hit_v1_rr1_Mid.wav",
+        "library": "vcsl",
+        "sourceSha256": "f3c08b118a7f1e216c7c3bb313f706c5f042b29a537fa8f99baf3f03e7cd591c",
+        "bytes": 24529
+      },
+      {
+        "file": "tambourine/Tamb2_Hit_v2_rr2_Mid.flac",
+        "source": "Idiophones/Struck Idiophones/Tambourine 2/Tamb2_Hit_v2_rr2_Mid.wav",
+        "library": "vcsl",
+        "sourceSha256": "b9bb7020852c91add8bb12754c8e71e231e5e7d8dd6553face1fc60c689187ff",
+        "bytes": 27472
+      }
+    ],
+    "cymbal": [
+      {
+        "file": "cymbal/susCymb1_hit_f1.flac",
+        "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_f1.wav",
+        "library": "vcsl",
+        "sourceSha256": "42a8ece91eccec9b7063793e6644d037a9005c01d5b76f6bec358e8d53fb92a5",
+        "bytes": 125624
+      },
+      {
+        "file": "cymbal/susCymb1_hit_mp1.flac",
+        "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_mp1.wav",
+        "library": "vcsl",
+        "sourceSha256": "426238ad2bfadab07895c7b8f89204fed623d865693cc02d72c68627a86df75e",
+        "bytes": 88363
+      },
+      {
+        "file": "cymbal/susCymb1_hit_stick_mp1.flac",
+        "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_mp1.wav",
+        "library": "vcsl",
+        "sourceSha256": "17294cefa7f50367d1d9ae885a5f63a52eab372b90aeb7c3a8b400942cc95b9f",
+        "bytes": 84612
+      }
+    ],
+    "cymbal-swell": [
+      {
+        "file": "cymbal-swell/susCymb1_cresc_4s.flac",
+        "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_cresc_4s.wav",
+        "library": "vcsl",
+        "sourceSha256": "bb3b6b251b0b9dac23b7b0fae47aab84a70abbefa4a110b05c9f4ad733e70741",
+        "bytes": 237876
+      },
+      {
+        "file": "cymbal-swell/susCymb1_cresc_7.5s.flac",
+        "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_cresc_7.5s.wav",
+        "library": "vcsl",
+        "sourceSha256": "545ac0e20d235af9f6a54031ebdb9d82a27730bb7ca47ea192763a6aa8a4aa9b",
+        "bytes": 213018
+      }
+    ]
+  }
+}
