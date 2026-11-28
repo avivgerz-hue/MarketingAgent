@@ -23,7 +23,7 @@ MAX_CPS = 17.0
 LINGER = 0.35
 MIN_GAP = 0.04
 SENTENCE_END = re.compile(r"[.!?…]+[\"”')\]]*$")
-CLAUSE_END = re.compile(r"[,;:—–-]+[\"”')\]]*$")
+CLAUSE_END = re.compile(r"[,;:\u2014–-]+[\"”')\]]*$")
 
 
 @dataclass

@@ -33,7 +33,7 @@ class MockProvider(VoiceProvider):
         for ch in chars:
             if ch in ",;:":
                 dur = 0.22 / speed
-            elif ch in ".!?…—":
+            elif ch in ".!?…\u2014":
                 dur = 0.30 / speed
             elif ch == " ":
                 dur = 0.04 / speed
@@ -43,7 +43,7 @@ class MockProvider(VoiceProvider):
                 dur = 0.075 / speed
             n = round(dur * self.sample_rate)
             spans.append((t, t + n / self.sample_rate))
-            if ch in ",;:.!?…— ˈˌ":
+            if ch in ",;:.!?…\u2014 ˈˌ":
                 pieces.append(np.zeros(n, dtype=np.float32))
             else:
                 idx = vocab[ch]

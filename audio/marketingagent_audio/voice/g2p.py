@@ -23,7 +23,7 @@ from . import lts, numbers
 
 VOICELESS = set("ptkfθsʃʧ")
 SIBILANT = set("szʃʒʧʤ")
-PUNCT_AFTER = set(",.;:!?…—")
+PUNCT_AFTER = set(",.;:!?…\u2014")
 PUNCT_BEFORE = set('"“(')
 LETTER_NAMES = {
     "A": "ˈA",
@@ -203,7 +203,7 @@ class Phonemized:
         return "".join(ch for ch, _ in self.tokens)
 
 
-_EDGE = re.compile(r"^(?P<lead>[\"“(\[‘']*)(?P<core>.*?)(?P<tail>[\"”)\]’'.,;:!?…—-]*)$", re.S)
+_EDGE = re.compile(r"^(?P<lead>[\"“(\[‘']*)(?P<core>.*?)(?P<tail>[\"”)\]’'.,;:!?…\u2014-]*)$", re.S)
 
 
 def _split_edges(raw: str) -> tuple[str, str, str]:
@@ -270,7 +270,7 @@ class Phonemizer:
             if not any(ch.isalnum() for ch in raw):
                 # a lone dash or ellipsis keeps its place in the script but has no sound
                 for ch in raw:
-                    mapped = {"-": "—", "–": "—", "...": "…"}.get(ch, ch)
+                    mapped = {"-": "\u2014", "–": "\u2014", "...": "…"}.get(ch, ch)
                     if mapped in PUNCT_AFTER and mapped in vocab:
                         result.tokens.append((mapped, -1))
                 result.silent_words.append(index)
@@ -296,7 +296,7 @@ class Phonemizer:
                 else:
                     result.skipped.append(ch)
             for ch in tail:
-                mapped = {"-": "—", "”": '"'}.get(ch, ch)
+                mapped = {"-": "\u2014", "”": '"'}.get(ch, ch)
                 if (mapped in PUNCT_AFTER or mapped in '")') and mapped in vocab:
                     result.tokens.append((mapped, -1))
             if "..." in raw:
