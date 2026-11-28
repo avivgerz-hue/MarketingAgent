@@ -56,12 +56,36 @@ dependency of Vite 8, avoided by pinning Vite 7). See [docs/DECISIONS.md](docs/D
 ## Fonts
 
 Bundled in `styles/fonts/` so rendering never needs the network. Each family ships its OFL text
-next to the font files. Source: the Fontsource npm packages at the versions below, copied as is.
+next to the font files, and `styles/fonts/fonts.json` lists every file with its real axes. Source:
+the Fontsource npm packages at the versions below, copied by `node scripts/vendor-fonts.mjs`.
+The three variable families are converted from woff2 to TrueType with fontTools (MIT, a
+development step only, never installed by the project) because the text measurement library
+cannot vary a woff2 font.
 
-| Font                | Source package version                | License | Files            |
-| ------------------- | ------------------------------------- | ------- | ---------------- |
-| Bricolage Grotesque | @fontsource/bricolage-grotesque 5.3.0 | OFL-1.1 | latin 700 and 800 normal |
-| Inter               | @fontsource/inter 5.3.0               | OFL-1.1 | latin 500 and 600 normal |
+| Font                | Source package version                | License | Role    | Files                                                                          |
+| ------------------- | ------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------ |
+| Bricolage Grotesque | @fontsource/bricolage-grotesque 5.3.0 | OFL-1.1 | display | latin 700 and 800 normal                                                       |
+| Inter               | @fontsource/inter 5.3.0               | OFL-1.1 | text    | latin 400, 500 and 600 normal                                               |
+| Space Grotesk       | @fontsource/space-grotesk 5.3.0       | OFL-1.1 | display | latin 500 and 700 normal                                                       |
+| Instrument Sans     | @fontsource/instrument-sans 5.3.0     | OFL-1.1 | text    | latin 400 and 600 normal                                                       |
+| Plus Jakarta Sans   | @fontsource/plus-jakarta-sans 5.3.0   | OFL-1.1 | text    | latin 500 and 800 normal                                                       |
+| Lexend              | @fontsource/lexend 5.3.0              | OFL-1.1 | text    | latin 400 and 700 normal                                                       |
+| Nunito              | @fontsource/nunito 5.3.0              | OFL-1.1 | text    | latin 600 and 800 normal                                                       |
+| Fredoka             | @fontsource/fredoka 5.3.0             | OFL-1.1 | display | latin 500 and 700 normal                                                       |
+| Lilita One          | @fontsource/lilita-one 5.3.0          | OFL-1.1 | display | latin 400 normal                                                               |
+| Bebas Neue          | @fontsource/bebas-neue 5.3.0          | OFL-1.1 | display | latin 400 normal                                                               |
+| Source Serif 4      | @fontsource/source-serif-4 5.3.1      | OFL-1.1 | serif   | latin 400 and 600 normal                                                       |
+| Cormorant Garamond  | @fontsource/cormorant-garamond 5.3.0  | OFL-1.1 | serif   | latin 500 and 700 normal                                                       |
+| DM Serif Display    | @fontsource/dm-serif-display 5.3.0    | OFL-1.1 | serif   | latin 400 normal                                                               |
+| Playfair Display    | @fontsource/playfair-display 5.3.0    | OFL-1.1 | serif   | latin 700 and 900 normal                                                       |
+| JetBrains Mono      | @fontsource/jetbrains-mono 5.3.0      | OFL-1.1 | mono    | latin 400 and 700 normal                                                       |
+| IBM Plex Mono       | @fontsource/ibm-plex-mono 5.3.0       | OFL-1.1 | mono    | latin 400 and 600 normal                                                       |
+| Space Mono          | @fontsource/space-mono 5.3.0          | OFL-1.1 | mono    | latin 400 and 700 normal                                                       |
+| Caveat              | @fontsource/caveat 5.3.0              | OFL-1.1 | hand    | latin 500 and 700 normal                                                       |
+| Patrick Hand        | @fontsource/patrick-hand 5.3.0        | OFL-1.1 | hand    | latin 400 normal                                                               |
+| Fraunces            | @fontsource-variable/fraunces 5.3.0   | OFL-1.1 | serif   | variable TrueType (opsz 9 to 144, wght 100 to 900, SOFT 0 to 100, WONK 0 to 1) |
+| Archivo             | @fontsource-variable/archivo 5.3.0    | OFL-1.1 | display | variable TrueType (wght 100 to 900, wdth 62 to 125)                            |
+| Unbounded           | @fontsource-variable/unbounded 5.3.0  | OFL-1.1 | display | variable TrueType (wght 200 to 900)                                            |
 
 ## Vendored data
 

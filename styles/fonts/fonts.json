@@ -1,0 +1,496 @@
+{
+  "families": [
+    {
+      "id": "bricolage-grotesque",
+      "family": "Bricolage Grotesque",
+      "category": "display",
+      "package": "@fontsource/bricolage-grotesque",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "bricolage-grotesque/bricolage-grotesque-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        },
+        {
+          "file": "bricolage-grotesque/bricolage-grotesque-latin-800-normal.woff2",
+          "weights": [
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inter",
+      "family": "Inter",
+      "category": "text",
+      "package": "@fontsource/inter",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "inter/inter-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        },
+        {
+          "file": "inter/inter-latin-500-normal.woff2",
+          "weights": [
+            500
+          ]
+        },
+        {
+          "file": "inter/inter-latin-600-normal.woff2",
+          "weights": [
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space-grotesk",
+      "family": "Space Grotesk",
+      "category": "display",
+      "package": "@fontsource/space-grotesk",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "space-grotesk/space-grotesk-latin-500-normal.woff2",
+          "weights": [
+            500
+          ]
+        },
+        {
+          "file": "space-grotesk/space-grotesk-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instrument-sans",
+      "family": "Instrument Sans",
+      "category": "text",
+      "package": "@fontsource/instrument-sans",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "instrument-sans/instrument-sans-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        },
+        {
+          "file": "instrument-sans/instrument-sans-latin-600-normal.woff2",
+          "weights": [
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plus-jakarta-sans",
+      "family": "Plus Jakarta Sans",
+      "category": "text",
+      "package": "@fontsource/plus-jakarta-sans",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "plus-jakarta-sans/plus-jakarta-sans-latin-500-normal.woff2",
+          "weights": [
+            500
+          ]
+        },
+        {
+          "file": "plus-jakarta-sans/plus-jakarta-sans-latin-800-normal.woff2",
+          "weights": [
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lexend",
+      "family": "Lexend",
+      "category": "text",
+      "package": "@fontsource/lexend",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "lexend/lexend-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        },
+        {
+          "file": "lexend/lexend-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nunito",
+      "family": "Nunito",
+      "category": "text",
+      "package": "@fontsource/nunito",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "nunito/nunito-latin-600-normal.woff2",
+          "weights": [
+            600
+          ]
+        },
+        {
+          "file": "nunito/nunito-latin-800-normal.woff2",
+          "weights": [
+            800
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fredoka",
+      "family": "Fredoka",
+      "category": "display",
+      "package": "@fontsource/fredoka",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "fredoka/fredoka-latin-500-normal.woff2",
+          "weights": [
+            500
+          ]
+        },
+        {
+          "file": "fredoka/fredoka-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lilita-one",
+      "family": "Lilita One",
+      "category": "display",
+      "package": "@fontsource/lilita-one",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "lilita-one/lilita-one-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bebas-neue",
+      "family": "Bebas Neue",
+      "category": "display",
+      "package": "@fontsource/bebas-neue",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "bebas-neue/bebas-neue-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source-serif-4",
+      "family": "Source Serif 4",
+      "category": "serif",
+      "package": "@fontsource/source-serif-4",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "source-serif-4/source-serif-4-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        },
+        {
+          "file": "source-serif-4/source-serif-4-latin-600-normal.woff2",
+          "weights": [
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cormorant-garamond",
+      "family": "Cormorant Garamond",
+      "category": "serif",
+      "package": "@fontsource/cormorant-garamond",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "cormorant-garamond/cormorant-garamond-latin-500-normal.woff2",
+          "weights": [
+            500
+          ]
+        },
+        {
+          "file": "cormorant-garamond/cormorant-garamond-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dm-serif-display",
+      "family": "DM Serif Display",
+      "category": "serif",
+      "package": "@fontsource/dm-serif-display",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "dm-serif-display/dm-serif-display-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "id": "playfair-display",
+      "family": "Playfair Display",
+      "category": "serif",
+      "package": "@fontsource/playfair-display",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "playfair-display/playfair-display-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        },
+        {
+          "file": "playfair-display/playfair-display-latin-900-normal.woff2",
+          "weights": [
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-mono",
+      "family": "JetBrains Mono",
+      "category": "mono",
+      "package": "@fontsource/jetbrains-mono",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "jetbrains-mono/jetbrains-mono-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        },
+        {
+          "file": "jetbrains-mono/jetbrains-mono-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibm-plex-mono",
+      "family": "IBM Plex Mono",
+      "category": "mono",
+      "package": "@fontsource/ibm-plex-mono",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        },
+        {
+          "file": "ibm-plex-mono/ibm-plex-mono-latin-600-normal.woff2",
+          "weights": [
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space-mono",
+      "family": "Space Mono",
+      "category": "mono",
+      "package": "@fontsource/space-mono",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "space-mono/space-mono-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        },
+        {
+          "file": "space-mono/space-mono-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caveat",
+      "family": "Caveat",
+      "category": "hand",
+      "package": "@fontsource/caveat",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "caveat/caveat-latin-500-normal.woff2",
+          "weights": [
+            500
+          ]
+        },
+        {
+          "file": "caveat/caveat-latin-700-normal.woff2",
+          "weights": [
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrick-hand",
+      "family": "Patrick Hand",
+      "category": "hand",
+      "package": "@fontsource/patrick-hand",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "patrick-hand/patrick-hand-latin-400-normal.woff2",
+          "weights": [
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fraunces",
+      "family": "Fraunces",
+      "category": "serif",
+      "package": "@fontsource-variable/fraunces",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "fraunces/fraunces-latin-full-normal.ttf",
+          "weights": [
+            100,
+            900
+          ],
+          "axes": {
+            "opsz": [
+              9,
+              144,
+              9
+            ],
+            "wght": [
+              100,
+              900,
+              900
+            ],
+            "SOFT": [
+              0,
+              100,
+              0
+            ],
+            "WONK": [
+              0,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "archivo",
+      "family": "Archivo",
+      "category": "display",
+      "package": "@fontsource-variable/archivo",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "archivo/archivo-latin-wdth-normal.ttf",
+          "weights": [
+            100,
+            900
+          ],
+          "axes": {
+            "wght": [
+              100,
+              900,
+              600
+            ],
+            "wdth": [
+              62,
+              125,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unbounded",
+      "family": "Unbounded",
+      "category": "display",
+      "package": "@fontsource-variable/unbounded",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "files": [
+        {
+          "file": "unbounded/unbounded-latin-wght-normal.ttf",
+          "weights": [
+            200,
+            900
+          ],
+          "axes": {
+            "wght": [
+              200,
+              900,
+              400
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

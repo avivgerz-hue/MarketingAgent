@@ -1,14 +1,22 @@
 # Bundled fonts
 
-Every font here is licensed under the SIL Open Font License 1.1 and is copied from the
-Fontsource npm packages (pinned versions in `LICENSES.md`). Fonts live in the repository, not
-on a CDN, because rendering must work with no network.
+Twenty two families, all under the SIL Open Font License 1.1, copied from the Fontsource npm
+packages (pinned versions in `LICENSES.md`). Fonts live in the repository, not on a CDN, because
+rendering must work with no network. `fonts.json` is the manifest the type engine reads: family,
+category, source, license and every file with the weights and variable axes it really contains
+(read from the font files by `scripts/vendor-fonts.mjs`, so the manifest cannot drift).
 
-| Family | File | Weight | Used for |
-| --- | --- | --- | --- |
-| Bricolage Grotesque | `bricolage-grotesque/bricolage-grotesque-latin-700-normal.woff2` | 700 | Display and wordmarks |
-| Inter | `inter/inter-latin-500-normal.woff2` | 500 | Supporting text |
+| Role | Families |
+| --- | --- |
+| Display | Bricolage Grotesque, Space Grotesk, Fredoka, Lilita One, Bebas Neue, Archivo (variable: weight, width), Unbounded (variable: weight) |
+| Text | Inter, Instrument Sans, Plus Jakarta Sans, Lexend, Nunito |
+| Serif | Source Serif 4, Cormorant Garamond, DM Serif Display, Playfair Display, Fraunces (variable: optical size, weight, softness, wonk) |
+| Mono | JetBrains Mono, IBM Plex Mono, Space Mono |
+| Handwritten | Caveat, Patrick Hand |
 
-Only the Latin subset is bundled. The design system milestone (M4) adds more families and
-weights; each addition must be recorded in `LICENSES.md` with its source version and ship its
-`OFL.txt` next to the font files.
+Only the Latin subset is bundled. Static families ship the weights listed in `fonts.json`;
+the variable families ship one TrueType file that covers every weight and axis, which the type
+engine measures at the exact setting a style pack asks for. Adding a font means running
+`node scripts/vendor-fonts.mjs` after listing it, and adding its row to `LICENSES.md`
+(`pnpm check:licenses` and a test fail when they disagree). Each family keeps its `OFL.txt`
+next to the font files.
