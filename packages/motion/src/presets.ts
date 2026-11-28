@@ -28,7 +28,13 @@ export interface PlanAnimation {
     | "push-in"
     | "bump"
     | "tween"
-    | "highlight";
+    | "highlight"
+    | "reveal"
+    | "punch"
+    | "blur"
+    | "type"
+    | "swap"
+    | "axis";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -54,6 +60,10 @@ export interface PlanAnimation {
   count?: ({ from: number; to: number } & NumberFormat) | undefined;
   /** For highlight: when each unit lights up, in seconds into the scene. */
   times?: number[] | undefined;
+  /** For blur: the starting blur radius in canvas pixels. */
+  blur?: number | undefined;
+  /** For axis: font-variation-settings values to animate between. Same tags in the same order. */
+  axes?: { from: string; to: string } | undefined;
 }
 
 export interface PlanLayer {
@@ -78,6 +88,8 @@ export interface ScenePlan {
   camera?:
     | {
         world: string;
+        /** More worlds at other depths, each with the share of the camera's move it follows. */
+        layers?: { world: string; factor: number }[] | undefined;
         size: { width: number; height: number };
         start?:
           | {
@@ -137,6 +149,24 @@ const CLIP_GONE: Record<Direction, string> = {
   up: "inset(0% 0% 100% 0%)",
 };
 const CLIP_SHOWN = "inset(0% 0% 0% 0%)";
+/**
+ * Mask reveal clips. The open box is a little larger than the unit so overhanging glyph parts
+ * (descenders, italic swashes) are never cut once the unit is shown.
+ */
+const REVEAL_SHOWN = "inset(-20% -5% -40% -5%)";
+const REVEAL_HIDDEN: Record<Direction, string> = {
+  right: "inset(-20% 100% -40% -5%)",
+  left: "inset(-20% -5% -40% 100%)",
+  down: "inset(-20% -5% 100% -5%)",
+  up: "inset(100% -5% -40% -5%)",
+};
+const REVEAL_GONE: Record<Direction, string> = {
+  right: "inset(-20% -5% -40% 100%)",
+  left: "inset(-20% 100% -40% -5%)",
+  down: "inset(100% -5% -40% -5%)",
+  up: "inset(-20% -5% 100% -5%)",
+};
+
 const ORIGIN: Record<Direction, string> = {
   right: "0% 50%",
   left: "100% 50%",
@@ -330,6 +360,103 @@ function apply(
       });
       break;
     }
+    case "reveal": {
+      // The unit is uncovered by a clip that opens along `direction`, while it settles a little.
+      const sign = SIGN[dir];
+      const settle = horizontal(dir) ? "xPercent" : "yPercent";
+      tl.fromTo(
+        targets,
+        { clipPath: entering ? REVEAL_HIDDEN[dir] : REVEAL_SHOWN },
+        { clipPath: entering ? REVEAL_SHOWN : REVEAL_GONE[dir] },
+        opts,
+      );
+      tl.fromTo(
+        targets,
+        { [settle]: entering ? -sign * 12 : 0 },
+        { [settle]: entering ? 0 : sign * 12 },
+        opts,
+      );
+      break;
+    }
+    case "punch": {
+      // Slams down from large: the scale settles with a spring, the fade is quick.
+      const big = anim.scale ?? 1.5;
+      const fade = {
+        at: anim.at,
+        duration: anim.duration * 0.4,
+        ease: eases.out,
+        stagger: opts.stagger,
+      };
+      tl.fromTo(
+        targets,
+        { opacity: entering ? 0 : 1 },
+        { opacity: entering ? 1 : 0 },
+        entering ? fade : { ...fade, at: anim.at + anim.duration * 0.6 },
+      );
+      tl.fromTo(targets, { scale: entering ? big : 1 }, { scale: entering ? 1 : 0.92 }, opts);
+      break;
+    }
+    case "blur": {
+      const radius = Math.max(0, anim.blur ?? 24);
+      const soft = { ...opts, ease: eases.out };
+      tl.fromTo(
+        targets,
+        { opacity: entering ? 0 : 1, filter: `blur(${entering ? radius : 0}px)` },
+        { opacity: entering ? 1 : 0, filter: `blur(${entering ? 0 : radius}px)` },
+        soft,
+      );
+      tl.fromTo(targets, { scale: entering ? 0.96 : 1 }, { scale: entering ? 1 : 1.04 }, opts);
+      break;
+    }
+    case "type": {
+      // Typewriter: every unit appears at once, one after the other. No easing, no fade.
+      const step = { at: anim.at, duration: 0.001, stagger: opts.stagger } as const;
+      tl.fromTo(targets, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, step);
+      break;
+    }
+    case "swap": {
+      // Word swap: each item takes the place of the one before it, rising through its mask.
+      const interval = anim.stagger && anim.stagger > 0 ? anim.stagger : 1;
+      const hidden = maskHiddenPercent(1, false);
+      const gone = maskHiddenPercent(-1, false);
+      targets.forEach((target, i) => {
+        const start = anim.at + i * interval;
+        if (entering) {
+          tl.fromTo(
+            [target],
+            { yPercent: hidden },
+            { yPercent: 0 },
+            { at: start, duration: anim.duration, ease: opts.ease },
+          );
+          if (i < targets.length - 1) {
+            tl.fromTo(
+              [target],
+              { yPercent: 0 },
+              { yPercent: gone },
+              { at: start + interval, duration: anim.duration * 0.8, ease: eases.in },
+            );
+          }
+        } else {
+          tl.fromTo(
+            [target],
+            { yPercent: 0 },
+            { yPercent: gone },
+            { at: anim.at, duration: anim.duration, ease: opts.ease },
+          );
+        }
+      });
+      break;
+    }
+    case "axis": {
+      if (!anim.axes) throw new Error(`The axis animation on layer "${layer.id}" needs "axes".`);
+      tl.fromTo(
+        targets,
+        { fontVariationSettings: entering || slot === "during" ? anim.axes.from : anim.axes.to },
+        { fontVariationSettings: entering || slot === "during" ? anim.axes.to : anim.axes.from },
+        opts,
+      );
+      break;
+    }
     case "tween": {
       const to = anim.to ?? {};
       const end: Record<string, Value> = {};
@@ -358,12 +485,37 @@ export function runScene(plan: ScenePlan, options: RunOptions = {}): Timeline {
     for (const anim of layer.during ?? []) apply(tl, layer, anim, "during");
   }
   if (plan.camera) {
-    const [world] = tl.targets(plan.camera.world) as {
-      style: { setProperty(n: string, v: string): void };
-    }[];
-    if (!world) throw new Error("The camera found no element to move.");
-    const camera = new Camera(tl, world, plan.camera.size, plan.camera.start);
-    for (const move of plan.camera.moves) camera.move(move);
+    const camera = plan.camera;
+    const worlds = [{ world: camera.world, factor: 1 }, ...(camera.layers ?? [])];
+    for (const { world, factor } of worlds) {
+      const [element] = tl.targets(world) as {
+        style: { setProperty(n: string, v: string): void };
+      }[];
+      if (!element) throw new Error("The camera found no element to move.");
+      // A layer nearer than the focus plane follows more of the move, one farther follows less.
+      const part = (v: number | undefined, neutral: number) =>
+        v === undefined ? undefined : neutral + (v - neutral) * factor;
+      const start = camera.start
+        ? {
+            x: part(camera.start.x, 0),
+            y: part(camera.start.y, 0),
+            zoom: part(camera.start.zoom, 1),
+            rotate: camera.start.rotate,
+          }
+        : undefined;
+      const cam = new Camera(tl, element, camera.size, start);
+      for (const move of camera.moves) {
+        cam.move({
+          ...move,
+          to: {
+            x: part(move.to.x, 0),
+            y: part(move.to.y, 0),
+            zoom: part(move.to.zoom, 1),
+            rotate: move.to.rotate,
+          },
+        });
+      }
+    }
   }
   return tl;
 }

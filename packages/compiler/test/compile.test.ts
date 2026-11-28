@@ -1,4 +1,5 @@
 import { lintSources } from "@marketingagent/lint";
+import { resolveStyle } from "@marketingagent/scenes";
 import type { Layer, VideoJson } from "@marketingagent/schema";
 import { describe, expect, it } from "vitest";
 import {
@@ -91,9 +92,10 @@ describe("compileFilm", () => {
   it("fills animation defaults from the style pack's motion tokens", () => {
     const layer = compile(film()).scenes[0]?.plan({ id: "x", offsetSec: 0, durationSec: 3 })
       .layers[1];
-    expect(layer?.in?.duration).toBe(0.7);
-    expect(layer?.in?.ease).toBe("out");
-    expect(layer?.in?.stagger).toBe(0.07);
+    const motion = resolveStyle("swiss-minimal").motion;
+    expect(layer?.in?.duration).toBe(motion.duration.base);
+    expect(layer?.in?.ease).toBe(motion.ease.enter);
+    expect(layer?.in?.stagger).toBe(motion.stagger.words);
     const slower = film();
     slower.style.overrides = { motion: { duration: { base: 1.2 }, stagger: { words: 0.2 } } };
     const slow = compile(slower).scenes[0]?.plan({ id: "x", offsetSec: 0, durationSec: 3 })
@@ -105,7 +107,7 @@ describe("compileFilm", () => {
   it("copies fonts and the runtime into the shared assets", () => {
     const result = compile(film());
     expect([...result.assets.keys()].sort()).toEqual([
-      "assets/fonts/bricolage-grotesque-800.woff2",
+      "assets/fonts/archivo-latin-wdth-normal.ttf",
       "assets/ma-motion.js",
     ]);
   });

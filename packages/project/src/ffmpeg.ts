@@ -1,4 +1,4 @@
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { type Runner, run, tail } from "@marketingagent/engine";
 
@@ -31,19 +31,32 @@ export async function encodeClip(
   fps: number,
   output: string,
   runner: Runner = run,
+  blur: { subframes: number; window: number } = { subframes: 1, window: 1 },
 ): Promise<void> {
   await mkdir(dirname(output), { recursive: true });
+  const { subframes, window } = blur;
+  // Motion blur: the frames on disk are `subframes` per output frame. Average `window` in a row,
+  // then keep one result per output frame, the one whose window starts at the frame's own time.
+  const blend =
+    subframes > 1
+      ? [
+          "-vf",
+          `trim=end_frame=${frames * subframes},tmix=frames=${window},select='eq(mod(n,${subframes}),${window - 1})',setpts=N/(${fps}*TB)`,
+        ]
+      : [];
   await ffmpeg(
     runner,
     [
       "-framerate",
-      String(fps),
+      String(fps * subframes),
       "-start_number",
       String(firstFrame),
       "-i",
       join(frameDir, "frame_%06d.png"),
+      ...blend,
       "-frames:v",
       String(frames),
+      ...(subframes > 1 ? ["-r", String(fps)] : []),
       "-c:v",
       "libx264",
       "-preset",
@@ -70,6 +83,8 @@ export interface AssembleOptions {
   workDir: string;
   /** A finished mix to put under the picture, trimmed to the length of the film. */
   audio?: { path: string; durationSec: number } | undefined;
+  /** The master finishing filter graph (grade, aberration, leaks, vignette, grain). */
+  finish?: { graph: string } | undefined;
 }
 
 /**
@@ -95,8 +110,9 @@ export async function assembleVideo(options: AssembleOptions, runner: Runner = r
         "-i",
         list,
         ...(options.audio ? ["-i", options.audio.path] : []),
+        ...(options.finish ? ["-filter_complex", options.finish.graph] : []),
         "-map",
-        "0:v:0",
+        options.finish ? "[out]" : "0:v:0",
         ...(options.audio ? ["-map", "1:a:0"] : []),
         "-c:v",
         "libx264",
@@ -266,4 +282,141 @@ export function xstackLayout(count: number, columns: number): string {
     parts.push(`${x}_${y}`);
   }
   return parts.join("|");
+}
+
+/** Runs the finishing graph over one PNG, replacing it. */
+export async function finishStill(
+  file: string,
+  graph: string,
+  runner: Runner = run,
+): Promise<void> {
+  const temp = `${file}.finishing.png`;
+  await ffmpeg(
+    runner,
+    ["-i", file, "-filter_complex", graph, "-map", "[out]", "-frames:v", "1", temp],
+    "finishing a still",
+  );
+  await rename(temp, file);
+}
+
+export interface GridCell {
+  file: string;
+  label: string;
+  /** Colors of the label bar under the cell, as 6 digit hex. Default: dark with light text. */
+  labelBackground?: string | undefined;
+  labelColor?: string | undefined;
+}
+
+export interface GridOptions {
+  columns: number;
+  /** Width of one cell's picture in pixels. */
+  cellWidth: number;
+  gap: number;
+  /** Height of the label bar under each cell. */
+  labelHeight: number;
+  /** Height of the header with the title, 0 for none. */
+  headerHeight: number;
+  title?: string | undefined;
+  subtitle?: string | undefined;
+  fps: number;
+  /** Length of the result in seconds. Shorter cells are held on their last frame. */
+  durationSec: number;
+  fontFile: string;
+  fontFileRegular?: string | undefined;
+  background: string;
+  titleColor: string;
+  crf?: number | undefined;
+  /** Centre the result on a canvas of exactly this size, for example 1920 by 1080. */
+  canvas?: { width: number; height: number } | undefined;
+}
+
+const hexOf = (hex: string | undefined, fallback: string) =>
+  `0x${(hex ?? fallback).replace("#", "")}`;
+
+/**
+ * Tiles several videos into one grid video, each with its label in a bar underneath and an
+ * optional title above. Every cell is scaled to the same width, held on its last frame if it is
+ * short, and cut to the same length, so a grid of different films still plays as one.
+ */
+export async function makeGridVideo(
+  cells: readonly GridCell[],
+  output: string,
+  options: GridOptions,
+  runner: Runner = run,
+): Promise<{ width: number; height: number }> {
+  await mkdir(dirname(output), { recursive: true });
+  const { columns, cellWidth, gap, labelHeight, headerHeight } = options;
+  const rows = Math.ceil(cells.length / columns);
+  const escapeText = (text: string) => text.replace(/[\\':%]/g, (c) => `\\${c}`);
+  const font = escapeText(options.fontFile);
+  const pictureHeight = Math.round((cellWidth * 9) / 16 / 2) * 2;
+  const cellHeight = pictureHeight + labelHeight;
+  const fontSize = Math.round(labelHeight * 0.52);
+
+  const parts = cells.map((cell, i) => {
+    const bg = hexOf(cell.labelBackground, "#161616");
+    const fg = hexOf(cell.labelColor, "#f2f2f2");
+    return (
+      `[${i}:v]fps=${options.fps},scale=${cellWidth}:${pictureHeight}:flags=lanczos,` +
+      `tpad=stop_mode=clone:stop_duration=${options.durationSec},trim=duration=${options.durationSec},setpts=PTS-STARTPTS,` +
+      `pad=iw:ih+${labelHeight}:0:0:color=${bg},` +
+      `drawtext=fontfile='${font}':text='${escapeText(cell.label)}':fontcolor=${fg}:fontsize=${fontSize}:x=${Math.round(labelHeight * 0.4)}:y=h-${labelHeight}+(${labelHeight}-text_h)/2,` +
+      `pad=iw+${gap}:ih+${gap}:${gap}/2:${gap}/2:color=${hexOf(options.background, "#101010")}[c${i}]`
+    );
+  });
+  const stack = cells.map((_, i) => `[c${i}]`).join("");
+  const cellW = cellWidth + gap;
+  const cellH = cellHeight + gap;
+  const layout = cells
+    .map((_, i) => `${(i % columns) * cellW}_${Math.floor(i / columns) * cellH}`)
+    .join("|");
+  const bodyWidth = columns * cellW;
+  const bodyHeight = rows * cellH;
+  const totalWidth = bodyWidth;
+  const totalHeight = bodyHeight + headerHeight;
+  const bg = hexOf(options.background, "#101010");
+  const header =
+    headerHeight > 0
+      ? `,pad=iw:ih+${headerHeight}:0:${headerHeight}:color=${bg}` +
+        (options.title
+          ? `,drawtext=fontfile='${font}':text='${escapeText(options.title)}':fontcolor=${hexOf(options.titleColor, "#ffffff")}:fontsize=${Math.round(headerHeight * 0.42)}:x=${gap * 2}:y=${Math.round(headerHeight * 0.18)}`
+          : "") +
+        (options.subtitle
+          ? `,drawtext=fontfile='${escapeText(options.fontFileRegular ?? options.fontFile)}':text='${escapeText(options.subtitle)}':fontcolor=${hexOf(options.titleColor, "#ffffff")}@0.7:fontsize=${Math.round(headerHeight * 0.2)}:x=${gap * 2}:y=${Math.round(headerHeight * 0.66)}`
+          : "")
+      : "";
+  const canvas = options.canvas;
+  if (canvas && (canvas.width < totalWidth || canvas.height < totalHeight)) {
+    throw new FfmpegError(
+      `The grid is ${totalWidth}x${totalHeight}, which does not fit a ${canvas.width}x${canvas.height} canvas. Use a smaller --cell-width.`,
+    );
+  }
+  const fit = canvas ? `,pad=${canvas.width}:${canvas.height}:(ow-iw)/2:(oh-ih)/2:color=${bg}` : "";
+  await ffmpeg(
+    runner,
+    [
+      ...cells.flatMap((c) => ["-i", c.file]),
+      "-filter_complex",
+      `${parts.join(";")};${stack}xstack=inputs=${cells.length}:layout=${layout}:fill=${bg}[grid];[grid]format=yuv420p${header}${fit}[out]`,
+      "-map",
+      "[out]",
+      "-r",
+      String(options.fps),
+      "-t",
+      String(options.durationSec),
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      String(options.crf ?? 17),
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      output,
+    ],
+    `building a ${columns} by ${rows} grid video`,
+  );
+  return canvas ? { ...canvas } : { width: totalWidth, height: totalHeight };
 }

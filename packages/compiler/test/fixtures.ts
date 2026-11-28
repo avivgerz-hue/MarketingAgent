@@ -22,7 +22,7 @@ export function film(overrides: { textB?: string } = {}): VideoJson {
   return {
     schema: 1,
     meta: { id: "fixture", fps: 30, aspects: ["16:9", "9:16", "1:1"], seed: 3 },
-    style: { pack: "paper-bold" },
+    style: { pack: "swiss-minimal" },
     markers: { tempo: { bpm: 120 }, hits: { drop: 2 } },
     scenes: [
       {

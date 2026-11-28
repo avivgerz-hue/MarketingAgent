@@ -22,6 +22,8 @@ export interface CompileOptions {
   readAsset: (path: string) => Uint8Array;
   /** Caption cues for this aspect, from `captions`. Without them the film has no burned in captions. */
   captions?: CaptionFile | undefined;
+  /** Master finishing pass: depth of field is baked into the markup. Part of every cache key. */
+  finish?: boolean | undefined;
 }
 
 export interface Mount {
@@ -44,6 +46,8 @@ export interface CompiledScene {
   composition(mount: Mount): string;
   /** The animation plan for a mount, for inspection and tests. */
   plan(mount: Mount): ScenePlan;
+  /** Scene-local seconds where something visibly moves, as [from, to] pairs. */
+  moving: [number, number][];
   /** Problems found while building this scene, in this aspect. */
   diagnostics: Diagnostic[];
   /** Moments worth looking at in a contact sheet, in seconds into the scene. */

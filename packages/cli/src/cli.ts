@@ -3,11 +3,13 @@ import { parseArgs } from "node:util";
 import { EngineError, HyperFramesEngine, MediaError, PRODUCT, run } from "@marketingagent/engine";
 import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketingagent/project";
 import { AUDIO_COMMANDS } from "./commands/audio.js";
+import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
 import { lintCommand } from "./commands/lint.js";
 import { renderHtmlCommand } from "./commands/render-html.js";
 import { snapshotCommand } from "./commands/snapshot.js";
+import { stylesCommand } from "./commands/styles.js";
 import { titleCardCommand } from "./commands/title-card.js";
 import {
   checkCommand,
@@ -33,6 +35,10 @@ export const COMMANDS: readonly Command[] = [
   sheetCommand,
   exportCommand,
   checkCommand,
+  stylesCommand,
+  previewCommand,
+  brandCommand,
+  gridCommand,
   ...AUDIO_COMMANDS,
   doctorCommand,
   lintCommand,

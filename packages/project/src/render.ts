@@ -24,6 +24,7 @@ import { type Diagnostic, writeProject } from "@marketingagent/scenes";
 import { type Aspect, hashOf, shortHash } from "@marketingagent/schema";
 import { ClipCache } from "./cache.js";
 import { assembleVideo, encodeClip } from "./ffmpeg.js";
+import { buildFinishGraph } from "./finish.js";
 import { type ModeSettings, modeSettings, type RenderMode } from "./modes.js";
 import { type Project, ProjectError } from "./project.js";
 
@@ -44,6 +45,11 @@ export interface RenderFilmOptions {
   output?: string | undefined;
   /** Put the finished mix under the picture when there is one. Default: true. */
   audio?: boolean | undefined;
+  /**
+   * The master finishing pass: motion blur, depth of field, color grade, grain, vignette, and
+   * the pack's lens and light effects. Default: on for master renders, off for drafts.
+   */
+  finish?: boolean | undefined;
 }
 
 export interface SegmentReport {
@@ -69,6 +75,10 @@ export interface RenderFilmResult {
   diagnostics: Diagnostic[];
   /** The mix that was put under the picture, if any. */
   audio?: string | undefined;
+  /** What the finishing pass applied, empty for a draft. */
+  finish: string[];
+  /** Sub-frames rendered beyond one per output frame, the cost of motion blur. */
+  extraFrames: number;
   timings: {
     compileMs: number;
     renderMs: number;
@@ -96,6 +106,7 @@ export function compileProject(
   project: Project,
   aspect: Aspect,
   settings: ModeSettings,
+  finish = false,
 ): CompiledFilm {
   if (!project.video.meta.aspects.includes(aspect)) {
     throw new ProjectError(
@@ -110,6 +121,7 @@ export function compileProject(
     fps: settings.fps,
     readAsset: project.readAsset,
     captions: loadCaptions(project, aspect),
+    finish,
   });
   if (hasErrors(film.diagnostics)) {
     const errors = film.diagnostics.filter((d) => d.severity === "error");
@@ -188,8 +200,9 @@ export async function renderFilm(
   const { aspect } = options;
 
   emit({ type: "stage", stage: "compile", aspect, mode: options.mode });
-  const film = compileProject(project, aspect, settings);
-  const segments = planSegments(film);
+  const finish = options.finish ?? options.mode !== "draft";
+  const film = compileProject(project, aspect, settings, finish);
+  const segments = planSegments(film, { finish });
   const fingerprint = await services.engine.fingerprint();
   const cache = new ClipCache(project.paths.cache);
   const keyed = segments.map((segment) => ({ segment, key: clipKey(segment, fingerprint) }));
@@ -212,59 +225,85 @@ export async function renderFilm(
   let renderMs = 0;
   let encodeMs = 0;
   if (dirty.length > 0) {
-    const stitched = buildStitchedProject(
-      film,
-      dirty.map((d) => d.segment.spec),
-    );
-    const projectDir = join(work, "project");
     await rm(work, { recursive: true, force: true });
-    await mkdir(projectDir, { recursive: true });
-    await writeProject(projectDir, stitched.files);
-    await lintGenerated(services.engine, projectDir);
+    await mkdir(work, { recursive: true });
+    // Segments with motion blur are rendered at several times the frame rate, so each frame rate
+    // is its own render project. Most films have one or two groups.
+    const groups = new Map<string, typeof dirty>();
+    for (const item of dirty) {
+      const spec = item.segment.spec;
+      const id = `${spec.subframes ?? 1}x${spec.window ?? 1}`;
+      groups.set(id, [...(groups.get(id) ?? []), item]);
+    }
+    let encoded = 0;
+    for (const [id, group] of groups) {
+      const first = group[0]?.segment.spec;
+      const subframes = first?.subframes ?? 1;
+      const window = first?.window ?? 1;
+      const rate = settings.fps * subframes;
+      const stitched = buildStitchedProject(
+        film,
+        group.map((d) => d.segment.spec),
+      );
+      const projectDir = join(work, `project-${id}`);
+      await mkdir(projectDir, { recursive: true });
+      await writeProject(projectDir, stitched.files);
+      await lintGenerated(services.engine, projectDir);
 
-    emit({
-      type: "stage",
-      stage: "render",
-      frames: stitched.totalFrames,
-      fps: settings.fps,
-      size: film.canvas,
-    });
-    const renderStart = Date.now();
-    const frames = await services.engine.renderFrames(projectDir, {
-      outDir: join(work, "frames"),
-      startSec: 0,
-      endSec: stitched.totalFrames / settings.fps,
-      fps: settings.fps,
-      workers: options.workers,
-      onProgress: services.onProgress,
-    });
-    renderMs = Date.now() - renderStart;
-
-    const encodeStart = Date.now();
-    for (const [i, { segment, key }] of dirty.entries()) {
       emit({
         type: "stage",
-        stage: "encode",
-        label: segment.label,
-        index: i + 1,
-        total: dirty.length,
+        stage: "render",
+        frames: stitched.totalFrames,
+        fps: rate,
+        size: film.canvas,
       });
-      const clip = join(work, `${key}.mp4`);
-      await encodeClip(
-        frames.dir,
-        frames.firstIndex + (stitched.starts[i] ?? 0),
-        segment.frames,
-        settings.fps,
-        clip,
-        runner,
-      );
-      await cache.put(key, clip, {
-        label: segment.label,
-        frames: segment.frames,
-        createdFor: fingerprint,
+      const renderStart = Date.now();
+      const frames = await services.engine.renderFrames(projectDir, {
+        outDir: join(work, `frames-${id}`),
+        startSec: 0,
+        endSec: stitched.totalFrames / rate,
+        fps: rate,
+        workers: options.workers,
+        onProgress: services.onProgress,
       });
+      renderMs += Date.now() - renderStart;
+
+      const encodeStart = Date.now();
+      for (const [i, { segment, key }] of group.entries()) {
+        encoded += 1;
+        emit({
+          type: "stage",
+          stage: "encode",
+          label: segment.label,
+          index: encoded,
+          total: dirty.length,
+        });
+        const clip = join(work, `${key}.mp4`);
+        await encodeClip(
+          frames.dir,
+          frames.firstIndex + (stitched.starts[i] ?? 0),
+          segment.frames,
+          settings.fps,
+          clip,
+          runner,
+          { subframes, window },
+        );
+        // A clip that does not have exactly the frames the plan expects must never be cached.
+        const made = await probeMedia(clip, runner);
+        if (made.video?.frameCount !== undefined && made.video.frameCount !== segment.frames) {
+          throw new ProjectError(
+            "compile-failed",
+            `The clip for ${segment.label} has ${made.video.frameCount} frames but ${segment.frames} were expected.`,
+          );
+        }
+        await cache.put(key, clip, {
+          label: segment.label,
+          frames: segment.frames,
+          createdFor: fingerprint,
+        });
+      }
+      encodeMs += Date.now() - encodeStart;
     }
-    encodeMs = Date.now() - encodeStart;
     await rm(work, { recursive: true, force: true });
   }
 
@@ -274,8 +313,18 @@ export async function renderFilm(
     options.output ??
     join(project.paths.renders, aspectDir(aspect), `${project.video.meta.id}-${options.mode}.mp4`);
   const mix = options.audio === false ? undefined : mixPath(project);
+  const graph = finish
+    ? buildFinishGraph({
+        pack: film.style,
+        width: film.canvas.width,
+        height: film.canvas.height,
+        fps: settings.fps,
+        seed: project.video.meta.seed,
+      })
+    : undefined;
   await assembleVideo(
     {
+      ...(graph ? { finish: { graph: graph.graph } } : {}),
       ...(mix ? { audio: { path: mix, durationSec: film.timing.duration } } : {}),
       clips: keyed.map(({ key }) => cache.path(key)),
       fps: settings.fps,
@@ -317,6 +366,11 @@ export async function renderFilm(
     reused: segments.length - dirty.length,
     diagnostics: film.diagnostics,
     ...(mix ? { audio: mix } : {}),
+    finish: graph?.stages ?? [],
+    extraFrames: segments.reduce(
+      (sum, segment) => sum + segment.frames * ((segment.spec.subframes ?? 1) - 1),
+      0,
+    ),
     timings: { compileMs, renderMs, encodeMs, assembleMs, totalMs: Date.now() - started },
   };
 }

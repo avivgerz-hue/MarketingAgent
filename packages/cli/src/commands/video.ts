@@ -119,6 +119,22 @@ export function progressSink(io: IO, json: boolean): ProgressSink {
   };
 }
 
+const NO_FINISH_OPTION: OptionSpec = {
+  type: "boolean",
+  description:
+    "Skip the master finishing pass (motion blur, depth of field, grade, grain, lens effects). Drafts never have it.",
+};
+
+const STYLE_OPTION: OptionSpec = {
+  type: "string",
+  value: "<pack>",
+  description: "Render with this style pack instead of the one in video.json. Nothing is saved.",
+};
+
+function loadFor(args: ParsedArgs, io: IO): Promise<Project> {
+  return loadProject(projectDir(args, io), { pack: stringOption(args, "style") });
+}
+
 function services(deps: Deps, io: IO, json: boolean): Services {
   return { engine: deps.engine, runner: deps.runner, onProgress: progressSink(io, json) };
 }
@@ -163,13 +179,15 @@ export const initCommand: Command = {
 export const renderCommand: Command = {
   name: "render",
   summary: "Render a video.json project. Unchanged scenes are reused from the cache.",
-  usage: `${PRODUCT.cli} render [project-dir] [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps <n>] [--workers <n|auto>] [--force] [--no-audio] [--output <file>] [--json]`,
+  usage: `${PRODUCT.cli} render [project-dir] [--style <pack>] [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps <n>] [--workers <n|auto>] [--force] [--no-finish] [--no-audio] [--output <file>] [--json]`,
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
+    style: STYLE_OPTION,
     ...MODE_OPTIONS,
     aspect: ASPECT_OPTION,
     force: { type: "boolean", description: "Render every scene again, ignoring the cache." },
+    "no-finish": NO_FINISH_OPTION,
     "no-audio": {
       type: "boolean",
       description: "Leave the finished mix (audio/mix.wav) out of the file.",
@@ -182,7 +200,7 @@ export const renderCommand: Command = {
     },
   },
   async run(args, io, deps): Promise<CommandResult> {
-    const project = await loadProject(projectDir(args, io));
+    const project = await loadFor(args, io);
     const mode = modeFrom(args, "draft");
     const aspects = aspectsFrom(args, project);
     const output = stringOption(args, "output");
@@ -199,6 +217,7 @@ export const renderCommand: Command = {
           workers: workersFrom(args),
           force: boolOption(args, "force"),
           audio: !boolOption(args, "no-audio"),
+          ...(boolOption(args, "no-finish") ? { finish: false } : {}),
           output: output ? resolve(io.cwd, output) : undefined,
         }),
       );
@@ -206,7 +225,12 @@ export const renderCommand: Command = {
     const lines = renders.flatMap((r) => [
       `${r.aspect}  ${r.output}`,
       `  ${r.durationSec.toFixed(2)}s, ${r.size.width}x${r.size.height} at ${r.fps} fps, ${(r.media.sizeBytes / 1024).toFixed(0)} KB${r.audio ? ", with sound" : ", silent"}`,
-      `  ${r.rendered} of ${r.segments.length} clips rendered, ${r.reused} reused. render ${seconds(r.timings.renderMs)}, encode ${seconds(r.timings.encodeMs)}, total ${seconds(r.timings.totalMs)}`,
+      `  ${r.rendered} of ${r.segments.length} clips rendered, ${r.reused} reused. render ${seconds(r.timings.renderMs)}, encode ${seconds(r.timings.encodeMs)}, assemble ${seconds(r.timings.assembleMs)}, total ${seconds(r.timings.totalMs)}`,
+      ...(r.finish.length > 0
+        ? [
+            `  finishing: ${r.finish.join(", ")}${r.extraFrames > 0 ? `, motion blur renders ${r.extraFrames} extra sub-frames` : ""}`,
+          ]
+        : []),
       ...r.diagnostics.map(
         (d) =>
           `  ${d.severity} ${d.code}${d.scene ? ` (${d.scene}${d.layer ? `/${d.layer}` : ""})` : ""}: ${d.message}`,
@@ -224,15 +248,17 @@ export const stillCommand: Command = {
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
+    style: STYLE_OPTION,
     at: { type: "string", value: "<seconds>", description: "Time in the film. Required." },
     ...MODE_OPTIONS,
     aspect: { ...ASPECT_OPTION, description: "Which shape. Default: the first one." },
     out: { type: "string", value: "<file.png>", description: "Where to write the frame." },
+    "no-finish": NO_FINISH_OPTION,
   },
   async run(args, io, deps): Promise<CommandResult> {
     const at = numberOption(args, "at");
     if (at === undefined) throw new UsageError("still needs --at <seconds>, for example --at 2.5");
-    const project = await loadProject(projectDir(args, io));
+    const project = await loadFor(args, io);
     const [aspect] = aspectsFrom(args, project);
     const out = stringOption(args, "out");
     const still = await renderStillAt(project, services(deps, io, boolOption(args, "json")), {
@@ -241,6 +267,7 @@ export const stillCommand: Command = {
       atSec: at,
       output: out ? resolve(io.cwd, out) : undefined,
       fps: numberOption(args, "fps"),
+      ...(boolOption(args, "no-finish") ? { finish: false } : {}),
     });
     return {
       ok: true,
@@ -258,6 +285,7 @@ export const sheetCommand: Command = {
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
+    style: STYLE_OPTION,
     aspect: ASPECT_OPTION,
     at: {
       type: "string",
@@ -273,7 +301,7 @@ export const sheetCommand: Command = {
     },
   },
   async run(args, io, deps): Promise<CommandResult> {
-    const project = await loadProject(projectDir(args, io));
+    const project = await loadFor(args, io);
     const aspects = aspectsFrom(args, project);
     const out = stringOption(args, "out");
     if (out && aspects.length > 1) throw new UsageError("--out works with one aspect.");
@@ -312,6 +340,7 @@ export const exportCommand: Command = {
       value: "<mp4|webm|gif|png|poster>",
       description: "What to export. Required.",
     },
+    style: STYLE_OPTION,
     ...MODE_OPTIONS,
     aspect: ASPECT_OPTION,
     at: { type: "string", value: "<seconds>", description: "For png: the time to capture." },
@@ -326,7 +355,7 @@ export const exportCommand: Command = {
   },
   async run(args, io, deps): Promise<CommandResult> {
     const format: ExportFormat = parseFormat(stringOption(args, "format"));
-    const project = await loadProject(projectDir(args, io));
+    const project = await loadFor(args, io);
     const aspects = aspectsFrom(args, project);
     const out = stringOption(args, "out");
     if (out && aspects.length > 1) throw new UsageError("--out works with one aspect.");
@@ -359,7 +388,7 @@ export const checkCommand: Command = {
   name: "check",
   summary:
     "Check that the film fits every aspect: nothing clipped, overlapping or too short to read. Add --browser for a real browser audit.",
-  usage: `${PRODUCT.cli} check [project-dir] [--aspect 16:9|9:16|1:1|all] [--browser] [--json]`,
+  usage: `${PRODUCT.cli} check [project-dir] [--style <pack>] [--aspect 16:9|9:16|1:1|all] [--browser] [--json]`,
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
@@ -367,6 +396,7 @@ export const checkCommand: Command = {
       ...ASPECT_OPTION,
       description: "Which shape. Default: every aspect in meta.aspects.",
     },
+    style: STYLE_OPTION,
     browser: {
       type: "boolean",
       description:
@@ -374,7 +404,7 @@ export const checkCommand: Command = {
     },
   },
   async run(args, io, deps): Promise<CommandResult> {
-    const project = await loadProject(projectDir(args, io));
+    const project = await loadFor(args, io);
     const wanted = stringOption(args, "aspect");
     const aspects = wanted ? aspectsFrom(args, project) : [...project.video.meta.aspects];
     const results = [];

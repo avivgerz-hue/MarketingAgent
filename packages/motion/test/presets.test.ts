@@ -279,3 +279,114 @@ describe("highlight", () => {
     expect(els.words[0]?.css.get("transform")).toBe("none");
   });
 });
+
+describe("text presets of the design system", () => {
+  const at = (build: ReturnType<typeof setup>["build"], t: number) => build().time(t);
+
+  it("reveal opens a clip along the direction and settles the unit", () => {
+    const { els, build } = setup({
+      in: anim({ at: 0, preset: "reveal", unit: "words", direction: "right", duration: 1 }),
+    });
+    at(build, 0);
+    expect(els.words[0]?.css.get("clip-path")).toContain("100%");
+    at(build, 1);
+    expect(els.words[0]?.css.get("clip-path")).toBe("inset(-20% -5% -40% -5%)");
+  });
+
+  it("punch comes in large and lands at scale 1 with a quick fade", () => {
+    const { els, build } = setup({
+      in: anim({ at: 0, preset: "punch", unit: "words", scale: 1.8, duration: 0.6 }),
+    });
+    at(build, 0);
+    expect(els.words[0]?.css.get("transform")).toContain("scale(1.8)");
+    expect(els.words[0]?.css.get("opacity")).toBe("0");
+    at(build, 2);
+    expect(els.words[0]?.css.get("opacity")).toBe("1");
+  });
+
+  it("blur clears from a blurred, transparent start", () => {
+    const { els, build } = setup({
+      in: anim({ at: 0, preset: "blur", unit: "lines", blur: 30, duration: 1 }),
+    });
+    at(build, 0);
+    expect(els.lines[0]?.css.get("filter")).toBe("blur(30px)");
+    at(build, 1);
+    expect(els.lines[0]?.css.get("filter")).toBe("blur(0px)");
+  });
+
+  it("type makes units appear one by one with no easing", () => {
+    const { els, build } = setup({
+      in: anim({ at: 0, preset: "type", unit: "chars", stagger: 0.1 }),
+    });
+    const tl = build();
+    tl.time(0.05);
+    const shown = els.chars.filter((c) => c.css.get("opacity") === "1").length;
+    expect(shown).toBe(1);
+    tl.time(0.35);
+    expect(els.chars.filter((c) => c.css.get("opacity") === "1").length).toBe(4);
+  });
+
+  it("swap raises each item through its mask and sends the previous one away", () => {
+    const { els, build } = setup(
+      { in: anim({ at: 0, preset: "swap", unit: "words", stagger: 1, duration: 0.4 }) },
+      { lines: 1, words: 3, chars: 1 },
+    );
+    const tl = build();
+    tl.time(0.5);
+    expect(els.words[0]?.css.get("transform")).toBe("none");
+    expect(els.words[1]?.css.get("transform")).toContain("%");
+    tl.time(1.6);
+    expect(els.words[0]?.css.get("transform")).toContain("-135%");
+    expect(els.words[1]?.css.get("transform")).toBe("none");
+  });
+
+  it("axis animates font-variation-settings between two settings", () => {
+    const { els, build } = setup({
+      during: [
+        anim({
+          at: 0,
+          preset: "axis",
+          unit: "block",
+          duration: 1,
+          axes: { from: '"wght" 200', to: '"wght" 800' },
+        }),
+      ],
+    });
+    const tl = build();
+    tl.time(0);
+    expect(els.layer.css.get("font-variation-settings")).toBe('"wght" 200');
+    tl.time(1);
+    expect(els.layer.css.get("font-variation-settings")).toBe('"wght" 800');
+  });
+
+  it("a layer farther back follows less of the camera move than one up close", () => {
+    const near = el();
+    const far = el();
+    const lookup: Record<string, unknown[]> = {
+      "#l": [el()],
+      "#w": [el()],
+      "#near": [near],
+      "#far": [far],
+    };
+    const tl = runScene(
+      {
+        duration: 4,
+        offset: 0,
+        layers: [],
+        camera: {
+          world: "#w",
+          layers: [
+            { world: "#near", factor: 1.5 },
+            { world: "#far", factor: 0.5 },
+          ],
+          size: { width: 1000, height: 500 },
+          moves: [{ at: 0, duration: 2, to: { zoom: 1.2, x: 0.1 } }],
+        },
+      },
+      { resolve: (s) => lookup[s] ?? [] },
+    );
+    tl.time(2);
+    expect(near.css.get("transform")).toContain("scale(1.3)");
+    expect(far.css.get("transform")).toContain("scale(1.1)");
+  });
+});

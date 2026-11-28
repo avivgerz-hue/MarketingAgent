@@ -1,11 +1,18 @@
 import type { PlanAnimation, Unit } from "@marketingagent/motion";
-import type { Animation, ResolvedScene, StylePack, VideoJson } from "@marketingagent/schema";
+import type {
+  Animation,
+  MoveSpec,
+  ResolvedScene,
+  Role,
+  StylePack,
+  VideoJson,
+} from "@marketingagent/schema";
 import { resolveLocalTime } from "@marketingagent/schema";
 
 export type Slot = "in" | "out" | "during";
 
 /** Presets that clip their movement to a line by default when they move text. */
-const MASKED_BY_DEFAULT = new Set(["rise", "drop", "count"]);
+const MASKED_BY_DEFAULT = new Set(["rise", "drop", "count", "swap"]);
 
 const DEFAULT_DIRECTION: Record<string, PlanAnimation["direction"]> = {
   rise: "up",
@@ -13,11 +20,56 @@ const DEFAULT_DIRECTION: Record<string, PlanAnimation["direction"]> = {
   slide: "left",
   wipe: "right",
   grow: "right",
+  reveal: "right",
 };
 
 export interface LayerKind {
   isText: boolean;
   isList: boolean;
+  /** The key into the pack's entrance and exit tables: a type role, or the component name. */
+  moveKey: keyof StylePack["motion"]["entrance"];
+  /** Pixels per design pixel of the canvas, to scale design pixel values such as blur. */
+  canvasUnit: number;
+}
+
+/** The type role a text layer has, so the pack's per role entrance applies. */
+export function moveKeyFor(
+  component: string,
+  role: Role | undefined,
+): keyof StylePack["motion"]["entrance"] {
+  if (component === "text") return role ?? "body";
+  if (component === "title") return role ?? "display";
+  if (component === "list") return "list";
+  if (component === "shape" || component === "icon" || component === "image") return component;
+  return "shape";
+}
+
+/** The font-variation-settings strings for an axis animation. Both ends must list the same axes. */
+function axisStrings(axes: NonNullable<Animation["axes"]>): { from: string; to: string } {
+  const tags = Object.keys(axes.from).sort();
+  const other = Object.keys(axes.to).sort();
+  if (tags.join() !== other.join()) {
+    throw new Error(
+      `The axis animation lists ${tags.join(", ")} in "from" but ${other.join(", ")} in "to". Both ends need the same axes.`,
+    );
+  }
+  const text = (values: Record<string, number>) =>
+    tags.map((tag) => `"${tag}" ${values[tag]}`).join(", ");
+  return { from: text(axes.from), to: text(axes.to) };
+}
+
+/** An authored animation with the pack's signature move filled in for `auto`. */
+function withPackMove(anim: Animation, slot: Slot, kind: LayerKind, style: StylePack): Animation {
+  if (anim.preset !== "auto") return anim;
+  if (slot === "during") {
+    throw new Error('"auto" is for entrances and exits. Give a "during" animation a real preset.');
+  }
+  const table = slot === "in" ? style.motion.entrance : style.motion.exit;
+  const spec: MoveSpec = table[kind.moveKey];
+  const merged: Record<string, unknown> = { ...spec };
+  for (const [key, value] of Object.entries(anim)) if (value !== undefined) merged[key] = value;
+  merged.preset = spec.preset;
+  return merged as unknown as Animation;
 }
 
 /**
@@ -34,7 +86,9 @@ export function resolveAnimation(
   path: (string | number)[],
 ): PlanAnimation {
   const tokens = style.motion;
+  anim = withPackMove(anim, slot, kind, style);
   const preset = anim.preset;
+  if (preset === "auto") throw new Error("An auto animation was not resolved.");
   const textual = kind.isText || kind.isList;
 
   let unit: Unit = anim.unit ?? (kind.isList ? "items" : kind.isText ? "lines" : "block");
@@ -49,13 +103,15 @@ export function resolveAnimation(
     anim.ease ??
     (preset === "drop"
       ? "backOut"
-      : preset === "pop"
+      : preset === "pop" || preset === "punch"
         ? "spring"
-        : slot === "in"
-          ? tokens.ease.enter
-          : slot === "out"
-            ? tokens.ease.exit
-            : tokens.ease.move);
+        : preset === "type"
+          ? "drift"
+          : slot === "in"
+            ? tokens.ease.enter
+            : slot === "out"
+              ? tokens.ease.exit
+              : tokens.ease.move);
   const stagger = anim.stagger ?? (unit === "block" ? 0 : tokens.stagger[unit]);
 
   let at: number;
@@ -76,11 +132,15 @@ export function resolveAnimation(
     mask: wantsMask && textual,
     overshoot:
       anim.overshoot ??
-      (preset === "pop" || preset === "bump" || preset === "drop" ? tokens.overshoot : undefined),
+      (preset === "pop" || preset === "bump" || preset === "drop" || preset === "punch"
+        ? tokens.overshoot
+        : undefined),
     scale: anim.scale,
     rotate: anim.rotate,
     to: anim.to,
     times: anim.times,
+    blur: preset === "blur" ? (anim.blur ?? 24) * kind.canvasUnit : undefined,
+    axes: anim.axes ? axisStrings(anim.axes) : undefined,
     count: anim.count ? { ...anim.count, from: anim.count.from ?? 0 } : undefined,
   };
   return out;

@@ -166,6 +166,12 @@ const inExpo: EaseFn = (t) => (t <= 0 ? 0 : 2 ** (10 * t - 10));
 export const eases = {
   /** Constant velocity, for continuous mechanical motion only. */
   drift: (t: number) => clamp01(t),
+  /** Stop motion: eight held poses with an ease out between them, like animating on twos. */
+  stepped: (t: number) => {
+    const poses = 8;
+    const k = Math.min(poses - 1, Math.floor(clamp01(t) * poses));
+    return 1 - (1 - k / (poses - 1)) ** 3;
+  },
   /** Material style standard curve: quick start, soft landing. The default for UI. */
   standard: cubicBezier(0.2, 0, 0, 1),
   /** Enter the frame: fast then settling. */

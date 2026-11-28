@@ -1,5 +1,5 @@
 import type { TransitionPlan } from "@marketingagent/motion";
-import { incomingOnTop } from "@marketingagent/motion";
+import { incomingOnTop, transitionOverlay } from "@marketingagent/motion";
 import { captionsInWindow, type SegmentSpec, transitionRefs } from "./segments.js";
 import type { CompiledFilm } from "./types.js";
 
@@ -23,7 +23,14 @@ export function buildStitchedProject(
   film: CompiledFilm,
   specs: readonly SegmentSpec[],
 ): StitchedProject {
-  const { fps, canvas } = film;
+  const { canvas } = film;
+  // Every spec in one project shares a sub-frame count, so the whole project has one frame rate.
+  const sub = specs[0]?.subframes ?? 1;
+  if (specs.some((spec) => (spec.subframes ?? 1) !== sub)) {
+    throw new Error("A stitched project renders segments with the same sub-frame count only.");
+  }
+  const fps = film.fps;
+  const rate = fps * sub;
   const files = new Map<string, string | Uint8Array>();
   for (const [path, bytes] of film.assets) files.set(path, bytes);
 
@@ -35,7 +42,7 @@ export function buildStitchedProject(
 
   const host = (id: string, start: number, frames: number) =>
     `<div id="${id}" class="host" data-composition-id="${id}" data-composition-src="compositions/${id}.html" ` +
-    `data-start="${seconds(start, fps)}" data-duration="${seconds(frames, fps)}" data-track-index="0" ` +
+    `data-start="${seconds(start, rate)}" data-duration="${seconds(frames, rate)}" data-track-index="0" ` +
     `data-width="${canvas.width}" data-height="${canvas.height}"></div>`;
 
   specs.forEach((spec, n) => {
@@ -48,7 +55,7 @@ export function buildStitchedProject(
         `compositions/${id}.html`,
         scene.composition({ id, offsetSec: spec.fromFrame / fps, durationSec: spec.frames / fps }),
       );
-      hosts.push(host(id, cursor, spec.frames));
+      hosts.push(host(id, cursor, spec.frames * sub));
     } else {
       const ref = refs[spec.index];
       if (!ref) throw new Error(`There is no transition ${spec.index}.`);
@@ -68,19 +75,24 @@ export function buildStitchedProject(
         ref.to.composition({ id: toId, ...slice, offsetSec: spec.fromFrame / fps }),
       );
       const pair = incomingOnTop(ref.type)
-        ? [host(fromId, cursor, spec.frames), host(toId, cursor, spec.frames)]
-        : [host(toId, cursor, spec.frames), host(fromId, cursor, spec.frames)];
+        ? [host(fromId, cursor, spec.frames * sub), host(toId, cursor, spec.frames * sub)]
+        : [host(toId, cursor, spec.frames * sub), host(fromId, cursor, spec.frames * sub)];
       hosts.push(...pair);
+      const overlayId = `o${n}`;
+      const overlay = transitionOverlay(ref.type, overlayId);
+      if (overlay) hosts.push(overlay);
       plans.push({
         type: ref.type,
         direction: ref.direction,
         ease: ref.ease,
         // The tween spans the whole transition, so a slice of it starts part way through.
-        at: (cursor - spec.fromFrame) / fps,
+        at: (cursor - spec.fromFrame * sub) / rate,
         duration: ref.frames / fps,
         from: `#${fromId}`,
         to: `#${toId}`,
         size: { width: canvas.width, height: canvas.height },
+        ...(overlay ? { overlay: `#${overlayId}` } : {}),
+        seed: film.video.meta.seed + ref.index,
       });
     }
     if (film.captions && captionsInWindow(film, spec.filmStart, spec.frames).length > 0) {
@@ -95,14 +107,14 @@ export function buildStitchedProject(
       );
       // Captions sit on top of everything, including both scenes of a transition.
       hosts.push(
-        host(id, cursor, spec.frames).replace('data-track-index="0"', 'data-track-index="1"'),
+        host(id, cursor, spec.frames * sub).replace('data-track-index="0"', 'data-track-index="1"'),
       );
     }
-    cursor += spec.frames;
+    cursor += spec.frames * sub;
   });
 
   const total = Math.max(1, cursor);
-  const duration = seconds(total, fps);
+  const duration = seconds(total, rate);
   const json = JSON.stringify(plans).replace(/</g, "\\u003c");
   files.set(
     "index.html",
@@ -120,7 +132,7 @@ export function buildStitchedProject(
     </style>
   </head>
   <body>
-    <div id="stage" data-composition-id="main" data-start="0" data-duration="${duration}" data-fps="${fps}" data-width="${canvas.width}" data-height="${canvas.height}">
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="${duration}" data-fps="${rate}" data-width="${canvas.width}" data-height="${canvas.height}">
       ${hosts.join("\n      ")}
     </div>
     <script src="assets/ma-motion.js"></script>

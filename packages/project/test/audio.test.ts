@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { CompiledFilm } from "@marketingagent/compiler";
 import type { Runner, RunResult } from "@marketingagent/engine";
-import type { VideoJson } from "@marketingagent/schema";
+import type { Scene, VideoJson } from "@marketingagent/schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   AudioToolError,
@@ -48,7 +48,7 @@ const plain = (text: string, extra: Record<string, unknown> = {}) => ({
 void plain;
 
 function video(extra: Partial<VideoJson> = {}): VideoJson {
-  const scene = (id: string, duration: number, transitionOut = true) => ({
+  const scene = (id: string, duration: number, transitionOut = true): Scene => ({
     id,
     duration,
     layers: [
@@ -67,7 +67,7 @@ function video(extra: Partial<VideoJson> = {}): VideoJson {
   return {
     schema: 1,
     meta: { id: "t", fps: 30, aspects: ["16:9"], seed: 1 },
-    style: { pack: "paper-bold" },
+    style: { pack: "swiss-minimal" },
     markers: { tempo: { bpm: 120, offset: 0, beatsPerBar: 4 } },
     scenes: [scene("a", 4.45), scene("b", 4.4), scene("c", 4.5, false)],
     ...extra,

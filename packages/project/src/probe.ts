@@ -11,7 +11,8 @@ import {
 import { type AuditFinding, type AuditReport, run } from "@marketingagent/engine";
 import { writeProject } from "@marketingagent/scenes";
 import type { Aspect } from "@marketingagent/schema";
-import { makeSheet } from "./ffmpeg.js";
+import { finishStill, makeSheet } from "./ffmpeg.js";
+import { buildFinishGraph } from "./finish.js";
 import { type ModeSettings, modeSettings, type RenderMode } from "./modes.js";
 import { type Project, ProjectError } from "./project.js";
 import { aspectDir, compileProject, lintGenerated, type Services } from "./render.js";
@@ -32,6 +33,8 @@ export function specAtFrame(film: CompiledFilm, frame: number): SegmentSpec {
         fromFrame: frame - ref.filmStart,
         frames: 1,
         filmStart: frame,
+        subframes: 1,
+        window: 1,
       };
     }
   }
@@ -43,6 +46,8 @@ export function specAtFrame(film: CompiledFilm, frame: number): SegmentSpec {
     fromFrame: frame - scene.timing.startFrame,
     frames: 1,
     filmStart: frame,
+    subframes: 1,
+    window: 1,
   };
 }
 
@@ -52,6 +57,8 @@ export interface StillRequest {
   atSec: number;
   output?: string | undefined;
   fps?: number | undefined;
+  /** Apply the master finishing pass to the frame. Default: on for master, off for draft. */
+  finish?: boolean | undefined;
 }
 
 export interface StillOutput {
@@ -87,7 +94,8 @@ export async function renderStillAt(
   request: StillRequest,
 ): Promise<StillOutput> {
   const settings = modeSettings(request.mode, project.video, request.fps);
-  const film = compileProject(project, request.aspect, settings);
+  const finish = request.finish ?? request.mode !== "draft";
+  const film = compileProject(project, request.aspect, settings, finish);
   const frame = Math.round(request.atSec * settings.fps + 1e-9);
   const spec = specAtFrame(film, frame);
   const { dir, projectDir } = await prepare(
@@ -114,6 +122,18 @@ export async function renderStillAt(
       output,
       onProgress: services.onProgress,
     });
+    if (finish) {
+      const graph = buildFinishGraph({
+        pack: film.style,
+        width: film.canvas.width,
+        height: film.canvas.height,
+        fps: settings.fps,
+        seed: project.video.meta.seed,
+        startSec: frame / settings.fps,
+        pixelFormat: "rgb24",
+      });
+      if (graph) await finishStill(output, graph.graph, services.runner ?? run);
+    }
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -159,6 +179,8 @@ function defaultSamples(film: CompiledFilm): { spec: SegmentSpec; label: string;
         fromFrame: local,
         frames: 1,
         filmStart: scene.timing.startFrame + local,
+        subframes: 1,
+        window: 1,
       },
       label: scene.id,
       atSec: (scene.timing.startFrame + local) / film.fps,
@@ -173,6 +195,8 @@ function defaultSamples(film: CompiledFilm): { spec: SegmentSpec; label: string;
         fromFrame: mid,
         frames: 1,
         filmStart: ref.filmStart + mid,
+        subframes: 1,
+        window: 1,
       },
       label: `${ref.from.id} > ${ref.to.id} (${ref.type})`,
       atSec: (ref.filmStart + mid) / film.fps,

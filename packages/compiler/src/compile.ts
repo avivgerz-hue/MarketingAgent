@@ -30,13 +30,14 @@ import {
   hashOf,
   type Layer,
   type ResolvedScene,
+  type Role,
   resolveLocalTime,
   resolveTiming,
   type Scene,
   shortHash,
   type VideoJson,
 } from "@marketingagent/schema";
-import { finishTime, type LayerKind, resolveAnimation, type Slot } from "./defaults.js";
+import { finishTime, type LayerKind, moveKeyFor, resolveAnimation, type Slot } from "./defaults.js";
 import type { CompiledFilm, CompiledScene, CompileOptions, Mount } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
@@ -44,7 +45,23 @@ export const COMPILER_VERSION = 3;
 
 const TEXT_UNITS: ReadonlySet<Unit> = new Set(["lines", "words", "chars"]);
 
+/** Presets whose motion is fast enough, and big enough, to want motion blur in a master. */
+const MOVING_PRESETS: ReadonlySet<string> = new Set([
+  "rise",
+  "slide",
+  "pop",
+  "drop",
+  "grow",
+  "reveal",
+  "punch",
+  "swap",
+  "bump",
+  "tween",
+]);
+
 interface Assembled {
+  /** Scene-local seconds when something visibly moves: where motion blur is worth its cost. */
+  moving: [number, number][];
   background: string;
   world: string;
   hud: string;
@@ -88,10 +105,11 @@ function compileScene(
     const diagnostics: Diagnostic[] = [];
     const fonts: FontFile[] = [];
     const planLayers: PlanLayer[] = [];
+    const moving: [number, number][] = [];
     const placed: { id: string; ink: Built["ink"]; allow: boolean; from: number; to: number }[] =
       [];
     let background = "";
-    let world = "";
+    const worlds = new Map<number, string>();
     let hud = "";
     let settled = 0;
     const action = frameRect(canvas, "action", style);
@@ -109,7 +127,17 @@ function compileScene(
           ...(fix ? { fix } : {}),
         });
 
-      const kind: LayerKind = { isText: isText(layer), isList: layer.component === "list" };
+      const kind: LayerKind = {
+        isText: isText(layer),
+        isList: layer.component === "list",
+        moveKey: moveKeyFor(
+          layer.component,
+          layer.component === "text" || layer.component === "title" || layer.component === "list"
+            ? (layer.props as { role?: Role }).role
+            : undefined,
+        ),
+        canvasUnit: canvas.unit,
+      };
       const resolve = (
         slot: Slot,
         anim: NonNullable<Layer["in"]>,
@@ -205,6 +233,11 @@ function compileScene(
       fonts.push(...built.fonts);
 
       const countOf = (unit: Unit) => (unit === "block" ? 1 : (built.counts?.[unit] ?? 1));
+      for (const anim of [animIn, animOut, ...during]) {
+        if (anim && MOVING_PRESETS.has(anim.preset)) {
+          moving.push([anim.at, finishTime(anim, countOf(anim.unit))]);
+        }
+      }
       if (animIn && animOut && finishTime(animIn, countOf(animIn.unit)) > animOut.at + 0.001) {
         fail(
           "animation-overlap",
@@ -285,7 +318,10 @@ function compileScene(
 
       if (layer.component === "background") background += built.html;
       else if (needs.fixed) hud += built.html;
-      else world += built.html;
+      else {
+        const depth = layer.depth ?? 0;
+        worlds.set(depth, (worlds.get(depth) ?? "") + built.html);
+      }
     });
 
     // Two layers that are on screen together must not cover each other.
@@ -314,8 +350,48 @@ function compileScene(
       offset: mount.offsetSec,
       layers: planLayers,
     };
-    if (scene.camera) {
-      const moves = scene.camera.moves.map((move, k) => ({
+    // Depth groups: far layers first, the focus plane, then near layers. Each group is its own
+    // world, so the camera can move them by different amounts (parallax) and master renders can
+    // blur the ones away from the focus plane (depth of field).
+    const parallax = style.motion.camera.parallax;
+    const blurFor = (depth: number) =>
+      film.opts.finish && depth !== 0
+        ? Math.abs(depth) * style.finish.depthOfField * 7 * canvas.unit
+        : 0;
+    const depths = [...worlds.keys()].sort((x, y) => x - y);
+    if (!worlds.has(0)) depths.push(0);
+    depths.sort((x, y) => x - y);
+    const groupId = (depth: number) =>
+      depth === 0 ? `${ns}-world` : `${ns}-world-${depth.toString().replace(/[^0-9a-z]/gi, "_")}`;
+    const world = depths
+      .map((depth) => {
+        const blur = blurFor(depth);
+        const style_ = blur > 0 ? ` style="filter:blur(${blur.toFixed(2)}px)"` : "";
+        return `<div class="world" id="${groupId(depth)}"${style_}>${worlds.get(depth) ?? ""}</div>`;
+      })
+      .join("");
+
+    // The camera: the scene's own moves, or the pack's slow default push and drift.
+    const cameraSpec =
+      scene.camera ??
+      (!overlay && (style.motion.camera.pushIn > 0 || style.motion.camera.drift > 0)
+        ? {
+            moves: [
+              {
+                at: 0,
+                duration: timing.duration,
+                to: {
+                  zoom: 1 + style.motion.camera.pushIn,
+                  x: style.motion.camera.drift,
+                  y: -style.motion.camera.drift * 0.5,
+                },
+                ease: "drift" as const,
+              },
+            ],
+          }
+        : undefined);
+    if (cameraSpec) {
+      const moves = cameraSpec.moves.map((move, k) => ({
         at: resolveLocalTime(move.at, timing, video.markers, [
           "scenes",
           index,
@@ -327,16 +403,33 @@ function compileScene(
         duration: move.duration,
         to: move.to,
         ease: move.ease ?? style.motion.ease.move,
-        ...(move.focus ? { focus: move.focus } : {}),
+        ...("focus" in move && move.focus ? { focus: move.focus } : {}),
       }));
       plan.camera = {
-        world: `#${ns}-world`,
+        world: `#${groupId(0)}`,
+        layers: depths
+          .filter((depth) => depth !== 0)
+          .map((depth) => ({ world: `#${groupId(depth)}`, factor: 1 + depth * parallax })),
         size: { width: canvas.width, height: canvas.height },
-        ...(scene.camera.start ? { start: scene.camera.start } : {}),
+        ...(cameraSpec.start ? { start: cameraSpec.start } : {}),
         moves,
       };
     }
-    return { background, world, hud, plan, diagnostics, fonts: uniqueFonts(fonts), settled };
+    // An explicit camera move is motion the author asked for, so it is worth blurring too.
+    for (const move of scene.camera?.moves ?? []) {
+      const at = resolveLocalTime(move.at, timing, video.markers, ["scenes", index, "camera"]);
+      moving.push([at, at + move.duration]);
+    }
+    return {
+      moving,
+      background,
+      world,
+      hud,
+      plan,
+      diagnostics,
+      fonts: uniqueFonts(fonts),
+      settled,
+    };
   };
 
   // The canonical build: its diagnostics, fonts and hash describe the scene itself.
@@ -372,7 +465,7 @@ function compileScene(
     #root { position: absolute; inset: 0; overflow: hidden; ${overlay ? "" : `background: ${style.colors.ground};`} }
   </style>
   <div id="root" data-composition-id="${mount.id}" data-width="${canvas.width}" data-height="${canvas.height}">
-    ${built.background}<div class="world" id="${mount.id}-world">${built.world}</div><div class="hud">${built.hud}</div>
+    ${built.background}${built.world}<div class="hud">${built.hud}</div>
   </div>
   <script>
     (function () {
@@ -395,6 +488,7 @@ function compileScene(
     fonts: canonical.fonts,
     composition,
     plan: (mount) => assemble(mount.id, mount).plan,
+    moving: canonical.moving,
     diagnostics: canonical.diagnostics,
     highlights: { settled: canonical.settled > 0 ? canonical.settled : timing.duration * 0.6 },
   };
@@ -425,9 +519,43 @@ function compileCaptions(
   return compileScene(context, scene, index, { timing });
 }
 
+/**
+ * Replaces `auto` transitions with the pack's own, in order: the first boundary of the film gets
+ * the first transition in the pack's list, the second the next one, and so on around the list.
+ */
+export function resolvePackTransitions(video: VideoJson, style: CompiledFilm["style"]): VideoJson {
+  const list = style.motion.transitions;
+  const concrete = (t: NonNullable<Scene["transitionIn"]>, boundary: number) =>
+    t.type === "auto"
+      ? {
+          ...t,
+          type: list[(boundary - 1) % list.length] as NonNullable<Scene["transitionIn"]>["type"],
+          duration: t.duration ?? style.motion.transitionSec,
+        }
+      : t;
+  if (
+    !video.scenes.some((s) => s.transitionIn?.type === "auto" || s.transitionOut?.type === "auto")
+  ) {
+    return video;
+  }
+  return {
+    ...video,
+    scenes: video.scenes.map((scene, i) => ({
+      ...scene,
+      ...(scene.transitionIn ? { transitionIn: concrete(scene.transitionIn, i) } : {}),
+      ...(scene.transitionOut ? { transitionOut: concrete(scene.transitionOut, i + 1) } : {}),
+    })),
+  };
+}
+
 export function compileFilm(opts: CompileOptions): CompiledFilm {
-  const { video, aspect, shortSide, fps } = opts;
-  const style = resolveStyle(video.style.pack, video.style.overrides);
+  const { aspect, shortSide, fps } = opts;
+  const style = resolveStyle(
+    opts.video.style.pack,
+    opts.video.style.overrides,
+    opts.video.style.mix,
+  );
+  const video = resolvePackTransitions(opts.video, style);
   const canvas = canvasFor(aspect, shortSide);
   const timing = resolveTiming(video, fps);
   const assets = new Map<string, Uint8Array>();
@@ -437,6 +565,17 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   const context = { video, opts, style, canvas, timing, assets };
   const scenes = video.scenes.map((scene, i) => compileScene(context, scene, i));
   const diagnostics = scenes.flatMap((scene) => scene.diagnostics);
+  for (const t of timing.transitions) {
+    if (!style.motion.transitions.includes(t.type)) {
+      diagnostics.push({
+        severity: "warning",
+        code: "transition-off-style",
+        scene: t.toId,
+        message: `The ${t.type} transition into "${t.toId}" is not one of ${style.name}'s transitions (${style.motion.transitions.join(", ")}).`,
+        fix: 'Use "auto" to take the pack\'s own, or pick one from the list.',
+      });
+    }
+  }
   const captions = compileCaptions(context, opts.captions, scenes.length);
   if (captions) diagnostics.push(...captions.diagnostics);
   const fingerprint = hashOf({

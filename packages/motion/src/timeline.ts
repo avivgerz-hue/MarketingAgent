@@ -60,6 +60,8 @@ const TRANSFORM_DEFAULTS: Record<string, number> = {
   xPercent: 0,
   yPercent: 0,
   rotate: 0,
+  rotateX: 0,
+  rotateY: 0,
   skewX: 0,
   skewY: 0,
   scale: 1,
@@ -255,7 +257,9 @@ export class Timeline {
       this.trackOrder.push(track);
     }
     for (const existing of track.segments) {
-      const overlaps = segment.start < existing.end && segment.end > existing.start;
+      // A tolerance of a nanosecond keeps a tween that starts where another ends from counting
+      // as overlapping because of floating point error (0.6 + 1.4 versus 2.8 - 0.8).
+      const overlaps = segment.start < existing.end - 1e-9 && segment.end > existing.start + 1e-9;
       if (overlaps && existing.end > existing.start) {
         throw new Error(
           `Two tweens animate "${property}" on the same element at the same time ` +
@@ -425,6 +429,9 @@ export class Timeline {
 function composeTransform(values: Record<string, number>): string {
   const get = (name: string) => values[name] ?? (TRANSFORM_DEFAULTS[name] as number);
   const parts: string[] = [];
+  if (get("rotateX") !== 0 || get("rotateY") !== 0) {
+    parts.push(`perspective(1800px) rotateX(${get("rotateX")}deg) rotateY(${get("rotateY")}deg)`);
+  }
   const x = get("x");
   const y = get("y");
   if (x !== 0 || y !== 0) parts.push(`translate(${x}px, ${y}px)`);

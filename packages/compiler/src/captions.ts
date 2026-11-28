@@ -61,28 +61,56 @@ export function captionScene(
   style: StylePack,
   duration: number,
 ): Scene {
-  const wordHighlight = (settings.style ?? "word-highlight") === "word-highlight";
-  const spoken = settings.highlight ?? "accent";
+  const pack = style.caption;
+  const wordHighlight = (settings.style ?? pack.style) === "word-highlight";
+  const spoken = settings.highlight ?? pack.highlight;
+  const unspoken = settings.color ?? pack.color;
   const colors = style.colors as Record<string, string>;
   const resolve = (ref: string): string => colors[ref] ?? ref;
-  const layout = placement(settings.position ?? "lower-third");
-  const layers: Layer[] = file.cues.map((cue) => {
+  const layout = placement(settings.position ?? pack.position);
+  const role = settings.role ?? "caption";
+  // The pack sets the caption size in pixels; the role's own size is the baseline for the scale.
+  const scale = settings.role ? 1 : pack.size / style.type[role].size;
+  const layers: Layer[] = file.cues.flatMap((cue) => {
     const words = cue.lines.flat();
     const text = cue.lines.map((line) => line.map((w) => w.text).join(" ")).join("\n");
     const start = Math.max(0, cue.start - 0.04);
     const end = Math.min(duration, cue.end);
     const leaveAt = Math.max(start + ENTER, end - LEAVE);
+    const plate: Layer[] =
+      pack.plate.fill === "none"
+        ? []
+        : [
+            {
+              id: `${cue.id}-plate`,
+              component: "shape",
+              props: {
+                kind: "rect",
+                fill: pack.plate.fill === "accent" ? "accent" : pack.plate.fill,
+                radius: pack.plate.radius,
+                opacity: pack.plate.opacity,
+                depth: "flat",
+              },
+              layout,
+              in: { preset: "wipe", direction: "right", at: start, duration: ENTER },
+              out: { preset: "wipe", direction: "right", at: leaveAt, duration: LEAVE },
+            } as Layer,
+          ];
     const layer: Layer = {
       id: cue.id,
       component: "text",
       props: {
         text,
-        role: settings.role ?? "subhead",
-        color: wordHighlight ? (settings.color ?? "muted") : "ink",
+        role,
+        font: pack.font,
+        ...(pack.weight ? { weight: pack.weight } : {}),
+        case: pack.case,
+        tracking: pack.tracking,
+        scale,
+        color: wordHighlight ? unspoken : pack.plate.fill === "none" ? "ink" : "ink",
         align: "center",
         fit: "shrink",
         balance: false,
-        weight: 700,
       },
       layout,
       in: { preset: "rise", unit: "words", at: start, duration: ENTER, stagger: 0.02 },
@@ -105,13 +133,13 @@ export function captionScene(
                 at: words[0]?.end ?? start,
                 duration: 0.16,
                 times: words.map((w) => Math.max(w.start + 0.08, w.end)),
-                to: { color: resolve(settings.color ? "ink" : "ink") },
+                to: { color: resolve("ink") },
               },
             ],
           }
         : {}),
     };
-    return layer;
+    return [...plate, layer];
   });
   return { id: "captions", duration, layers } as Scene;
 }

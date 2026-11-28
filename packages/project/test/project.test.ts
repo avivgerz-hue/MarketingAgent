@@ -80,7 +80,12 @@ describe("loadProject", () => {
     await expect(loadProject(work)).rejects.toThrow(/not valid JSON/);
     await writeFile(
       join(work, "video.json"),
-      JSON.stringify({ schema: 1, meta: { id: "x" }, style: { pack: "paper-bold" }, scenes: [] }),
+      JSON.stringify({
+        schema: 1,
+        meta: { id: "x" },
+        style: { pack: "swiss-minimal" },
+        scenes: [],
+      }),
     );
     const error = await loadProject(work).catch((e: ProjectError) => e);
     expect(error).toBeInstanceOf(ProjectError);
