@@ -1,0 +1,81 @@
+# Animation
+
+Every layer can have `in` (hidden to shown), `out` (shown to hidden) and `during` (a list of
+ambient or emphasis moves). Each is `{ "preset": ..., ...parameters }`. Everything is a pure
+function of time, so a frame is the same however you get to it.
+
+```json
+"in":  { "preset": "rise", "unit": "words", "at": 0.25, "duration": 0.7, "stagger": 0.07 },
+"out": { "preset": "rise", "unit": "words", "at": { "fromEnd": 0.5 }, "duration": 0.4 },
+"during": [{ "preset": "push-in", "at": 0, "duration": 3.4, "scale": 1.04 }]
+```
+
+## Presets
+
+| Preset | In | Out | Notes |
+| --- | --- | --- | --- |
+| `rise` | Units travel in through an invisible line | Travel out the same way | `direction` is the way they move (default up). Masked on text. The workhorse of kinetic type. |
+| `drop` | Like rise, entering from above with a small overshoot | Leaves downward | Default direction down, ease `backOut`. |
+| `slide` | Moves in from `distance` (share of its own size, default 0.12) with a short fade | Reverse | For blocks, shapes, images. |
+| `pop` | Scales up from nothing with a spring | Scales away | `overshoot` (default from the style), `scale` for the starting size, `rotate`. |
+| `wipe` | A hard edge reveals it | The edge continues and removes it | `direction` right by default. Works on anything. |
+| `grow` | Scales along one axis from the near edge | Shrinks back | For rules and bars. `direction` right by default. |
+| `draw` | A stroke draws on | Undraws | Shapes and icons with a stroke. |
+| `count` | A number counts up while its line rises | not supported | Text must contain `{n}` once. Needs `count`. |
+| `drift` | during: a slow move | | `to: { x, y }` as shares of the layer's size. Constant speed on purpose. |
+| `push-in` | during: a slow scale up | | `scale` (default 1.04). Constant speed on purpose. |
+| `bump` | during: a quick scale pulse | | `scale` (default 1.08). Use on a beat or a hit. |
+| `tween` | during: any change | | `to: { x, y, scale, rotate, color }`. |
+
+Nothing fades in alone. Text, shapes and blocks move through a mask, a clip, a scale or a slide.
+
+## Parameters
+
+| Parameter | Meaning |
+| --- | --- |
+| `at` | When it starts, inside the scene. Seconds, a marker, or `{ "fromEnd": s }`. `in` defaults to 0, `out` to the end of the scene minus its duration. |
+| `duration` | Seconds. Defaults from the style: `in` 0.7 to 0.8, `out` about 0.4. |
+| `ease` | A name from the table below. Defaults: `in` out, `out` in, `during` inOut. |
+| `unit` | What moves: `block`, `lines`, `words`, `chars` (text), `items` (lists). Default: lines for text, items for lists. |
+| `stagger` | Seconds between units. Default from the style, per unit (chars 0.025, words 0.07, lines 0.09, items 0.09). |
+| `from` | Where the stagger starts: `start`, `end`, `center`. |
+| `direction` | `left`, `right`, `up`, `down`: the way the thing travels. |
+| `distance` | How far a `slide` travels, as a share of its own size. |
+| `mask` | Whether text units travel through a clip. Default true for `rise` and `drop`. |
+| `overshoot` | Spring overshoot, 0 to 0.6, for `pop`, `drop`, `bump`. |
+| `scale`, `rotate`, `to` | Preset specific values. |
+| `count` | `{ "from": 0, "to": 92, "decimals": 0, "prefix": "", "suffix": "%", "separator": true }`. |
+
+An `in` and an `out` that clip text must use the same `unit`. The exit may not start before the
+entrance, including its stagger, has finished: `check` reports `animation-overlap`.
+
+## Easings
+
+| Name | Use |
+| --- | --- |
+| `out` | The default entrance. Fast start, long soft landing. |
+| `standard` | General movement. |
+| `outSoft`, `outQuart`, `outCubic` | Gentler entrances. |
+| `outExpo` | Sharp reveals. |
+| `in`, `inExpo` | Leaving. The default exit. |
+| `inOut`, `inOutQuart` | Between two resting positions. |
+| `backOut` | A small overshoot. One per scene at most. |
+| `spring`, `springSoft`, `springBouncy` | Playful. Rare. |
+| `drift` | Constant speed, for continuous motion only (push-in, drift). |
+
+There is no `linear` and the linter rejects the word.
+
+## Kinetic typography recipes
+
+- **Big statement:** `title` with `scale` 1.2 to 1.6, `in` rise by `words`, stagger 0.07.
+- **Letters landing:** `in` `drop` by `chars`, stagger 0.03, `overshoot` 0.1.
+- **Emphasis on a hit:** a `bump` in `during` with `at` `{ "hit": "drop" }`.
+- **A line that draws:** a `shape` of kind `line`, `in` `grow` direction right.
+- **A number:** text `{n}` with `in` `count`.
+- **Alive but calm:** a `push-in` of 1.03 to 1.05 over the whole scene, or a scene `camera`.
+
+## Camera
+
+`camera.moves` entries have `at`, `duration`, `to` (`x`, `y`, `zoom`, `rotate`), optional `ease`
+and `focus` (`{ x, y }` as shares of the frame to zoom and rotate around, default the middle).
+Unspecified values hold where the previous move left them. Keep moves small: 2 to 6 percent zoom.

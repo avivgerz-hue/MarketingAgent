@@ -4,8 +4,10 @@ An open-source skill that lets your AI coding agent make professional animated v
 one-line prompt. It runs entirely on your own machine and costs nothing: no accounts, no API
 keys, no network calls when it renders.
 
-**Status: in development.** This is the foundation (milestone M1). It can render a title card and
-check a project against its rules. It cannot yet make a full video from a prompt. The roadmap is
+**Status: in development.** It can make silent, type-led animated films from a `video.json`:
+scenes, transitions, a 12 by 12 layout grid that reflows to 16:9, 9:16 and 1:1, a content cache that
+only re-renders what changed, and exports to mp4, webm, gif and png. Voice, music and captions
+(M3), more styles (M4) and genre templates (M5) are not built yet. The roadmap is
 in [docs/ROADMAP.md](docs/ROADMAP.md), and what works today is in
 [docs/PROGRESS.md](docs/PROGRESS.md).
 
@@ -18,11 +20,17 @@ walkthroughs, logo intros, and invitations. Animated and designed video only, ne
 ## What works today
 
 ```bash
-pnpm install
-pnpm build
-node packages/cli/bin/marketingagent.mjs doctor              # check your machine
-node packages/cli/bin/marketingagent.mjs doctor --smoke-test # render a 5 second title card
+pnpm install && pnpm build
+alias marketingagent="node $PWD/packages/cli/bin/marketingagent.mjs"
+marketingagent doctor                     # check your machine
+marketingagent init "My Film" --dir film && cd film
+marketingagent check                      # does it fit every shape?
+marketingagent render --draft --aspect all
+marketingagent sheet                      # a contact sheet to look at
+marketingagent render --master --aspect all
 ```
+
+`examples/hello` is a 10 second kinetic typography film you can render the same way.
 
 You need Node 22 or newer, pnpm, Chrome or Chromium, and FFmpeg. `doctor` tells you what is
 missing and how to install it.

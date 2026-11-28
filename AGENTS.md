@@ -38,18 +38,23 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 
 | Path | What it is |
 | --- | --- |
-| `packages/engine` | `RenderEngine` interface, the HyperFrames adapter, media tools (ffprobe, frame extraction, frame hashing), the system doctor, and the product name constant (`product.ts`) |
-| `packages/motion` | Deterministic motion runtime: `Timeline`, easings, seeded random, colour and value interpolation, text splitting. Also built into one browser file, `ma-motion.js` |
-| `packages/scenes` | Scene templates that turn parameters into a render project (HTML, runtime, fonts). Today: `title-card` |
+| `packages/engine` | `RenderEngine` interface (`renderFrames`, `renderVideo`, `renderStill`, `audit`, `fingerprint`), the HyperFrames adapter, JSON progress events, media tools (ffprobe, frames, frame hashing), the system doctor, and the product name constant (`product.ts`) |
+| `packages/schema` | zod schemas for `video.json` and style packs, JSON Schema export, timing and marker resolution, hashing |
+| `packages/motion` | Deterministic motion runtime: `Timeline`, easings and springs, staggers, counters, path drawing, camera, data driven presets, transitions, seeded random. Built into one browser file, `ma-motion.js` |
+| `packages/scenes` | Style packs, font registry, compile time text measurement (fontkit), the 12 by 12 layout solver, the components (text, title, list, shape, icon, image, background), and the M1 `title-card` |
+| `packages/compiler` | `video.json` to one composition per scene, content hashes, segments (scene bodies and transitions), stitched render projects |
+| `packages/project` | Project folders, `init`, render modes, the clip cache, rendering, stills, contact sheets, exports |
 | `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
-| `packages/cli` | The `marketingagent` command (`doctor`, `lint`, `render`, `snapshot`, `frames`, `title-card`) |
+| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
+| `schemas/` | Generated JSON Schemas. A test fails when they drift from the zod source |
 | `audio/` | Python 3.11 project (uv) for local voice, music, SFX and loudness. Skeleton only until M3 |
-| `styles/` | Style packs and bundled fonts. Today: fonts only |
+| `styles/` | Style packs (`packs/`), bundled fonts (`fonts/`), icon license (`icons/`) |
 | `genres/` | Genre playbooks. Empty until M5 |
-| `examples/`, `evals/`, `site/` | Reserved. See the README in each |
+| `examples/` | `hello`: a 10 second kinetic typography film. Specs only, renders are ignored by git |
+| `evals/`, `site/` | Reserved. See the README in each |
 | `skills/marketingagent/` | The installable Agent Skill: `SKILL.md` and `references/` |
 | `docs/` | `SPEC.md`, `QUALITY_BAR.md`, `ROADMAP.md`, `PROGRESS.md`, `DECISIONS.md` |
-| `scripts/` | Repo checks: licenses, hygiene, offline render proof |
+| `scripts/` | Repo checks: licenses, hygiene, determinism, offline render proof, icon vendoring |
 
 The product name and CLI command live in one constant, `PRODUCT` in
 `packages/engine/src/product.ts`. Never write them as string literals in source files (a test
@@ -67,6 +72,7 @@ pnpm typecheck
 pnpm test             # builds first, then runs every test, including a real render
 pnpm check:licenses   # license allowlist, exact pins, LICENSES.md in sync
 pnpm check:offline    # renders the smoke test with the network removed (Linux)
+pnpm check:determinism # the same frame in two processes has identical pixels
 pnpm doctor           # what is installed, with fix steps
 pnpm smoke            # doctor + renders a 5 second title card and verifies the pixels
 ```
@@ -75,6 +81,15 @@ Python audio project:
 
 ```bash
 cd audio && uv sync && uv run pytest && uv run ruff check . && uv run ruff format --check .
+```
+
+Making a film (this is what the skill teaches, and what you should do to test a change):
+
+```bash
+node packages/cli/bin/marketingagent.mjs init "My Film" --dir /tmp/film && cd /tmp/film
+marketingagent check --browser           # fit, overlap, reading time, then a real browser audit
+marketingagent render --draft && marketingagent sheet   # then open the sheet and look
+marketingagent render --master --aspect all
 ```
 
 Run the CLI from the repo with `node packages/cli/bin/marketingagent.mjs <command>` (or
@@ -122,6 +137,14 @@ Learned by reading its docs and source and by experiment. Keep this list current
   `HYPERFRAMES_SKIP_SKILLS` and removes `HYPERFRAMES_API_KEY`. Never run `hyperframes` directly
   in automation, and never use its `--describe`, `cloud`, `share`, `auth` or `publish` features.
 - `pnpm check:offline` proves a render works with no network, using a Linux network namespace.
+- A scene is mounted once per segment: bodies show part of one scene, transitions mount two scenes
+  at once, all stitched into one project and rendered in one HyperFrames call (see D25 and D26 in
+  docs/DECISIONS.md). Mount ids prefix every element id.
+- Text is laid out by us (fontkit), not by the browser: every line, word and character is an
+  absolutely positioned span, ligatures are off in the CSS, and the browser audit is the check on it.
+- `check` is the gate for taste: text fit per aspect, overlap while both layers are on screen,
+  safe areas, reading time. Add the rule to the compiler when you learn a new one.
+- A change to what a scene renders must bump `COMPILER_VERSION` in `packages/compiler/src/compile.ts`.
 - Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
   excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0
   `lightningcss`. Re-run `pnpm check:licenses` after any install.

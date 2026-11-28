@@ -73,12 +73,12 @@ The agent follows these ten steps. Each step names the command that supports it 
    Music tempo is chosen so cuts land on beats. *Planned (M3).*
 6. **Storyboard.** One keyframe per scene, reviewed visually before building. *Planned (M5).*
 7. **Build** `video.json` and HTML compositions from genre templates plus style tokens.
-   *Partial: the `title-card` scene exists. `video.json` is planned (M5).*
-8. **Draft render, lint, critique.** Low resolution render, then the video linter and a vision
-   critic (the agent itself, guided by a rubric), fix, render again, up to 3 passes.
-   *Partial: `lint`, `render --quality draft`, `snapshot`, `frames` work. The rubric is M6.*
+   *Partial: `video.json`, the compiler and seven components exist (M2). Genre templates are M5.*
+8. **Draft render, check, critique.** `render --draft`, `check`, `sheet`, then the agent looks at
+   the sheet, fixes, and renders again, up to 3 passes. *Works (M2). The written rubric is M6.*
 9. **Master.** Full render, audio mix, captions, every aspect ratio (16:9, 9:16, 1:1, GIF).
-   *Partial: MP4 render works. Other ratios, captions and mix are planned.*
+   *Partial: `render --master --aspect all` and `export` (mp4, webm, gif, png, poster) work.
+   Captions and the audio mix are M3.*
 10. **Deliver** with 3 suggested follow-ups ("make it punchier", "try the retro style", "cut a
     15 second version"). *Skill text only.*
 
@@ -119,6 +119,13 @@ The agent follows these ten steps. Each step names the command that supports it 
 - **lint**: the rule engine. Rules are small pure functions over a parsed project.
 - **cli**: argument parsing, JSON envelopes, exit codes.
 
+### Rendering a film (built)
+
+`video.json` is compiled per aspect and mode into one composition per scene. The film is cut into
+segments (each scene's body, and each transition where two scenes overlap), each keyed by a hash
+of everything that affects it. Cached clips are reused, the rest are stitched into one project and
+rendered in one engine call, and the clips are joined and encoded once. See DECISIONS D19 to D28.
+
 ### Render engine seam
 
 Callers use only `RenderEngine`. HyperFrames is chosen because it is Apache 2.0, renders HTML in
@@ -136,7 +143,7 @@ would stay the same.
 | Better CPU | 4 or more cores | `doctor` recommends worker count. Parallel frame capture. |
 | GPU | Any CUDA or Metal capable card | Optional: Chatterbox voice, ACE-Step music, GPU encode. Never required. |
 
-## 6. `video.json` (planned, M5)
+## 6. `video.json` (built in M2, genre templates in M5)
 
 A video is one JSON document plus style tokens. It is the source of truth for edits.
 
@@ -175,7 +182,7 @@ Rules for the schema:
   templates map to concrete durations and eases. This is what makes "punchier" a one line edit.
 - The file contains no absolute paths and no timestamps of when it was made.
 
-## 7. Style packs (planned, M4)
+## 7. Style packs (two built in M2, the full system in M4)
 
 A style pack is a folder in `styles/<name>/` with `style.json` (tokens), fonts, and optional
 textures. Tokens:

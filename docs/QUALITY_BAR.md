@@ -81,8 +81,9 @@ standard does not depend on anyone remembering it.
 - **A consistent grid.** Every style pack defines columns, margins and a baseline unit per aspect
   ratio. Elements snap to it. Optical alignment beats mathematical alignment for type.
 - **Safe areas:** all content inside the 90 percent action-safe box, key text inside the 80
-  percent title-safe box. For vertical formats, keep clear of the platform UI zones (top 12
-  percent, bottom 20 percent, right 14 percent; these are rough starting values, to be tuned against real platform overlays in M6).
+  percent title-safe box. For 9:16 that is going to TikTok, Reels or Shorts, keep text inside the
+  `social` frame: about 11 to 72 percent of the width and 15 to 65 percent of the height, the
+  part all three platforms leave clear of their buttons, captions and profile bars.
 - **Generous space.** A scene has one focal point and at least 30 percent empty space.
 - **Alignment is shared.** Left edges, baselines and centers line up across elements in a scene.
 - **Depth is subtle.** Shadows are soft, low opacity, and consistent in direction across the film.
@@ -145,8 +146,11 @@ Then it runs `marketingagent lint`, and fixes every error. Up to three passes.
 | At most two typefaces | Lint rule, built |
 | No emoji in visible text | Lint rule (warning), built |
 | No GSAP or Remotion | Lint rule, built |
-| Read-twice hold time | Computed by `minimumHoldSec` and tested on the title card; general lint rule planned (M6) |
-| Contrast, safe areas, minimum type size, line length | Planned (M6) |
+| Read-twice hold time | `check` warns (`hold-too-short`) from the real animation timing, built |
+| Text fits its box in every aspect, no overlap while on screen, inside the safe area | `check` errors, built; `check --browser` audits it in a real browser |
+| Contrast of text | Style pack tests (ink 7:1, muted 4.5:1, accent 3:1) and `check --browser` (WCAG AA), built |
+| Minimum type size 28 px | Style pack test, built |
+| Line length, grid alignment across scenes | Planned (M6) |
 | Loudness and true peak, ducking, clipping | Planned (M3 mix, M6 check) |
-| One hero motion per scene, entrance durations, scene length | Planned (M6, from motion metadata) |
+| One hero motion per scene, entrance durations, scene length | Planned (M6). The compiler already has the plan data |
 | Black or frozen frames, clipped text in the render | Planned (M6) |

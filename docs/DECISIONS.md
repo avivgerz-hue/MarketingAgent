@@ -166,3 +166,143 @@ a liability. The workflow is therefore honest about what it covers.
 
 **Decision.** Conventional commits with no attribution lines, per rule 8. `check-repo.mjs`
 scans history for them.
+
+## 2026-11-28, M2 render core
+
+### D19. What HyperFrames actually does (read from its CLI, docs and source, then tested)
+
+Studied before designing the engine interface, so the adapter fits it rather than guessing.
+
+- **Slices are exact.** `render --start s --end e` renders frames `s, s+1/fps, ...` and nothing
+  else. A 1 second slice at 30 fps is exactly 30 frames, and the first frame is the composition
+  at time `s`. This is what lets many segments share one render.
+- **Per run overhead is about 2 seconds** once warm (Chrome launch, compile, probe), and renders
+  by the same user are serialized by a lock (`--wait`). So we make one HyperFrames call per
+  render, not one per scene.
+- **`--format png-sequence`** writes `frame_000001.png` onward. Frame content is the lossless
+  screenshot, which is what we want for intermediates.
+- **Progress is machine readable.** Lines like `@hf-progress {"code":"capture","done":13,"total":30,"pct":45}`
+  go to the output. `--json` and `--quiet` suppress them, so the adapter does not pass either.
+- **`check --json`** runs lint, a runtime pass, layout, WCAG contrast and platform safe zones in
+  one browser session. The runtime pass calls `timeline.globalTime()`, so our `Timeline` has it.
+  Its layout section flags TikTok, Reels and Shorts overlay zones, with numbers we now use for
+  the `social` frame.
+- **Sub compositions work with simultaneous mounts.** Two scenes can be live at once, each with
+  its own registered timeline and a `#root` that does not collide, and the host elements can be
+  transformed and clipped. This is what makes in browser transitions possible.
+- **Per scene `#root` styles, fonts inside `<template>`, and `window.__timelines` literals** all
+  behave as recorded in AGENTS.md.
+- The adapter keeps passing `HYPERFRAMES_NO_TELEMETRY` and friends (D8). `--describe`, `cloud`,
+  `share`, `auth` and `publish` stay off limits.
+
+### D20. Engine interface: renderFrames, renderVideo, renderStill
+
+`RenderEngine` now has `renderFrames` (a time range to numbered PNGs), `renderVideo` (a range to
+a file), `renderStill` (one frame, implemented as a one frame `renderFrames`, so a still is
+exactly the frame the video has), plus `audit` (the browser check), `fingerprint` (engine and
+Chrome versions, part of every cache key), `lint`, `snapshot` and `probe`. Long calls take an
+`onProgress` sink of `ProgressEvent` values (`progress`, `stage`, `log`). The CLI prints them as
+one JSON object per line on stderr with `--json`, keeping stdout a single document.
+Draft (540p, 15 fps) and master (1080p, 30 or 60 fps, optionally 2160p) are not engine settings:
+the compiler lays the film out at the canvas size it is given, so a mode is a canvas and a rate.
+
+### D21. New packages: schema, compiler, project
+
+`schema` holds every data format (video.json, style packs, JSON Schema export, timing,
+hashing). `compiler` turns a film into scene compositions, segments and stitched render
+projects. `project` owns the folder on disk: init, load, modes, the clip cache, rendering,
+stills, sheets, exports. The CLI is thin. This keeps each piece testable without a browser.
+
+### D22. video.json v1 design
+
+- Time anchors: seconds, `{word}`, `{beat}`, `{bar}`, `{hit}`, another scene's edge, and for
+  layer animations `{fromEnd}`. Everything snaps to frames of the render's rate, so a film is
+  frame exact at any fps.
+- A scene starts where the previous one ends minus the transition overlap, so a transition is
+  the overlap of two scenes. Overlap without a transition, gaps, and transitions longer than
+  their scenes are errors with a fix.
+- Layout is a 12 by 12 grid inside a safe frame, with anchors and per aspect overrides (`layout.at`).
+  The schema has no pixel fields at all.
+- Animations are `in`, `out` and `during` with named presets. Every preset is a pair of states,
+  so one name serves entrance and exit.
+- `z.partialRecord` is required for per aspect overrides: zod 4's `z.record` over an enum demands
+  every key. A test pins this.
+
+### D23. Text is measured at compile time
+
+The compiler reads the real font files with fontkit (kerning on, ligatures off), breaks lines
+itself, and writes every line, word and character as an absolutely positioned span. The browser
+never re-wraps, so the layout we check is the layout that renders. This is what makes
+"nothing clipped or overlapping in any aspect" something we can prove before rendering, and it
+gives per character animation exact kerned positions. Cost: Latin only for now, and CSS must keep
+ligatures and contextual alternates off to match. The browser audit is the independent check.
+
+### D24. Animation is data
+
+Scene compositions contain a JSON plan, not code. `MA.runScene(plan)` builds the timeline from
+it. Defaults are resolved at compile time from the style's motion tokens, so changing a pack
+changes the feel of every animation that did not state its own. Unmasked entrances carry a short
+opacity assist so nothing is visible early; nothing fades on its own.
+
+### D25. Transitions are rendered in the browser from both live scenes
+
+Rejected: FFmpeg `xfade` (no eased progress without per pixel expressions, and raster only) and
+compositing two decoded clips in the browser (generation loss, decoding cost). Chosen: a
+transition segment mounts both scenes at once, each shifted in time so its animations are exactly
+where they would be in the full scene, and the root timeline moves the two host elements. The
+outgoing scene's tail and the incoming scene's head are never rendered twice.
+Consequence: a transition's pixels depend on both scenes, so changing one scene re-renders its
+body and the transitions on each side of it, and nothing else. That is the minimum that is correct.
+
+### D26. The scene cache
+
+A film is cut into segments that cover every frame once: each scene's body and each transition.
+A segment's key hashes the compiled markup and plan, fonts, canvas, frame rate, compiler version
+and the engine fingerprint. Dirty segments are stitched into one project and rendered in one
+HyperFrames call, then cut into per segment clips (near lossless H.264) in
+`.marketingagent/cache/clips`. The master encode joins the clips once. A re-render with nothing
+changed takes under a second. Clips are never edited, so a stale clip can only be unused. There is
+no automatic pruning yet: `ClipCache.prune` exists for M7's versions.
+Host times are written to six decimals, so a segment boundary can be 5e-7 s off a frame; the
+test that compares stills across processes and the frame count check guard against drift.
+
+### D27. Exports
+
+MP4 is the master file (H.264, yuv420p, faststart). WebM is VP9. GIF is two pass (palette then
+dither) with a size limit (default 8 MB) met by shrinking width and frame rate, and written aside
+then moved into place so a failed export never destroys an existing file. PNG and poster use the
+same still path as everything else.
+
+### D28. Two layers of layout checking
+
+The compiler checks everything it can know without a browser: text fit per aspect, overlap while
+both layers are on screen, safe areas, reading time, animation collisions. `check --browser`
+adds the engine audit at the rest frame of each scene, at master size (a draft canvas would
+scale text below WCAG's large text threshold). Known false positive: HyperFrames reports
+`content_overlap` for padded mask wrappers of stacked lines and for letters still hidden at the
+first frame. No glyphs overlap, which the contact sheets confirm.
+
+### D29. Social safe frame
+
+`layout.frame: "social"` is the part of a 9:16 frame that TikTok, Reels and Shorts all leave
+clear: about 11 to 72 percent of the width and 15 to 65 percent of the height, from HyperFrames'
+platform zones, inset slightly. On other aspects it is the title frame. The earlier guess in
+QUALITY_BAR (top 12, bottom 20, right 14) was too optimistic.
+
+### D30. Dependencies and data added
+
+zod 4.6.7 (MIT), fontkit 2.0.4 (MIT, already in the tree via HyperFrames) with its types, Bricolage
+Grotesque 800 and Inter 600 (OFL), and 75 Lucide icons (ISC) vendored by `scripts/vendor-icons.mjs`
+instead of installing the 75 MB icon package. Recorded in LICENSES.md.
+
+### D31. CLI changes
+
+`render` now renders a video.json project. The M1 behaviour (a raw HTML folder) is `render-html`.
+New: `init`, `still`, `sheet`, `export`, `check`. `title-card`, `lint`, `snapshot`, `frames` and
+`doctor` are unchanged.
+
+### D32. The fallback engine is still not needed
+
+Measured: a cold 10 second film renders in about 15 s at draft and 45 s at master per aspect on 4
+cores, with one engine call per render. Revisit when the benchmark on a 2 core machine (still open,
+see PROGRESS) says otherwise.

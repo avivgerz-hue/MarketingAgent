@@ -1,37 +1,40 @@
 ---
 name: marketingagent
-description: Make professional animated videos (launch videos, demos, explainers, kinetic type, shorts, charts, trailers, logo intros) locally and for free from a one-line prompt. Use when the user asks for an animated or motion graphics video. Never for live-action footage. In this early version only title cards can be built; read "What works today" before promising anything.
+description: Make professional animated videos (kinetic typography, launch and explainer scenes, title cards) locally and for free by writing a video.json and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video. Never for live-action footage. This early version makes silent, type-led films in 16:9, 9:16 and 1:1; read "What works today" before promising anything.
 ---
 
 # MarketingAgent
 
-Free, local, deterministic animated video. You (the coding agent) run a production workflow and
-call the `marketingagent` command line tool. No API keys, no accounts, no network at render time.
+Free, local, deterministic animated video. You (the coding agent) write a `video.json`, check it,
+render it, look at it, and fix it. No API keys, no accounts, no network at render time.
 Animated and designed video only: never live-action or photoreal footage.
 
-## Read this first: what works today
+## What works today
 
-This is milestone M1 of a larger build. Be honest with the user about it.
+This is milestone M2. Be honest with the user about it.
 
 | Capability | Status |
 | --- | --- |
 | Check the machine: `doctor`, `doctor --smoke-test` | works |
-| Build and render a **title card** (one wordmark, one reveal) in 16:9, 9:16 or 1:1 | works |
-| Lint any project against the determinism and quality rules | works |
-| Render any HyperFrames style project folder to MP4, WebM or GIF | works |
-| Look at frames: `snapshot`, `frames` with contact sheets | works |
-| Intake, brief, script, storyboard (done by you, in prose, using the workflow below) | guidance only |
-| Style previews and style packs | **not built** (M4) |
-| Voice, music, sound effects, captions, loudness mix | **not built** (M3) |
-| Multi scene films, transitions, `video.json`, genre templates | **not built** (M2, M5) |
-| Edits as versions (`punchier`, `slower`, `switch to retro`) | **not built** (M7) |
-| Code walkthroughs, repo to video, characters, trailers | **not built** (M8) |
+| Make a project: `init`; edit its `video.json` | works |
+| Scenes of text, titles, lists, shapes, icons, images and backgrounds on a 12 by 12 grid | works |
+| Named animation presets, eased and staggered; a 2D camera per scene | works |
+| Transitions between scenes: push, wipe, cover, reveal, dissolve | works |
+| One `video.json` reflowing to 16:9, 9:16 and 1:1 | works |
+| Check every aspect for text that does not fit, overlaps, and text too short to read: `check` | works |
+| Draft (540p, 15 fps), master (1080p, 30 or 60 fps) and 4K renders; unchanged scenes reused from a cache | works |
+| Look at the work: `sheet`, `still`, `frames` | works |
+| Export mp4, webm, a size limited gif, a png frame and a poster | works |
+| Timing from word, beat, bar and named markers | works, but you must supply the marker times |
+| Voice, music, sound effects, captions, loudness mix | **not built** (M3). All films are silent |
+| Style previews, more than two style packs | **not built** (M4) |
+| Genre playbooks and templates (launch, explainer, whiteboard, charts) | **not built** (M5) |
+| Quality lint beyond the checks listed below | **not built** (M6) |
+| Edits as versions ("punchier", "switch to retro") | **not built** (M7). Edit `video.json` yourself |
+| Code walkthroughs, repo to video, characters, Lottie, 3D | **not built** (M8) |
 
-If the user asks for something marked not built, say so plainly, offer the closest thing that
-works today (usually a title card, or a plan they can run later), and do not fake it with
-hand-written HTML that skips the checks.
-
-All videos are currently silent.
+If the user asks for something marked not built, say so plainly and offer the closest thing that
+works today. Do not fake it by hand writing HTML that skips the checks.
 
 ## Setup
 
@@ -40,99 +43,76 @@ pnpm install && pnpm build          # once, in the MarketingAgent repository
 marketingagent doctor               # or: node packages/cli/bin/marketingagent.mjs doctor
 ```
 
-If `doctor` reports `[fail]`, show the user the `fix:` lines and stop. Needs Node 22+, Chrome or
-Chromium, FFmpeg. Python 3.11 and uv are optional (audio, later).
-
-Every command takes `--json` and prints one document `{ ok, command, version, data | error }`.
+If `doctor` shows `[fail]`, show the user the `fix:` lines and stop. It needs Node 22+, Chrome or
+Chromium and FFmpeg. Every command accepts `--json` and then prints one document
+`{ ok, command, version, data | error }`. Progress goes to stderr as one JSON event per line.
 Exit codes: 0 success, 1 problem reported, 2 bad usage. Commands never ask questions.
 
-## The workflow (target, with status)
+## The workflow
 
-1. **Intake.** At most 3 questions: goal and audience, platform, tone. Skip any the prompt
-   already answers. Do not ask about anything else.
-2. **Brief.** Write `brief.md` in the project folder: goal, audience, platform, ratios, length,
-   tone, key message, call to action.
-3. **Style previews** (not built): until M4, choose one look yourself from
-   `references/design-principles.md` and tell the user what you chose.
-4. **Script to a word budget** (guidance): about 2.3 spoken words per second. Split into beats,
-   one idea each.
-5. **Audio first** (not built): silent for now. Write the script anyway when the user wants it for
-   later.
-6. **Storyboard** (guidance): one keyframe per scene. With a single title card the storyboard is
-   the card itself.
-7. **Build.** Today: `marketingagent title-card`. Everything else is not built.
-8. **Draft, lint, look, fix.** Render at `--quality draft`, lint, extract frames, look at them,
-   fix, up to 3 passes.
-9. **Master.** Render `--quality high`. Make the other ratios the user needs.
-10. **Deliver** the file path and three suggested follow ups.
+1. **Intake.** At most 3 questions: goal and audience, platform, tone. Skip any the prompt already
+   answers. Ask nothing else.
+2. **Make the project.** `marketingagent init "My Film" --dir my-film`, then work inside it.
+3. **Write the script as beats.** One idea per beat. Count words against the time: a viewer needs
+   `max(1.5, 2 x words / 3.3)` seconds of still, readable text. Two bold words need 1.5 s.
+4. **Edit `video.json`.** Read `references/video-json.md`, `references/components.md`,
+   `references/animation.md` and `references/layout.md`. Start from the starter `init` wrote.
+5. **Check.** `marketingagent check`. It builds the film in every aspect and reports text that does
+   not fit, layers that overlap, text on screen too briefly, and animations that collide. Fix every
+   error. Weigh every warning. Add `--browser` for a real browser audit (layout, text contrast).
+6. **Draft and look.** `marketingagent render --draft`, then `marketingagent sheet` and open the
+   image. It shows the settled frame of each scene and the middle of each transition. Do this for
+   `--aspect 9:16` and `--aspect 1:1` as well. Do not say it is good until you have looked.
+7. **Fix and repeat**, up to three passes. Re-renders reuse every scene you did not change.
+8. **Master.** `marketingagent render --master --aspect all`. Look at `still --at <s> --master`
+   for the moments that matter.
+9. **Export** what the user needs: `export --format mp4|webm|gif|poster`.
+10. **Deliver** the file paths and three follow ups that work today.
 
 ## Commands
 
-### Make a title card
-
 ```bash
-marketingagent title-card --title "Acme" --tagline "Invoices without the chase" \
-  --out ./acme-card --render ./acme-card.mp4 --ratio 16:9 --quality high --json
+marketingagent init "My Film" --dir my-film
+marketingagent check [--aspect 9:16|all] [--browser]
+marketingagent render [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--output out.mp4]
+marketingagent sheet [--aspect all] [--at 1.5,4,7] [--out sheet.png]
+marketingagent still --at 3.2 [--aspect 9:16] [--master] [--out frame.png]
+marketingagent export --format gif --aspect 16:9 [--max-mb 8] [--gif-width 640] [--gif-fps 15]
+marketingagent frames out.mp4 --at 1,2,3 --sheet frames.png
+marketingagent lint ./some-html-project
+marketingagent render-html ./some-html-project -o out.mp4
+marketingagent title-card --title "Acme" --tagline "Invoices without the chase" --render card.mp4
+marketingagent snapshot ./some-html-project --at 0.5,2
 ```
 
-Writes a project folder, lints it (ours and the engine's), and renders when `--render` is given.
-`--ratio` is `16:9`, `9:16` or `1:1`. `--duration` defaults to 5 seconds and must be at least 4.
-Keep the tagline to about 5 words or the reading time will not fit (see
-`references/design-principles.md`). Title and tagline are escaped for you.
-
-### Look at your work (mandatory)
-
-```bash
-marketingagent frames ./acme-card.mp4 --at 0.5,1.2,2,4.8 --sheet ./sheet.png --width 480
-```
-
-Then open `sheet.png` and look at it. Do not say a video is good until you have. Check: is every
-word readable, is there one clear focal point, is anything cut off or off-center, is the last
-frame finished. `frames` with no `--at` takes `--count` evenly spaced frames (default 6).
-
-Before rendering, `marketingagent snapshot <project> --at 0.5,2,4` captures frames straight from
-the composition, which is faster.
-
-### Lint
-
-```bash
-marketingagent lint ./acme-card --json     # our rules + the engine's rules
-marketingagent lint --rules                # what each rule is and why
-```
-
-Fix every `error`. Weigh each `warning`. Each finding has a `fix:` line. Do not suppress a rule
-with `ma-lint-allow` unless the user asked for the thing the rule forbids.
-
-### Render a project
-
-```bash
-marketingagent render ./project -o ./out.mp4 --quality draft|standard|high [--format mp4|webm|gif] \
-  [--fps 30] [--workers 1] [--start 1 --end 3]
-```
-
-`render` lints first and refuses to render when there are lint errors. Use `--workers 1` on weak
-machines and `--quality draft` while iterating.
+- Run project commands inside the project folder, or pass the folder as the first argument.
+- `render` defaults to `--draft`. Use `--master` for delivery and `--workers 1` on weak machines.
+- Render output is `renders/<aspect>/<id>-<mode>.mp4`. Exports go to `exports/`.
+- Draft renders show banding in dark gradients. Judge colour at `--master`.
+- `render-html`, `lint`, `snapshot` and `title-card` work on raw HTML compositions. Prefer
+  `video.json` for anything with more than one scene.
 
 ## Rules you must follow
 
-- Never use GSAP, Remotion, CDN scripts, remote fonts or any network request. Never add a
-  dependency without the license check in `AGENTS.md`.
-- Never use `Math.random`, `Date.now`, timers or CSS transitions in a composition. Use the
-  `MA` runtime from `assets/ma-motion.js` (see `references/motion.md`).
-- Do not hand-write a composition when a command can make it. If you must write one, read
-  `references/composition-format.md` and run `marketingagent lint` on it.
+- Never use GSAP, Remotion, CDN scripts, remote fonts or any network request.
+- Never add a dependency without the license check described in the repository's `AGENTS.md`.
+- Never put pixel sizes in `video.json`. Layout is grid cells, frames and anchors.
+- Never ignore a `check` error. Do not set `layout.overlap` unless the overlap is the design.
 - Never commit video files.
 - Do not claim a feature works if the table above says it does not.
 
 ## References
 
-- `references/design-principles.md`: the quality bar in short form, for choosing and judging.
-- `references/motion.md`: the `MA` runtime API and easing guide.
-- `references/composition-format.md`: how a project is structured, and engine gotchas.
-- `references/troubleshooting.md`: common failures and the fix for each.
+- `references/video-json.md`: the file format, timing anchors, markers, transitions, a full example.
+- `references/components.md`: text, title, list, shape, icon, image, background, and the type roles.
+- `references/animation.md`: every preset, its units and parameters, easing, staggers, the camera.
+- `references/layout.md`: the grid, safe frames, anchors, and how to reflow to 9:16 and 1:1.
+- `references/design-principles.md`: the quality bar in short form, and how to judge a render.
+- `references/composition-format.md`: raw HTML compositions and engine gotchas.
+- `references/troubleshooting.md`: common failures and their fixes.
 
 ## Delivering
 
-Give the user the path of the final file, the sheet you reviewed, and three follow ups, for
-example: "Make a 9:16 version for Reels", "Change the accent color", "Try a longer tagline and
-a 7 second duration". Offer only follow ups that work today.
+Give the user the paths of the final files and the sheet you reviewed, and offer three follow ups,
+for example: "Make a 1:1 version", "Swap the accent color", "Export a GIF of the first beat".
+Offer only follow ups that work today.

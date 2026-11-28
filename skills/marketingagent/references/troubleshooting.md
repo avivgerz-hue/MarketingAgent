@@ -13,3 +13,12 @@
 | `lint` says `no-network` for a font or script | Vendor the file into `assets/` and reference it by relative path |
 | `Two tweens animate "x" on the same element at the same time` | Split the tweens so their time ranges do not overlap |
 | Frame at the very end looks wrong | The last frame is at `duration - 1/fps`. Ask for `--at` just before the end, for example 4.9 |
+| `check` says `text-overflow` for one aspect | The text does not fit its box in that shape. See "When text does not fit" in `layout.md` |
+| `check` says `overlap` | Two layers on screen together cover each other. Give them separate cells with `layout.at`, or let one leave first |
+| `check` says `hold-too-short` | The text is not still long enough to read twice. Lengthen the scene, shorten the entrance, or cut words |
+| `check` says `animation-overlap` | An exit starts before the entrance, including its stagger, has finished. Move `out.at` later |
+| `check` says `contrast_aa_failure` (with `--browser`) | Text is too close in color to what is behind it. Use `ink` or `muted`, or change the pack's colors |
+| `render` says "The film has N problems" | It runs `check` first and refuses on errors. Fix them, or run `check` for the full list |
+| A transition is "too long for its scenes" | A scene must be longer than the transitions at both its ends together |
+| The render is slow on a small machine | `--draft`, `--workers 1`, and keep `--aspect` to one shape while iterating |
+| An old render keeps coming back | That is the cache. `--force` renders every scene again |

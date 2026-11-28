@@ -12,7 +12,7 @@ scene, the linter core, `marketingagent doctor` and its smoke test, CI, license 
 Exit: install, lint, typecheck and tests pass; doctor reports correctly; the smoke test renders a
 5 second title card; a new contributor can read AGENTS.md and SPEC.md and know what to build next.
 
-## M2 Render core
+## M2 Render core (done)
 
 Make rendering robust and fast on any machine.
 
@@ -29,6 +29,10 @@ Make rendering robust and fast on any machine.
 - Motion runtime: add adapters for canvas and Three.js seek, `splitText` by lines, path drawing.
 
 Exit: a 3 scene film with transitions renders in all four formats on Linux, macOS and Windows CI.
+
+Delivered in M2: everything above except the items below, which carry forward. Carried forward:
+a benchmark on a 2 core, 4 GB machine and the fallback engine decision, observing the macOS and
+Windows CI runs, 4K timing, and motion adapters for canvas and Three.js seeking.
 
 ## M3 Audio
 
