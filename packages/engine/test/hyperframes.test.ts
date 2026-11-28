@@ -1,0 +1,293 @@
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import {
+  EngineError,
+  engineEnvironment,
+  HyperFramesEngine,
+  PINNED_ENGINE_VERSION,
+  parseJsonOutput,
+  type RunOptions,
+  type RunResult,
+} from "../src/index.js";
+
+const result = (partial: Partial<RunResult>): RunResult => ({
+  command: "",
+  args: [],
+  code: 0,
+  signal: null,
+  stdout: "",
+  stderr: "",
+  durationMs: 1,
+  timedOut: false,
+  ...partial,
+});
+
+interface Call {
+  command: string;
+  args: string[];
+  options: RunOptions | undefined;
+}
+
+let work: string;
+let project: string;
+let bin: string;
+
+beforeEach(async () => {
+  work = await mkdtemp(join(tmpdir(), "ma-engine-"));
+  project = join(work, "project");
+  await mkdir(project);
+  await writeFile(join(project, "index.html"), "<html></html>");
+  await mkdir(join(work, "hf", "bin"), { recursive: true });
+  await writeFile(join(work, "hf", "package.json"), JSON.stringify({ version: "9.9.9" }));
+  bin = join(work, "hf", "bin", "hyperframes.mjs");
+  await writeFile(bin, "");
+});
+
+afterEach(async () => {
+  await rm(work, { recursive: true, force: true });
+});
+
+function engineWith(handler: (call: Call) => RunResult | Promise<RunResult>, calls: Call[] = []) {
+  return new HyperFramesEngine({
+    binPath: bin,
+    browserPath: "/x/chrome",
+    env: { PATH: "/usr/bin", HYPERFRAMES_API_KEY: "secret", KEEP: "1" },
+    runner: async (command, args, options) => {
+      const call = { command, args, options };
+      calls.push(call);
+      return handler(call);
+    },
+  });
+}
+
+describe("engine environment", () => {
+  it("switches off telemetry, update checks, skill installs and cloud keys", () => {
+    const env = engineEnvironment({ HYPERFRAMES_API_KEY: "k", KEEP: "1" }, "/x/chrome");
+    expect(env.HYPERFRAMES_NO_TELEMETRY).toBe("1");
+    expect(env.DO_NOT_TRACK).toBe("1");
+    expect(env.HYPERFRAMES_NO_UPDATE_CHECK).toBe("1");
+    expect(env.HYPERFRAMES_SKIP_SKILLS).toBe("1");
+    expect(env.HYPERFRAMES_API_KEY).toBeUndefined();
+    expect(env.HYPERFRAMES_BROWSER_PATH).toBe("/x/chrome");
+    expect(env.KEEP).toBe("1");
+  });
+
+  it("pins the same HyperFrames version that package.json installs", async () => {
+    const manifest = JSON.parse(
+      await readFile(join(dirname(fileURLToPath(import.meta.url)), "..", "package.json"), "utf8"),
+    ) as { dependencies: Record<string, string> };
+    expect(manifest.dependencies.hyperframes).toBe(PINNED_ENGINE_VERSION);
+  });
+});
+
+describe("parseJsonOutput", () => {
+  it("parses clean JSON and JSON surrounded by log lines", () => {
+    expect(parseJsonOutput<{ a: number }>('{"a":1}')).toEqual({ a: 1 });
+    expect(parseJsonOutput<{ a: number }>('[log] hi\n{"a":2}\n[log] bye')).toEqual({ a: 2 });
+    expect(parseJsonOutput("no json")).toBeUndefined();
+    expect(parseJsonOutput("")).toBeUndefined();
+  });
+});
+
+describe("HyperFramesEngine", () => {
+  it("probe reports the version and the browser", async () => {
+    const probe = await engineWith(() => result({})).probe();
+    expect(probe).toMatchObject({
+      id: "hyperframes",
+      version: "9.9.9",
+      available: true,
+      issues: [],
+    });
+    expect(probe.browser?.path).toBe("/x/chrome");
+  });
+
+  it("lint runs the engine linter with the safe environment and maps findings", async () => {
+    const calls: Call[] = [];
+    const engine = engineWith(
+      () =>
+        result({
+          code: 1,
+          stdout: JSON.stringify({
+            findings: [
+              {
+                code: "a",
+                severity: "error",
+                message: "bad",
+                file: "index.html",
+                line: 3,
+                fixHint: "do x",
+              },
+              { code: "b", severity: "warning", message: "meh" },
+              { code: "c", severity: "weird", message: "?" },
+            ],
+          }),
+        }),
+      calls,
+    );
+    const report = await engine.lint(project);
+    expect(report).toMatchObject({ ok: false, errorCount: 1, warningCount: 1 });
+    expect(report.findings[0]).toMatchObject({ code: "a", line: 3, fixHint: "do x" });
+    expect(report.findings[2]?.severity).toBe("info");
+    expect(calls[0]?.args).toEqual([bin, "lint", "--json"]);
+    expect(calls[0]?.options?.cwd).toBe(project);
+    expect(calls[0]?.options?.env?.HYPERFRAMES_NO_TELEMETRY).toBe("1");
+    expect(calls[0]?.options?.env?.HYPERFRAMES_API_KEY).toBeUndefined();
+  });
+
+  it("lint throws when the engine returns no report", async () => {
+    await expect(
+      engineWith(() => result({ code: 2, stderr: "boom" })).lint(project),
+    ).rejects.toMatchObject({
+      code: "lint-failed",
+    });
+  });
+
+  it("refuses a folder without index.html", async () => {
+    const empty = join(work, "empty");
+    await mkdir(empty);
+    await expect(engineWith(() => result({})).lint(empty)).rejects.toMatchObject({
+      code: "invalid-project",
+    });
+  });
+
+  it("render passes quality, fps, format, workers, range and strict through", async () => {
+    const calls: Call[] = [];
+    const output = join(work, "out", "video.mp4");
+    const engine = engineWith((call) => {
+      if (call.command === "ffprobe") {
+        return result({
+          stdout: JSON.stringify({
+            streams: [
+              {
+                codec_type: "video",
+                codec_name: "h264",
+                width: 1920,
+                height: 1080,
+                avg_frame_rate: "30/1",
+                pix_fmt: "yuv420p",
+              },
+            ],
+            format: { duration: "5.0", size: "1000" },
+          }),
+        });
+      }
+      return result({});
+    }, calls);
+    // The fake render writes nothing, so create the output as the real one would.
+    await mkdir(dirname(output), { recursive: true });
+    await writeFile(output, "x");
+    const rendered = await engine.render(project, {
+      output,
+      quality: "high",
+      fps: 24,
+      format: "mp4",
+      workers: 2,
+      startSec: 1,
+      endSec: 3,
+    });
+    const render = calls.find((c) => c.args.includes("render"));
+    expect(render?.args).toEqual([
+      bin,
+      "render",
+      "--output",
+      output,
+      "--quality",
+      "delivery",
+      "--quiet",
+      "--json",
+      "--fps",
+      "24",
+      "--format",
+      "mp4",
+      "--workers",
+      "2",
+      "--start",
+      "1",
+      "--end",
+      "3",
+      "--strict",
+    ]);
+    expect(rendered.engineVersion).toBe("9.9.9");
+    expect(rendered.media.video).toMatchObject({ width: 1920, height: 1080, fps: 30 });
+  });
+
+  it("maps quality names and omits --strict when asked", async () => {
+    const calls: Call[] = [];
+    const output = join(work, "v.mp4");
+    await writeFile(output, "x");
+    const engine = engineWith(
+      (c) => (c.command === "ffprobe" ? result({ stdout: "{}" }) : result({})),
+      calls,
+    );
+    await engine.render(project, { output, quality: "draft", strict: false });
+    const args = calls.find((c) => c.args.includes("render"))?.args ?? [];
+    expect(args).toContain("draft");
+    expect(args).not.toContain("--strict");
+    await engine.render(project, { output });
+    expect(calls.filter((c) => c.args.includes("render")).at(-1)?.args).toContain("looks");
+  });
+
+  it("render fails clearly when the engine fails or produces no file", async () => {
+    const missingOutput = join(work, "never.mp4");
+    await expect(
+      engineWith(() => result({ code: 1, stderr: "chrome crashed" })).render(project, {
+        output: missingOutput,
+      }),
+    ).rejects.toMatchObject({
+      code: "render-failed",
+      details: expect.stringContaining("chrome crashed"),
+    });
+    await expect(
+      engineWith(() => result({ code: 0 })).render(project, { output: missingOutput }),
+    ).rejects.toBeInstanceOf(EngineError);
+  });
+
+  it("render reports a timeout", async () => {
+    await expect(
+      engineWith(() => result({ code: null, timedOut: true })).render(project, {
+        output: join(work, "t.mp4"),
+      }),
+    ).rejects.toMatchObject({ code: "timeout" });
+  });
+
+  it("snapshot parses the frame list", async () => {
+    const calls: Call[] = [];
+    const engine = engineWith(
+      () =>
+        result({
+          stdout: JSON.stringify({
+            frames: [
+              { path: "/a.png", time: 1 },
+              { path: "/b.png", time: 2 },
+            ],
+            contactSheets: ["/s.jpg"],
+          }),
+        }),
+      calls,
+    );
+    const snap = await engine.snapshot(project, { atSec: [1, 2], outDir: join(work, "snaps") });
+    expect(snap).toEqual({
+      frames: [
+        { timeSec: 1, path: "/a.png" },
+        { timeSec: 2, path: "/b.png" },
+      ],
+      contactSheet: "/s.jpg",
+    });
+    expect(calls[0]?.args).toEqual([
+      bin,
+      "snapshot",
+      "--json",
+      "--no-end",
+      "--at",
+      "1,2",
+      "--output",
+      join(work, "snaps"),
+    ]);
+    await expect(engine.snapshot(project, { atSec: [] })).rejects.toMatchObject({
+      code: "snapshot-failed",
+    });
+  });
+});
