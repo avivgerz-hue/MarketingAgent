@@ -21,9 +21,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@marketingagent/motion": "workspace:*"
+    "@marketingagent/motion": "workspace:*",
+    "@marketingagent/schema": "workspace:*",
+    "fontkit": "2.0.4"
   },
   "devDependencies": {
-    "@marketingagent/lint": "workspace:*"
+    "@marketingagent/lint": "workspace:*",
+    "@types/fontkit": "2.0.8"
   }
 }
