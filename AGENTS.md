@@ -1,0 +1,146 @@
+# AGENTS.md
+
+You are working on MarketingAgent: an open-source Agent Skill that lets any AI coding agent
+(Claude Code, Codex, Cursor, Gemini CLI and others) produce animated videos at the level of a
+skilled professional motion designer, from a one-line prompt, entirely on the user's own machine,
+for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
+[docs/PROGRESS.md](docs/PROGRESS.md) to see what to build next.
+
+## Non-negotiable rules
+
+1. **Free forever and local.** No paid APIs, no API keys, no network calls at render time. Every
+   dependency and model must be MIT, Apache 2.0, BSD, ISC, OFL or CC0. Never add Remotion or GSAP
+   (their license terms conflict with our goals). Before adding any dependency, check its license,
+   pin the exact version, and record it in [LICENSES.md](LICENSES.md). `pnpm check:licenses`
+   fails CI otherwise.
+2. **Deterministic.** The same video.json and seed give the same frames and audio. Animations are
+   pure functions of time: no `Math.random` without a seeded generator, no `Date.now`, no
+   `requestAnimationFrame` loops, no CSS transitions that run on wall-clock time. The linter
+   (`marketingagent lint`) enforces this.
+3. **Agent-agnostic.** Every capability is a CLI command, non-interactive, with `--json` output.
+   Skill files teach when and why to call them. Nothing may depend on one vendor's agent features.
+4. **Graceful on weak hardware.** A CPU-only laptop must produce a complete video. GPUs only
+   improve quality or speed. Never make a feature require a GPU.
+5. **Look at your work.** Whenever you render something, extract frames with ffmpeg and inspect
+   them visually before claiming it works (`marketingagent frames <video> --sheet sheet.png`, then
+   open the image). A passing test is not proof that a video looks right.
+6. **The skill is the product.** `skills/marketingagent/SKILL.md` and its references must always
+   describe exactly what works right now, and mark what does not exist yet. Every session updates
+   them.
+7. **Every session ends by making a real video** with the current skill and sending it to the
+   owner. See the Definition of Done below. It is the standard for all future sessions.
+8. **Commits:** small, conventional commit messages (`feat(engine): ...`, `fix(lint): ...`). No AI
+   attribution lines, co-author trailers or session links in commits, PRs or comments. Never commit
+   video files to git (`.gitignore` and `pnpm check:repo` enforce it).
+9. **User-facing writing:** clear, specific, no em dashes. `pnpm check:repo` fails on them.
+
+## Repo map
+
+| Path | What it is |
+| --- | --- |
+| `packages/engine` | `RenderEngine` interface, the HyperFrames adapter, media tools (ffprobe, frame extraction, frame hashing), the system doctor, and the product name constant (`product.ts`) |
+| `packages/motion` | Deterministic motion runtime: `Timeline`, easings, seeded random, colour and value interpolation, text splitting. Also built into one browser file, `ma-motion.js` |
+| `packages/scenes` | Scene templates that turn parameters into a render project (HTML, runtime, fonts). Today: `title-card` |
+| `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
+| `packages/cli` | The `marketingagent` command (`doctor`, `lint`, `render`, `snapshot`, `frames`, `title-card`) |
+| `audio/` | Python 3.11 project (uv) for local voice, music, SFX and loudness. Skeleton only until M3 |
+| `styles/` | Style packs and bundled fonts. Today: fonts only |
+| `genres/` | Genre playbooks. Empty until M5 |
+| `examples/`, `evals/`, `site/` | Reserved. See the README in each |
+| `skills/marketingagent/` | The installable Agent Skill: `SKILL.md` and `references/` |
+| `docs/` | `SPEC.md`, `QUALITY_BAR.md`, `ROADMAP.md`, `PROGRESS.md`, `DECISIONS.md` |
+| `scripts/` | Repo checks: licenses, hygiene, offline render proof |
+
+The product name and CLI command live in one constant, `PRODUCT` in
+`packages/engine/src/product.ts`. Never write them as string literals in source files (a test
+fails if you do).
+
+## How to run everything
+
+Requirements: Node 22 or newer, pnpm 10, Chrome or Chromium, FFmpeg. Optional: Python 3.11 and uv.
+
+```bash
+pnpm install
+pnpm build            # tsc for every package, plus the browser motion bundle
+pnpm lint             # biome + repo hygiene (videos, em dashes, placeholders, attribution)
+pnpm typecheck
+pnpm test             # builds first, then runs every test, including a real render
+pnpm check:licenses   # license allowlist, exact pins, LICENSES.md in sync
+pnpm check:offline    # renders the smoke test with the network removed (Linux)
+pnpm doctor           # what is installed, with fix steps
+pnpm smoke            # doctor + renders a 5 second title card and verifies the pixels
+```
+
+Python audio project:
+
+```bash
+cd audio && uv sync && uv run pytest && uv run ruff check . && uv run ruff format --check .
+```
+
+Run the CLI from the repo with `node packages/cli/bin/marketingagent.mjs <command>` (or
+`pnpm ma <command>`). Every command accepts `--json` and prints one document:
+`{ "ok": true, "command": "...", "version": "...", "data": {...} }`. Exit codes: 0 success, 1 the
+command ran and reported a problem, 2 bad usage.
+
+`MARKETINGAGENT_REQUIRE_TOOLS=1` makes tests that need Chrome or FFmpeg fail instead of skip when
+the tool is missing. CI sets it.
+
+## Engineering rules
+
+- TypeScript strict, ESM, Node 22. Biome formats and lints. Vitest tests live in
+  `packages/*/test` and `scripts/test`. Python: uv, ruff, pytest.
+- No placeholders or TODOs in shipped code. Finish it, or do not write it.
+- Prefer pure functions and injected dependencies (a `Runner`, an `IO`) so tests never need a
+  browser. Real-tool tests exist too, as end to end checks.
+- Taste is encoded in tokens, templates and lint rules, never left only to prose instructions.
+  When you learn a design rule, add a lint check or a template default for it.
+- Genre and style are separate axes: a genre playbook sets structure and pacing, a style pack
+  sets look and motion feel, and any genre can wear any style.
+
+## Lessons about the render engine (HyperFrames 0.9.104)
+
+Learned by reading its docs and source and by experiment. Keep this list current.
+
+- A composition is an HTML page. The root has `data-composition-id`, `data-start`,
+  `data-duration`, `data-width`, `data-height`. The renderer seeks a registered timeline frame by
+  frame in headless Chrome and encodes with FFmpeg.
+- The runtime drives any object registered as `window.__timelines["<composition-id>"]` that has
+  the GSAP shaped methods `time`, `seek`, `totalTime`, `duration`, `progress`, `play`, `pause`,
+  `paused`, `getChildren`. Our `MA.Timeline` implements them, so no GSAP is needed.
+- Its linter reads the registration statically. Write the literal
+  `window.__timelines["id"] = tl;` in the composition script. A helper function that does it is
+  not seen.
+- Scenes are sub-compositions: `compositions/<name>.html` holds everything inside a `<template>`,
+  the root mounts it with `data-composition-src`. Host id, scene root `data-composition-id` and
+  timeline key must be the same string. Style the scene root as `#root`. The root also needs its
+  own registered timeline.
+- Use `fromTo`, not `from`. Timed visible elements need `data-start` and `data-duration`.
+- Fonts: declare `@font-face` with files in `assets/fonts/`. Undeclared families make HyperFrames
+  fetch them from Google Fonts at render time, which breaks rule 1.
+- The HyperFrames CLI reports usage, checks for updates and can use cloud services. Our adapter
+  always sets `HYPERFRAMES_NO_TELEMETRY`, `DO_NOT_TRACK`, `HYPERFRAMES_NO_UPDATE_CHECK`,
+  `HYPERFRAMES_SKIP_SKILLS` and removes `HYPERFRAMES_API_KEY`. Never run `hyperframes` directly
+  in automation, and never use its `--describe`, `cloud`, `share`, `auth` or `publish` features.
+- `pnpm check:offline` proves a render works with no network, using a Linux network namespace.
+- Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
+  excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0
+  `lightningcss`. Re-run `pnpm check:licenses` after any install.
+- "Deterministic" means the same frames on the same toolchain. The end to end test renders twice
+  and compares every decoded frame. Bit-identical output across different Chrome, FFmpeg or
+  operating system versions is not promised.
+
+## Definition of done (every session, in order)
+
+1. Build it to the standard of a senior engineer. No placeholders or TODOs in shipped code, no
+   "good enough".
+2. Test it thoroughly: unit tests, an end-to-end run, and every acceptance check. Fix every
+   failure and run everything again until all of it passes.
+3. Update `skills/marketingagent/SKILL.md` and its references to match what works now.
+4. Make this session's video with the current skill and CLI. Extract frames, inspect them, fix
+   anything off, render again.
+5. Send the owner the video. Attach the MP4 in the chat if you can. If you cannot attach files,
+   upload it to a GitHub pre-release (pre-release, not latest) named for the milestone, for example
+   `m1-preview`, and send the link.
+6. Send the owner a short report: what you built, test results, anything that did not work, and
+   what the next session should watch out for.
+7. Update `docs/PROGRESS.md` and commit.
