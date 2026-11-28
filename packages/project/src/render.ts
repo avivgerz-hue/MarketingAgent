@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import {
   buildStitchedProject,
+  type CaptionFile,
   type CompiledFilm,
   compileFilm,
   type FilmSegment,
@@ -10,6 +12,7 @@ import {
 } from "@marketingagent/compiler";
 import {
   type MediaInfo,
+  PRODUCT,
   type ProgressSink,
   probeMedia,
   type RenderEngine,
@@ -39,6 +42,8 @@ export interface RenderFilmOptions {
   force?: boolean | undefined;
   /** Where to write the film. Default: renders/<aspect>/<id>-<mode>.mp4 */
   output?: string | undefined;
+  /** Put the finished mix under the picture when there is one. Default: true. */
+  audio?: boolean | undefined;
 }
 
 export interface SegmentReport {
@@ -62,6 +67,8 @@ export interface RenderFilmResult {
   rendered: number;
   reused: number;
   diagnostics: Diagnostic[];
+  /** The mix that was put under the picture, if any. */
+  audio?: string | undefined;
   timings: {
     compileMs: number;
     renderMs: number;
@@ -102,6 +109,7 @@ export function compileProject(
     shortSide: settings.shortSide,
     fps: settings.fps,
     readAsset: project.readAsset,
+    captions: loadCaptions(project, aspect),
   });
   if (hasErrors(film.diagnostics)) {
     const errors = film.diagnostics.filter((d) => d.severity === "error");
@@ -113,6 +121,35 @@ export function compileProject(
     );
   }
   return film;
+}
+
+/** Where `captions` writes the cues for an aspect. 16:9 is the plain name. */
+export function captionsPath(aspect: Aspect): string {
+  return aspect === "16:9" ? "audio/captions.json" : `audio/captions.${aspectDir(aspect)}.json`;
+}
+
+/** The caption cues for an aspect, or undefined when none have been made. */
+export function loadCaptions(project: Project, aspect: Aspect): CaptionFile | undefined {
+  if (project.video.captions?.enabled === false) return undefined;
+  const path = captionsPath(aspect);
+  if (!existsSync(join(project.paths.root, path))) return undefined;
+  try {
+    const parsed = JSON.parse(Buffer.from(project.readAsset(path)).toString("utf8")) as CaptionFile;
+    if (!Array.isArray(parsed.cues)) throw new Error("no cues");
+    return parsed;
+  } catch (error) {
+    throw new ProjectError(
+      "invalid-video",
+      `${path} is not a captions file (${error instanceof Error ? error.message : String(error)}). Run \`${PRODUCT.cli} captions\` again.`,
+    );
+  }
+}
+
+/** The finished mix, when the project has one. */
+export function mixPath(project: Project): string | undefined {
+  const rel = project.video.audio?.mix ?? "audio/mix.wav";
+  const full = resolve(project.paths.root, rel);
+  return existsSync(full) ? full : undefined;
 }
 
 export function clipKey(segment: FilmSegment, engineFingerprint: string): string {
@@ -236,8 +273,10 @@ export async function renderFilm(
   const output =
     options.output ??
     join(project.paths.renders, aspectDir(aspect), `${project.video.meta.id}-${options.mode}.mp4`);
+  const mix = options.audio === false ? undefined : mixPath(project);
   await assembleVideo(
     {
+      ...(mix ? { audio: { path: mix, durationSec: film.timing.duration } } : {}),
       clips: keyed.map(({ key }) => cache.path(key)),
       fps: settings.fps,
       crf: settings.crf,
@@ -277,6 +316,7 @@ export async function renderFilm(
     rendered: dirty.length,
     reused: segments.length - dirty.length,
     diagnostics: film.diagnostics,
+    ...(mix ? { audio: mix } : {}),
     timings: { compileMs, renderMs, encodeMs, assembleMs, totalMs: Date.now() - started },
   };
 }

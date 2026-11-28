@@ -201,7 +201,10 @@ export async function initProject(name: string, dir?: string): Promise<InitResul
   const files = ["video.json", "assets/.gitkeep", ".gitignore", "README.md"];
   await writeFile(join(root, "video.json"), `${JSON.stringify(starterVideo(trimmed), null, 2)}\n`);
   await writeFile(join(root, "assets", ".gitkeep"), "");
-  await writeFile(join(root, ".gitignore"), "renders/\nexports/\n.marketingagent/\n");
+  await writeFile(
+    join(root, ".gitignore"),
+    "renders/\nexports/\n.marketingagent/\naudio/*.wav\naudio/.cache/\n",
+  );
   await writeFile(
     join(root, "README.md"),
     `# ${trimmed}\n\nA ${PRODUCT.name} project. Edit \`video.json\`, then:\n\n\`\`\`bash\n${PRODUCT.cli} render --draft\n${PRODUCT.cli} sheet\n${PRODUCT.cli} render --master --aspect all\n\`\`\`\n`,

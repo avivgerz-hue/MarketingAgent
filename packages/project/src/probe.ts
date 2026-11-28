@@ -8,7 +8,7 @@ import {
   type SegmentSpec,
   transitionRefs,
 } from "@marketingagent/compiler";
-import { run } from "@marketingagent/engine";
+import { type AuditFinding, type AuditReport, run } from "@marketingagent/engine";
 import { writeProject } from "@marketingagent/scenes";
 import type { Aspect } from "@marketingagent/schema";
 import { makeSheet } from "./ffmpeg.js";
@@ -26,7 +26,13 @@ export function specAtFrame(film: CompiledFilm, frame: number): SegmentSpec {
   }
   for (const ref of transitionRefs(film)) {
     if (frame >= ref.filmStart && frame < ref.filmStart + ref.frames) {
-      return { kind: "transition", index: ref.index, fromFrame: frame - ref.filmStart, frames: 1 };
+      return {
+        kind: "transition",
+        index: ref.index,
+        fromFrame: frame - ref.filmStart,
+        frames: 1,
+        filmStart: frame,
+      };
     }
   }
   const scene = film.scenes.find((s) => frame >= s.timing.startFrame && frame < s.timing.endFrame);
@@ -36,6 +42,7 @@ export function specAtFrame(film: CompiledFilm, frame: number): SegmentSpec {
     scene: scene.index,
     fromFrame: frame - scene.timing.startFrame,
     frames: 1,
+    filmStart: frame,
   };
 }
 
@@ -146,7 +153,13 @@ function defaultSamples(film: CompiledFilm): { spec: SegmentSpec; label: string;
       Math.max(0, Math.round(scene.highlights.settled * film.fps)),
     );
     samples.push({
-      spec: { kind: "body", scene: scene.index, fromFrame: local, frames: 1 },
+      spec: {
+        kind: "body",
+        scene: scene.index,
+        fromFrame: local,
+        frames: 1,
+        filmStart: scene.timing.startFrame + local,
+      },
       label: scene.id,
       atSec: (scene.timing.startFrame + local) / film.fps,
     });
@@ -154,7 +167,13 @@ function defaultSamples(film: CompiledFilm): { spec: SegmentSpec; label: string;
   for (const ref of transitionRefs(film)) {
     const mid = Math.floor(ref.frames / 2);
     samples.push({
-      spec: { kind: "transition", index: ref.index, fromFrame: mid, frames: 1 },
+      spec: {
+        kind: "transition",
+        index: ref.index,
+        fromFrame: mid,
+        frames: 1,
+        filmStart: ref.filmStart + mid,
+      },
       label: `${ref.from.id} > ${ref.to.id} (${ref.type})`,
       atSec: (ref.filmStart + mid) / film.fps,
     });
@@ -258,6 +277,28 @@ export interface AuditRequest {
  * Runs the whole film in a real browser and asks it for layout overflow, runtime errors and text
  * contrast at the moments that matter: each scene once settled and the middle of each transition.
  */
+/**
+ * A caption cue that has not started yet waits below its mask, out of sight, but the browser audit
+ * still measures its words and reports them outside the platform safe zone. A caption word is only
+ * a finding while its own cue is on screen.
+ */
+export function dropWaitingCaptionWords<T extends AuditReport>(report: T, film: CompiledFilm): T {
+  const cues = film.captionCues ?? [];
+  if (cues.length === 0) return report;
+  const waiting = (f: AuditFinding): boolean => {
+    if (f.code !== "outside_safe_zone" || f.timeSec === undefined) return false;
+    const word = /<span> "([^"]+)"/.exec(f.message)?.[1];
+    if (word === undefined) return false;
+    const has = (c: (typeof cues)[number]) => c.lines.flat().some((w) => w.text === word);
+    if (!cues.some(has)) return false;
+    const t = f.timeSec;
+    return !cues.some((c) => has(c) && c.start - 0.1 <= t && t <= c.end);
+  };
+  const errors = report.errors.filter((f) => !waiting(f));
+  const warnings = report.warnings.filter((f) => !waiting(f));
+  return { ...report, errors, warnings, ok: errors.length === 0 };
+}
+
 export async function auditFilm(project: Project, services: Services, request: AuditRequest) {
   const settings = modeSettings(request.mode ?? "master", project.video);
   const film = compileProject(project, request.aspect, settings);
@@ -283,7 +324,7 @@ export async function auditFilm(project: Project, services: Services, request: A
         ).toFixed(3),
       ),
     );
-    return await services.engine.audit(projectDir, times);
+    return dropWaitingCaptionWords(await services.engine.audit(projectDir, times), film);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

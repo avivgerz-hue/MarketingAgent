@@ -1,0 +1,673 @@
+import { existsSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { compileFilm, sfxEvents } from "@marketingagent/compiler";
+import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
+import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
+import { modeSettings } from "./modes.js";
+import { type Project, ProjectError } from "./project.js";
+import { captionsPath, type Services } from "./render.js";
+
+/**
+ * Voice, captions, music, sound effects and the mix are done by a small Python project (audio/).
+ * This file is the bridge: it writes a JSON request, runs the tool, and reads one JSON answer.
+ * Everything is driven from video.json, so an agent edits one file and runs one command per step.
+ */
+
+export class AudioToolError extends Error {
+  override name = "AudioToolError";
+  constructor(
+    readonly code: string,
+    message: string,
+    readonly fix?: string | null,
+  ) {
+    super(message);
+  }
+}
+
+export function audioHome(): string {
+  const override = process.env.MARKETINGAGENT_AUDIO_DIR;
+  if (override) return resolve(override);
+  return fileURLToPath(new URL("../../../audio", import.meta.url));
+}
+
+interface Invocation {
+  command: string;
+  args: string[];
+  cwd: string;
+  env: NodeJS.ProcessEnv;
+}
+
+export function audioInvocation(
+  sub: string,
+  requestFile: string | undefined,
+  extra: string[] = [],
+): Invocation {
+  const home = audioHome();
+  const tail = [
+    "-m",
+    "marketingagent_audio",
+    sub,
+    "--json",
+    ...(requestFile ? ["--request", requestFile] : []),
+    ...extra,
+  ];
+  const python = process.env.MARKETINGAGENT_AUDIO_PYTHON;
+  if (python) {
+    return {
+      command: python,
+      args: tail,
+      cwd: home,
+      env: { ...process.env, PYTHONPATH: home },
+    };
+  }
+  return {
+    command: "uv",
+    args: ["run", "--frozen", "--project", home, "python", ...tail],
+    cwd: home,
+    env: { ...process.env, UV_PROJECT_ENVIRONMENT: process.env.UV_PROJECT_ENVIRONMENT ?? "" },
+  };
+}
+
+function cleanEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const out = { ...env };
+  if (!out.UV_PROJECT_ENVIRONMENT) delete out.UV_PROJECT_ENVIRONMENT;
+  return out;
+}
+
+export async function callAudio<T>(
+  project: Project | { paths: { work: string } },
+  sub: string,
+  request: Record<string, unknown>,
+  services: Services,
+  extra: string[] = [],
+): Promise<T> {
+  const runner = services.runner ?? run;
+  const dir = join(project.paths.work, "audio");
+  await mkdir(dir, { recursive: true });
+  const file = join(dir, `${sub}.request.json`);
+  await writeFile(file, `${JSON.stringify(request, null, 2)}\n`);
+  const inv = audioInvocation(sub, file, extra);
+  const result: RunResult = await runner(inv.command, inv.args, {
+    cwd: inv.cwd,
+    env: cleanEnv(inv.env),
+    timeoutMs: 30 * 60 * 1000,
+    onLine: (line, stream) => {
+      if (stream !== "stderr" || !line.startsWith("{")) return;
+      try {
+        const event = JSON.parse(line) as Record<string, unknown>;
+        if (event.type === "progress")
+          services.onProgress?.({ type: "stage", stage: "audio", command: sub, detail: event });
+      } catch {
+        /* a line that is not JSON is just noise from a library */
+      }
+    },
+  });
+  if (result.spawnError) {
+    const uv = inv.command === "uv";
+    throw new AudioToolError(
+      uv ? "uv-missing" : "python-missing",
+      `Could not start ${inv.command}: ${result.spawnError}`,
+      uv
+        ? "Install uv (https://docs.astral.sh/uv/), then run `marketingagent doctor`."
+        : "Check MARKETINGAGENT_AUDIO_PYTHON points at a Python 3.12 with the audio tools.",
+    );
+  }
+  const text = result.stdout.trim().split("\n").filter(Boolean).pop() ?? "";
+  let parsed: { ok: boolean; data?: T; error?: { code: string; message: string; fix?: string } };
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new AudioToolError(
+      "audio-crashed",
+      `The audio tool did not answer (exit ${result.code}). ${result.stderr.trim().split("\n").slice(-3).join(" ")}`,
+      "Run `marketingagent doctor` to check the audio tools are installed.",
+    );
+  }
+  if (!parsed.ok || parsed.data === undefined) {
+    throw new AudioToolError(
+      parsed.error?.code ?? "audio-error",
+      parsed.error?.message ?? "The audio tool failed.",
+      parsed.error?.fix ?? null,
+    );
+  }
+  return parsed.data;
+}
+
+// ---- video.json edits -----------------------------------------------------------------------
+
+/** Changes video.json on disk and returns the re-validated project. Keeps the file readable. */
+export async function editVideoJson(
+  project: Project,
+  change: (raw: Record<string, unknown>) => void,
+): Promise<Project> {
+  const raw = JSON.parse(await readFile(project.paths.videoJson, "utf8")) as Record<
+    string,
+    unknown
+  >;
+  change(raw);
+  const parsed = parseVideo(raw);
+  if (!parsed.ok) {
+    throw new ProjectError(
+      "invalid-video",
+      `An audio step would make video.json invalid: ${parsed.issues.map((i) => i.message).join("; ")}`,
+      parsed.issues,
+    );
+  }
+  await writeFile(project.paths.videoJson, `${JSON.stringify(raw, null, 2)}\n`);
+  return { ...project, video: parsed.video };
+}
+
+const abs = (project: Project, rel: string) => resolve(project.paths.root, rel);
+const rel = (project: Project, path: string) => path.replace(`${project.paths.root}/`, "");
+
+function need<T>(value: T | undefined, what: string, fix: string): T {
+  if (value === undefined) throw new ProjectError("usage", `${what} ${fix}`);
+  return value;
+}
+
+export function filmDuration(project: Project): number {
+  return resolveTiming(project.video, project.video.meta.fps).duration;
+}
+
+// ---- voice ---------------------------------------------------------------------------------
+
+interface VoiceResult {
+  provider: string;
+  wav: string;
+  words: string;
+  wordCount: number;
+  duration: number;
+  lines: { id: string; start: number; end: number; cached: boolean; unknownWords: string[] }[];
+  unknownWords: string[];
+  skippedSymbols: string[];
+}
+
+export interface VoiceStepResult {
+  wav: string;
+  words: string;
+  wordCount: number;
+  duration: number;
+  lines: VoiceResult["lines"];
+  unknownWords: string[];
+  provider: string;
+}
+
+export async function buildVoice(
+  project: Project,
+  services: Services,
+  overrides: { voice?: string; provider?: string; speed?: number } = {},
+): Promise<{ project: Project; result: VoiceStepResult }> {
+  const voice = need(
+    project.video.audio?.voice,
+    "video.json has no audio.voice.",
+    `Add {"audio": {"voice": {"lines": [{"id": "hook", "text": "..."}]}}} and run \`${PRODUCT.cli} voice\` again.`,
+  );
+  const request = {
+    provider: overrides.provider ?? voice.provider ?? "kokoro",
+    voice: overrides.voice ?? voice.voice,
+    speed: overrides.speed ?? voice.speed,
+    gap: voice.gap,
+    leadIn: voice.leadIn,
+    lexicon: voice.lexicon ? abs(project, voice.lexicon) : undefined,
+    lines: voice.lines,
+    outDir: abs(project, "audio"),
+    cacheDir: abs(project, "audio/.cache/voice"),
+  };
+  const result = await callAudio<VoiceResult>(project, "voice", request, services);
+  const words = JSON.parse(await readFile(result.words, "utf8")) as {
+    words: { text: string; start: number; end: number }[];
+  };
+  // The word times become markers that scenes can anchor to: {"word": 12}.
+  const next = await editVideoJson(project, (raw) => {
+    const markers = (raw.markers as Record<string, unknown> | undefined) ?? {};
+    markers.words = words.words.map((w) => ({ text: w.text, start: w.start, end: w.end }));
+    raw.markers = markers;
+  });
+  return {
+    project: next,
+    result: {
+      wav: rel(project, result.wav),
+      words: rel(project, result.words),
+      wordCount: result.wordCount,
+      duration: result.duration,
+      lines: result.lines,
+      unknownWords: result.unknownWords,
+      provider: result.provider,
+    },
+  };
+}
+
+// ---- captions ------------------------------------------------------------------------------
+
+export interface CaptionsStepResult {
+  aspects: Record<string, { files: Record<string, string>; cues: number; warnings: unknown[] }>;
+}
+
+export async function buildCaptions(
+  project: Project,
+  services: Services,
+  aspects?: Aspect[],
+): Promise<CaptionsStepResult> {
+  const wordsFile = abs(project, "audio/voice.words.json");
+  if (!existsSync(wordsFile)) {
+    throw new ProjectError(
+      "usage",
+      `There are no word timings yet. Run \`${PRODUCT.cli} voice\` first: captions come from the script and its timings.`,
+    );
+  }
+  const wanted = aspects ?? project.video.meta.aspects;
+  const data = await callAudio<CaptionsStepResult>(
+    project,
+    "captions",
+    { words: wordsFile, aspects: wanted, outDir: abs(project, "audio") },
+    services,
+  );
+  const out: CaptionsStepResult["aspects"] = {};
+  for (const [aspect, info] of Object.entries(data.aspects)) {
+    out[aspect] = {
+      ...info,
+      files: Object.fromEntries(Object.entries(info.files).map(([k, v]) => [k, rel(project, v)])),
+    };
+  }
+  return { aspects: out };
+}
+
+// ---- music ---------------------------------------------------------------------------------
+
+interface MusicResult {
+  provider: string;
+  fallbackReason: string | null;
+  wav: string;
+  grid: string;
+  bpm: number;
+  key: string;
+  bars: number;
+  sections: { label: string; start: number; end: number; energy: number }[];
+  hits: { name: string; requested: number; snapped: number; delta: number }[];
+  seconds: number;
+}
+
+export interface MusicStepResult {
+  provider: string;
+  wav: string;
+  bpm: number;
+  key?: string;
+  bars?: number;
+  seconds: number;
+  sections: MusicResult["sections"];
+  hits: MusicResult["hits"];
+  fallbackReason: string | null;
+  beats: number;
+  detected?: boolean;
+}
+
+export async function buildMusic(
+  project: Project,
+  services: Services,
+  overrides: { mood?: string; provider?: string; seed?: number; bpm?: number } = {},
+): Promise<{ project: Project; result: MusicStepResult }> {
+  const music = need(
+    project.video.audio?.music,
+    "video.json has no audio.music.",
+    `Add {"audio": {"music": {"mood": "corporate-uplifting"}}} and run \`${PRODUCT.cli} music\` again.`,
+  );
+  const duration = filmDuration(project);
+  if (music.src) {
+    // The user's own track: find its beats so scenes can anchor to them.
+    const file = abs(project, music.src);
+    const grid = await callAudio<{
+      bpm: number;
+      beats: number[];
+      offset: number;
+      beatsPerBar: number;
+      confidence: number;
+    }>(project, "beats", { file }, services);
+    const next = await editVideoJson(project, (raw) => {
+      const markers = (raw.markers as Record<string, unknown> | undefined) ?? {};
+      markers.tempo = { bpm: grid.bpm, offset: grid.offset, beatsPerBar: grid.beatsPerBar };
+      markers.beats = grid.beats;
+      raw.markers = markers;
+    });
+    return {
+      project: next,
+      result: {
+        provider: "supplied",
+        wav: music.src,
+        bpm: grid.bpm,
+        seconds: duration,
+        sections: [],
+        hits: [],
+        fallbackReason: null,
+        beats: grid.beats.length,
+        detected: true,
+      },
+    };
+  }
+  const mood = overrides.mood ?? music.mood;
+  if (!mood)
+    throw new ProjectError("usage", 'audio.music needs a "mood" (or a "src" file of your own).');
+  const request = {
+    mood,
+    duration,
+    bpm: overrides.bpm ?? music.bpm,
+    key: music.key,
+    energy: music.energy,
+    seed: overrides.seed ?? music.seed ?? project.video.meta.seed,
+    provider: overrides.provider ?? music.provider ?? "auto",
+    hits: project.video.markers?.hits ?? {},
+    out: abs(project, "audio/music.wav"),
+  };
+  const result = await callAudio<MusicResult>(project, "music", request, services);
+  const grid = JSON.parse(await readFile(result.grid, "utf8")) as {
+    bpm: number;
+    beatsPerBar: number;
+    offset: number;
+    beats: number[];
+  };
+  const next = await editVideoJson(project, (raw) => {
+    const markers = (raw.markers as Record<string, unknown> | undefined) ?? {};
+    markers.tempo = { bpm: grid.bpm, offset: grid.offset, beatsPerBar: grid.beatsPerBar };
+    if (result.hits.length > 0) {
+      const hits = (markers.hits as Record<string, number> | undefined) ?? {};
+      for (const hit of result.hits) hits[hit.name] = hit.snapped;
+      markers.hits = hits;
+    }
+    raw.markers = markers;
+  });
+  return {
+    project: next,
+    result: {
+      provider: result.provider,
+      wav: rel(project, result.wav),
+      bpm: result.bpm,
+      key: result.key,
+      bars: result.bars,
+      seconds: result.seconds,
+      sections: result.sections,
+      hits: result.hits,
+      fallbackReason: result.fallbackReason,
+      beats: grid.beats.length,
+    },
+  };
+}
+
+// ---- snapping cuts to beats --------------------------------------------------------------------
+
+export interface SnapMove {
+  scene: string;
+  cut: "start" | "transition";
+  before: number;
+  after: number;
+  beat: number;
+  deltaMs: number;
+  moved: boolean;
+  reason?: string;
+}
+
+export function beatTimes(video: VideoJson, until: number): number[] {
+  const markers = video.markers;
+  if (markers?.beats && markers.beats.length > 1) return markers.beats;
+  const tempo = markers?.tempo;
+  if (!tempo) return [];
+  const step = 60 / tempo.bpm;
+  const out: number[] = [];
+  for (let t = tempo.offset ?? 0; t <= until + step; t += step) out.push(Number(t.toFixed(6)));
+  return out;
+}
+
+/**
+ * Moves each cut to the nearest beat when it is within `toleranceSec`, by lengthening or
+ * shortening the scene before it. A cut is a scene start for a hard cut, or the middle of the
+ * overlap for a transition (the moment the picture really changes). Cuts are handled in order,
+ * and the last scene absorbs the difference so the film keeps its length (and the music still fits).
+ */
+export async function snapCuts(
+  project: Project,
+  toleranceSec: number,
+  write: boolean,
+): Promise<{ project: Project; moves: SnapMove[] }> {
+  const video = project.video;
+  const fps = video.meta.fps;
+  const total = filmDuration(project);
+  const beats = beatTimes(video, total + 2);
+  if (beats.length < 2) {
+    throw new ProjectError(
+      "usage",
+      `There is no beat grid. Run \`${PRODUCT.cli} music\` first, or set markers.tempo in video.json.`,
+    );
+  }
+  const raw = JSON.parse(await readFile(project.paths.videoJson, "utf8")) as {
+    scenes: { id: string; duration?: unknown; end?: unknown; start?: unknown }[];
+  };
+  const plain = (i: number) => {
+    const scene = raw.scenes[i];
+    return typeof scene?.duration === "number" && scene.end === undefined;
+  };
+  const timingNow = () =>
+    resolveTiming(
+      { ...video, scenes: video.scenes.map((s, i) => ({ ...s, ...(raw.scenes[i] as object) })) },
+      fps,
+    );
+  const moves: SnapMove[] = [];
+  for (let i = 1; i < raw.scenes.length; i += 1) {
+    const timing = timingNow();
+    const scene = timing.scenes[i];
+    if (!scene) continue;
+    const transition = timing.transitions.find((t) => t.toId === scene.id);
+    const cut = transition ? transition.startFrame / fps + transition.seconds / 2 : scene.start;
+    const beat = beats.reduce((a, b) => (Math.abs(b - cut) < Math.abs(a - cut) ? b : a));
+    const delta = beat - cut;
+    const entry: SnapMove = {
+      scene: scene.id,
+      cut: transition ? "transition" : "start",
+      before: Number(cut.toFixed(4)),
+      after: Number(cut.toFixed(4)),
+      beat: Number(beat.toFixed(4)),
+      deltaMs: Math.round(delta * 1000),
+      moved: false,
+    };
+    if (Math.abs(delta) <= 1.5 / fps) {
+      // within a frame and a half is as close as a frame based film can get (QUALITY_BAR allows 80 ms)
+      moves.push({ ...entry, after: entry.beat });
+    } else if (Math.abs(delta) > toleranceSec) {
+      moves.push({ ...entry, reason: "no beat close enough" });
+    } else if (!plain(i - 1)) {
+      moves.push({ ...entry, reason: "the scene before it is not a plain number of seconds" });
+    } else {
+      const before = raw.scenes[i - 1] as { duration: number };
+      before.duration = Number((before.duration + Math.round(delta * fps) / fps).toFixed(4));
+      moves.push({ ...entry, after: entry.beat, moved: true });
+    }
+  }
+  const changed = moves.some((m) => m.moved);
+  if (changed) {
+    // keep the film as long as the music: the last scene takes up the difference
+    const last = raw.scenes.length - 1;
+    const drift = total - timingNow().duration;
+    if (Math.abs(drift) > 0.0005 && plain(last)) {
+      const scene = raw.scenes[last] as { duration: number };
+      scene.duration = Number((scene.duration + drift).toFixed(4));
+    }
+  }
+  if (write && changed) {
+    const next = await editVideoJson(project, (file) => {
+      (file.scenes as { duration?: unknown }[]).forEach((scene, i) => {
+        const source = raw.scenes[i];
+        if (source && typeof source.duration === "number") scene.duration = source.duration;
+      });
+    });
+    return { project: next, moves };
+  }
+  return { project, moves };
+}
+
+// ---- sound effects -------------------------------------------------------------------------
+
+interface SfxResult {
+  wav: string;
+  placed: { t: number; sound: string; gainDb: number; ref: string }[];
+  dropped: { ref: string; t: number; kind: string; reason: string }[];
+  events: number;
+  soundsPerSecond: number;
+}
+
+export interface SfxStepResult {
+  wav: string;
+  events: number;
+  placed: number;
+  dropped: number;
+  soundsPerSecond: number;
+  sounds: SfxResult["placed"];
+  droppedEvents: SfxResult["dropped"];
+}
+
+export function speechWindows(words: { start: number; end: number }[]): [number, number][] {
+  const merged: [number, number][] = [];
+  for (const w of words) {
+    const last = merged[merged.length - 1];
+    if (last && w.start - last[1] < 0.35) last[1] = Math.max(last[1], w.end);
+    else merged.push([w.start, w.end]);
+  }
+  return merged;
+}
+
+export async function buildSfx(
+  project: Project,
+  services: Services,
+  overrides: { density?: string; seed?: number } = {},
+): Promise<SfxStepResult | null> {
+  const density = overrides.density ?? project.video.audio?.sfx?.density ?? "normal";
+  if (density === "off") return null;
+  const aspect = project.video.meta.aspects[0] as Aspect;
+  // the frame rate of the real film, so event times fall on the frames that will be rendered
+  const film = compileFilm({
+    video: project.video,
+    aspect,
+    shortSide: modeSettings("draft", project.video).shortSide,
+    fps: project.video.meta.fps,
+    readAsset: project.readAsset,
+  });
+  const events = sfxEvents(film);
+  const words = project.video.markers?.words ?? [];
+  const result = await callAudio<SfxResult>(
+    project,
+    "sfx",
+    {
+      duration: film.timing.duration,
+      events,
+      voiceWindows: speechWindows(words),
+      density,
+      seed: overrides.seed ?? project.video.audio?.sfx?.seed ?? project.video.meta.seed,
+      out: abs(project, "audio/sfx.wav"),
+    },
+    services,
+  );
+  return {
+    wav: rel(project, result.wav),
+    events: result.events,
+    placed: result.placed.length,
+    dropped: result.dropped.length,
+    soundsPerSecond: result.soundsPerSecond,
+    sounds: result.placed,
+    droppedEvents: result.dropped,
+  };
+}
+
+// ---- mix -------------------------------------------------------------------------------------
+
+export interface MixStepResult {
+  file: string;
+  report: unknown;
+  sync?: unknown;
+  passed: boolean;
+}
+
+export async function buildMix(
+  project: Project,
+  services: Services,
+  options: { verify?: boolean; target?: string } = {},
+): Promise<MixStepResult> {
+  const audio = project.video.audio ?? {};
+  const voice = abs(project, "audio/voice.wav");
+  const musicSrc = audio.music?.src
+    ? abs(project, audio.music.src)
+    : abs(project, "audio/music.wav");
+  const sfx = abs(project, "audio/sfx.wav");
+  const hasVoice = existsSync(voice) && audio.voice !== undefined;
+  const hasMusic = existsSync(musicSrc) && audio.music !== undefined;
+  const hasSfx = existsSync(sfx) && (audio.sfx?.density ?? "normal") !== "off";
+  if (!hasVoice && !hasMusic && !hasSfx) {
+    throw new ProjectError(
+      "usage",
+      `There is nothing to mix yet. Run \`${PRODUCT.cli} voice\`, \`music\` or \`sfx\` first.`,
+    );
+  }
+  const master = audio.master ?? {};
+  const out = abs(project, audio.mix ?? "audio/mix.wav");
+  const duration = filmDuration(project);
+  // The voice step's own file knows which line each word belongs to, which the aligner uses.
+  const wordsFile = abs(project, "audio/voice.words.json");
+  const words = existsSync(wordsFile) ? wordsFile : project.video.markers?.words;
+  const report = await callAudio<Record<string, unknown>>(
+    project,
+    "mix",
+    {
+      out,
+      voice: hasVoice ? voice : undefined,
+      music: hasMusic ? musicSrc : undefined,
+      sfx: hasSfx ? sfx : undefined,
+      duration,
+      target: options.target ?? master.target ?? "social",
+      lufs: master.lufs,
+      truePeak: master.truePeak,
+      duckDb: master.duckDb ?? 10,
+      musicLevelDb: audio.music?.level ?? -3,
+      voiceWords: words,
+    },
+    services,
+  );
+  await writeFile(abs(project, "audio/mix.report.json"), `${JSON.stringify(report, null, 2)}\n`);
+  let sync: unknown;
+  if (hasVoice && words && words.length > 0 && options.verify !== false) {
+    sync = await callAudio(
+      project,
+      "verify",
+      {
+        mix: out,
+        stem: voice,
+        words,
+        lexicon: audio.voice?.lexicon ? abs(project, audio.voice.lexicon) : undefined,
+      },
+      services,
+    );
+    await writeFile(abs(project, "audio/sync.report.json"), `${JSON.stringify(sync, null, 2)}\n`);
+  }
+  const syncPass = sync === undefined || (sync as { pass?: boolean }).pass === true;
+  return {
+    file: rel(project, out),
+    report,
+    sync,
+    passed: (report as { pass?: boolean }).pass === true && syncPass,
+  };
+}
+
+export async function inspectAudio(
+  project: Project,
+  services: Services,
+  file: string,
+  out?: string,
+): Promise<Record<string, unknown>> {
+  const target = resolve(project.paths.root, file);
+  const image = out ? resolve(project.paths.root, out) : target.replace(/\.[^.]+$/, ".inspect.png");
+  await mkdir(dirname(image), { recursive: true });
+  return callAudio<Record<string, unknown>>(
+    project,
+    "inspect",
+    { file: target, out: image },
+    services,
+  );
+}
+
+export { captionsPath };

@@ -1,3 +1,4 @@
+export * from "./audio.js";
 export * from "./cache.js";
 export * from "./export.js";
 export * from "./ffmpeg.js";

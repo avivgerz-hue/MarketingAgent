@@ -68,9 +68,14 @@ export interface AssembleOptions {
   preset: string;
   output: string;
   workDir: string;
+  /** A finished mix to put under the picture, trimmed to the length of the film. */
+  audio?: { path: string; durationSec: number } | undefined;
 }
 
-/** Joins clips in order and encodes the delivery file: H.264, yuv420p, faststart, no audio. */
+/**
+ * Joins clips in order and encodes the delivery file: H.264, yuv420p, faststart. With `audio`
+ * the mix is encoded as AAC in the same pass; without it the file has no audio stream.
+ */
 export async function assembleVideo(options: AssembleOptions, runner: Runner = run): Promise<void> {
   await mkdir(dirname(options.output), { recursive: true });
   await mkdir(options.workDir, { recursive: true });
@@ -89,6 +94,10 @@ export async function assembleVideo(options: AssembleOptions, runner: Runner = r
         "0",
         "-i",
         list,
+        ...(options.audio ? ["-i", options.audio.path] : []),
+        "-map",
+        "0:v:0",
+        ...(options.audio ? ["-map", "1:a:0"] : []),
         "-c:v",
         "libx264",
         "-preset",
@@ -99,9 +108,22 @@ export async function assembleVideo(options: AssembleOptions, runner: Runner = r
         "yuv420p",
         "-r",
         String(options.fps),
+        ...(options.audio
+          ? [
+              "-c:a",
+              "aac",
+              "-b:a",
+              "192k",
+              "-ar",
+              "48000",
+              "-ac",
+              "2",
+              "-t",
+              options.audio.durationSec.toFixed(4),
+            ]
+          : ["-an"]),
         "-movflags",
         "+faststart",
-        "-an",
         options.output,
       ],
       "assembling the film",
@@ -132,7 +154,15 @@ export async function encodeWebm(
       "1",
       "-pix_fmt",
       "yuv420p",
-      "-an",
+      // keep the sound when the film has it (Opus is what WebM carries)
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a?",
+      "-c:a",
+      "libopus",
+      "-b:a",
+      "128k",
       output,
     ],
     "encoding WebM",
