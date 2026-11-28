@@ -724,11 +724,318 @@
             ],
             "additionalProperties": false
           }
+        },
+        "voice": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "kokoro",
+                "chatterbox"
+              ]
+            },
+            "voice": {
+              "description": "A voice id from `voice --list`. Default: af_heart.",
+              "type": "string"
+            },
+            "speed": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2
+            },
+            "gap": {
+              "description": "Silence between lines, in seconds.",
+              "type": "number",
+              "minimum": 0
+            },
+            "leadIn": {
+              "description": "Silence before the first line.",
+              "type": "number",
+              "minimum": 0
+            },
+            "lexicon": {
+              "description": "Project file of pronunciations (brand names, acronyms).",
+              "type": "string"
+            },
+            "lines": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Exactly what is said and shown in captions. [pause 0.5] adds a pause."
+                  },
+                  "voice": {
+                    "description": "Overrides the default voice for this line.",
+                    "type": "string"
+                  },
+                  "speed": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  },
+                  "pauseAfter": {
+                    "description": "Seconds of silence after this line.",
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "at": {
+                    "description": "Start this line at a fixed time in the film.",
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "emotion": {
+                    "description": "Intensity, for providers that have it.",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1.5
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "lines"
+          ],
+          "additionalProperties": false
+        },
+        "music": {
+          "type": "object",
+          "properties": {
+            "mood": {
+              "type": "string",
+              "enum": [
+                "corporate-uplifting",
+                "warm-acoustic",
+                "cinematic-tension",
+                "lo-fi",
+                "synthwave",
+                "playful",
+                "minimal-tech",
+                "emotional-piano"
+              ]
+            },
+            "provider": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "procedural",
+                "acestep"
+              ]
+            },
+            "bpm": {
+              "type": "number",
+              "minimum": 40,
+              "maximum": 220
+            },
+            "key": {
+              "description": "For example \"A minor\" or \"Eb major\".",
+              "type": "string"
+            },
+            "energy": {
+              "description": "A preset name, or [seconds, 0 to 1] points: how busy and loud the music is.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "arc",
+                    "steady",
+                    "build",
+                    "peak-early",
+                    "calm"
+                  ]
+                },
+                {
+                  "minItems": 2,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              ]
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "src": {
+              "description": "Use your own music file instead of generating.",
+              "type": "string"
+            },
+            "level": {
+              "description": "Music level in dB under the voice.",
+              "type": "number",
+              "minimum": -30,
+              "maximum": 10
+            }
+          },
+          "additionalProperties": false
+        },
+        "sfx": {
+          "type": "object",
+          "properties": {
+            "density": {
+              "type": "string",
+              "enum": [
+                "off",
+                "sparse",
+                "normal",
+                "rich"
+              ]
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": false
+        },
+        "master": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "enum": [
+                "social",
+                "streaming",
+                "broadcast",
+                "podcast"
+              ]
+            },
+            "lufs": {
+              "type": "number",
+              "minimum": -30,
+              "maximum": -6
+            },
+            "truePeak": {
+              "type": "number",
+              "minimum": -6,
+              "maximum": 0
+            },
+            "duckDb": {
+              "description": "How far the music dips under speech.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 24
+            }
+          },
+          "additionalProperties": false
+        },
+        "mix": {
+          "description": "The finished mix. Default: audio/mix.wav when it exists.",
+          "type": "string"
         }
       },
-      "required": [
-        "tracks"
-      ],
+      "additionalProperties": false
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "description": "Default: on when captions have been generated.",
+          "type": "boolean"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "word-highlight",
+            "static"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "lower-third",
+            "center",
+            "upper"
+          ]
+        },
+        "role": {
+          "description": "Type role. Default: subhead.",
+          "type": "string",
+          "enum": [
+            "display",
+            "headline",
+            "subhead",
+            "body",
+            "label",
+            "caption"
+          ]
+        },
+        "color": {
+          "description": "Words not yet spoken. Default: muted.",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ground",
+                "groundLift",
+                "surface",
+                "line",
+                "ink",
+                "muted",
+                "accent",
+                "accent2"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          ]
+        },
+        "highlight": {
+          "description": "The word being spoken. Default: accent.",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ground",
+                "groundLift",
+                "surface",
+                "line",
+                "ink",
+                "muted",
+                "accent",
+                "accent2"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          ]
+        }
+      },
       "additionalProperties": false
     },
     "markers": {
@@ -1265,7 +1572,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -1457,6 +1765,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -1537,7 +1853,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -1729,6 +2046,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -1811,7 +2136,8 @@
                               "drift",
                               "push-in",
                               "bump",
-                              "tween"
+                              "tween",
+                              "highlight"
                             ]
                           },
                           "at": {
@@ -2003,6 +2329,14 @@
                           "rotate": {
                             "description": "Degrees.",
                             "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
                           },
                           "to": {
                             "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -2379,7 +2713,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -2571,6 +2906,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -2651,7 +2994,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -2843,6 +3187,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -2925,7 +3277,8 @@
                               "drift",
                               "push-in",
                               "bump",
-                              "tween"
+                              "tween",
+                              "highlight"
                             ]
                           },
                           "at": {
@@ -3117,6 +3470,14 @@
                           "rotate": {
                             "description": "Degrees.",
                             "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
                           },
                           "to": {
                             "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -3493,7 +3854,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -3685,6 +4047,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -3765,7 +4135,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -3957,6 +4328,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -4039,7 +4418,8 @@
                               "drift",
                               "push-in",
                               "bump",
-                              "tween"
+                              "tween",
+                              "highlight"
                             ]
                           },
                           "at": {
@@ -4231,6 +4611,14 @@
                           "rotate": {
                             "description": "Degrees.",
                             "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
                           },
                           "to": {
                             "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -4578,7 +4966,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -4770,6 +5159,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -4850,7 +5247,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -5042,6 +5440,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -5124,7 +5530,8 @@
                               "drift",
                               "push-in",
                               "bump",
-                              "tween"
+                              "tween",
+                              "highlight"
                             ]
                           },
                           "at": {
@@ -5316,6 +5723,14 @@
                           "rotate": {
                             "description": "Degrees.",
                             "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
                           },
                           "to": {
                             "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -5647,7 +6062,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -5839,6 +6255,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -5919,7 +6343,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -6111,6 +6536,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -6193,7 +6626,8 @@
                               "drift",
                               "push-in",
                               "bump",
-                              "tween"
+                              "tween",
+                              "highlight"
                             ]
                           },
                           "at": {
@@ -6385,6 +6819,14 @@
                           "rotate": {
                             "description": "Degrees.",
                             "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
                           },
                           "to": {
                             "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -6680,7 +7122,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -6872,6 +7315,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -6952,7 +7403,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -7144,6 +7596,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -7226,7 +7686,8 @@
                               "drift",
                               "push-in",
                               "bump",
-                              "tween"
+                              "tween",
+                              "highlight"
                             ]
                           },
                           "at": {
@@ -7418,6 +7879,14 @@
                           "rotate": {
                             "description": "Degrees.",
                             "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
                           },
                           "to": {
                             "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -7703,7 +8172,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -7895,6 +8365,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -7975,7 +8453,8 @@
                             "drift",
                             "push-in",
                             "bump",
-                            "tween"
+                            "tween",
+                            "highlight"
                           ]
                         },
                         "at": {
@@ -8167,6 +8646,14 @@
                         "rotate": {
                           "description": "Degrees.",
                           "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
                         },
                         "to": {
                           "description": "End state for the tween preset. x and y are shares of the layer's size.",
@@ -8249,7 +8736,8 @@
                               "drift",
                               "push-in",
                               "bump",
-                              "tween"
+                              "tween",
+                              "highlight"
                             ]
                           },
                           "at": {
@@ -8441,6 +8929,14 @@
                           "rotate": {
                             "description": "Degrees.",
                             "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
                           },
                           "to": {
                             "description": "End state for the tween preset. x and y are shares of the layer's size.",

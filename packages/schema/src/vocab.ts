@@ -85,7 +85,7 @@ export const ENTRANCE_PRESETS = [
   "draw",
   "count",
 ] as const;
-export const AMBIENT_PRESETS = ["drift", "push-in", "bump", "tween"] as const;
+export const AMBIENT_PRESETS = ["drift", "push-in", "bump", "tween", "highlight"] as const;
 export const ANIMATION_PRESETS = [...ENTRANCE_PRESETS, ...AMBIENT_PRESETS] as const;
 export type AnimationPreset = (typeof ANIMATION_PRESETS)[number];
 
@@ -119,3 +119,24 @@ export const GRID_COLUMNS = 12;
 export const GRID_ROWS = 12;
 
 export const FILM_ID_PATTERN = /^[a-z][a-z0-9-]*$/;
+
+// ---- audio ------------------------------------------------------------------------------------
+
+export const VOICE_PROVIDERS = ["kokoro", "chatterbox"] as const;
+export const MUSIC_MOODS = [
+  "corporate-uplifting",
+  "warm-acoustic",
+  "cinematic-tension",
+  "lo-fi",
+  "synthwave",
+  "playful",
+  "minimal-tech",
+  "emotional-piano",
+] as const;
+export type MusicMood = (typeof MUSIC_MOODS)[number];
+export const MUSIC_PROVIDERS = ["auto", "procedural", "acestep"] as const;
+export const ENERGY_PRESETS = ["arc", "steady", "build", "peak-early", "calm"] as const;
+export const LOUDNESS_TARGET_NAMES = ["social", "streaming", "broadcast", "podcast"] as const;
+export const SFX_DENSITIES = ["off", "sparse", "normal", "rich"] as const;
+export const CAPTION_STYLES = ["word-highlight", "static"] as const;
+export const CAPTION_POSITIONS = ["lower-third", "center", "upper"] as const;

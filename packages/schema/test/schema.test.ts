@@ -118,3 +118,92 @@ describe("committed JSON Schema files", () => {
     expect(read("style-pack")).toBe(`${JSON.stringify(stylePackJsonSchema(), null, 2)}\n`);
   });
 });
+
+describe("audio and captions", () => {
+  const withAudio = () => {
+    const video = sampleVideo() as unknown as Record<string, unknown>;
+    video.audio = {
+      voice: { voice: "af_heart", lines: [{ id: "a", text: "Hello.", pauseAfter: 0.5 }] },
+      music: {
+        mood: "lo-fi",
+        energy: [
+          [0, 0.2],
+          [10, 0.8],
+        ],
+        bpm: 90,
+      },
+      sfx: { density: "sparse" },
+      master: { target: "social", duckDb: 9 },
+      mix: "audio/mix.wav",
+    };
+    video.captions = { style: "word-highlight", position: "lower-third", highlight: "accent" };
+    return video;
+  };
+
+  it("accepts a voiced, scored and captioned film", () => {
+    expect(parseVideo(withAudio()).ok).toBe(true);
+  });
+
+  it("still accepts a film with only audio tracks, and one with none", () => {
+    const video = sampleVideo() as unknown as Record<string, unknown>;
+    video.audio = { tracks: [{ id: "m", kind: "music", src: "assets/m.mp3" }] };
+    expect(parseVideo(video).ok).toBe(true);
+    expect(parseVideo(sampleVideo()).ok).toBe(true);
+  });
+
+  it("refuses an unknown mood, density, target or caption position, with a path", () => {
+    for (const [path, value, key] of [
+      ["music", { mood: "polka" }, "music"],
+      ["sfx", { density: "loud" }, "sfx"],
+      ["master", { target: "cinema" }, "master"],
+    ] as const) {
+      const video = withAudio() as unknown as { audio: Record<string, unknown> };
+      video.audio[key] = value;
+      const result = parseVideo(video);
+      expect(result.ok, path).toBe(false);
+      if (!result.ok)
+        expect(result.issues.some((i) => i.path.startsWith(`audio.${key}`))).toBe(true);
+    }
+    const video = withAudio() as unknown as { captions: Record<string, unknown> };
+    video.captions.position = "top-left";
+    expect(parseVideo(video).ok).toBe(false);
+  });
+
+  it("checks line speeds, an empty script and out of range energy", () => {
+    const bad = (mutate: (audio: Record<string, any>) => void) => {
+      const video = withAudio() as unknown as { audio: Record<string, any> };
+      mutate(video.audio);
+      return parseVideo(video).ok;
+    };
+    expect(bad((a) => (a.voice.lines[0].speed = 3))).toBe(false);
+    expect(bad((a) => (a.voice.lines = []))).toBe(false);
+    expect(
+      bad(
+        (a) =>
+          (a.music.energy = [
+            [0, 1.5],
+            [5, 0.2],
+          ]),
+      ),
+    ).toBe(false);
+    expect(bad((a) => (a.music.energy = "arc"))).toBe(true);
+    expect(bad((a) => (a.voice.lines[0].text = ""))).toBe(false);
+  });
+
+  it("knows the highlight animation and its times", () => {
+    const video = sampleVideo() as unknown as {
+      scenes: { layers: { during?: unknown[] }[] }[];
+    };
+    video.scenes[0]?.layers[1]?.during?.push?.({
+      preset: "highlight",
+      unit: "words",
+      times: [0.5, 1],
+    });
+    if (!video.scenes[0]?.layers[1]?.during) {
+      (video.scenes[0]?.layers[1] as { during?: unknown[] }).during = [
+        { preset: "highlight", unit: "words", times: [0.5, 1] },
+      ];
+    }
+    expect(parseVideo(video).ok).toBe(true);
+  });
+});

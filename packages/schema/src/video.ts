@@ -3,16 +3,24 @@ import { StyleOverridesSchema } from "./style.js";
 import {
   ANIMATION_PRESETS,
   ASPECTS,
+  CAPTION_POSITIONS,
+  CAPTION_STYLES,
   COLOR_TOKENS,
   DIRECTIONS,
   EASE_NAMES,
+  ENERGY_PRESETS,
   FILM_ID_PATTERN,
   FRAMES,
   GRID_COLUMNS,
   GRID_ROWS,
+  LOUDNESS_TARGET_NAMES,
+  MUSIC_MOODS,
+  MUSIC_PROVIDERS,
   ROLES,
+  SFX_DENSITIES,
   TEXT_UNITS,
   TRANSITION_TYPES,
+  VOICE_PROVIDERS,
 } from "./vocab.js";
 
 export const SCHEMA_VERSION = 1;
@@ -91,6 +99,12 @@ export const MarkersSchema = z
   .strict();
 export type Markers = z.infer<typeof MarkersSchema>;
 
+export const ColorRefSchema = z.union([
+  z.enum(COLOR_TOKENS),
+  z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a color token or a 6 digit hex color"),
+]);
+export type ColorRef = z.infer<typeof ColorRefSchema>;
+
 export const AudioTrackSchema = z
   .object({
     id,
@@ -101,6 +115,85 @@ export const AudioTrackSchema = z
     trimStart: nonNegative.optional(),
     fadeIn: nonNegative.optional(),
     fadeOut: nonNegative.optional(),
+  })
+  .strict();
+
+export const VoiceLineSchema = z
+  .object({
+    id,
+    text: z
+      .string()
+      .min(1)
+      .describe("Exactly what is said and shown in captions. [pause 0.5] adds a pause."),
+    voice: z.string().optional().describe("Overrides the default voice for this line."),
+    speed: z.number().min(0.5).max(2).optional(),
+    pauseAfter: nonNegative.optional().describe("Seconds of silence after this line."),
+    at: nonNegative.optional().describe("Start this line at a fixed time in the film."),
+    emotion: z
+      .number()
+      .min(0)
+      .max(1.5)
+      .optional()
+      .describe("Intensity, for providers that have it."),
+  })
+  .strict();
+
+export const VoiceSchema = z
+  .object({
+    provider: z.enum(VOICE_PROVIDERS).optional(),
+    voice: z.string().optional().describe("A voice id from `voice --list`. Default: af_heart."),
+    speed: z.number().min(0.5).max(2).optional(),
+    gap: nonNegative.optional().describe("Silence between lines, in seconds."),
+    leadIn: nonNegative.optional().describe("Silence before the first line."),
+    lexicon: z
+      .string()
+      .optional()
+      .describe("Project file of pronunciations (brand names, acronyms)."),
+    lines: z.array(VoiceLineSchema).min(1),
+  })
+  .strict();
+
+const EnergyPoint = z.tuple([nonNegative, z.number().min(0).max(1)]);
+export const MusicSchema = z
+  .object({
+    mood: z.enum(MUSIC_MOODS).optional(),
+    provider: z.enum(MUSIC_PROVIDERS).optional(),
+    bpm: z.number().min(40).max(220).optional(),
+    key: z.string().optional().describe('For example "A minor" or "Eb major".'),
+    energy: z
+      .union([z.enum(ENERGY_PRESETS), z.array(EnergyPoint).min(2)])
+      .optional()
+      .describe("A preset name, or [seconds, 0 to 1] points: how busy and loud the music is."),
+    seed: z.number().int().optional(),
+    src: z.string().optional().describe("Use your own music file instead of generating."),
+    level: z.number().min(-30).max(10).optional().describe("Music level in dB under the voice."),
+  })
+  .strict();
+
+export const SfxSchema = z
+  .object({
+    density: z.enum(SFX_DENSITIES).optional(),
+    seed: z.number().int().optional(),
+  })
+  .strict();
+
+export const MasterSchema = z
+  .object({
+    target: z.enum(LOUDNESS_TARGET_NAMES).optional(),
+    lufs: z.number().min(-30).max(-6).optional(),
+    truePeak: z.number().min(-6).max(0).optional(),
+    duckDb: z.number().min(0).max(24).optional().describe("How far the music dips under speech."),
+  })
+  .strict();
+
+export const CaptionsSchema = z
+  .object({
+    enabled: z.boolean().optional().describe("Default: on when captions have been generated."),
+    style: z.enum(CAPTION_STYLES).optional(),
+    position: z.enum(CAPTION_POSITIONS).optional(),
+    role: z.enum(ROLES).optional().describe("Type role. Default: subhead."),
+    color: ColorRefSchema.optional().describe("Words not yet spoken. Default: muted."),
+    highlight: ColorRefSchema.optional().describe("The word being spoken. Default: accent."),
   })
   .strict();
 
@@ -201,6 +294,10 @@ export const AnimationSchema = z
     overshoot: z.number().min(0).max(0.6).optional().describe("Spring overshoot for pop and drop."),
     scale: z.number().positive().optional(),
     rotate: z.number().optional().describe("Degrees."),
+    times: z
+      .array(nonNegative)
+      .optional()
+      .describe("For highlight: when each unit lights up, in seconds inside the scene."),
     to: z
       .object({
         x: z.number().optional(),
@@ -229,12 +326,6 @@ export const AnimationSchema = z
 export type Animation = z.infer<typeof AnimationSchema>;
 
 // ---- components ------------------------------------------------------------------------------
-
-export const ColorRefSchema = z.union([
-  z.enum(COLOR_TOKENS),
-  z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a color token or a 6 digit hex color"),
-]);
-export type ColorRef = z.infer<typeof ColorRefSchema>;
 
 const textProps = {
   text: z
@@ -438,9 +529,20 @@ export const VideoSchema = z
       .object({ pack: z.string().min(1), overrides: StyleOverridesSchema.optional() })
       .strict(),
     audio: z
-      .object({ tracks: z.array(AudioTrackSchema) })
+      .object({
+        tracks: z.array(AudioTrackSchema).optional(),
+        voice: VoiceSchema.optional(),
+        music: MusicSchema.optional(),
+        sfx: SfxSchema.optional(),
+        master: MasterSchema.optional(),
+        mix: z
+          .string()
+          .optional()
+          .describe("The finished mix. Default: audio/mix.wav when it exists."),
+      })
       .strict()
       .optional(),
+    captions: CaptionsSchema.optional(),
     markers: MarkersSchema.optional(),
     scenes: z.array(SceneSchema).min(1),
   })
@@ -482,8 +584,8 @@ export const VideoSchema = z
         });
       }
     });
-    video.audio?.tracks.forEach((track, i) => {
-      if (video.audio?.tracks.findIndex((t) => t.id === track.id) !== i) {
+    video.audio?.tracks?.forEach((track, i) => {
+      if (video.audio?.tracks?.findIndex((t) => t.id === track.id) !== i) {
         ctx.addIssue({
           code: "custom",
           path: ["audio", "tracks", i, "id"],
