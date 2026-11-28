@@ -1,0 +1,31 @@
+{
+  "name": "@marketingagent/compiler",
+  "version": "0.0.1",
+  "description": "Compiles video.json into scene compositions and stitched render projects.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@marketingagent/motion": "workspace:*",
+    "@marketingagent/scenes": "workspace:*",
+    "@marketingagent/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@marketingagent/lint": "workspace:*"
+  }
+}
