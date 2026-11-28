@@ -1,7 +1,3 @@
-"""Audio tools for MarketingAgent: voice, music, sound effects and loudness.
+"""MarketingAgent audio: local voice, captions, music, sound effects, mixing and loudness."""
 
-Everything here runs locally. Nothing in this package may make a network call at run time.
-Models are downloaded once, on request, by a separate command, never as a side effect.
-"""
-
-__version__ = "0.0.1"
+__version__ = "0.3.0"
