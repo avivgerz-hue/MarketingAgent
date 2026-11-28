@@ -5,7 +5,7 @@ import { resolveLocalTime } from "@marketingagent/schema";
 export type Slot = "in" | "out" | "during";
 
 /** Presets that clip their movement to a line by default when they move text. */
-const MASKED_BY_DEFAULT = new Set(["rise", "drop"]);
+const MASKED_BY_DEFAULT = new Set(["rise", "drop", "count"]);
 
 const DEFAULT_DIRECTION: Record<string, PlanAnimation["direction"]> = {
   rise: "up",
@@ -80,6 +80,7 @@ export function resolveAnimation(
     scale: anim.scale,
     rotate: anim.rotate,
     to: anim.to,
+    times: anim.times,
     count: anim.count ? { ...anim.count, from: anim.count.from ?? 0 } : undefined,
   };
   return out;

@@ -8,8 +8,8 @@ import type { CompiledFilm, CompiledScene } from "./types.js";
  * segment renders to its own clip and is cached by a key over everything that affects it.
  */
 export type SegmentSpec =
-  | { kind: "body"; scene: number; fromFrame: number; frames: number }
-  | { kind: "transition"; index: number; fromFrame: number; frames: number };
+  | { kind: "body"; scene: number; fromFrame: number; frames: number; filmStart: number }
+  | { kind: "transition"; index: number; fromFrame: number; frames: number; filmStart: number };
 
 export interface FilmSegment {
   spec: SegmentSpec;
@@ -70,18 +70,40 @@ const RENDER_KEY_BASE = (film: CompiledFilm) => ({
   h: film.canvas.height,
 });
 
+/** The caption cues that touch a stretch of the film. Only these can change its pixels. */
+export function captionsInWindow(film: CompiledFilm, startFrame: number, frames: number) {
+  const from = startFrame / film.fps;
+  const to = (startFrame + frames) / film.fps;
+  return (film.captionCues ?? []).filter((cue) => cue.end > from - 0.1 && cue.start < to + 0.1);
+}
+
+function captionHash(film: CompiledFilm, startFrame: number, frames: number): string | null {
+  if (!film.captions) return null;
+  const cues = captionsInWindow(film, startFrame, frames);
+  return cues.length === 0 ? null : hashOf({ overlay: film.captions.hash, cues });
+}
+
 export function bodyKey(
   film: CompiledFilm,
   scene: CompiledScene,
   fromFrame: number,
   frames: number,
+  filmStart: number,
 ): string {
-  return hashOf({ ...RENDER_KEY_BASE(film), kind: "body", scene: scene.hash, fromFrame, frames });
+  return hashOf({
+    ...RENDER_KEY_BASE(film),
+    kind: "body",
+    scene: scene.hash,
+    fromFrame,
+    frames,
+    captions: captionHash(film, filmStart, frames),
+  });
 }
 
 export function transitionKey(film: CompiledFilm, ref: TransitionRef): string {
   return hashOf({
     ...RENDER_KEY_BASE(film),
+    captions: captionHash(film, ref.filmStart, ref.frames),
     kind: "transition",
     from: ref.from.hash,
     to: ref.to.hash,
@@ -108,8 +130,14 @@ export function planSegments(film: CompiledFilm): FilmSegment[] {
     }
     if (frames > 0) {
       segments.push({
-        spec: { kind: "body", scene: i, fromFrame: incoming, frames },
-        key: bodyKey(film, scene, incoming, frames),
+        spec: {
+          kind: "body",
+          scene: i,
+          fromFrame: incoming,
+          frames,
+          filmStart: scene.timing.startFrame + incoming,
+        },
+        key: bodyKey(film, scene, incoming, frames, scene.timing.startFrame + incoming),
         filmStart: scene.timing.startFrame + incoming,
         frames,
         label: `body:${scene.id}`,
@@ -118,7 +146,13 @@ export function planSegments(film: CompiledFilm): FilmSegment[] {
     const next = refs.find((r) => r.from.index === i);
     if (next) {
       segments.push({
-        spec: { kind: "transition", index: next.index, fromFrame: 0, frames: next.frames },
+        spec: {
+          kind: "transition",
+          index: next.index,
+          fromFrame: 0,
+          frames: next.frames,
+          filmStart: next.filmStart,
+        },
         key: transitionKey(film, next),
         filmStart: next.filmStart,
         frames: next.frames,

@@ -40,7 +40,7 @@ import { finishTime, type LayerKind, resolveAnimation, type Slot } from "./defau
 import type { CompiledFilm, CompiledScene, CompileOptions, Mount } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 2;
+export const COMPILER_VERSION = 3;
 
 const TEXT_UNITS: ReadonlySet<Unit> = new Set(["lines", "words", "chars"]);
 
@@ -53,6 +53,8 @@ interface Assembled {
   fonts: FontFile[];
   settled: number;
 }
+
+import { captionScene } from "./captions.js";
 
 const isText = (layer: Layer) => layer.component === "text" || layer.component === "title";
 
@@ -67,8 +69,9 @@ function compileScene(
   },
   scene: Scene,
   index: number,
+  overlay?: { timing: ResolvedScene },
 ): CompiledScene {
-  const timing = film.timing.scenes[index] as ResolvedScene;
+  const timing = overlay?.timing ?? (film.timing.scenes[index] as ResolvedScene);
   const { video, style, canvas } = film;
   const outgoing = film.timing.transitions.find((t) => t.fromId === scene.id);
 
@@ -123,7 +126,11 @@ function compileScene(
       const animOut = layer.out ? resolve("out", layer.out, [...base, "out"]) : undefined;
       const during = (layer.during ?? []).flatMap((a, k) => {
         const resolved = resolve("during", a, [...base, "during", k]);
-        return resolved ? [{ ...resolved, unit: "block" as Unit }] : [];
+        if (!resolved) return [];
+        // A highlight lights up words one by one, so it keeps its unit. The rest move the block.
+        return [
+          resolved.preset === "highlight" ? resolved : { ...resolved, unit: "block" as Unit },
+        ];
       });
       const slots = [animIn, animOut].filter((a): a is PlanAnimation => a !== undefined);
 
@@ -148,7 +155,9 @@ function compileScene(
       }
 
       const needs: MarkupNeeds = {
-        words: slots.some((a) => a.unit === "words" || a.unit === "chars"),
+        words:
+          slots.some((a) => a.unit === "words" || a.unit === "chars") ||
+          during.some((a) => a.preset === "highlight"),
         chars: slots.some((a) => a.unit === "chars"),
         fixed: layer.camera === false || layer.component === "background",
       };
@@ -332,6 +341,12 @@ function compileScene(
 
   // The canonical build: its diagnostics, fonts and hash describe the scene itself.
   const canonical = assemble("s", { offsetSec: 0, durationSec: timing.duration });
+  if (overlay) {
+    // Captions follow the voice, not a reading-time budget: the cue timing is already set.
+    canonical.diagnostics = canonical.diagnostics.filter(
+      (d) => d.code !== "hold-too-short" && d.code !== "text-shrunk",
+    );
+  }
   const fontHashes = canonical.fonts.map((f) => [fontKey(f), hashOf(readFontBytes(f))]);
   const hash = hashOf({
     compiler: COMPILER_VERSION,
@@ -354,7 +369,7 @@ function compileScene(
   <style>
     ${faces}
     ${COMPONENT_CSS}
-    #root { position: absolute; inset: 0; overflow: hidden; background: ${style.colors.ground}; }
+    #root { position: absolute; inset: 0; overflow: hidden; ${overlay ? "" : `background: ${style.colors.ground};`} }
   </style>
   <div id="root" data-composition-id="${mount.id}" data-width="${canvas.width}" data-height="${canvas.height}">
     ${built.background}<div class="world" id="${mount.id}-world">${built.world}</div><div class="hud">${built.hud}</div>
@@ -385,6 +400,31 @@ function compileScene(
   };
 }
 
+type FilmContext = Parameters<typeof compileScene>[0];
+
+/** The caption overlay is one extra scene spanning the whole film, compiled like any other. */
+function compileCaptions(
+  context: FilmContext,
+  cues: CompileOptions["captions"],
+  index: number,
+): CompiledScene | undefined {
+  const settings = context.video.captions;
+  if (!cues || cues.cues.length === 0 || settings?.enabled === false) return undefined;
+  const duration = context.timing.duration;
+  const scene = captionScene(cues, settings ?? {}, context.style, duration);
+  const timing: ResolvedScene = {
+    id: "captions",
+    index,
+    start: 0,
+    end: duration,
+    duration,
+    startFrame: 0,
+    endFrame: context.timing.totalFrames,
+    frames: context.timing.totalFrames,
+  } as ResolvedScene;
+  return compileScene(context, scene, index, { timing });
+}
+
 export function compileFilm(opts: CompileOptions): CompiledFilm {
   const { video, aspect, shortSide, fps } = opts;
   const style = resolveStyle(video.style.pack, video.style.overrides);
@@ -397,20 +437,26 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   const context = { video, opts, style, canvas, timing, assets };
   const scenes = video.scenes.map((scene, i) => compileScene(context, scene, i));
   const diagnostics = scenes.flatMap((scene) => scene.diagnostics);
-  if (video.audio && video.audio.tracks.length > 0) {
-    diagnostics.push({
-      severity: "warning",
-      code: "audio-not-rendered",
-      message:
-        "This video lists audio tracks, but audio is not rendered yet. The render will be silent.",
-    });
-  }
+  const captions = compileCaptions(context, opts.captions, scenes.length);
+  if (captions) diagnostics.push(...captions.diagnostics);
   const fingerprint = hashOf({
     compiler: COMPILER_VERSION,
     runtime: hashOf(runtime),
     sceneHashes: scenes.map((s) => s.hash),
   });
-  return { video, aspect, canvas, fps, style, timing, scenes, diagnostics, assets, fingerprint };
+  return {
+    video,
+    aspect,
+    canvas,
+    fps,
+    style,
+    timing,
+    scenes,
+    ...(captions ? { captions, captionCues: opts.captions?.cues ?? [] } : {}),
+    diagnostics,
+    assets,
+    fingerprint,
+  };
 }
 
 export function hasErrors(diagnostics: readonly Diagnostic[]): boolean {

@@ -8,6 +8,7 @@ import type {
   StylePack,
   VideoJson,
 } from "@marketingagent/schema";
+import type { CaptionCue, CaptionFile } from "./captions.js";
 
 export type { Diagnostic };
 
@@ -19,6 +20,8 @@ export interface CompileOptions {
   fps: number;
   /** Reads a project file by relative path, for images. */
   readAsset: (path: string) => Uint8Array;
+  /** Caption cues for this aspect, from `captions`. Without them the film has no burned in captions. */
+  captions?: CaptionFile | undefined;
 }
 
 export interface Mount {
@@ -55,6 +58,10 @@ export interface CompiledFilm {
   style: StylePack;
   timing: ResolvedTiming;
   scenes: CompiledScene[];
+  /** The caption overlay: one scene across the whole film, mounted on top of every segment. */
+  captions?: CompiledScene;
+  /** The cues the overlay was built from, to know which segments they touch. */
+  captionCues?: CaptionCue[];
   diagnostics: Diagnostic[];
   /** Files every render project needs: fonts, images, the motion runtime. Keyed by project path. */
   assets: Map<string, Uint8Array>;

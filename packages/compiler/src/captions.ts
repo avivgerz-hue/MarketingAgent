@@ -1,0 +1,117 @@
+import type { Layer, Scene, StylePack, VideoJson } from "@marketingagent/schema";
+
+/** One caption cue, as written by `captions`: lines of words with their own timings. */
+export interface CaptionCue {
+  id: string;
+  start: number;
+  end: number;
+  text: string;
+  lines: { text: string; start: number; end: number }[][];
+}
+
+export interface CaptionFile {
+  version: 1;
+  aspect: string;
+  maxCharsPerLine: number;
+  maxLines: number;
+  cues: CaptionCue[];
+}
+
+type CaptionSettings = NonNullable<VideoJson["captions"]>;
+
+const ENTER = 0.2;
+const LEAVE = 0.14;
+
+/** Where the caption block sits on the 12 by 12 grid, per aspect. */
+function placement(position: NonNullable<CaptionSettings["position"]>): Layer["layout"] {
+  const rows =
+    position === "upper"
+      ? { row: 1, rows: 3, valign: "start" as const }
+      : position === "center"
+        ? { row: 5, rows: 4, valign: "center" as const }
+        : { row: 10, rows: 3, valign: "end" as const };
+  const social =
+    position === "upper"
+      ? { row: 1, rows: 4, valign: "start" as const }
+      : position === "center"
+        ? { row: 5, rows: 4, valign: "center" as const }
+        : { row: 8, rows: 4, valign: "end" as const };
+  return {
+    frame: "title",
+    box: { col: 2, span: 10, ...rows },
+    align: "center",
+    valign: rows.valign,
+    overlap: true,
+    at: {
+      "9:16": { frame: "social", box: { col: 1, span: 12, ...social }, valign: social.valign },
+      "1:1": { box: { col: 1, span: 12, ...rows } },
+    },
+  };
+}
+
+/**
+ * The captions as one scene that spans the whole film. Each cue is a text layer that rises in
+ * quickly, has its words light up as they are spoken, and leaves just before the next cue. It is
+ * compiled by the same code as every other scene, so the text is measured and laid out the same
+ * way and the browser audit checks it too.
+ */
+export function captionScene(
+  file: CaptionFile,
+  settings: CaptionSettings,
+  style: StylePack,
+  duration: number,
+): Scene {
+  const wordHighlight = (settings.style ?? "word-highlight") === "word-highlight";
+  const spoken = settings.highlight ?? "accent";
+  const colors = style.colors as Record<string, string>;
+  const resolve = (ref: string): string => colors[ref] ?? ref;
+  const layout = placement(settings.position ?? "lower-third");
+  const layers: Layer[] = file.cues.map((cue) => {
+    const words = cue.lines.flat();
+    const text = cue.lines.map((line) => line.map((w) => w.text).join(" ")).join("\n");
+    const start = Math.max(0, cue.start - 0.04);
+    const end = Math.min(duration, cue.end);
+    const leaveAt = Math.max(start + ENTER, end - LEAVE);
+    const layer: Layer = {
+      id: cue.id,
+      component: "text",
+      props: {
+        text,
+        role: settings.role ?? "subhead",
+        color: wordHighlight ? (settings.color ?? "muted") : "ink",
+        align: "center",
+        fit: "shrink",
+        balance: false,
+        weight: 700,
+      },
+      layout,
+      in: { preset: "rise", unit: "words", at: start, duration: ENTER, stagger: 0.02 },
+      out: { preset: "rise", unit: "words", at: leaveAt, duration: LEAVE, stagger: 0.008 },
+      ...(wordHighlight
+        ? {
+            during: [
+              {
+                preset: "highlight",
+                unit: "words",
+                at: words[0]?.start ?? start,
+                duration: 0.08,
+                times: words.map((w) => w.start),
+                scale: 1.045,
+                to: { color: resolve(spoken) },
+              },
+              {
+                preset: "highlight",
+                unit: "words",
+                at: words[0]?.end ?? start,
+                duration: 0.16,
+                times: words.map((w) => Math.max(w.start + 0.08, w.end)),
+                to: { color: resolve(settings.color ? "ink" : "ink") },
+              },
+            ],
+          }
+        : {}),
+    };
+    return layer;
+  });
+  return { id: "captions", duration, layers } as Scene;
+}

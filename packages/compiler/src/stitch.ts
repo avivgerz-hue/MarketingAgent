@@ -1,6 +1,6 @@
 import type { TransitionPlan } from "@marketingagent/motion";
 import { incomingOnTop } from "@marketingagent/motion";
-import { type SegmentSpec, transitionRefs } from "./segments.js";
+import { captionsInWindow, type SegmentSpec, transitionRefs } from "./segments.js";
 import type { CompiledFilm } from "./types.js";
 
 export interface StitchedProject {
@@ -82,6 +82,21 @@ export function buildStitchedProject(
         to: `#${toId}`,
         size: { width: canvas.width, height: canvas.height },
       });
+    }
+    if (film.captions && captionsInWindow(film, spec.filmStart, spec.frames).length > 0) {
+      const id = `k${n}`;
+      files.set(
+        `compositions/${id}.html`,
+        film.captions.composition({
+          id,
+          offsetSec: spec.filmStart / fps,
+          durationSec: spec.frames / fps,
+        }),
+      );
+      // Captions sit on top of everything, including both scenes of a transition.
+      hosts.push(
+        host(id, cursor, spec.frames).replace('data-track-index="0"', 'data-track-index="1"'),
+      );
     }
     cursor += spec.frames;
   });

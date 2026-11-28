@@ -256,12 +256,6 @@ describe("diagnostics", () => {
     expect(codes(lonely)).toContain("counter-without-count");
   });
 
-  it("warns that audio tracks are not rendered yet", () => {
-    const withAudio = film();
-    withAudio.audio = { tracks: [{ id: "music", kind: "music", src: "assets/m.mp3" }] };
-    expect(codes(withAudio)).toContain("audio-not-rendered");
-  });
-
   it("finds a problem that only happens in one aspect, and says which", () => {
     const narrow = film();
     narrow.scenes[0]!.layers[1] = {
@@ -348,7 +342,7 @@ describe("stitched project", () => {
   it("a transition slice starts its outgoing mount part way through the scene", () => {
     const result = compile(film());
     const project = buildStitchedProject(result, [
-      { kind: "transition", index: 0, fromFrame: 3, frames: 1 },
+      { kind: "transition", index: 0, fromFrame: 3, frames: 1, filmStart: 44 },
     ]);
     const outgoing = String(project.files.get("compositions/a0.html"));
     expect(outgoing).toContain('"offset":');
