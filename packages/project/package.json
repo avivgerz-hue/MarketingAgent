@@ -1,0 +1,30 @@
+{
+  "name": "@marketingagent/project",
+  "version": "0.0.1",
+  "description": "Project folders, render modes, the scene cache, rendering, stills, contact sheets and exports.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@marketingagent/compiler": "workspace:*",
+    "@marketingagent/engine": "workspace:*",
+    "@marketingagent/lint": "workspace:*",
+    "@marketingagent/scenes": "workspace:*",
+    "@marketingagent/schema": "workspace:*"
+  }
+}
