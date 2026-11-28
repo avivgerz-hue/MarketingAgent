@@ -1,0 +1,606 @@
+{
+  "$id": "https://marketingagent.dev/schemas/style-pack.schema.json",
+  "title": "MarketingAgent style pack",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "ground": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "groundLift": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "line": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent2": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "required": [
+        "ground",
+        "groundLift",
+        "surface",
+        "line",
+        "ink",
+        "muted",
+        "accent",
+        "accent2"
+      ],
+      "additionalProperties": false
+    },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "display": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Family name, as bundled in styles/fonts."
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            }
+          },
+          "required": [
+            "family",
+            "weight"
+          ],
+          "additionalProperties": false
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Family name, as bundled in styles/fonts."
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            }
+          },
+          "required": [
+            "family",
+            "weight"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "display",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "type": {
+      "type": "object",
+      "properties": {
+        "display": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "headline": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "subhead": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "label": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "caption": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "display",
+        "headline",
+        "subhead",
+        "body",
+        "label",
+        "caption"
+      ],
+      "additionalProperties": false
+    },
+    "space": {
+      "type": "object",
+      "properties": {
+        "margin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2,
+          "description": "Extra inset inside a frame, as a share of the short side."
+        },
+        "gutter": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Grid gutter in pixels at a 1080 pixel short side."
+        }
+      },
+      "required": [
+        "margin",
+        "gutter"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "duration": {
+          "type": "object",
+          "properties": {
+            "fast": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "base": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "slow": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "fast",
+            "base",
+            "slow"
+          ],
+          "additionalProperties": false
+        },
+        "ease": {
+          "type": "object",
+          "properties": {
+            "enter": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "out",
+                "outSoft",
+                "outExpo",
+                "outQuart",
+                "outCubic",
+                "in",
+                "inExpo",
+                "inOut",
+                "inOutQuart",
+                "backOut",
+                "spring",
+                "springSoft",
+                "springBouncy",
+                "drift"
+              ]
+            },
+            "exit": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "out",
+                "outSoft",
+                "outExpo",
+                "outQuart",
+                "outCubic",
+                "in",
+                "inExpo",
+                "inOut",
+                "inOutQuart",
+                "backOut",
+                "spring",
+                "springSoft",
+                "springBouncy",
+                "drift"
+              ]
+            },
+            "move": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "out",
+                "outSoft",
+                "outExpo",
+                "outQuart",
+                "outCubic",
+                "in",
+                "inExpo",
+                "inOut",
+                "inOutQuart",
+                "backOut",
+                "spring",
+                "springSoft",
+                "springBouncy",
+                "drift"
+              ]
+            }
+          },
+          "required": [
+            "enter",
+            "exit",
+            "move"
+          ],
+          "additionalProperties": false
+        },
+        "stagger": {
+          "type": "object",
+          "properties": {
+            "chars": {
+              "type": "number",
+              "minimum": 0
+            },
+            "words": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lines": {
+              "type": "number",
+              "minimum": 0
+            },
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "chars",
+            "words",
+            "lines",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        "overshoot": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6,
+          "description": "Spring overshoot for pop and drop, 0 for none."
+        }
+      },
+      "required": [
+        "duration",
+        "ease",
+        "stagger",
+        "overshoot"
+      ],
+      "additionalProperties": false
+    },
+    "texture": {
+      "type": "object",
+      "properties": {
+        "grain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.3
+        },
+        "vignette": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "grain",
+        "vignette"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "mode",
+    "colors",
+    "fonts",
+    "type",
+    "space",
+    "motion",
+    "texture"
+  ],
+  "additionalProperties": false
+}

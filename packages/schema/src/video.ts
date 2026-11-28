@@ -1,0 +1,495 @@
+import { z } from "zod";
+import { StyleOverridesSchema } from "./style.js";
+import {
+  ANIMATION_PRESETS,
+  ASPECTS,
+  COLOR_TOKENS,
+  DIRECTIONS,
+  EASE_NAMES,
+  FILM_ID_PATTERN,
+  FRAMES,
+  GRID_COLUMNS,
+  GRID_ROWS,
+  ROLES,
+  TEXT_UNITS,
+  TRANSITION_TYPES,
+} from "./vocab.js";
+
+export const SCHEMA_VERSION = 1;
+
+const id = z
+  .string()
+  .regex(FILM_ID_PATTERN, "Use lowercase letters, digits and dashes, starting with a letter");
+const seconds = z.number().finite();
+const nonNegative = z.number().finite().min(0);
+const Ease = z.enum(EASE_NAMES);
+
+// ---- time ----------------------------------------------------------------------------------
+
+const edge = z.enum(["start", "end"]);
+const offset = z
+  .number()
+  .finite()
+  .optional()
+  .describe("Seconds to add after resolving the marker.");
+
+/** A point on the marker track. `word` indexes markers.words, `beat` and `bar` the tempo grid. */
+export const MarkerRefSchema = z.union([
+  z.object({ word: z.number().int().min(0), edge: edge.optional(), offset }).strict(),
+  z.object({ beat: z.number().int().min(0), offset }).strict(),
+  z.object({ bar: z.number().int().min(0), offset }).strict(),
+  z.object({ hit: z.string().min(1), offset }).strict(),
+]);
+export type MarkerRef = z.infer<typeof MarkerRefSchema>;
+
+export const SceneRefSchema = z
+  .object({ scene: id, edge, offset })
+  .strict()
+  .describe("Another scene's start or end.");
+
+/** Time on the film clock: seconds, a marker, or another scene's edge. */
+export const FilmTimeSchema = z.union([nonNegative, MarkerRefSchema, SceneRefSchema]);
+export type FilmTime = z.infer<typeof FilmTimeSchema>;
+
+/** Time inside a scene: seconds after the scene starts, a marker, or an offset from its end. */
+export const LocalTimeSchema = z.union([
+  seconds,
+  MarkerRefSchema,
+  z.object({ fromEnd: nonNegative, offset }).strict().describe("Seconds before the scene ends."),
+]);
+export type LocalTime = z.infer<typeof LocalTimeSchema>;
+
+export const DurationSchema = z.union([
+  z.number().finite().positive(),
+  z.object({ beats: z.number().positive() }).strict(),
+  z.object({ bars: z.number().positive() }).strict(),
+]);
+export type Duration = z.infer<typeof DurationSchema>;
+
+// ---- markers, audio, meta --------------------------------------------------------------------
+
+export const MarkersSchema = z
+  .object({
+    words: z
+      .array(z.object({ text: z.string(), start: nonNegative, end: nonNegative }).strict())
+      .optional()
+      .describe("Word timestamps, normally produced by alignment of the voice track."),
+    beats: z.array(nonNegative).optional().describe("Explicit beat times in seconds."),
+    tempo: z
+      .object({
+        bpm: z.number().positive(),
+        offset: nonNegative.optional().describe("Time of beat 0 in seconds."),
+        beatsPerBar: z.number().int().min(1).max(16).optional(),
+      })
+      .strict()
+      .optional(),
+    hits: z
+      .record(z.string().min(1), nonNegative)
+      .optional()
+      .describe("Named hit points in seconds."),
+  })
+  .strict();
+export type Markers = z.infer<typeof MarkersSchema>;
+
+export const AudioTrackSchema = z
+  .object({
+    id,
+    kind: z.enum(["voice", "music", "sfx"]),
+    src: z.string().min(1),
+    start: FilmTimeSchema.optional(),
+    volume: z.number().min(0).max(2).optional(),
+    trimStart: nonNegative.optional(),
+    fadeIn: nonNegative.optional(),
+    fadeOut: nonNegative.optional(),
+  })
+  .strict();
+
+export const MetaSchema = z
+  .object({
+    id,
+    title: z.string().optional(),
+    fps: z.number().int().min(1).max(120).describe("Master frame rate. Draft renders use 15."),
+    size: z
+      .object({ width: z.number().int().positive(), height: z.number().int().positive() })
+      .strict()
+      .optional()
+      .describe(
+        "Base size of the reference canvas. Layout is relative, so this only picks the default aspect.",
+      ),
+    duration: z
+      .number()
+      .positive()
+      .optional()
+      .describe("Total length. Optional: it is derived from the scenes. If given it must match."),
+    aspects: z.array(z.enum(ASPECTS)).min(1).describe("The shapes this video is delivered in."),
+    seed: z.number().int().describe("Every random choice derives from this."),
+    poster: seconds
+      .optional()
+      .describe("Time of the poster frame. Defaults to the settled end of the last scene."),
+  })
+  .strict();
+export type Meta = z.infer<typeof MetaSchema>;
+
+// ---- layout ----------------------------------------------------------------------------------
+
+export const BoxSchema = z
+  .object({
+    col: z.number().int().min(1).max(GRID_COLUMNS).describe("First column, 1 to 12."),
+    span: z.number().int().min(1).max(GRID_COLUMNS).describe("Number of columns."),
+    row: z.number().int().min(1).max(GRID_ROWS).describe("First row, 1 to 12."),
+    rows: z.number().int().min(1).max(GRID_ROWS).describe("Number of rows."),
+  })
+  .strict();
+export type Box = z.infer<typeof BoxSchema>;
+
+const align = z.enum(["start", "center", "end"]);
+
+export const LayoutSchema = z
+  .object({
+    frame: z.enum(FRAMES).optional().describe("Safe area the grid lives in. Default: title (80%)."),
+    box: BoxSchema.optional().describe(
+      "Grid cells to occupy, on a 12 by 12 grid inside the frame. Default: the whole frame.",
+    ),
+    align: align.optional().describe("Horizontal anchor of the content inside the box."),
+    valign: align.optional().describe("Vertical anchor of the content inside the box."),
+    at: z
+      .partialRecord(
+        z.enum(ASPECTS),
+        z
+          .object({
+            box: BoxSchema.partial().optional(),
+            align: align.optional(),
+            valign: align.optional(),
+            frame: z.enum(FRAMES).optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Per aspect overrides. This is how one layer reflows to 9:16 and 1:1."),
+    overlap: z.boolean().optional().describe("Allow this layer to overlap others. Off by default."),
+  })
+  .strict();
+export type Layout = z.infer<typeof LayoutSchema>;
+
+// ---- animation -------------------------------------------------------------------------------
+
+export const AnimationSchema = z
+  .object({
+    preset: z.enum(ANIMATION_PRESETS),
+    at: LocalTimeSchema.optional().describe(
+      "When it starts, inside the scene. Default depends on the slot.",
+    ),
+    duration: z.number().positive().optional(),
+    ease: Ease.optional(),
+    unit: z
+      .enum(TEXT_UNITS)
+      .optional()
+      .describe("What moves: the whole block, its lines, words or characters, or list items."),
+    stagger: nonNegative.optional().describe("Seconds between units."),
+    from: z.enum(["start", "end", "center"]).optional().describe("Where the stagger starts."),
+    direction: z.enum(DIRECTIONS).optional(),
+    distance: z
+      .number()
+      .min(0)
+      .max(2)
+      .optional()
+      .describe("How far it travels, as a share of the layer's own size."),
+    mask: z
+      .boolean()
+      .optional()
+      .describe("Clip the movement to the layer so it travels through an invisible line."),
+    overshoot: z.number().min(0).max(0.6).optional().describe("Spring overshoot for pop and drop."),
+    scale: z.number().positive().optional(),
+    rotate: z.number().optional().describe("Degrees."),
+    to: z
+      .object({
+        x: z.number().optional(),
+        y: z.number().optional(),
+        scale: z.number().positive().optional(),
+        rotate: z.number().optional(),
+        color: z.string().optional(),
+      })
+      .strict()
+      .optional()
+      .describe("End state for the tween preset. x and y are shares of the layer's size."),
+    count: z
+      .object({
+        from: z.number().default(0),
+        to: z.number(),
+        decimals: z.number().int().min(0).max(4).optional(),
+        prefix: z.string().optional(),
+        suffix: z.string().optional(),
+        separator: z.boolean().optional().describe("Group thousands with commas."),
+      })
+      .strict()
+      .optional()
+      .describe("For the count preset."),
+  })
+  .strict();
+export type Animation = z.infer<typeof AnimationSchema>;
+
+// ---- components ------------------------------------------------------------------------------
+
+export const ColorRefSchema = z.union([
+  z.enum(COLOR_TOKENS),
+  z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a color token or a 6 digit hex color"),
+]);
+export type ColorRef = z.infer<typeof ColorRefSchema>;
+
+const textProps = {
+  text: z
+    .string()
+    .min(1)
+    .describe("Use **double asterisks** to mark emphasis, which takes the accent color."),
+  role: z.enum(ROLES).optional(),
+  color: ColorRefSchema.optional(),
+  emphasis: ColorRefSchema.optional().describe("Color for **emphasized** words. Default: accent."),
+  weight: z.number().int().min(100).max(900).optional(),
+  case: z.enum(["none", "upper"]).optional(),
+  align: z.enum(["left", "center", "right"]).optional(),
+  tracking: z.number().min(-0.2).max(0.5).optional(),
+  leading: z.number().min(0.8).max(2.2).optional(),
+  maxLines: z.number().int().min(1).max(8).optional(),
+  balance: z
+    .boolean()
+    .optional()
+    .describe("Even out line lengths. Default: on for display and headline."),
+  fit: z
+    .enum(["none", "shrink"])
+    .optional()
+    .describe("shrink lowers the size until the text fits its box."),
+  scale: z.number().min(0.3).max(3).optional().describe("Multiplier on the role's size."),
+};
+
+const TextProps = z.object(textProps).strict();
+const ListProps = z
+  .object({
+    items: z.array(z.string().min(1)).min(1).max(12),
+    marker: z.enum(["none", "dot", "dash", "number"]).optional(),
+    role: z.enum(ROLES).optional(),
+    color: ColorRefSchema.optional(),
+    emphasis: ColorRefSchema.optional(),
+    gap: z
+      .number()
+      .min(0)
+      .max(3)
+      .optional()
+      .describe("Space between items as a multiple of the line height."),
+    maxLines: z.number().int().min(1).max(4).optional().describe("Per item."),
+  })
+  .strict();
+const ShapeProps = z
+  .object({
+    kind: z.enum(["rect", "ellipse", "line", "path"]),
+    fill: ColorRefSchema.optional(),
+    stroke: ColorRefSchema.optional(),
+    strokeWidth: z
+      .number()
+      .min(0)
+      .max(100)
+      .optional()
+      .describe("Pixels at a 1080 pixel short side."),
+    radius: z
+      .number()
+      .min(0)
+      .max(1)
+      .optional()
+      .describe("Corner radius as a share of the shorter side."),
+    d: z.string().optional().describe("SVG path data in a 0 to 100 box. Required for kind path."),
+  })
+  .strict();
+const IconProps = z
+  .object({
+    name: z.string().min(1).describe("A Lucide icon name from the bundled set."),
+    color: ColorRefSchema.optional(),
+    strokeWidth: z.number().min(0.5).max(4).optional(),
+  })
+  .strict();
+const ImageProps = z
+  .object({
+    src: z.string().min(1).describe("Path inside the project, for example assets/photo.png."),
+    fit: z.enum(["cover", "contain"]).optional(),
+    radius: z.number().min(0).max(1).optional(),
+    position: z.string().optional().describe("CSS object-position, for example 'center 30%'."),
+  })
+  .strict();
+const BackgroundProps = z
+  .object({
+    kind: z.enum(["solid", "duotone"]).optional(),
+    color: ColorRefSchema.optional(),
+    to: ColorRefSchema.optional().describe("Second tone for duotone. Keep it close to the first."),
+    angle: z.number().optional(),
+    grain: z.number().min(0).max(0.3).optional(),
+    vignette: z.number().min(0).max(1).optional(),
+  })
+  .strict();
+
+const layerBase = {
+  id,
+  layout: LayoutSchema.optional(),
+  in: AnimationSchema.optional().describe("Entrance. Plays hidden to shown."),
+  out: AnimationSchema.optional().describe(
+    "Exit. Plays shown to hidden. Default: it stays to the end.",
+  ),
+  during: z.array(AnimationSchema).optional().describe("Ambient and emphasis motion."),
+  camera: z
+    .boolean()
+    .optional()
+    .describe("Whether the scene camera moves this layer. Default: true except backgrounds."),
+  hidden: z.boolean().optional(),
+};
+
+export const LayerSchema = z.discriminatedUnion("component", [
+  z.object({ ...layerBase, component: z.literal("text"), props: TextProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("title"), props: TextProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("list"), props: ListProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("shape"), props: ShapeProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("icon"), props: IconProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("image"), props: ImageProps }).strict(),
+  z
+    .object({
+      ...layerBase,
+      component: z.literal("background"),
+      props: BackgroundProps.default({}),
+    })
+    .strict(),
+]);
+export type Layer = z.infer<typeof LayerSchema>;
+
+// ---- scenes ----------------------------------------------------------------------------------
+
+export const TransitionSchema = z
+  .object({
+    type: z.enum(TRANSITION_TYPES),
+    direction: z.enum(DIRECTIONS).optional().describe("Direction the content travels."),
+    duration: z
+      .number()
+      .positive()
+      .optional()
+      .describe("Optional: it normally equals the overlap of the two scenes."),
+    ease: Ease.optional(),
+  })
+  .strict();
+export type Transition = z.infer<typeof TransitionSchema>;
+
+export const CameraSchema = z
+  .object({
+    start: z
+      .object({ x: z.number(), y: z.number(), zoom: z.number().positive(), rotate: z.number() })
+      .partial()
+      .strict()
+      .optional(),
+    moves: z
+      .array(
+        z
+          .object({
+            at: LocalTimeSchema,
+            duration: z.number().positive(),
+            to: z
+              .object({
+                x: z.number(),
+                y: z.number(),
+                zoom: z.number().positive(),
+                rotate: z.number(),
+              })
+              .partial()
+              .strict(),
+            ease: Ease.optional(),
+            focus: z
+              .object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) })
+              .strict()
+              .optional()
+              .describe("Point of the frame to zoom and rotate around. Default: the centre."),
+          })
+          .strict(),
+      )
+      .min(1),
+  })
+  .strict()
+  .describe(
+    "A 2D camera over the scene's layers. x and y are shares of the canvas width and height.",
+  );
+export type Camera = z.infer<typeof CameraSchema>;
+
+export const SceneSchema = z
+  .object({
+    id,
+    name: z.string().optional(),
+    start: FilmTimeSchema.optional().describe(
+      "Default: where the previous scene ends, minus the transition overlap.",
+    ),
+    end: FilmTimeSchema.optional(),
+    duration: DurationSchema.optional().describe("Use instead of end."),
+    layers: z.array(LayerSchema).min(1),
+    camera: CameraSchema.optional(),
+    transitionIn: TransitionSchema.optional(),
+    transitionOut: TransitionSchema.optional(),
+  })
+  .strict();
+export type Scene = z.infer<typeof SceneSchema>;
+
+// ---- the film --------------------------------------------------------------------------------
+
+export const VideoSchema = z
+  .object({
+    schema: z.literal(SCHEMA_VERSION),
+    meta: MetaSchema,
+    style: z
+      .object({ pack: z.string().min(1), overrides: StyleOverridesSchema.optional() })
+      .strict(),
+    audio: z
+      .object({ tracks: z.array(AudioTrackSchema) })
+      .strict()
+      .optional(),
+    markers: MarkersSchema.optional(),
+    scenes: z.array(SceneSchema).min(1),
+  })
+  .strict()
+  .superRefine((video, ctx) => {
+    const seen = new Set<string>();
+    video.scenes.forEach((scene, i) => {
+      if (seen.has(scene.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scenes", i, "id"],
+          message: `Scene id "${scene.id}" is used twice.`,
+        });
+      }
+      seen.add(scene.id);
+      const layerIds = new Set<string>();
+      scene.layers.forEach((layer, j) => {
+        if (layerIds.has(layer.id)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["scenes", i, "layers", j, "id"],
+            message: `Layer id "${layer.id}" is used twice in scene "${scene.id}".`,
+          });
+        }
+        layerIds.add(layer.id);
+        if (layer.component === "shape" && layer.props.kind === "path" && !layer.props.d) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["scenes", i, "layers", j, "props", "d"],
+            message: 'A shape of kind "path" needs "d", the SVG path data.',
+          });
+        }
+      });
+      if (scene.end !== undefined && scene.duration !== undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scenes", i],
+          message: 'Give "end" or "duration", not both.',
+        });
+      }
+    });
+    video.audio?.tracks.forEach((track, i) => {
+      if (video.audio?.tracks.findIndex((t) => t.id === track.id) !== i) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["audio", "tracks", i, "id"],
+          message: `Track id "${track.id}" is used twice.`,
+        });
+      }
+    });
+  });
+export type VideoJson = z.infer<typeof VideoSchema>;
