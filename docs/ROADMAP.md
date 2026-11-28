@@ -50,6 +50,12 @@ Voice, music, SFX, timing and mix, all local.
 Exit: a 20 second narrated film with music and SFX hits -14 LUFS within 1 LU and under -1 dBTP,
 captions line up with speech, on a CPU only machine.
 
+Delivered in M3 (see PROGRESS): Kokoro voice with exact word times (no faster-whisper needed),
+captions, a procedural composer on CC0 samples in 8 moods, beat detection, 15 synthesized sound
+effects with placement rules, the mix and master with a measured report and a sync check, beat
+snapping, and `doctor --install-models`. Carried forward: ACE-Step and Chatterbox on real GPU
+hardware, the letter to sound fallback, and non English voices.
+
 ## M4 Design system
 
 Style packs and tokens.

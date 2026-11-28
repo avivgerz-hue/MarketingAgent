@@ -22,3 +22,9 @@
 | A transition is "too long for its scenes" | A scene must be longer than the transitions at both its ends together |
 | The render is slow on a small machine | `--draft`, `--workers 1`, and keep `--aspect` to one shape while iterating |
 | An old render keeps coming back | That is the cache. `--force` renders every scene again |
+| `voice` says `model-missing` | `marketingagent doctor --install-models`, once, with a network |
+| `voice` lists `unknownWords` | They were guessed. Add them to the lexicon (`say` or `ipa`) and run `voice` again |
+| `captions` warns `reading-speed` | The voice is faster than 17 characters per second for that cue. Slow the line or cut words |
+| `mix` fails on loudness or sync | Read `audio/mix.report.json` and `audio/sync.report.json`; see `references/audio.md` |
+| `snap` keeps a cut where it was | The scene before it has no plain number of seconds, or no beat is within `--tolerance` |
+| The render has no sound | `audio/mix.wav` is missing (run `mix`), or `--no-audio` was given |

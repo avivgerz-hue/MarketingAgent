@@ -80,11 +80,88 @@ Known gaps carried forward:
 - 4K master was not rendered or timed.
 - Only two style packs exist (`paper-bold`, `editorial-warm`); style previews are M4.
 
-## M3 Audio: next
+## M3 Audio: done (2026-11-28)
 
-- [ ] Voice (Kokoro), alignment, music, SFX, mix, captions, loudness measurement
+- [x] Voice: Kokoro-82M on CPU with exact word times from the model's own phoneme durations (no
+      transcription), 28 voices catalogued (of the 54 the model has) with character and grade, a pronunciation lexicon
+      (`say` and `ipa`), our own text to phoneme front end, per line cache, speed, `[pause]`, a
+      fixed `at`. Chatterbox (GPU, emotion per line) written, not run on hardware
+- [x] Alignment: PocketSphinx forced alignment of the known script for providers with no timing,
+      and for the sync check on the final mix
+- [x] Captions from script plus word times: 2 lines, 42 characters (32 on 1:1, 24 on 9:16), phrase
+      breaks, no orphan word, 1 s minimum, reading speed. SRT, VTT, word timed JSON, burned in as
+      an overlay scene with a word by word highlight
+- [x] Music: procedural composer on CC0 sampled instruments and our synthesizers, 8 moods, energy
+      curve, hit points, exact length, beat grid (beats, bars, downbeats, sections), seeded and
+      identical across processes. Beat detection for music you supply. ACE-Step provider with
+      candidate scoring and bar aligned fitting (tested with a stand in model, not on a GPU)
+- [x] 15 synthesized sound effects, placement from the film's animations with a density cap,
+      importance ranking, quieter under voice
+- [x] Mix and master: speech chain, sidechain ducking measured to target, two pass loudness with a
+      measure and correct loop, JSON report, caption sync verification
+- [x] `snap` moves cuts onto beats; `markers.words`, `markers.tempo`, `markers.hits` written by the commands
+- [x] CLI: `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor --audio --install-models`,
+      `render --no-audio`; every command takes `--json`
+- [x] `render` puts the mix under the picture (AAC), webm export keeps it as Opus
+- [x] Skill: SKILL.md and `references/audio.md` teach the whole path to a voiced, scored, captioned film
+- [x] `examples/launch-30s`: 30 second launch teaser for a fictional app, 16:9 and 9:16
 
-## M4 Design system
+Acceptance checks (final MP4s, audio extracted from the delivered files):
+
+| Check | Result |
+| --- | --- |
+| Integrated loudness, target -14 LUFS (within 1 LU) | -14.0 LUFS in both files |
+| True peak, limit -1 dBTP | -1.3 dBTP; 0 clipped samples; loudness range 1.5 LU |
+| Caption timing, script re-aligned on the delivered audio, average drift under 80 ms | 11 ms mean, 10 ms median, 80 ms worst word; raw difference to the captions 77 ms (includes the aligner's constant 80 ms bias, see D34) |
+| Major scene cuts on beats | 5 of 5 within 17 ms (half a frame) of a beat at 120.0 bpm; the logo hit sits on beat 19 |
+| Voice on top, music ducked | voice 12.9 dB over the music while speaking; music dips 10.0 dB |
+| Spectrograms and waveforms read | voice, music and mix pictures inspected: voice harmonics clear of the bed, no clipping or broadband spikes, no flat or solid block waveform, the arrangement visible, a clean fade |
+| Browser audit | 16:9: 0 errors and 0 warnings. 9:16: 0 errors; 4 warnings, all words hidden behind a mask (see Known gaps) |
+| Mocked models in CI | the voice model is mocked; no download in CI |
+
+Tests: 383 JavaScript tests in 31 files (including real renders with audio, captions and the
+cache) and 107 Python tests, all passing, plus lint, typecheck, `check:licenses`, `check:determinism`
+and `check:offline`.
+
+Times on this machine (4 cores, 15.7 GB, CPU only), `examples/launch-30s`, 30 s, 900 frames, 11 clips:
+
+| Step | Time |
+| --- | --- |
+| `voice` (6 lines, 41 words, cold cache, 27 s of speech) | 8.2 s (model load included) |
+| `music` (30 s, 15 bars) | 13.4 s |
+| `sfx` (71 events, 36 sounds) | 1.7 s |
+| `captions` (two aspects) | 1.3 s |
+| `mix` (master, measure, sync check) | 16.9 s |
+| `render --draft` 16:9, cold | 81 s |
+| `render --draft` 9:16, cold | 87 s |
+| `render --master` 16:9, cold (1920x1080, 30 fps) | 345 s |
+| `render --master` 9:16, cold (1080x1920, 30 fps) | 396 s |
+| Any render with nothing changed (re-muxes the audio) | 13 to 17 s |
+
+The film costs about 2.7 frames per second at master size (the M2 film was 7). It is not the captions
+(measured: with and without them the draft takes 72 s), it is the scenes: 18 tiles with strokes, a
+camera push on every scene and a masked word reveal. Worth profiling in M6.
+
+Known gaps carried forward:
+
+- ACE-Step 1.5 and Chatterbox have never run on real hardware (none here, and the model hosts are not
+  reachable from the build environment). The code is covered by tests with stand in models.
+- The text to phoneme fallback for words that are in neither dictionary is crude. `voice` lists
+  them (`unknownWords`) and the lexicon fixes them. English only.
+- Five `hold-too-short` warnings remain in launch-30s in each aspect (a word that lands with the voice
+  holds 0.9 to 1.4 s instead of 1.5 s before the next cut). They are the price of cutting on the
+  beat; the compiler is right to say so.
+- `check --browser` on 9:16 reports 4 `outside_safe_zone` warnings for words that wait behind a mask
+  (a word hidden below or above its line is still measured, and a hidden caption word that shares its
+  text with the visible one cannot be told apart). Hidden caption words that are unique are filtered.
+- `check` does not see two tweens on one property that overlap (a `pop` and a `bump` close together);
+  the render fails with a clear message instead. To move into `check` (M6).
+- Rule 1 exception, to confirm: numpy and scipy wheels carry LGPL and GCC runtime libraries as separate
+  files (D36).
+- Still open from M2: macOS and Windows CI never observed, no 2 core benchmark, 4K never rendered.
+- The `audio` CI job needs FFmpeg and Python 3.12; it was written but not observed running.
+
+## M4 Design system: next
 
 - [ ] Style pack schema, six packs, fonts, previews, components
 

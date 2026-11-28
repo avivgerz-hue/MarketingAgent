@@ -74,30 +74,62 @@ license text.
 
 ## Python audio tools (optional install)
 
-Pinned in `audio/pyproject.toml`. Only development tools are present in this milestone.
+Pinned in `audio/pyproject.toml`, locked in `audio/uv.lock`. Installed on the user's machine by
+`uv` from PyPI; this repository does not redistribute them.
 
-| Package   | Version             | License                    | Used for                                            |
-| --------- | ------------------- | -------------------------- | --------------------------------------------------- |
-| ruff      | 0.17.6              | MIT                        | Python lint and format (dev only)                   |
-| pytest    | 9.2.0               | MIT                        | Python tests (dev only)                             |
-| pluggy    | see `audio/uv.lock` | MIT                        | pytest dependency (dev only, transitive)            |
-| iniconfig | see `audio/uv.lock` | MIT                        | pytest dependency (dev only, transitive)            |
-| packaging | see `audio/uv.lock` | Apache-2.0 OR BSD-2-Clause | pytest dependency (dev only, transitive)            |
-| pygments  | 2.21.0              | BSD-2-Clause               | pytest dependency (dev only, transitive)            |
-| colorama  | see `audio/uv.lock` | BSD-3-Clause               | pytest dependency on Windows (dev only, transitive) |
+| Package      | Version             | License                    | Used for                                              |
+| ------------ | ------------------- | -------------------------- | ----------------------------------------------------- |
+| numpy        | 2.5.5               | BSD-3-Clause (see note)    | Audio arrays, FFT                                     |
+| scipy        | 1.18.1              | BSD-3-Clause (see note)    | Filters, resampling, convolution reverb               |
+| onnxruntime  | 1.32.0              | MIT                        | Runs the Kokoro voice model on CPU                    |
+| pocketsphinx | 5.1.1               | BSD-2-Clause style (CMU)   | Forced alignment of known script words (no transcription) |
+| ruff         | 0.17.6              | MIT                        | Python lint and format (dev only)                     |
+| pytest       | 9.2.0               | MIT                        | Python tests (dev only)                               |
+| protobuf     | see `audio/uv.lock` | BSD-3-Clause               | onnxruntime dependency (transitive)                   |
+| flatbuffers  | see `audio/uv.lock` | Apache-2.0                 | onnxruntime dependency (transitive)                   |
+| packaging    | see `audio/uv.lock` | Apache-2.0 OR BSD-2-Clause | onnxruntime and pytest dependency (transitive)        |
+| sounddevice  | see `audio/uv.lock` | MIT                        | pocketsphinx dependency, never used (transitive)      |
+| cffi         | see `audio/uv.lock` | MIT-0                      | sounddevice dependency (transitive)                   |
+| pycparser    | see `audio/uv.lock` | BSD-3-Clause              | cffi dependency (transitive)                          |
+| pluggy       | see `audio/uv.lock` | MIT                        | pytest dependency (dev only, transitive)              |
+| iniconfig    | see `audio/uv.lock` | MIT                        | pytest dependency (dev only, transitive)              |
+| pygments     | 2.21.0              | BSD-2-Clause               | pytest dependency (dev only, transitive)              |
+
+**Note on numpy and scipy.** Both are BSD-3-Clause. Their PyPI wheels also contain shared
+libraries built from the GCC runtime (libgfortran under the GCC Runtime Library Exception, and
+libquadmath, LGPL-2.1+) and a little zlib-licensed code. They are separate files loaded
+dynamically, unmodified, and installed by the user's package manager. We do not bundle or
+redistribute them and there is no permissively licensed replacement for FFT and filtering in
+Python, so this is recorded as an accepted exception in
+[docs/DECISIONS.md](docs/DECISIONS.md) (D36) and flagged for the project owner.
+
+Two packages were avoided on purpose: `kokoro-onnx` and `misaki[en]` need `espeakng-loader` and
+`phonemizer` (GPL-3.0 espeak-ng), and `num2words` (LGPL). We use the voice model directly and
+write our own text to phoneme front end, with misaki's dictionaries vendored (below).
 
 ## Models
 
-None are bundled yet. These are the planned models for the audio milestone (M3). The licenses
-below are what we expect from memory of each project, not a verified result. Each one must be read
-from the model's own repository and recorded here before the model is added.
+Downloaded once, by `marketingagent doctor --install-models`, never at render time. Each file is
+pinned by SHA-256 in `audio/marketingagent_audio/models.py`.
 
-| Model                                        | License                                  | Used for                             | Status                              |
-| -------------------------------------------- | ---------------------------------------- | ------------------------------------ | ----------------------------------- |
-| Kokoro-82M                                   | Apache-2.0                               | Default local voice                  | planned, M3                         |
-| Chatterbox                                   | MIT                                      | Optional higher quality voice on GPU | planned, M3                         |
-| faster-whisper (CTranslate2 Whisper weights) | MIT                                      | Word timestamps for the timing grid  | planned, M3                         |
-| ACE-Step 1.5                                 | unverified (ACE-Step 1.0 was Apache-2.0) | Music on GPU                         | planned, M3, blocked until verified |
+| Model | License | Used for | Status |
+| --- | --- | --- | --- |
+| Kokoro-82M v1.0 (ONNX export by thewh1teagle, voice packs) | Apache-2.0 | Default local voice, runs on CPU | in use, downloaded from the kokoro-onnx GitHub release |
+| Chatterbox | MIT | Optional expressive voice with an intensity control, GPU only | provider written, imported lazily, not installed by default |
+| ACE-Step 1.5 | Apache-2.0 (verify the release you install) | Optional music on a GPU | provider written, imported lazily, not installed by default |
+| PocketSphinx en-us acoustic model | BSD-style (CMU) | Forced alignment | ships inside the pocketsphinx wheel |
+
+faster-whisper and Whisper weights are not used: the script is the ground truth, so nothing is
+transcribed, and the model files are hosted where offline mirrors are hard to pin.
+
+## Audio assets we ship
+
+| Asset | Source | License | Where |
+| --- | --- | --- | --- |
+| 206 instrument recordings (Steinway B piano, concert harp, kalimba, marimba, glockenspiel, vibraphone, tubular bells, cello, viola and violin sections, contrabass and cello and violin pizzicato, claps, shaker, cajon, tambourine, suspended cymbal), trimmed to mono FLAC | VCSL, the Versilian Community Sample Library (sgossner/VCSL, commit in the manifest) and VSCO 2 Community Edition (sgossner/VSCO-2-CE) | CC0-1.0 (public domain dedication, verified in each repository's LICENSE) | `audio/marketingagent_audio/samples/`, with `manifest.json` naming every source file and its SHA-256 | `uv run python tools/build_samples.py --vcsl <clone> --vsco <clone>` |
+| US English pronunciation dictionaries (about 90 thousand and 93 thousand words) | misaki 0.9.4 `us_gold.json` and `us_silver.json` | Apache-2.0 (the package license, copied to `data/MISAKI-LICENSE.txt`) | `audio/marketingagent_audio/data/*.json.gz` | copy from the misaki wheel |
+| Kokoro phoneme vocabulary (114 symbols) | kokoro-onnx 0.6.1 `config.json`, which is Kokoro's own vocabulary | MIT (kokoro-onnx) and Apache-2.0 (Kokoro) | `audio/marketingagent_audio/data/kokoro-vocab.json` | copy from the wheel |
+| Sound effects and drum sounds, reverb impulse responses | Generated by our own synthesizer from a seed | CC0 by construction | made at run time, nothing stored | |
 
 ## External programs
 
@@ -109,7 +141,7 @@ listed because `marketingagent doctor` requires them.
 | ------------------- | ------------------------------------------ | -------------------------------------------------------------- |
 | FFmpeg and FFprobe  | LGPL-2.1+ or GPL-2+ depending on the build | Encoding, mixing, loudness. Called as a command, never linked. |
 | Chrome or Chromium  | BSD-3-Clause and others                    | Headless renderer used by HyperFrames.                         |
-| Python 3.11+ and uv | PSF-2.0 and Apache-2.0 or MIT              | Optional, for local voice and music.                           |
+| Python 3.12 and uv  | PSF-2.0 and Apache-2.0 or MIT              | Optional, for local voice and music.                           |
 
 ## Full npm dependency tree
 

@@ -106,3 +106,16 @@ renders silent with the warning `audio-not-rendered`.
 
 `marketingagent check` explains every problem with the scene, layer and aspect. Schema errors list
 the exact path, for example `scenes[1].layers[2].props.role`.
+
+## Audio and captions
+
+```json
+"audio": { "voice": { "lines": [...] }, "music": { "mood": "lo-fi" }, "sfx": { "density": "normal" },
+           "master": { "target": "social" }, "mix": "audio/mix.wav" },
+"captions": { "style": "word-highlight", "position": "lower-third" }
+```
+
+All of it is optional, and a film without it is silent. `voice`, `music`, `sfx` and `mix` are
+commands that read these settings and write files under `audio/`; the finished mix is put under
+every render. `voice` fills `markers.words`; `music` fills `markers.tempo` and moves
+`markers.hits` onto beats. Everything about it is in `references/audio.md`.

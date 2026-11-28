@@ -306,3 +306,118 @@ New: `init`, `still`, `sheet`, `export`, `check`. `title-card`, `lint`, `snapsho
 Measured: a cold 10 second film renders in about 15 s at draft and 45 s at master per aspect on 4
 cores, with one engine call per render. Revisit when the benchmark on a 2 core machine (still open,
 see PROGRESS) says otherwise.
+
+## M3: the audio department
+
+### D33. Word timing comes from the voice model, not from a transcript
+
+Kokoro predicts how many 25 ms frames each phoneme lasts (the `/encoder/Cast` tensor, 600 samples
+per frame at 24 kHz) and builds the audio from exactly that. The stock ONNX file hides it. We
+append one protobuf field to the model bytes in memory (protobuf merges a repeated message, so a
+second `graph` holding one extra `output` extends the graph; no `onnx` package, no copy of the
+325 MB file) and read the durations: they sum to the audio length exactly. Word times are then exact
+for the audio we got, and nothing is transcribed, so the script stays the ground truth.
+faster-whisper was the planned fallback; it is not needed for Kokoro, its weights live on a host
+this build environment cannot reach, and a model that guesses words is the wrong tool when the
+words are known. Providers with no native timing (Chatterbox) are force aligned with PocketSphinx
+(BSD), which is asked only WHEN each known word is spoken, using our own phonemes as pronunciations
+so brand names align like any other word.
+
+### D34. Sync is verified against the clean voice, one line at a time
+
+PocketSphinx and Kokoro put word starts in slightly different places: on the launch film the
+aligner starts words a constant ~85 ms earlier than the model's token boundaries (it counts the
+transition into a word, the model counts the phoneme). Comparing the mix to the model's times would
+blame the mix for a difference of definition. `mix` therefore aligns the final mix and the clean
+voice stem with the same aligner and reports the difference: median 10 ms (the aligner's 10 ms
+frame), mean about 20 ms, limit 80 ms. It also reports the raw difference to the captions and the
+aligner's own bias for transparency. Each voice line is aligned inside its own window (the line
+plus 0.4 s), never the whole file: with the whole file, a transition effect in a silence pulled the
+word after it up to 1.3 s early, which was reported as drift that did not exist. A mix that delays
+or shifts speech fails; a convention difference or a whoosh does not.
+
+### D35. Our own text to phoneme front end
+
+`kokoro-onnx` needs `espeakng-loader` and `phonemizer` (GPL-3.0 espeak-ng) and `misaki[en]` needs
+`num2words` (LGPL-2.1) and spaCy with a downloaded model. Rule 1 forbids GPL and LGPL, so we use
+the Kokoro model directly with: misaki's US gold and silver dictionaries vendored as gzip (Apache-2.0,
+1.4 MB, the data is what we wanted from it), stem rules for plurals, past tense and `-ing`, our own
+number, year, ordinal and money speller, acronym spelling, a small letter to sound fallback for
+unknown words (reported as `unknownWords` so they can go in the lexicon), and a project lexicon
+(`say` or `ipa`) that overrides everything. Heteronyms use the dictionary default. This is the
+weakest part of the voice path and the first thing to improve if a word is mispronounced.
+
+### D36. Python dependencies and the numpy and scipy exception
+
+Direct: numpy, scipy, onnxruntime, pocketsphinx (all pinned). numpy and scipy are BSD-3-Clause,
+but their PyPI wheels contain GCC runtime libraries (libgfortran with the GCC Runtime Library
+Exception, libquadmath LGPL-2.1+) and zlib licensed code as separate shared libraries. They are
+installed on the user's machine by uv, never bundled or redistributed by this repository, and
+nothing permissive replaces FFT and filtering. This is recorded as an exception for the project
+owner to confirm or overturn. `onnx` and `misaki` were removed from the dependency list during the
+session once the two things we used from them (a graph patch, two dictionaries) were done in
+twenty lines and 1.4 MB. Python moves from 3.11 to 3.12 because scipy 1.18 needs it.
+
+### D37. CC0 sample library, built once, shipped small
+
+Procedural synthesis alone sounds thin and "video game" for piano, harp, strings and mallets, so
+the composer plays real recordings: Steinway B piano, concert harp, kalimba, marimba, glockenspiel,
+vibraphone, tubular bells, cello, viola and violin sections, pizzicato strings and a handful of
+percussion, from VCSL and VSCO 2 Community Edition, both CC0 1.0 (verified from the LICENSE file
+of each repository). `audio/tools/build_samples.py` picks files, trims to mono 44.1 kHz FLAC (206
+files, 17.5 MB), records each source file, its SHA-256, the library and commit in
+`samples/manifest.json`, and measures pitch so the root note is right (libraries disagree on which
+octave is C4: the shift is found per instrument). Drums, basses, pads, plucks, leads, the Karplus
+Strong guitar, effects and reverb impulse responses are synthesized by us, so they are CC0 by
+construction. A pack that is not in the repository would break "works offline after one download".
+
+### D38. The composer: layers on an energy curve
+
+A mood is data (tempo and key range, chord progressions, layers). Each layer has an `enter`
+energy, patterns from sparse to busy, a gain relative to a measured reference (every instrument is
+leveled by its own active loudness first, because recordings differ by 20 dB), a send to a
+procedural reverb, optional sidechain pumping from the kick, and a register. Tempo is nudged so a
+whole number of bars equals the duration exactly; the last bar resolves to the tonic and fades.
+Risers, crashes and snare fills sit at energy jumps; named hits snap to the nearest beat and get an
+impact. Melodies repeat a two bar motif built from the scale around the chord, with the fourth bar
+varied. Taste cannot be heard here, so it is checked by numbers (loudness, true peak, spectral
+balance per layer, onset density per half) and by spectrograms read by the agent.
+
+### D39. Bugs the new work exposed in M2, fixed
+
+1. `count` was not masked, so a counter sat visibly below its row before it started (a number
+   showing "0" at the wrong place). It is now masked like `rise` and `drop`.
+2. A masked unit travelled 110 percent through a mask that is padded 32 percent below, so the tops of
+   tall letters showed as small dashes at rest. Units now travel 165 percent down and 135 percent up
+   (`maskHiddenPercent`). `COMPILER_VERSION` is 3 because scene pixels changed.
+3. `during` animations were forced to unit "block", which made a word by word highlight
+   impossible. `highlight` keeps its unit.
+4. A `pop` and a `bump` on the same layer whose times overlap are refused by the timeline at render
+   time. `check` still does not see this; the render error names the two tweens. (Open: move this
+   into `check`.)
+
+### D40. Captions are one overlay scene mounted on every segment
+
+Burned in captions are compiled like any scene (same text measurement, same audit) as one scene
+the length of the film, with a transparent root, then mounted above each segment (and above both
+scenes of a transition) with the time offset of that segment. A segment's cache key includes only
+the cues that touch it, so editing a caption re-renders only the clips around it (tested end to end).
+Captions are laid out in the lower third (rows 10 to 12 of the title frame; inside the `social` frame
+on 9:16) and scenes keep that band free.
+
+### D41. Loudness is controlled by measurement, not by trusting a filter
+
+FFmpeg's `loudnorm` in linear mode cannot raise a mix whose peaks have no headroom, so a single
+pass lands off target. `mix` runs the two pass normalization, measures the finished file with
+`ebur128` (integrated loudness and true peak), and corrects the target and the true peak ceiling
+up to four times until the result is within 0.3 LU and under the ceiling. Ducking is measured the
+same way: the sidechain ratio is adjusted until the music dips by the requested amount while
+speech is present. The report carries what was delivered, not what was asked for.
+
+### D42. Left open
+
+ACE-Step and Chatterbox are written against their public APIs, import lazily and are covered by unit
+tests with stand in models, but have not run on real hardware (no GPU in the build environment, and
+the model hosts are not reachable from it). The G2P letter to sound fallback is crude. Voices are
+English only. `check` does not yet see two tweens on one property that overlap.
+

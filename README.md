@@ -4,10 +4,12 @@ An open-source skill that lets your AI coding agent make professional animated v
 one-line prompt. It runs entirely on your own machine and costs nothing: no accounts, no API
 keys, no network calls when it renders.
 
-**Status: in development.** It can make silent, type-led animated films from a `video.json`:
-scenes, transitions, a 12 by 12 layout grid that reflows to 16:9, 9:16 and 1:1, a content cache that
-only re-renders what changed, and exports to mp4, webm, gif and png. Voice, music and captions
-(M3), more styles (M4) and genre templates (M5) are not built yet. The roadmap is
+**Status: in development.** It can make type-led animated films from a `video.json`: scenes,
+transitions, a 12 by 12 layout grid that reflows to 16:9, 9:16 and 1:1, a content cache that only
+re-renders what changed, and exports to mp4, webm, gif and png. Since M3 they can have a local voice
+over, music for the exact length of the film, sound effects placed from the animation, burned in
+captions and a mastered mix (-14 LUFS, -1 dBTP), all on a CPU and offline after one model download.
+More styles (M4) and genre templates (M5) are not built yet. The roadmap is
 in [docs/ROADMAP.md](docs/ROADMAP.md), and what works today is in
 [docs/PROGRESS.md](docs/PROGRESS.md).
 
@@ -28,6 +30,9 @@ marketingagent check                      # does it fit every shape?
 marketingagent render --draft --aspect all
 marketingagent sheet                      # a contact sheet to look at
 marketingagent render --master --aspect all
+# with sound (once: marketingagent doctor --install-models). Settings live in video.json:
+marketingagent voice && marketingagent music && marketingagent snap
+marketingagent sfx && marketingagent captions && marketingagent mix
 ```
 
 `examples/hello` is a 10 second kinetic typography film you can render the same way.

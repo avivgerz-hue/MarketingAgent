@@ -208,24 +208,35 @@ good and bad. `genres/<genre>/templates/` holds scene templates (functions in `p
 plus their JSON schemas). The playbook cites templates by name and gives default scene order and
 duration ranges. Genre never contains colors or fonts. Style never contains structure.
 
-## 9. Audio pipeline (planned, M3)
+## 9. Audio pipeline (built in M3)
 
-All local, Python 3.11 via uv, optional at install (a silent video is still a complete video).
+All local, Python 3.12 via uv, optional at install (a silent video is still a complete video).
+The Node CLI writes a JSON request, calls `python -m marketingagent_audio <command> --json`, and
+reads one JSON answer. The settings live in `video.json` (`audio.voice`, `audio.music`,
+`audio.sfx`, `audio.master`, `captions`). Details for agents: `skills/marketingagent/references/audio.md`.
 
-1. **Voice**: Kokoro-82M by default (CPU capable), Chatterbox optionally on GPU. Script in,
-   WAV out, plus per word timestamps from forced alignment (faster-whisper or whisper.cpp) so
-   timing never depends on the TTS engine's own metadata.
-2. **Timing grid**: word timestamps become scene boundaries. Pauses between sentences are
-   inserted deliberately (150 to 400 ms by punctuation).
-3. **Music**: a procedural composer (seeded, CPU, MIT code of our own) writes loops from mood,
-   tempo and key. ACE-Step 1.5 on GPU is an optional upgrade. Tempo is chosen so scene cuts land
-   on beats (cut times are snapped to the nearest beat within 80 ms).
-4. **SFX**: a synthesizer of our own (whooshes, ticks, hits, risers) triggered from motion events
-   in `video.json`.
-5. **Mix**: FFmpeg. Voice on top, music ducked under speech with a sidechain, SFX placed by event.
-   Targets: about -14 LUFS integrated and -1 dBTP true peak for social, measured with FFmpeg
-   `loudnorm`/`ebur128` and re-checked after encode.
-6. **Captions**: from the same word timestamps. Burned in, plus a sidecar `.srt`.
+1. **Voice** (`voice`): Kokoro-82M on CPU through ONNX Runtime; Chatterbox optional on a GPU. A
+   voice catalog, a pronunciation lexicon, per line synthesis with a content addressed cache,
+   speed and pause control. Word timestamps come from Kokoro's own per phoneme durations, which
+   are exact for the audio; providers without timing are force aligned with PocketSphinx.
+   Nothing is transcribed: the script is the ground truth.
+2. **Timing grid**: word timestamps become `markers.words`, anchors for animations. Pauses between
+   lines are set by `pauseAfter`.
+3. **Music** (`music`, `snap`): a procedural composer on CC0 sampled instruments and our own
+   synthesizers, in 8 moods, shaped by an energy curve, with tempo nudged so whole bars equal the
+   film length, a final bar that resolves, and a beat grid (beats, bars, downbeats, sections, hits).
+   ACE-Step 1.5 on a GPU is an optional provider that generates candidates and keeps the one that
+   best follows the energy curve. `snap` moves cuts onto the nearest beat within a tolerance.
+   Beat detection works for music the user supplies.
+4. **SFX** (`sfx`): a synthesizer of 15 sounds, seeded, placed from the film's own animation events
+   under a density cap, quieter under the voice.
+5. **Mix** (`mix`): one FFmpeg filter graph. Speech chain on the voice, music ducked by a sidechain,
+   an effects bus, a limiter, two pass loudness normalization verified by measurement. Targets:
+   -14 LUFS and -1 dBTP for social. The report is measured on the finished file. A sync check
+   re-aligns the known script on the final mix.
+6. **Captions** (`captions`): from the script and word timestamps, per aspect, with line length,
+   phrase breaking, minimum duration and reading speed rules. SRT, VTT and word timed JSON; the
+   JSON is burned in by the renderer as an overlay with a spoken word highlight.
 
 Model licenses are verified and recorded in LICENSES.md before a model is added.
 

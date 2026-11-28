@@ -45,12 +45,12 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 | `packages/compiler` | `video.json` to one composition per scene, content hashes, segments (scene bodies and transitions), stitched render projects |
 | `packages/project` | Project folders, `init`, render modes, the clip cache, rendering, stills, contact sheets, exports |
 | `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
-| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
+| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
 | `schemas/` | Generated JSON Schemas. A test fails when they drift from the zod source |
-| `audio/` | Python 3.11 project (uv) for local voice, music, SFX and loudness. Skeleton only until M3 |
+| `audio/` | Python 3.12 project (uv): voice (Kokoro, lexicon, G2P, alignment), captions, the music composer and beat tools, the SFX synthesizer and placement, the FFmpeg mix and measurements, and the CC0 sample pack. Called by the Node CLI as `python -m marketingagent_audio <command> --json` |
 | `styles/` | Style packs (`packs/`), bundled fonts (`fonts/`), icon license (`icons/`) |
 | `genres/` | Genre playbooks. Empty until M5 |
-| `examples/` | `hello`: a 10 second kinetic typography film. Specs only, renders are ignored by git |
+| `examples/` | `hello`: a 10 second silent kinetic typography film. `launch-30s`: a 30 second voiced, scored, captioned launch teaser. Specs only, renders and generated audio are ignored by git |
 | `evals/`, `site/` | Reserved. See the README in each |
 | `skills/marketingagent/` | The installable Agent Skill: `SKILL.md` and `references/` |
 | `docs/` | `SPEC.md`, `QUALITY_BAR.md`, `ROADMAP.md`, `PROGRESS.md`, `DECISIONS.md` |
@@ -62,7 +62,7 @@ fails if you do).
 
 ## How to run everything
 
-Requirements: Node 22 or newer, pnpm 10, Chrome or Chromium, FFmpeg. Optional: Python 3.11 and uv.
+Requirements: Node 22 or newer, pnpm 10, Chrome or Chromium, FFmpeg. Optional (for sound): uv, which fetches Python 3.12.
 
 ```bash
 pnpm install
@@ -81,6 +81,7 @@ Python audio project:
 
 ```bash
 cd audio && uv sync && uv run pytest && uv run ruff check . && uv run ruff format --check .
+marketingagent doctor --audio --install-models   # the voice model, once (about 350 MB)
 ```
 
 Making a film (this is what the skill teaches, and what you should do to test a change):
@@ -145,6 +146,15 @@ Learned by reading its docs and source and by experiment. Keep this list current
 - `check` is the gate for taste: text fit per aspect, overlap while both layers are on screen,
   safe areas, reading time. Add the rule to the compiler when you learn a new one.
 - A change to what a scene renders must bump `COMPILER_VERSION` in `packages/compiler/src/compile.ts`.
+- Sound: `voice` first (its word times are the timing grid), then `music` (needs the final film length),
+  `snap`, `sfx`, `captions`, `mix`, `render`. Settings live in video.json. Review audio with
+  `marketingagent inspect` (spectrogram, waveform, loudness) because you cannot listen.
+- Captions are an overlay scene mounted on every segment; keep the caption band (rows 10 to 12, or
+  9 to 12 in the social frame) free in scenes. A segment's cache key includes only the cues near it.
+- The audio tools may only use permissive licenses. `kokoro-onnx`, `phonemizer`, `espeak-ng` and
+  `num2words` are GPL or LGPL: do not add them. numpy and scipy are a recorded exception (D36).
+- Bump `COMPILER_VERSION` when scene pixels change (it is 3). Masks hide units by travelling
+  165 percent down or 135 percent up because the mask is padded.
 - Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
   excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0
   `lightningcss`. Re-run `pnpm check:licenses` after any install.

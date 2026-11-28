@@ -26,6 +26,7 @@ function of time, so a frame is the same however you get to it.
 | `push-in` | during: a slow scale up | | `scale` (default 1.04). Constant speed on purpose. |
 | `bump` | during: a quick scale pulse | | `scale` (default 1.08). Use on a beat or a hit. |
 | `tween` | during: any change | | `to: { x, y, scale, rotate, color }`. |
+| `highlight` | during: units change color one by one | | `unit: words`, `times` (when each unit lights up, in seconds), `to: { color }`, optional `scale`. This is how captions follow the voice. |
 
 Nothing fades in alone. Text, shapes and blocks move through a mask, a clip, a scale or a slide.
 
@@ -44,6 +45,7 @@ Nothing fades in alone. Text, shapes and blocks move through a mask, a clip, a s
 | `mask` | Whether text units travel through a clip. Default true for `rise` and `drop`. |
 | `overshoot` | Spring overshoot, 0 to 0.6, for `pop`, `drop`, `bump`. |
 | `scale`, `rotate`, `to` | Preset specific values. |
+| `times` | For `highlight`: one start time per unit. |
 | `count` | `{ "from": 0, "to": 92, "decimals": 0, "prefix": "", "suffix": "%", "separator": true }`. |
 
 An `in` and an `out` that clip text must use the same `unit`. The exit may not start before the

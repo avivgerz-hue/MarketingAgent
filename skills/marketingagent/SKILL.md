@@ -1,6 +1,6 @@
 ---
 name: marketingagent
-description: Make professional animated videos (kinetic typography, launch and explainer scenes, title cards) locally and for free by writing a video.json and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video. Never for live-action footage. This early version makes silent, type-led films in 16:9, 9:16 and 1:1; read "What works today" before promising anything.
+description: Make professional animated videos (kinetic typography, launch and explainer scenes, title cards) with a local voice, music, sound effects and burned in captions, locally and for free, by writing a video.json and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video, with or without sound. Never for live-action footage. This version makes type-led films in 16:9, 9:16 and 1:1; read "What works today" before promising anything.
 ---
 
 # MarketingAgent
@@ -11,7 +11,7 @@ Animated and designed video only: never live-action or photoreal footage.
 
 ## What works today
 
-This is milestone M2. Be honest with the user about it.
+This is milestone M3. Be honest with the user about it.
 
 | Capability | Status |
 | --- | --- |
@@ -25,11 +25,18 @@ This is milestone M2. Be honest with the user about it.
 | Draft (540p, 15 fps), master (1080p, 30 or 60 fps) and 4K renders; unchanged scenes reused from a cache | works |
 | Look at the work: `sheet`, `still`, `frames` | works |
 | Export mp4, webm, a size limited gif, a png frame and a poster | works |
-| Timing from word, beat, bar and named markers | works, but you must supply the marker times |
-| Voice, music, sound effects, captions, loudness mix | **not built** (M3). All films are silent |
+| Timing from word, beat, bar and named markers | works: `voice` and `music` write the markers for you |
+| A voice over from a script: 28 English local Kokoro voices, a pronunciation lexicon, exact word times: `voice` | works (needs `doctor --install-models` once) |
+| Captions burned in (the spoken word lights up) plus SRT and VTT: `captions` | works |
+| Music for the exact length of the film in 8 moods, shaped by an energy curve, with a beat grid: `music` | works on any CPU. The GPU model (ACE-Step) is written but **not tested on real hardware** |
+| Cuts moved onto the beat: `snap` | works |
+| Sound effects placed from the film's animations, under a density cap: `sfx` | works |
+| Mix and master (-14 LUFS, -1 dBTP, music ducked under the voice) with a measured report and a sync check: `mix` | works |
+| Picture and spectrogram of any audio, to review it without listening: `inspect` | works |
+| Chatterbox voice (GPU), music supplied by the user (beats found), other languages | Chatterbox and your own track: written, lightly tested. Other languages: **not built** |
 | Style previews, more than two style packs | **not built** (M4) |
 | Genre playbooks and templates (launch, explainer, whiteboard, charts) | **not built** (M5) |
-| Quality lint beyond the checks listed below | **not built** (M6) |
+| Quality lint beyond the checks listed below (loudness is checked by `mix`) | **not built** (M6) |
 | Edits as versions ("punchier", "switch to retro") | **not built** (M7). Edit `video.json` yourself |
 | Code walkthroughs, repo to video, characters, Lottie, 3D | **not built** (M8) |
 
@@ -44,7 +51,8 @@ marketingagent doctor               # or: node packages/cli/bin/marketingagent.m
 ```
 
 If `doctor` shows `[fail]`, show the user the `fix:` lines and stop. It needs Node 22+, Chrome or
-Chromium and FFmpeg. Every command accepts `--json` and then prints one document
+Chromium and FFmpeg. For sound, also `uv` and a one time `marketingagent doctor --install-models`
+(about 350 MB). `marketingagent doctor --audio` shows what is ready. A silent film needs none of that. Every command accepts `--json` and then prints one document
 `{ ok, command, version, data | error }`. Progress goes to stderr as one JSON event per line.
 Exit codes: 0 success, 1 problem reported, 2 bad usage. Commands never ask questions.
 
@@ -54,27 +62,40 @@ Exit codes: 0 success, 1 problem reported, 2 bad usage. Commands never ask quest
    answers. Ask nothing else.
 2. **Make the project.** `marketingagent init "My Film" --dir my-film`, then work inside it.
 3. **Write the script as beats.** One idea per beat. Count words against the time: a viewer needs
-   `max(1.5, 2 x words / 3.3)` seconds of still, readable text. Two bold words need 1.5 s.
+   `max(1.5, 2 x words / 3.3)` seconds of still, readable text. Two bold words need 1.5 s. With a
+   voice, the script is the lines in `audio.voice.lines`; run `marketingagent voice` now, because
+   its word times set the timing of everything else (`references/audio.md`).
 4. **Edit `video.json`.** Read `references/video-json.md`, `references/components.md`,
    `references/animation.md` and `references/layout.md`. Start from the starter `init` wrote.
-5. **Check.** `marketingagent check`. It builds the film in every aspect and reports text that does
+5. **Sound** (skip for a silent film): `music`, then `snap`, `sfx`, `captions`, `mix`, in that
+   order, each reading its settings from `video.json`. Read the mix report and run `inspect` on the
+   voice, the music and the mix. `references/audio.md` has the details and the review checklist.
+6. **Check.** `marketingagent check`. It builds the film in every aspect and reports text that does
    not fit, layers that overlap, text on screen too briefly, and animations that collide. Fix every
    error. Weigh every warning. Add `--browser` for a real browser audit (layout, text contrast).
-6. **Draft and look.** `marketingagent render --draft`, then `marketingagent sheet` and open the
+7. **Draft and look.** `marketingagent render --draft`, then `marketingagent sheet` and open the
    image. It shows the settled frame of each scene and the middle of each transition. Do this for
    `--aspect 9:16` and `--aspect 1:1` as well. Do not say it is good until you have looked.
-7. **Fix and repeat**, up to three passes. Re-renders reuse every scene you did not change.
-8. **Master.** `marketingagent render --master --aspect all`. Look at `still --at <s> --master`
+8. **Fix and repeat**, up to three passes. Re-renders reuse every scene you did not change.
+9. **Master.** `marketingagent render --master --aspect all`. Look at `still --at <s> --master`
    for the moments that matter.
-9. **Export** what the user needs: `export --format mp4|webm|gif|poster`.
-10. **Deliver** the file paths and three follow ups that work today.
+10. **Export** what the user needs: `export --format mp4|webm|gif|poster`.
+11. **Deliver** the file paths and three follow ups that work today.
 
 ## Commands
 
 ```bash
 marketingagent init "My Film" --dir my-film
+marketingagent voice [--list] [--voice af_heart] [--speed 1]
+marketingagent music [--list] [--mood lo-fi] [--bpm 100] [--seed 3] [--provider auto|procedural|acestep]
+marketingagent snap [--tolerance 0.15] [--dry-run]
+marketingagent sfx [--list] [--density sparse|normal|rich|off]
+marketingagent captions [--aspect 16:9|9:16|all]
+marketingagent mix [--target social|streaming|broadcast|podcast] [--no-verify]
+marketingagent inspect audio/mix.wav --out review/mix.png
+marketingagent doctor --audio [--install-models]
 marketingagent check [--aspect 9:16|all] [--browser]
-marketingagent render [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--output out.mp4]
+marketingagent render [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--no-audio] [--output out.mp4]
 marketingagent sheet [--aspect all] [--at 1.5,4,7] [--out sheet.png]
 marketingagent still --at 3.2 [--aspect 9:16] [--master] [--out frame.png]
 marketingagent export --format gif --aspect 16:9 [--max-mb 8] [--gif-width 640] [--gif-fps 15]
@@ -87,7 +108,8 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 
 - Run project commands inside the project folder, or pass the folder as the first argument.
 - `render` defaults to `--draft`. Use `--master` for delivery and `--workers 1` on weak machines.
-- Render output is `renders/<aspect>/<id>-<mode>.mp4`. Exports go to `exports/`.
+- Render output is `renders/<aspect>/<id>-<mode>.mp4`. Exports go to `exports/`. If `audio/mix.wav`
+  exists, every render has it as AAC sound and the burned in captions; `--no-audio` leaves it out.
 - Draft renders show banding in dark gradients. Judge colour at `--master`.
 - `render-html`, `lint`, `snapshot` and `title-card` work on raw HTML compositions. Prefer
   `video.json` for anything with more than one scene.
@@ -100,12 +122,15 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 - Never ignore a `check` error. Do not set `layout.overlap` unless the overlap is the design.
 - Never commit video files.
 - Do not claim a feature works if the table above says it does not.
+- Never say a mix sounds good. Say what the measurements and the spectrogram show.
+- Leave the caption band free (rows 10 to 12 on 16:9, rows 9 to 12 in the social frame on 9:16).
 
 ## References
 
 - `references/video-json.md`: the file format, timing anchors, markers, transitions, a full example.
 - `references/components.md`: text, title, list, shape, icon, image, background, and the type roles.
 - `references/animation.md`: every preset, its units and parameters, easing, staggers, the camera.
+- `references/audio.md`: voice, captions, music, sound effects, mix, and how to review sound you cannot hear.
 - `references/layout.md`: the grid, safe frames, anchors, and how to reflow to 9:16 and 1:1.
 - `references/design-principles.md`: the quality bar in short form, and how to judge a render.
 - `references/composition-format.md`: raw HTML compositions and engine gotchas.

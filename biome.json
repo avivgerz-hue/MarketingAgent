@@ -15,6 +15,9 @@
       "!styles/fonts",
       "!packages/scenes/src/icons-data.ts",
       "!schemas",
+      "!examples/*/audio",
+      "!audio/marketingagent_audio/data",
+      "!audio/marketingagent_audio/samples",
       "!**/*.md"
     ]
   },

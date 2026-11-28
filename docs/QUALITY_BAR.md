@@ -151,6 +151,10 @@ Then it runs `marketingagent lint`, and fixes every error. Up to three passes.
 | Contrast of text | Style pack tests (ink 7:1, muted 4.5:1, accent 3:1) and `check --browser` (WCAG AA), built |
 | Minimum type size 28 px | Style pack test, built |
 | Line length, grid alignment across scenes | Planned (M6) |
-| Loudness and true peak, ducking, clipping | Planned (M3 mix, M6 check) |
+| Loudness within 1 LU of target, true peak, clipping, ducking depth, voice over music | Measured by `mix` on the finished file and reported pass or fail, built. A `check` rule for supplied audio is planned (M6) |
+| Captions: 2 lines, line length per aspect, phrase breaks, no orphan word, at least 1 s, reading speed | Enforced by `captions`, warnings reported, built |
+| Captions line up with speech (drift under 80 ms) | Measured by `mix` by re-aligning the script on the final mix, built |
+| Scene cuts on beats | `snap`, reports every cut and its distance to a beat, built |
+| Sound effects never fight the voice | Placement rules (quieter under speech, density cap), built |
 | One hero motion per scene, entrance durations, scene length | Planned (M6). The compiler already has the plan data |
 | Black or frozen frames, clipped text in the render | Planned (M6) |

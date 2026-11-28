@@ -10,7 +10,9 @@ import {
   COMPONENTS,
   EASE_NAMES,
   FRAMES,
+  MUSIC_MOODS,
   ROLES,
+  SFX_DENSITIES,
   TRANSITION_TYPES,
 } from "@marketingagent/schema";
 import { describe, expect, it } from "vitest";
@@ -58,9 +60,20 @@ describe("SKILL.md", () => {
     }
   });
 
-  it("states what is not built, and does not claim M3 to M8 features work", () => {
+  it("states what is not built, and does not claim M4 to M8 features work", () => {
     expect(skill).toContain("**not built**");
-    expect(skill).toContain("All films are silent");
+    expect(skill).toContain("**not tested on real hardware**");
+    expect(skill).not.toContain("All films are silent");
+  });
+
+  it("teaches the audio steps in the order that works", () => {
+    for (const c of ["voice", "music", "snap", "sfx", "captions", "mix", "inspect"])
+      expect(skill.includes(`${PRODUCT.cli} ${c}`), c).toBe(true);
+    const audio = readFileSync(join(skillDir, "references/audio.md"), "utf8");
+    const steps = ["voice", "music", "snap", "sfx", "captions", "mix", "render"];
+    const positions = steps.map((c) => audio.indexOf(`${PRODUCT.cli} ${c} `));
+    expect(positions.every((i) => i >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((x, y) => x - y));
   });
 
   it("mentions every lint rule family the references rely on", () => {
@@ -101,8 +114,20 @@ describe("skill references", () => {
       expect(read("layout.md").includes(`\`${frame}\``), frame).toBe(true);
   });
 
+  it("document every music mood, effect density and sound", () => {
+    const audio = read("audio.md");
+    for (const mood of MUSIC_MOODS) expect(audio.includes(`\`${mood}\``), mood).toBe(true);
+    for (const density of SFX_DENSITIES)
+      expect(audio.includes(`\`${density}\``), density).toBe(true);
+    for (const sound of "whoosh swish pop click tick typing riser downlifter impact sub-boom glitch chime sparkle paper pen-scratch".split(
+      " ",
+    ))
+      expect(audio.includes(sound), sound).toBe(true);
+  });
+
   it("only use em dash free writing", () => {
     for (const file of [
+      "audio.md",
       "video-json.md",
       "animation.md",
       "layout.md",
