@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.48,
+   "end": 0.63,
+   "line": "puzzle",
+   "index": 0
+  },
+  {
+   "text": "week",
+   "start": 0.68,
+   "end": 0.88,
+   "line": "puzzle",
+   "index": 1
+  },
+  {
+   "text": "is",
+   "start": 0.93,
+   "end": 1.03,
+   "line": "puzzle",
+   "index": 2
+  },
+  {
+   "text": "a",
+   "start": 1.055,
+   "end": 1.08,
+   "line": "puzzle",
+   "index": 3
+  },
+  {
+   "text": "puzzle.",
+   "start": 1.13,
+   "end": 1.73,
+   "line": "puzzle",
+   "index": 4
+  },
+  {
+   "text": "Forty",
+   "start": 3.565,
+   "end": 3.865,
+   "line": "chaos",
+   "index": 0
+  },
+  {
+   "text": "meetings.",
+   "start": 3.915,
+   "end": 4.59,
+   "line": "chaos",
+   "index": 1
+  },
+  {
+   "text": "Three",
+   "start": 5.075,
+   "end": 5.275,
+   "line": "chaos",
+   "index": 2
+  },
+  {
+   "text": "deadlines.",
+   "start": 5.325,
+   "end": 6.125,
+   "line": "chaos",
+   "index": 3
+  },
+  {
+   "text": "One",
+   "start": 6.6201,
+   "end": 6.8201,
+   "line": "chaos",
+   "index": 4
+  },
+  {
+   "text": "you.",
+   "start": 6.8701,
+   "end": 7.2951,
+   "line": "chaos",
+   "index": 5
+  },
+  {
+   "text": "Meet",
+   "start": 9.4801,
+   "end": 9.6801,
+   "line": "meet",
+   "index": 0
+  },
+  {
+   "text": "Tessera.",
+   "start": 9.7301,
+   "end": 10.4301,
+   "line": "meet",
+   "index": 1
+  },
+  {
+   "text": "It",
+   "start": 12.4951,
+   "end": 12.5701,
+   "line": "how",
+   "index": 0
+  },
+  {
+   "text": "takes",
+   "start": 12.6201,
+   "end": 12.8451,
+   "line": "how",
+   "index": 1
+  },
+  {
+   "text": "every",
+   "start": 12.9201,
+   "end": 13.1701,
+   "line": "how",
+   "index": 2
+  },
+  {
+   "text": "task,",
+   "start": 13.2201,
+   "end": 13.7951,
+   "line": "how",
+   "index": 3
+  },
+  {
+   "text": "every",
+   "start": 13.9201,
+   "end": 14.1701,
+   "line": "how",
+   "index": 4
+  },
+  {
+   "text": "invite,",
+   "start": 14.2201,
+   "end": 14.6451,
+   "line": "how",
+   "index": 5
+  },
+  {
+   "text": "every",
+   "start": 14.7451,
+   "end": 14.9951,
+   "line": "how",
+   "index": 6
+  },
+  {
+   "text": "promise,",
+   "start": 15.0451,
+   "end": 15.7451,
+   "line": "how",
+   "index": 7
+  },
+  {
+   "text": "and",
+   "start": 15.8701,
+   "end": 15.9451,
+   "line": "how",
+   "index": 8
+  },
+  {
+   "text": "fits",
+   "start": 16.0201,
+   "end": 16.1951,
+   "line": "how",
+   "index": 9
+  },
+  {
+   "text": "them",
+   "start": 16.2201,
+   "end": 16.3201,
+   "line": "how",
+   "index": 10
+  },
+  {
+   "text": "into",
+   "start": 16.3451,
+   "end": 16.5451,
+   "line": "how",
+   "index": 11
+  },
+  {
+   "text": "a",
+   "start": 16.5951,
+   "end": 16.6451,
+   "line": "how",
+   "index": 12
+  },
+  {
+   "text": "week",
+   "start": 16.7201,
+   "end": 16.9451,
+   "line": "how",
+   "index": 13
+  },
+  {
+   "text": "that",
+   "start": 16.9951,
+   "end": 17.0951,
+   "line": "how",
+   "index": 14
+  },
+  {
+   "text": "actually",
+   "start": 17.1451,
+   "end": 17.5451,
+   "line": "how",
+   "index": 15
+  },
+  {
+   "text": "works.",
+   "start": 17.5951,
+   "end": 18.1951,
+   "line": "how",
+   "index": 16
+  },
+  {
+   "text": "No",
+   "start": 19.3451,
+   "end": 19.4951,
+   "line": "tap",
+   "index": 0
+  },
+  {
+   "text": "dragging.",
+   "start": 19.5451,
+   "end": 20.2451,
+   "line": "tap",
+   "index": 1
+  },
+  {
+   "text": "No",
+   "start": 20.7601,
+   "end": 20.9101,
+   "line": "tap",
+   "index": 2
+  },
+  {
+   "text": "guessing.",
+   "start": 20.9601,
+   "end": 21.6601,
+   "line": "tap",
+   "index": 3
+  },
+  {
+   "text": "Just",
+   "start": 22.1501,
+   "end": 22.3251,
+   "line": "tap",
+   "index": 4
+  },
+  {
+   "text": "tap",
+   "start": 22.3751,
+   "end": 22.6001,
+   "line": "tap",
+   "index": 5
+  },
+  {
+   "text": "once.",
+   "start": 22.6501,
+   "end": 23.2251,
+   "line": "tap",
+   "index": 6
+  },
+  {
+   "text": "Tessera.",
+   "start": 24.8651,
+   "end": 25.5901,
+   "line": "close",
+   "index": 0
+  },
+  {
+   "text": "Your",
+   "start": 26.1151,
+   "end": 26.2401,
+   "line": "close",
+   "index": 1
+  },
+  {
+   "text": "week,",
+   "start": 26.2901,
+   "end": 26.5151,
+   "line": "close",
+   "index": 2
+  },
+  {
+   "text": "fitted.",
+   "start": 26.5901,
+   "end": 27.1401,
+   "line": "close",
+   "index": 3
+  }
+ ],
+ "lines": [
+  {
+   "id": "puzzle",
+   "text": "Your week is a puzzle.",
+   "voice": "af_heart",
+   "speed": 1.06,
+   "start": 0.4,
+   "end": 1.88,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "chaos",
+   "text": "Forty meetings. Three deadlines. One you.",
+   "voice": "af_heart",
+   "speed": 1.06,
+   "start": 3.48,
+   "end": 7.4951,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "meet",
+   "text": "Meet Tessera.",
+   "voice": "af_heart",
+   "speed": 1.06,
+   "start": 9.3951,
+   "end": 10.6301,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "how",
+   "text": "It takes every task, every invite, every promise, and fits them into a week that actually works.",
+   "voice": "af_heart",
+   "speed": 1.06,
+   "start": 12.4301,
+   "end": 18.3451,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "tap",
+   "text": "No dragging. No guessing. Just tap once.",
+   "voice": "af_heart",
+   "speed": 1.06,
+   "start": 19.2451,
+   "end": 23.4001,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "close",
+   "text": "Tessera. Your week, fitted.",
+   "voice": "af_heart",
+   "speed": 1.06,
+   "start": 24.8001,
+   "end": 27.3152,
+   "cached": false,
+   "unknownWords": []
+  }
+ ]
+}

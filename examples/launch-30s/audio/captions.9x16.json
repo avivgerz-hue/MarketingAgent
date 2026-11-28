@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "aspect": "9:16",
+  "maxCharsPerLine": 24,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.48,
+      "end": 2.08,
+      "text": "Your week is a puzzle.",
+      "lines": [
+        [
+          {
+            "text": "Your",
+            "start": 0.48,
+            "end": 0.63
+          },
+          {
+            "text": "week",
+            "start": 0.68,
+            "end": 0.88
+          },
+          {
+            "text": "is",
+            "start": 0.93,
+            "end": 1.03
+          },
+          {
+            "text": "a",
+            "start": 1.055,
+            "end": 1.08
+          },
+          {
+            "text": "puzzle.",
+            "start": 1.13,
+            "end": 1.73
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 3.565,
+      "end": 4.94,
+      "text": "Forty meetings.",
+      "lines": [
+        [
+          {
+            "text": "Forty",
+            "start": 3.565,
+            "end": 3.865
+          },
+          {
+            "text": "meetings.",
+            "start": 3.915,
+            "end": 4.59
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 5.075,
+      "end": 6.475,
+      "text": "Three deadlines.",
+      "lines": [
+        [
+          {
+            "text": "Three",
+            "start": 5.075,
+            "end": 5.275
+          },
+          {
+            "text": "deadlines.",
+            "start": 5.325,
+            "end": 6.125
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 6.62,
+      "end": 7.645,
+      "text": "One you.",
+      "lines": [
+        [
+          {
+            "text": "One",
+            "start": 6.62,
+            "end": 6.82
+          },
+          {
+            "text": "you.",
+            "start": 6.87,
+            "end": 7.295
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 9.48,
+      "end": 10.78,
+      "text": "Meet Tessera.",
+      "lines": [
+        [
+          {
+            "text": "Meet",
+            "start": 9.48,
+            "end": 9.68
+          },
+          {
+            "text": "Tessera.",
+            "start": 9.73,
+            "end": 10.43
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 12.495,
+      "end": 14.705,
+      "text": "It takes every task,\nevery invite,",
+      "lines": [
+        [
+          {
+            "text": "It",
+            "start": 12.495,
+            "end": 12.57
+          },
+          {
+            "text": "takes",
+            "start": 12.62,
+            "end": 12.845
+          },
+          {
+            "text": "every",
+            "start": 12.92,
+            "end": 13.17
+          },
+          {
+            "text": "task,",
+            "start": 13.22,
+            "end": 13.795
+          }
+        ],
+        [
+          {
+            "text": "every",
+            "start": 13.92,
+            "end": 14.17
+          },
+          {
+            "text": "invite,",
+            "start": 14.22,
+            "end": 14.645
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c7",
+      "start": 14.745,
+      "end": 15.83,
+      "text": "every promise,",
+      "lines": [
+        [
+          {
+            "text": "every",
+            "start": 14.745,
+            "end": 14.995
+          },
+          {
+            "text": "promise,",
+            "start": 15.045,
+            "end": 15.745
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c8",
+      "start": 15.87,
+      "end": 16.68,
+      "text": "and fits them into a",
+      "lines": [
+        [
+          {
+            "text": "and",
+            "start": 15.87,
+            "end": 15.945
+          },
+          {
+            "text": "fits",
+            "start": 16.02,
+            "end": 16.195
+          },
+          {
+            "text": "them",
+            "start": 16.22,
+            "end": 16.32
+          },
+          {
+            "text": "into",
+            "start": 16.345,
+            "end": 16.545
+          },
+          {
+            "text": "a",
+            "start": 16.595,
+            "end": 16.645
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c9",
+      "start": 16.72,
+      "end": 18.545,
+      "text": "week that\nactually works.",
+      "lines": [
+        [
+          {
+            "text": "week",
+            "start": 16.72,
+            "end": 16.945
+          },
+          {
+            "text": "that",
+            "start": 16.995,
+            "end": 17.095
+          }
+        ],
+        [
+          {
+            "text": "actually",
+            "start": 17.145,
+            "end": 17.545
+          },
+          {
+            "text": "works.",
+            "start": 17.595,
+            "end": 18.195
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c10",
+      "start": 19.345,
+      "end": 20.595,
+      "text": "No dragging.",
+      "lines": [
+        [
+          {
+            "text": "No",
+            "start": 19.345,
+            "end": 19.495
+          },
+          {
+            "text": "dragging.",
+            "start": 19.545,
+            "end": 20.245
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c11",
+      "start": 20.76,
+      "end": 22.01,
+      "text": "No guessing.",
+      "lines": [
+        [
+          {
+            "text": "No",
+            "start": 20.76,
+            "end": 20.91
+          },
+          {
+            "text": "guessing.",
+            "start": 20.96,
+            "end": 21.66
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c12",
+      "start": 22.15,
+      "end": 23.575,
+      "text": "Just tap once.",
+      "lines": [
+        [
+          {
+            "text": "Just",
+            "start": 22.15,
+            "end": 22.325
+          },
+          {
+            "text": "tap",
+            "start": 22.375,
+            "end": 22.6
+          },
+          {
+            "text": "once.",
+            "start": 22.65,
+            "end": 23.225
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c13",
+      "start": 24.865,
+      "end": 25.94,
+      "text": "Tessera.",
+      "lines": [
+        [
+          {
+            "text": "Tessera.",
+            "start": 24.865,
+            "end": 25.59
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c14",
+      "start": 26.115,
+      "end": 27.49,
+      "text": "Your week, fitted.",
+      "lines": [
+        [
+          {
+            "text": "Your",
+            "start": 26.115,
+            "end": 26.24
+          },
+          {
+            "text": "week,",
+            "start": 26.29,
+            "end": 26.515
+          },
+          {
+            "text": "fitted.",
+            "start": 26.59,
+            "end": 27.14
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "code": "cue-too-short",
+      "cue": "c8",
+      "seconds": 0.81
+    },
+    {
+      "code": "reading-speed",
+      "cue": "c8",
+      "charsPerSecond": 24.7,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    }
+  ]
+}
