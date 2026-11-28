@@ -4,6 +4,15 @@ import { fileURLToPath } from "node:url";
 import { COMMANDS } from "@marketingagent/cli";
 import { PRODUCT } from "@marketingagent/engine";
 import { RULES } from "@marketingagent/lint";
+import { iconNames } from "@marketingagent/scenes";
+import {
+  ANIMATION_PRESETS,
+  COMPONENTS,
+  EASE_NAMES,
+  FRAMES,
+  ROLES,
+  TRANSITION_TYPES,
+} from "@marketingagent/schema";
 import { describe, expect, it } from "vitest";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
@@ -51,7 +60,7 @@ describe("SKILL.md", () => {
 
   it("states what is not built, and does not claim M3 to M8 features work", () => {
     expect(skill).toContain("**not built**");
-    expect(skill).toContain("All videos are currently silent.");
+    expect(skill).toContain("All films are silent");
   });
 
   it("mentions every lint rule family the references rely on", () => {
@@ -62,5 +71,46 @@ describe("SKILL.md", () => {
 
   it("contains no em dashes", () => {
     expect(skill.includes(String.fromCodePoint(0x2014))).toBe(false);
+  });
+});
+
+describe("skill references", () => {
+  const read = (name: string) => readFileSync(join(skillDir, "references", name), "utf8");
+  const mentions = (doc: string, word: string) =>
+    new RegExp(`(^|[^a-zA-Z-])${word.replace("-", "\\-")}([^a-zA-Z-]|$)`).test(doc);
+
+  it("document every animation preset and easing", () => {
+    for (const preset of ANIMATION_PRESETS)
+      expect(read("animation.md").includes(`\`${preset}\``), preset).toBe(true);
+    for (const ease of EASE_NAMES)
+      expect(read("animation.md").includes(`\`${ease}\``), ease).toBe(true);
+  });
+
+  it("document every component, role, transition and icon", () => {
+    for (const component of COMPONENTS)
+      expect(mentions(read("components.md"), component), component).toBe(true);
+    for (const role of ROLES)
+      expect(read("components.md").includes(`\`${role}\``), role).toBe(true);
+    for (const type of TRANSITION_TYPES.filter((t) => t !== "cut"))
+      expect(read("video-json.md").includes(`\`${type}\``), type).toBe(true);
+    for (const icon of iconNames()) expect(read("components.md").includes(icon), icon).toBe(true);
+  });
+
+  it("document every layout frame", () => {
+    for (const frame of FRAMES)
+      expect(read("layout.md").includes(`\`${frame}\``), frame).toBe(true);
+  });
+
+  it("only use em dash free writing", () => {
+    for (const file of [
+      "video-json.md",
+      "animation.md",
+      "layout.md",
+      "components.md",
+      "troubleshooting.md",
+      "design-principles.md",
+    ]) {
+      expect(read(file).includes(String.fromCodePoint(0x2014)), file).toBe(false);
+    }
   });
 });

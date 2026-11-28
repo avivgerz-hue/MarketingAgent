@@ -20,6 +20,12 @@ importers:
       '@marketingagent/lint':
         specifier: workspace:*
         version: link:packages/lint
+      '@marketingagent/scenes':
+        specifier: workspace:*
+        version: link:packages/scenes
+      '@marketingagent/schema':
+        specifier: workspace:*
+        version: link:packages/schema
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -41,9 +47,31 @@ importers:
       '@marketingagent/lint':
         specifier: workspace:*
         version: link:../lint
+      '@marketingagent/project':
+        specifier: workspace:*
+        version: link:../project
       '@marketingagent/scenes':
         specifier: workspace:*
         version: link:../scenes
+      '@marketingagent/schema':
+        specifier: workspace:*
+        version: link:../schema
+
+  packages/compiler:
+    dependencies:
+      '@marketingagent/motion':
+        specifier: workspace:*
+        version: link:../motion
+      '@marketingagent/scenes':
+        specifier: workspace:*
+        version: link:../scenes
+      '@marketingagent/schema':
+        specifier: workspace:*
+        version: link:../schema
+    devDependencies:
+      '@marketingagent/lint':
+        specifier: workspace:*
+        version: link:../lint
 
   packages/engine:
     dependencies:
@@ -72,15 +100,48 @@ importers:
         specifier: 0.28.2
         version: 0.28.2
 
+  packages/project:
+    dependencies:
+      '@marketingagent/compiler':
+        specifier: workspace:*
+        version: link:../compiler
+      '@marketingagent/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@marketingagent/lint':
+        specifier: workspace:*
+        version: link:../lint
+      '@marketingagent/scenes':
+        specifier: workspace:*
+        version: link:../scenes
+      '@marketingagent/schema':
+        specifier: workspace:*
+        version: link:../schema
+
   packages/scenes:
     dependencies:
       '@marketingagent/motion':
         specifier: workspace:*
         version: link:../motion
+      '@marketingagent/schema':
+        specifier: workspace:*
+        version: link:../schema
+      fontkit:
+        specifier: 2.0.4
+        version: 2.0.4
     devDependencies:
       '@marketingagent/lint':
         specifier: workspace:*
         version: link:../lint
+      '@types/fontkit':
+        specifier: 2.0.8
+        version: 2.0.8
+
+  packages/schema:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
 
 packages:
 
@@ -471,6 +532,9 @@ packages:
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
+
+  '@types/fontkit@2.0.8':
+    resolution: {integrity: sha512-wN+8bYxIpJf+5oZdrdtaX04qUuWHcKxcDEgRS9Qm9ZClSHjzEn13SxUC+5eRM+4yXIeTYk8mTzLAWGF64847ew==}
 
   '@types/node@22.20.7':
     resolution: {integrity: sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==}
@@ -1291,6 +1355,10 @@ snapshots:
   '@types/deep-eql@4.0.2': {}
 
   '@types/estree@1.0.11': {}
+
+  '@types/fontkit@2.0.8':
+    dependencies:
+      '@types/node': 22.20.7
 
   '@types/node@22.20.7':
     dependencies:

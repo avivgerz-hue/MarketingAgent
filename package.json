@@ -21,7 +21,8 @@
     "check:offline": "node scripts/check-offline-render.mjs",
     "ma": "node packages/cli/bin/marketingagent.mjs",
     "doctor": "node packages/cli/bin/marketingagent.mjs doctor",
-    "smoke": "node packages/cli/bin/marketingagent.mjs doctor --smoke-test"
+    "smoke": "node packages/cli/bin/marketingagent.mjs doctor --smoke-test",
+    "check:determinism": "node scripts/check-determinism.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
@@ -31,6 +32,8 @@
     "@types/node": "22.20.7",
     "typescript": "7.0.2",
     "vite": "7.3.8",
-    "vitest": "4.1.12"
+    "vitest": "4.1.12",
+    "@marketingagent/scenes": "workspace:*",
+    "@marketingagent/schema": "workspace:*"
   }
 }

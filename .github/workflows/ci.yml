@@ -75,6 +75,8 @@ jobs:
       - run: pnpm build
       - name: Smoke test
         run: node packages/cli/bin/marketingagent.mjs doctor --smoke-test
+      - name: "Determinism (rule 2): the same frame in two processes has identical pixels"
+        run: pnpm check:determinism
       - name: Allow network namespaces for the offline proof
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - name: Offline render proof (rule 1)
