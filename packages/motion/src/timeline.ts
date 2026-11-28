@@ -1,9 +1,9 @@
 import { type EaseFn, type EaseName, resolveEase } from "./easing.js";
+import { formatNumber, type NumberFormat } from "./format.js";
 import { interpolate, type Value } from "./interpolate.js";
+import { type StaggerSpec, staggerDelays } from "./stagger.js";
 
 export type Props = Record<string, Value>;
-
-export type StaggerSpec = number | { each: number; from?: "start" | "end" | "center" | undefined };
 
 export interface TweenOptions {
   /** Absolute start time in seconds, from the start of the composition. */
@@ -19,6 +19,12 @@ export interface TimelineOptions {
   duration: number;
   /** Resolves a CSS selector to elements. Defaults to document.querySelectorAll. */
   resolve?: ((selector: string) => unknown[]) | undefined;
+  /**
+   * Shifts the clock: the timeline shows the moment `offset + t` of its tweens at time t.
+   * This is how one scene renders any slice of itself, for example just the tail that
+   * overlaps a transition, with every animation exactly where it would be in the full scene.
+   */
+  offset?: number | undefined;
   /** Reads the value a property has before any animation. Defaults to computed style. */
   readInitial?: ((target: unknown, property: string) => Value | undefined) | undefined;
 }
@@ -108,17 +114,6 @@ function toCss(property: string, value: Value): string {
   return UNITLESS.has(property) ? String(value) : `${value}px`;
 }
 
-function expandStagger(count: number, spec: StaggerSpec | undefined): number[] {
-  if (spec === undefined || count <= 1) return new Array<number>(count).fill(0);
-  const each = typeof spec === "number" ? spec : spec.each;
-  const from = typeof spec === "number" ? "start" : (spec.from ?? "start");
-  return Array.from({ length: count }, (_, i) => {
-    if (from === "end") return (count - 1 - i) * each;
-    if (from === "center") return Math.abs(i - (count - 1) / 2) * each;
-    return i * each;
-  });
-}
-
 /**
  * A deterministic, seekable timeline. Every value is computed from absolute time, with
  * no memory of earlier frames, so seeking backwards or jumping to any frame is exact.
@@ -133,12 +128,15 @@ export class Timeline {
   private readonly targetIds = new WeakMap<object, number>();
   private nextTargetId = 1;
   private current = 0;
+  private readonly offsetSec: number;
+  private readonly appliers: (() => void)[] = [];
   private readonly resolveSelector: (selector: string) => unknown[];
   private readonly readInitial: (target: unknown, property: string) => Value | undefined;
 
   constructor(options: TimelineOptions) {
     if (!(options.duration > 0)) throw new RangeError("Timeline duration must be greater than 0");
     this.total = options.duration;
+    this.offsetSec = options.offset ?? 0;
     this.resolveSelector = options.resolve ?? defaultResolve;
     this.readInitial = options.readInitial ?? defaultReadInitial;
   }
@@ -171,12 +169,36 @@ export class Timeline {
     return this;
   }
 
+  /**
+   * Animates a number and writes it, formatted, as the text of an element. The text is a pure
+   * function of time like everything else.
+   */
+  counter(
+    target: { textContent: string | null },
+    options: TweenOptions & { from: number; to: number; format?: NumberFormat | undefined },
+  ): this {
+    const state = { value: options.from };
+    this.fromTo(state, { value: options.from }, { value: options.to }, options);
+    this.addApplier(() => {
+      target.textContent = formatNumber(state.value, options.format);
+    });
+    return this;
+  }
+
+  /**
+   * Registers a function that runs after every seek, once all tweens have been applied. It must
+   * be a pure function of the animated state it reads, never of anything else.
+   */
+  addApplier(apply: () => void): this {
+    this.appliers.push(apply);
+    return this;
+  }
+
   private tween(targets: unknown, from: Props | undefined, to: Props, options: TweenOptions): this {
     if (!(options.duration > 0)) throw new RangeError("Tween duration must be greater than 0");
-    if (options.at < 0) throw new RangeError("Tween start time cannot be negative");
     const ease = resolveEase(options.ease);
     const resolved = this.resolveTargets(targets);
-    const delays = expandStagger(resolved.length, options.stagger);
+    const delays = staggerDelays(resolved.length, options.stagger);
 
     resolved.forEach((target, index) => {
       const start = options.at + (delays[index] ?? 0);
@@ -263,6 +285,11 @@ export class Timeline {
     return `${id}:${property}`;
   }
 
+  /** Resolves a selector, element, list or object to the list of things it would animate. */
+  targets(targets: unknown): unknown[] {
+    return this.resolveTargets(targets);
+  }
+
   private resolveTargets(targets: unknown): unknown[] {
     if (typeof targets === "string") return this.resolveSelector(targets);
     if (Array.isArray(targets)) return targets.flatMap((t) => this.resolveTargets(t));
@@ -303,7 +330,13 @@ export class Timeline {
       if (value === undefined) continue;
       const { target, property } = track;
 
-      if (isStyled(target) && property in TRANSFORM_DEFAULTS) {
+      if (isStyled(target) && property === "draw") {
+        // Path drawing. Elements carry pathLength="1", so 0 to 1 is the whole stroke.
+        const drawn = Math.min(1, Math.max(0, Number(value)));
+        target.style.setProperty("stroke-dasharray", "1 1");
+        target.style.setProperty("stroke-dashoffset", String(Number((1 - drawn).toFixed(5))));
+        target.style.setProperty("visibility", drawn <= 0 ? "hidden" : "visible");
+      } else if (isStyled(target) && property in TRANSFORM_DEFAULTS) {
         const entry = transforms.get(target) ?? {};
         entry[property] = Number(value);
         transforms.set(target, entry);
@@ -317,6 +350,7 @@ export class Timeline {
     for (const [target, values] of transforms) {
       target.style.setProperty("transform", composeTransform(values));
     }
+    for (const apply of this.appliers) apply();
   }
 
   // ---- GSAP shaped adapter used by the HyperFrames runtime ---------------------------
@@ -334,7 +368,7 @@ export class Timeline {
   time(value?: number): number | this {
     if (value === undefined) return this.current;
     this.current = Math.min(this.total, Math.max(0, value));
-    this.apply(this.current);
+    this.apply(this.current + this.offsetSec);
     return this;
   }
 
@@ -372,6 +406,11 @@ export class Timeline {
 
   timeScale(): number {
     return 1;
+  }
+
+  /** Time on the root clock for a time on this timeline. There is no parent, so they are equal. */
+  globalTime(localTime: number): number {
+    return localTime;
   }
 
   getChildren(): unknown[] {

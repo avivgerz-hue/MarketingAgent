@@ -117,7 +117,6 @@ describe("Timeline values", () => {
     const tl = new Timeline({ duration: 5, resolve: none });
     expect(() => tl.to({}, { x: 1 }, { at: 0, duration: 1 })).toThrow(/no starting value/);
     expect(() => tl.fromTo({}, { x: 0 }, { x: 1 }, { at: 0, duration: 0 })).toThrow(/duration/);
-    expect(() => tl.fromTo({}, { x: 0 }, { x: 1 }, { at: -1, duration: 1 })).toThrow(/negative/);
   });
 });
 

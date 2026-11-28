@@ -78,6 +78,87 @@ export function spring(bounce = 0.3): EaseFn {
   };
 }
 
+export interface PhysicsSpring {
+  /** Stiffness k in N/m. Higher is snappier. */
+  stiffness: number;
+  /** Damping c in N s/m. Lower is bouncier. */
+  damping: number;
+  /** Mass in kg. */
+  mass?: number | undefined;
+}
+
+export interface SpringCurve {
+  /** Eased progress for normalized time 0 to 1, where 1 is the settle time. */
+  ease: EaseFn;
+  /** Real seconds until the motion is within 0.1 percent of rest. */
+  settleSec: number;
+  /** Damping ratio: below 1 it overshoots, 1 is critical, above 1 is sluggish. */
+  dampingRatio: number;
+  /** Largest value reached, as a multiple of the distance travelled. 1 means no overshoot. */
+  peak: number;
+}
+
+/**
+ * A spring from real physics (stiffness, damping, mass), as a closed form so any time can be
+ * sampled directly. The curve is stretched over its settle time, which is returned so the
+ * tween can be given that duration.
+ */
+export function springPhysics({ stiffness, damping, mass = 1 }: PhysicsSpring): SpringCurve {
+  if (!(stiffness > 0) || !(damping >= 0) || !(mass > 0)) {
+    throw new RangeError("spring needs stiffness > 0, damping >= 0 and mass > 0");
+  }
+  const omega = Math.sqrt(stiffness / mass);
+  const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+  const step = (t: number): number => {
+    if (zeta < 1) {
+      const wd = omega * Math.sqrt(1 - zeta * zeta);
+      return (
+        1 -
+        Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t))
+      );
+    }
+    if (zeta === 1) return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    const root = Math.sqrt(zeta * zeta - 1);
+    const r1 = -omega * (zeta - root);
+    const r2 = -omega * (zeta + root);
+    return 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
+  };
+  // Settle time: envelope below 0.1 percent. Found by stepping, so every regime is covered.
+  let settleSec = 0.05;
+  const dt = 0.005;
+  let lastOutside = 0;
+  for (let t = 0; t < 20; t += dt) {
+    if (Math.abs(step(t) - 1) > 0.001) lastOutside = t;
+  }
+  settleSec = Math.max(settleSec, lastOutside + dt);
+  let peak = 1;
+  for (let t = 0; t <= settleSec; t += dt) peak = Math.max(peak, step(t));
+  const residual = 1 - step(settleSec);
+  const ease: EaseFn = (progress) => {
+    const p = clamp01(progress);
+    if (p === 0 || p === 1) return p;
+    return step(p * settleSec) + residual * p * p * (3 - 2 * p);
+  };
+  return { ease, settleSec, dampingRatio: zeta, peak };
+}
+
+/**
+ * A spring described by what it looks like: how far it overshoots (0.1 is 10 percent past the
+ * target) and how long it takes to settle.
+ */
+export function springByOvershoot(overshoot: number, settleSec = 0.7): SpringCurve {
+  const o = Math.min(0.95, Math.max(0, overshoot));
+  if (o === 0) {
+    const omega = 8 / settleSec;
+    return springPhysics({ stiffness: omega * omega, damping: 2 * omega });
+  }
+  const ln = Math.log(o);
+  const zeta = -ln / Math.sqrt(Math.PI * Math.PI + ln * ln);
+  // Settle time of an underdamped spring is about 6.9 / (zeta * omega).
+  const omega = 6.9 / (zeta * settleSec);
+  return springPhysics({ stiffness: omega * omega, damping: 2 * zeta * omega });
+}
+
 const outExpo: EaseFn = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
 const inExpo: EaseFn = (t) => (t <= 0 ? 0 : 2 ** (10 * t - 10));
 
