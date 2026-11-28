@@ -83,7 +83,7 @@ jobs:
         run: pnpm check:offline
 
   audio:
-    name: Python audio (3.11)
+    name: Python audio (3.12)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -92,9 +92,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - run: python -m pip install uv==0.11.32
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        working-directory: .
       - run: uv sync --frozen
+      # FFmpeg is required here: the mix, loudness and spectrogram tests must run, not skip.
+      # The voice model is not downloaded in CI; those tests use the mock voice instead.
       - run: uv run pytest
+        env:
+          MARKETINGAGENT_REQUIRE_TOOLS: "1"
       - run: uv run ruff check .
       - run: uv run ruff format --check .
