@@ -1,0 +1,10 @@
+packages:
+  - "packages/*"
+
+# sharp bundles libvips (LGPL-3.0). HyperFrames lists it as optional and we never use it,
+# so it is excluded to keep the dependency tree free of non-permissive licenses.
+ignoredOptionalDependencies:
+  - sharp
+
+ignoredBuiltDependencies:
+  - esbuild
