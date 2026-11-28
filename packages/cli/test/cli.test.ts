@@ -39,8 +39,19 @@ const fakeEngine = (overrides: Partial<RenderEngine> = {}): RenderEngine => ({
   name: "Fake",
   probe: async () => ({ id: "fake", name: "Fake", available: true, issues: [] }),
   lint: async () => ({ engine: "fake", ok: true, errorCount: 0, warningCount: 0, findings: [] }),
+  fingerprint: async () => "fake",
+  audit: async () => ({ ok: true, errors: [], warnings: [] }),
+  renderFrames: async (_d, o) => ({
+    dir: o.outDir,
+    pattern: "frame_%06d.png",
+    firstIndex: 1,
+    frameCount: 0,
+    wallMs: 1,
+    engineVersion: "1",
+  }),
+  renderStill: async (_d, o) => ({ output: o.output, atSec: o.atSec, wallMs: 1 }),
   snapshot: async () => ({ frames: [{ timeSec: 1, path: "/a.png" }] }),
-  render: async (_dir, options) => ({
+  renderVideo: async (_dir, options) => ({
     engine: "fake",
     engineVersion: "1",
     output: options.output,
@@ -101,7 +112,7 @@ describe("basics", () => {
 
   it("shows per command help", async () => {
     const c = capture();
-    expect(await main(["render", "--help"], c.io, deps())).toBe(0);
+    expect(await main(["render-html", "--help"], c.io, deps())).toBe(0);
     expect(c.out()).toContain("--quality");
     for (const command of COMMANDS) expect(commandHelp(command)).toContain(command.usage);
   });
@@ -116,7 +127,7 @@ describe("basics", () => {
     expect(await main(["lint", "--wat", "--json"], c.io, deps())).toBe(2);
     expect(JSON.parse(c.out())).toMatchObject({ ok: false, error: { code: "usage" } });
     const d = capture();
-    expect(await main(["render"], d.io, deps())).toBe(2);
+    expect(await main(["still"], d.io, deps())).toBe(2);
   });
 
   it("every command accepts --json", () => {
@@ -166,11 +177,11 @@ describe("lint", () => {
   });
 });
 
-describe("render", () => {
+describe("render-html", () => {
   it("renders a clean project to the default location", async () => {
     const dir = await makeProject(GOOD);
     const c = capture();
-    expect(await main(["render", dir, "--json"], c.io, deps())).toBe(0);
+    expect(await main(["render-html", dir, "--json"], c.io, deps())).toBe(0);
     const parsed = JSON.parse(c.out());
     expect(parsed.data.render.output).toBe(join(dir, "renders", "video.mp4"));
   });
@@ -179,13 +190,13 @@ describe("render", () => {
     const dir = await makeProject(BAD);
     let rendered = false;
     const engine = fakeEngine({
-      render: async () => {
+      renderVideo: async () => {
         rendered = true;
         throw new Error("should not run");
       },
     });
     const c = capture();
-    expect(await main(["render", dir], c.io, deps(engine))).toBe(1);
+    expect(await main(["render-html", dir], c.io, deps(engine))).toBe(1);
     expect(rendered).toBe(false);
     expect(c.out()).toContain("Not rendering until lint passes");
   });
@@ -199,7 +210,7 @@ describe("render", () => {
       ["--fps", "abc"],
     ]) {
       const c = capture();
-      expect(await main(["render", dir, ...bad], c.io, deps()), bad.join(" ")).toBe(2);
+      expect(await main(["render-html", dir, ...bad], c.io, deps()), bad.join(" ")).toBe(2);
     }
   });
 
@@ -207,15 +218,15 @@ describe("render", () => {
     const dir = await makeProject(GOOD);
     let seen: unknown;
     const engine = fakeEngine({
-      render: async (d, o) => {
+      renderVideo: async (d, o) => {
         seen = o;
-        return fakeEngine().render(d, o);
+        return fakeEngine().renderVideo(d, o);
       },
     });
     const c = capture();
     await main(
       [
-        "render",
+        "render-html",
         dir,
         "-o",
         join(work, "x.webm"),
@@ -294,9 +305,9 @@ describe("title-card", () => {
   it("writes a lint clean project and does not render unless asked", async () => {
     let rendered = false;
     const engine = fakeEngine({
-      render: async (d, o) => {
+      renderVideo: async (d, o) => {
         rendered = true;
-        return fakeEngine().render(d, o);
+        return fakeEngine().renderVideo(d, o);
       },
     });
     const out = join(work, "card");
@@ -318,9 +329,9 @@ describe("title-card", () => {
   it("renders when --render is given, with the chosen ratio and quality", async () => {
     let seen: RenderOptions | undefined;
     const engine = fakeEngine({
-      render: async (d, o) => {
+      renderVideo: async (d, o) => {
         seen = o;
-        return fakeEngine().render(d, o);
+        return fakeEngine().renderVideo(d, o);
       },
     });
     const c = capture();

@@ -119,7 +119,7 @@ export const titleCardCommand: Command = {
     }
 
     const output = resolve(io.cwd, renderTo);
-    const rendered = await deps.engine.render(projectDir, {
+    const rendered = await deps.engine.renderVideo(projectDir, {
       output,
       quality: qualityRaw as Quality,
       fps: plan.fps,

@@ -84,7 +84,7 @@ export async function runSmokeTest(args: ParsedArgs, io: IO, deps: Deps): Promis
     if (!ours.ok || !theirs.ok)
       return finish(false, checks, started, output, undefined, keep, workDir);
 
-    const rendered = await deps.engine.render(projectDir, {
+    const rendered = await deps.engine.renderVideo(projectDir, {
       output,
       quality,
       fps: SMOKE_FPS,

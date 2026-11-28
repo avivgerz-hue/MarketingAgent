@@ -1,12 +1,21 @@
 import { tmpdir } from "node:os";
 import { parseArgs } from "node:util";
 import { EngineError, HyperFramesEngine, MediaError, PRODUCT, run } from "@marketingagent/engine";
+import { FfmpegError, ModeError, ProjectError } from "@marketingagent/project";
 import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
 import { lintCommand } from "./commands/lint.js";
-import { renderCommand } from "./commands/render.js";
+import { renderHtmlCommand } from "./commands/render-html.js";
 import { snapshotCommand } from "./commands/snapshot.js";
 import { titleCardCommand } from "./commands/title-card.js";
+import {
+  checkCommand,
+  exportCommand,
+  initCommand,
+  renderCommand,
+  sheetCommand,
+  stillCommand,
+} from "./commands/video.js";
 import {
   type Command,
   type CommandResult,
@@ -17,9 +26,15 @@ import {
 } from "./types.js";
 
 export const COMMANDS: readonly Command[] = [
+  initCommand,
+  renderCommand,
+  stillCommand,
+  sheetCommand,
+  exportCommand,
+  checkCommand,
   doctorCommand,
   lintCommand,
-  renderCommand,
+  renderHtmlCommand,
   snapshotCommand,
   framesCommand,
   titleCardCommand,
@@ -157,6 +172,21 @@ export async function main(
     }
     if (error instanceof MediaError)
       return fail(io, wantsJson, command.name, "media", error.message, 1);
+    if (error instanceof ModeError)
+      return fail(io, wantsJson, command.name, "usage", error.message, 2);
+    if (error instanceof ProjectError) {
+      return fail(
+        io,
+        wantsJson,
+        command.name,
+        error.code,
+        error.message,
+        error.code === "usage" ? 2 : 1,
+        error.details,
+      );
+    }
+    if (error instanceof FfmpegError)
+      return fail(io, wantsJson, command.name, "ffmpeg", error.message, 1);
     const message = error instanceof Error ? error.message : String(error);
     return fail(io, wantsJson, command.name, "unexpected", message, 1);
   }

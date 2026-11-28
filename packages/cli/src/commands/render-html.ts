@@ -23,10 +23,11 @@ function pick<T extends string>(
   throw new UsageError(`--${name} must be one of ${allowed.join(", ")}, got "${raw}"`);
 }
 
-export const renderCommand: Command = {
-  name: "render",
-  summary: "Lint a project, then render it to a video file.",
-  usage: `${PRODUCT.cli} render <project-dir> [-o <file>] [--quality draft|standard|high] [--fps <n>] [--format mp4|webm|gif] [--workers <n|auto>] [--start <s>] [--end <s>] [--json]`,
+export const renderHtmlCommand: Command = {
+  name: "render-html",
+  summary:
+    "Lint a raw HTML composition folder, then render it to a video file. For video.json projects use render.",
+  usage: `${PRODUCT.cli} render-html <project-dir> [-o <file>] [--quality draft|standard|high] [--fps <n>] [--format mp4|webm|gif] [--workers <n|auto>] [--start <s>] [--end <s>] [--json]`,
   positionals: [1, 1],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
@@ -74,7 +75,7 @@ export const renderCommand: Command = {
       };
     }
 
-    const result = await deps.engine.render(dir, {
+    const result = await deps.engine.renderVideo(dir, {
       output,
       quality,
       format,

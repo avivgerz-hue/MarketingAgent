@@ -24,7 +24,9 @@
   "dependencies": {
     "@marketingagent/engine": "workspace:*",
     "@marketingagent/lint": "workspace:*",
-    "@marketingagent/scenes": "workspace:*"
+    "@marketingagent/scenes": "workspace:*",
+    "@marketingagent/project": "workspace:*",
+    "@marketingagent/schema": "workspace:*"
   },
   "bin": {
     "marketingagent": "./bin/marketingagent.mjs"
