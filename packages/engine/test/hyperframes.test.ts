@@ -8,7 +8,9 @@ import {
   engineEnvironment,
   HyperFramesEngine,
   PINNED_ENGINE_VERSION,
+  type ProgressEvent,
   parseJsonOutput,
+  parseProgressLine,
   type RunOptions,
   type RunResult,
 } from "../src/index.js";
@@ -179,7 +181,7 @@ describe("HyperFramesEngine", () => {
     // The fake render writes nothing, so create the output as the real one would.
     await mkdir(dirname(output), { recursive: true });
     await writeFile(output, "x");
-    const rendered = await engine.render(project, {
+    const rendered = await engine.renderVideo(project, {
       output,
       quality: "high",
       fps: 24,
@@ -196,8 +198,6 @@ describe("HyperFramesEngine", () => {
       output,
       "--quality",
       "delivery",
-      "--quiet",
-      "--json",
       "--fps",
       "24",
       "--format",
@@ -222,18 +222,18 @@ describe("HyperFramesEngine", () => {
       (c) => (c.command === "ffprobe" ? result({ stdout: "{}" }) : result({})),
       calls,
     );
-    await engine.render(project, { output, quality: "draft", strict: false });
+    await engine.renderVideo(project, { output, quality: "draft", strict: false });
     const args = calls.find((c) => c.args.includes("render"))?.args ?? [];
     expect(args).toContain("draft");
     expect(args).not.toContain("--strict");
-    await engine.render(project, { output });
+    await engine.renderVideo(project, { output });
     expect(calls.filter((c) => c.args.includes("render")).at(-1)?.args).toContain("looks");
   });
 
   it("render fails clearly when the engine fails or produces no file", async () => {
     const missingOutput = join(work, "never.mp4");
     await expect(
-      engineWith(() => result({ code: 1, stderr: "chrome crashed" })).render(project, {
+      engineWith(() => result({ code: 1, stderr: "chrome crashed" })).renderVideo(project, {
         output: missingOutput,
       }),
     ).rejects.toMatchObject({
@@ -241,13 +241,13 @@ describe("HyperFramesEngine", () => {
       details: expect.stringContaining("chrome crashed"),
     });
     await expect(
-      engineWith(() => result({ code: 0 })).render(project, { output: missingOutput }),
+      engineWith(() => result({ code: 0 })).renderVideo(project, { output: missingOutput }),
     ).rejects.toBeInstanceOf(EngineError);
   });
 
   it("render reports a timeout", async () => {
     await expect(
-      engineWith(() => result({ code: null, timedOut: true })).render(project, {
+      engineWith(() => result({ code: null, timedOut: true })).renderVideo(project, {
         output: join(work, "t.mp4"),
       }),
     ).rejects.toMatchObject({ code: "timeout" });
@@ -289,5 +289,150 @@ describe("HyperFramesEngine", () => {
     await expect(engine.snapshot(project, { atSec: [] })).rejects.toMatchObject({
       code: "snapshot-failed",
     });
+  });
+});
+
+describe("progress, frames, stills, audit and fingerprint", () => {
+  it("parses @hf-progress lines into events and ignores everything else", () => {
+    expect(
+      parseProgressLine('@hf-progress {"code":"capture","done":13,"total":30,"pct":45}'),
+    ).toEqual({
+      type: "progress",
+      phase: "capture",
+      done: 13,
+      total: 30,
+      pct: 45,
+    });
+    expect(parseProgressLine('  noise @hf-progress {"code":"encode","pct":75}')).toEqual({
+      type: "progress",
+      phase: "encode",
+      pct: 75,
+    });
+    expect(parseProgressLine("[INFO] something")).toBeUndefined();
+    expect(parseProgressLine("@hf-progress {not json")).toBeUndefined();
+    expect(parseProgressLine('@hf-progress {"pct":1}')).toBeUndefined();
+  });
+
+  it("streams progress events from the engine's output while it runs", async () => {
+    const events: ProgressEvent[] = [];
+    const outDir = join(work, "frames");
+    const engine = new HyperFramesEngine({
+      binPath: bin,
+      browserPath: "/x/chrome",
+      env: {},
+      runner: async (_c, args, options) => {
+        options?.onLine?.('@hf-progress {"code":"capture","done":1,"total":2,"pct":30}', "stdout");
+        options?.onLine?.("[INFO] noise", "stderr");
+        await mkdir(outDir, { recursive: true });
+        await writeFile(join(outDir, "frame_000001.png"), "x");
+        await writeFile(join(outDir, "frame_000002.png"), "x");
+        expect(args).toContain("png-sequence");
+        return result({});
+      },
+    });
+    const frames = await engine.renderFrames(project, {
+      outDir,
+      startSec: 0,
+      endSec: 2 / 30,
+      fps: 30,
+      onProgress: (e) => events.push(e),
+    });
+    expect(events).toEqual([{ type: "progress", phase: "capture", done: 1, total: 2, pct: 30 }]);
+    expect(frames).toMatchObject({
+      frameCount: 2,
+      firstIndex: 1,
+      pattern: "frame_%06d.png",
+      engineVersion: "9.9.9",
+    });
+  });
+
+  it("checks the frame count against the requested range", async () => {
+    const outDir = join(work, "short");
+    const engine = new HyperFramesEngine({
+      binPath: bin,
+      browserPath: "/x/chrome",
+      env: {},
+      runner: async () => {
+        await mkdir(outDir, { recursive: true });
+        await writeFile(join(outDir, "frame_000001.png"), "x");
+        return result({});
+      },
+    });
+    await expect(
+      engine.renderFrames(project, { outDir, startSec: 0, endSec: 1, fps: 30 }),
+    ).rejects.toMatchObject({ code: "frame-count" });
+  });
+
+  it("renderStill asks for exactly one frame and writes the file", async () => {
+    const calls: Call[] = [];
+    const output = join(work, "still.png");
+    const engine = new HyperFramesEngine({
+      binPath: bin,
+      browserPath: "/x/chrome",
+      env: {},
+      runner: async (command, args, options) => {
+        calls.push({ command, args, options });
+        const dir = args[args.indexOf("--output") + 1] as string;
+        await mkdir(dir, { recursive: true });
+        await writeFile(join(dir, "frame_000001.png"), "png");
+        return result({});
+      },
+    });
+    const still = await engine.renderStill(project, { atSec: 1.5, fps: 30, output });
+    expect(still).toMatchObject({ output, atSec: 1.5 });
+    expect(await readFile(output, "utf8")).toBe("png");
+    const args = calls[0]?.args ?? [];
+    expect(args[args.indexOf("--start") + 1]).toBe("1.5");
+    expect(Number(args[args.indexOf("--end") + 1])).toBeCloseTo(1.5 + 1 / 30, 6);
+    expect(args[args.indexOf("--workers") + 1]).toBe("1");
+  });
+
+  it("audit separates errors from warnings and ignores info", async () => {
+    const engine = engineWith(() =>
+      result({
+        stdout: JSON.stringify({
+          lint: { findings: [] },
+          runtime: { findings: [] },
+          layout: { issues: [{ severity: "info", code: "text_box_overflow", message: "mask" }] },
+          contrast: {
+            findings: [
+              {
+                severity: "error",
+                code: "contrast_aa_failure",
+                message: "2.8:1",
+                selector: "div",
+                time: 1,
+              },
+              { severity: "warning", code: "contrast_aa_failure", message: "2.9:1" },
+            ],
+          },
+        }),
+      }),
+    );
+    const report = await engine.audit(project, [1, 2]);
+    expect(report.ok).toBe(false);
+    expect(report.errors).toEqual([
+      expect.objectContaining({ section: "contrast", code: "contrast_aa_failure", timeSec: 1 }),
+    ]);
+    expect(report.warnings).toHaveLength(1);
+    await expect(
+      engineWith(() => result({ stdout: "nope" })).audit(project, [1]),
+    ).rejects.toMatchObject({ code: "audit-failed" });
+  });
+
+  it("fingerprint includes the engine and browser versions and is cached", async () => {
+    let calls = 0;
+    const engine = new HyperFramesEngine({
+      binPath: bin,
+      browserPath: "/x/chrome",
+      env: {},
+      runner: async () => {
+        calls += 1;
+        return result({ stdout: "Chromium 158.0.1\n" });
+      },
+    });
+    expect(await engine.fingerprint()).toBe("hyperframes@9.9.9; Chromium 158.0.1");
+    await engine.fingerprint();
+    expect(calls).toBe(1);
   });
 });

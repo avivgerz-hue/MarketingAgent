@@ -47,3 +47,22 @@ describe("tail", () => {
     expect(tail("a\nb\nc\nd", 2)).toBe("c\nd");
   });
 });
+
+describe("run with onLine", () => {
+  it("delivers complete lines from both streams as they arrive", async () => {
+    const lines: [string, string][] = [];
+    await run(
+      node,
+      [
+        "-e",
+        "process.stdout.write('a\\nb'); process.stderr.write('e1\\n'); process.stdout.write('c\\n')",
+      ],
+      {
+        onLine: (line, stream) => lines.push([stream, line]),
+      },
+    );
+    expect(lines).toContainEqual(["stdout", "a"]);
+    expect(lines).toContainEqual(["stdout", "bc"]);
+    expect(lines).toContainEqual(["stderr", "e1"]);
+  });
+});

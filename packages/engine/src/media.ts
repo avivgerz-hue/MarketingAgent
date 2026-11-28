@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { mkdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { describeError, type Runner, run, tail } from "./exec.js";
 
@@ -114,8 +115,19 @@ export async function extractFrames(
   if (timesSec.length === 0) throw new MediaError("extractFrames needs at least one time");
   await mkdir(outDir, { recursive: true });
 
+  // A time at or past the last frame's own timestamp decodes nothing, so clamp to the last frame.
+  let latest = Number.POSITIVE_INFINITY;
+  try {
+    const info = await probeMedia(video, runner);
+    const fps = info.video?.fps || 30;
+    latest = Math.max(0, info.durationSec - 1.5 / fps);
+  } catch {
+    // Without a probe the times are used as given, and a missing frame is still reported below.
+  }
+
   const frames: ExtractedFrame[] = [];
-  for (const [index, timeSec] of timesSec.entries()) {
+  for (const [index, requested] of timesSec.entries()) {
+    const timeSec = Math.min(requested, latest);
     const path = join(outDir, `frame-${String(index + 1).padStart(3, "0")}.png`);
     const filters = options.width ? ["-vf", `scale=${options.width}:-2`] : [];
     const result = await runner(
@@ -139,7 +151,12 @@ export async function extractFrames(
     if (result.code !== 0) {
       throw new MediaError(`ffmpeg failed extracting frame at ${timeSec}s: ${tail(result.stderr)}`);
     }
-    frames.push({ timeSec, path });
+    if (!existsSync(path)) {
+      throw new MediaError(
+        `There is no frame at ${requested}s in ${video}. It is ${Number.isFinite(latest) ? `${(latest + 0.05).toFixed(2)}s` : "shorter"} long.`,
+      );
+    }
+    frames.push({ timeSec: requested, path });
   }
   return frames;
 }
@@ -163,6 +180,8 @@ export async function contactSheet(
   const columns = Math.max(1, Math.min(options.columns ?? 4, timesSec.length));
   const rows = Math.ceil(timesSec.length / columns);
   const tileWidth = options.tileWidth ?? 480;
+  // Start from an empty folder: tiles left by an earlier sheet would be tiled in with these.
+  await rm(workDir, { recursive: true, force: true });
   const frames = await extractFrames(video, timesSec, workDir, { width: tileWidth, runner });
 
   const result = await runner(

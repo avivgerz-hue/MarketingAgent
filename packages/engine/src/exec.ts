@@ -6,6 +6,8 @@ export interface RunOptions {
   timeoutMs?: number | undefined;
   /** Written to the child's stdin, then stdin is closed. */
   input?: string | undefined;
+  /** Called for each complete line of output as it arrives, from either stream. */
+  onLine?: ((line: string, stream: "stdout" | "stderr") => void) | undefined;
 }
 
 export interface RunResult {
@@ -75,11 +77,21 @@ export const run: Runner = (command, args, options = {}) =>
 
     child.stdout?.setEncoding("utf8");
     child.stderr?.setEncoding("utf8");
+    const pending = { stdout: "", stderr: "" };
+    const emit = (stream: "stdout" | "stderr", chunk: string) => {
+      if (!options.onLine) return;
+      pending[stream] += chunk;
+      const lines = pending[stream].split(/\r?\n/);
+      pending[stream] = lines.pop() ?? "";
+      for (const line of lines) options.onLine(line, stream);
+    };
     child.stdout?.on("data", (chunk: string) => {
       if (stdout.length < MAX_CAPTURE_BYTES) stdout += chunk;
+      emit("stdout", chunk);
     });
     child.stderr?.on("data", (chunk: string) => {
       if (stderr.length < MAX_CAPTURE_BYTES) stderr += chunk;
+      emit("stderr", chunk);
     });
     child.on("error", (error) =>
       finish({ code: null, signal: null, spawnError: describeError(error) }),

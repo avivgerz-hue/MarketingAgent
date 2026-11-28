@@ -136,6 +136,32 @@ describe.skipIf(!haveFfmpeg)("media tools with real FFmpeg", () => {
     expect((await stat(sheet)).size).toBeGreaterThan(100);
   });
 
+  it("clamps a time at the very end to the last frame and refuses to drop a frame silently", async () => {
+    const frames = await extractFrames(video, [0.2, 1.999, 2.0, 30], join(dir, "end"), {
+      width: 160,
+    });
+    expect(frames).toHaveLength(4);
+    for (const frame of frames) expect((await stat(frame.path)).size).toBeGreaterThan(100);
+    const missing = join(dir, "nope.mp4");
+    await expect(extractFrames(missing, [0.5], join(dir, "none"))).rejects.toThrow();
+  });
+
+  it("a second contact sheet in the same folder does not pick up the first one's tiles", async () => {
+    const work = join(dir, "reuse");
+    await contactSheet(video, [0.1, 0.3, 0.6, 0.9, 1.2, 1.5], join(dir, "first.png"), work, {
+      columns: 3,
+      tileWidth: 160,
+    });
+    await contactSheet(video, [0.1, 1.5], join(dir, "second.png"), work, {
+      columns: 2,
+      tileWidth: 160,
+    });
+    const { readdir } = await import("node:fs/promises");
+    expect((await readdir(work)).sort()).toEqual(["frame-001.png", "frame-002.png"]);
+    const info = await probeMedia(join(dir, "second.png"));
+    expect(info.video?.width).toBeLessThan(400);
+  });
+
   it("hashes decoded frames: identical files match, different files do not", async () => {
     const a = await videoFrameDigest(video);
     const b = await videoFrameDigest(video);

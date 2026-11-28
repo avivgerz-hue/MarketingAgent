@@ -1,22 +1,30 @@
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir } from "node:fs/promises";
+import { copyFile, mkdir, readdir, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { findBrowser } from "./browser.js";
 import { describeError, type Runner, type RunResult, run, tail } from "./exec.js";
 import { probeMedia } from "./media.js";
 import {
+  type AuditFinding,
+  type AuditReport,
   EngineError,
   type EngineLintFinding,
   type EngineLintReport,
   type EngineProbe,
   type FindingSeverity,
+  type FramesOptions,
+  type FramesResult,
+  type ProgressEvent,
+  type ProgressSink,
   type Quality,
   type RenderEngine,
   type RenderOptions,
   type RenderResult,
   type SnapshotOptions,
   type SnapshotResult,
+  type StillOptions,
+  type StillResult,
 } from "./types.js";
 
 /** Maps our quality names to HyperFrames' own preset names. */
@@ -134,6 +142,48 @@ function toSeverity(value: string | undefined): FindingSeverity {
   return value === "error" || value === "warning" ? value : "info";
 }
 
+interface RawIssue {
+  severity?: string;
+  code?: string;
+  message?: string;
+  time?: number;
+  selector?: string;
+}
+
+type RawCheck = Partial<
+  Record<"lint" | "runtime" | "layout" | "contrast", { findings?: RawIssue[]; issues?: RawIssue[] }>
+>;
+
+/** HyperFrames prints `@hf-progress {...}` lines. Turn them into progress events. */
+export function parseProgressLine(line: string): ProgressEvent | undefined {
+  const marker = "@hf-progress ";
+  const at = line.indexOf(marker);
+  if (at === -1) return undefined;
+  try {
+    const raw = JSON.parse(line.slice(at + marker.length)) as {
+      code?: string;
+      done?: number;
+      total?: number;
+      pct?: number;
+    };
+    if (!raw.code) return undefined;
+    return {
+      type: "progress",
+      phase: raw.code,
+      ...(raw.done !== undefined ? { done: raw.done } : {}),
+      ...(raw.total !== undefined ? { total: raw.total } : {}),
+      ...(raw.pct !== undefined ? { pct: raw.pct } : {}),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+function relayProgress(line: string, sink: ProgressSink): void {
+  const event = parseProgressLine(line);
+  if (event) sink(event);
+}
+
 export class HyperFramesEngine implements RenderEngine {
   readonly id = "hyperframes";
   readonly name = "HyperFrames";
@@ -142,6 +192,7 @@ export class HyperFramesEngine implements RenderEngine {
   private readonly binOverride: string | undefined;
   private readonly browserOverride: string | undefined;
   private readonly baseEnv: NodeJS.ProcessEnv;
+  private fingerprintCache: string | undefined;
 
   constructor(options: HyperFramesEngineOptions = {}) {
     this.runner = options.runner ?? run;
@@ -217,7 +268,7 @@ export class HyperFramesEngine implements RenderEngine {
     };
   }
 
-  async render(projectDir: string, options: RenderOptions): Promise<RenderResult> {
+  async renderVideo(projectDir: string, options: RenderOptions): Promise<RenderResult> {
     const bin = this.requireBin();
     const output = resolve(options.output);
     await mkdir(dirname(output), { recursive: true });
@@ -228,8 +279,6 @@ export class HyperFramesEngine implements RenderEngine {
       output,
       "--quality",
       QUALITY_PRESET[options.quality ?? "standard"],
-      "--quiet",
-      "--json",
     ];
     if (options.fps !== undefined) args.push("--fps", String(options.fps));
     if (options.format) args.push("--format", options.format);
@@ -243,6 +292,7 @@ export class HyperFramesEngine implements RenderEngine {
       projectDir,
       args,
       options.timeoutMs ?? DEFAULT_RENDER_TIMEOUT_MS,
+      options.onProgress,
     );
     if (result.timedOut) {
       throw new EngineError("timeout", "The render timed out.", tail(result.stderr));
@@ -264,6 +314,128 @@ export class HyperFramesEngine implements RenderEngine {
     };
   }
 
+  async renderFrames(projectDir: string, options: FramesOptions): Promise<FramesResult> {
+    const bin = this.requireBin();
+    const outDir = resolve(options.outDir);
+    await rm(outDir, { recursive: true, force: true });
+    await mkdir(dirname(outDir), { recursive: true });
+
+    const args = ["render", "--format", "png-sequence", "--output", outDir];
+    if (options.fps !== undefined) args.push("--fps", String(options.fps));
+    if (options.workers !== undefined) args.push("--workers", String(options.workers));
+    if (options.startSec !== undefined) args.push("--start", String(options.startSec));
+    if (options.endSec !== undefined) args.push("--end", String(options.endSec));
+    if (options.strict ?? true) args.push("--strict");
+
+    const started = Date.now();
+    const result = await this.exec(
+      projectDir,
+      args,
+      options.timeoutMs ?? DEFAULT_RENDER_TIMEOUT_MS,
+      options.onProgress,
+    );
+    if (result.timedOut)
+      throw new EngineError("timeout", "The render timed out.", tail(result.stderr));
+    const files = existsSync(outDir)
+      ? (await readdir(outDir)).filter((name) => /^frame_\d+\.png$/.test(name)).sort()
+      : [];
+    if (result.code !== 0 || files.length === 0) {
+      throw new EngineError(
+        "render-failed",
+        "HyperFrames could not render the frames.",
+        tail(`${result.stdout}\n${result.stderr}`, 20),
+      );
+    }
+    if (
+      options.fps !== undefined &&
+      options.startSec !== undefined &&
+      options.endSec !== undefined
+    ) {
+      const expected = Math.round((options.endSec - options.startSec) * options.fps);
+      if (files.length !== expected) {
+        throw new EngineError(
+          "frame-count",
+          `Expected ${expected} frames for ${options.startSec} s to ${options.endSec} s at ${options.fps} fps, but the engine produced ${files.length}.`,
+        );
+      }
+    }
+    const first = Number(/frame_(\d+)\.png/.exec(files[0] ?? "")?.[1] ?? 1);
+    return {
+      dir: outDir,
+      pattern: "frame_%06d.png",
+      firstIndex: first,
+      frameCount: files.length,
+      wallMs: Date.now() - started,
+      engineVersion: bin.version,
+    };
+  }
+
+  async renderStill(projectDir: string, options: StillOptions): Promise<StillResult> {
+    const output = resolve(options.output);
+    const scratch = `${output}.frames`;
+    const started = Date.now();
+    try {
+      const frames = await this.renderFrames(projectDir, {
+        outDir: scratch,
+        startSec: options.atSec,
+        endSec: options.atSec + 1 / options.fps,
+        fps: options.fps,
+        workers: 1,
+        timeoutMs: options.timeoutMs,
+        onProgress: options.onProgress,
+      });
+      await mkdir(dirname(output), { recursive: true });
+      await copyFile(join(frames.dir, "frame_000001.png"), output);
+    } finally {
+      await rm(scratch, { recursive: true, force: true });
+    }
+    return { output, atSec: options.atSec, wallMs: Date.now() - started };
+  }
+
+  async fingerprint(): Promise<string> {
+    if (this.fingerprintCache) return this.fingerprintCache;
+    const bin = resolveBin(this.binOverride);
+    const browser = this.browserOverride ?? findBrowser()?.path;
+    let chrome = "unknown";
+    if (browser) {
+      const result = await this.runner(browser, ["--version"], { timeoutMs: 20_000 });
+      chrome = result.stdout.trim() || "unknown";
+    }
+    this.fingerprintCache = `${this.id}@${bin?.version ?? "none"}; ${chrome}`;
+    return this.fingerprintCache;
+  }
+
+  async audit(projectDir: string, atSec: readonly number[]): Promise<AuditReport> {
+    const args = ["check", "--json", "--no-cache", "--at", atSec.join(",")];
+    const result = await this.exec(projectDir, args, 240_000);
+    const parsed = parseJsonOutput<RawCheck>(result.stdout);
+    if (!parsed) {
+      throw new EngineError(
+        "audit-failed",
+        "The layout audit did not return a report.",
+        tail(`${result.stdout}\n${result.stderr}`),
+      );
+    }
+    const errors: AuditFinding[] = [];
+    const warnings: AuditFinding[] = [];
+    for (const section of ["lint", "runtime", "layout", "contrast"] as const) {
+      const part = parsed[section];
+      for (const issue of part?.findings ?? part?.issues ?? []) {
+        if (issue.severity !== "error" && issue.severity !== "warning") continue;
+        const finding: AuditFinding = {
+          section,
+          severity: issue.severity,
+          code: issue.code ?? "unknown",
+          message: issue.message ?? "",
+          timeSec: issue.time,
+          selector: issue.selector,
+        };
+        (issue.severity === "error" ? errors : warnings).push(finding);
+      }
+    }
+    return { ok: errors.length === 0, errors, warnings };
+  }
+
   private requireBin(): ResolvedBin {
     const bin = resolveBin(this.binOverride);
     if (!bin) {
@@ -272,7 +444,12 @@ export class HyperFramesEngine implements RenderEngine {
     return bin;
   }
 
-  private async exec(projectDir: string, args: string[], timeoutMs: number): Promise<RunResult> {
+  private async exec(
+    projectDir: string,
+    args: string[],
+    timeoutMs: number,
+    onProgress?: ProgressSink,
+  ): Promise<RunResult> {
     const bin = this.requireBin();
     const dir = resolve(projectDir);
     if (!existsSync(join(dir, "index.html"))) {
@@ -293,6 +470,7 @@ export class HyperFramesEngine implements RenderEngine {
         cwd: dir,
         env: engineEnvironment(this.baseEnv, browser),
         timeoutMs,
+        onLine: onProgress ? (line) => relayProgress(line, onProgress) : undefined,
       });
     } catch (error) {
       throw new EngineError("render-failed", describeError(error));
