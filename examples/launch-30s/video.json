@@ -353,9 +353,9 @@
         }
       ],
       "transitionOut": {
-        "type": "push",
-        "direction": "left",
-        "duration": 0.5
+        "type": "mask-wipe",
+        "duration": 0.5,
+        "direction": "right"
       }
     },
     {
@@ -763,8 +763,7 @@
         }
       ],
       "transitionOut": {
-        "type": "wipe",
-        "direction": "right",
+        "type": "light-sweep",
         "duration": 0.5
       }
     },
@@ -991,8 +990,7 @@
         }
       ],
       "transitionOut": {
-        "type": "push",
-        "direction": "left",
+        "type": "zoom-through",
         "duration": 0.5
       }
     },
@@ -2043,9 +2041,9 @@
         }
       ],
       "transitionOut": {
-        "type": "cover",
-        "direction": "left",
-        "duration": 0.5
+        "type": "mask-wipe",
+        "duration": 0.5,
+        "direction": "right"
       }
     },
     {
@@ -2332,8 +2330,7 @@
         }
       ],
       "transitionOut": {
-        "type": "reveal",
-        "direction": "left",
+        "type": "dissolve",
         "duration": 0.5
       }
     },

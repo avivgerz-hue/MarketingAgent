@@ -104,9 +104,7 @@ export const previewCommand: Command = {
       const mix = parseMix(mixRaw);
       const base = mix.color ?? Object.values(mix)[0] ?? known[0] ?? "swiss-minimal";
       styles.push({
-        label: Object.entries(mix)
-          .map(([part, pack]) => `${part}: ${pack}`)
-          .join(" + "),
+        label: `Mix: ${Object.values(mix).join(" / ")}`,
         pack: base,
         mix,
       });

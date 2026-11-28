@@ -97,7 +97,13 @@ TRANSITION_SOUND = {
 # their timing do not change, only the voices that play them.
 PALETTES = {
     "clean": {},
-    "soft": {"whoosh": "swish", "impact": "pop", "sub-boom": "pop", "glitch": "swish", "click": "tick"},
+    "soft": {
+        "whoosh": "swish",
+        "impact": "pop",
+        "sub-boom": "pop",
+        "glitch": "swish",
+        "click": "tick",
+    },
     "punchy": {"swish": "whoosh", "tick": "click", "pop": "click"},
     "paper": {"whoosh": "paper", "swish": "paper", "pen-scratch": "paper", "impact": "pop"},
     "digital": {"swish": "tick", "whoosh": "swish", "pop": "click", "chime": "sparkle"},
