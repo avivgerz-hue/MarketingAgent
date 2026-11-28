@@ -27,7 +27,8 @@ export interface PlanAnimation {
     | "drift"
     | "push-in"
     | "bump"
-    | "tween";
+    | "tween"
+    | "highlight";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -51,6 +52,8 @@ export interface PlanAnimation {
       }
     | undefined;
   count?: ({ from: number; to: number } & NumberFormat) | undefined;
+  /** For highlight: when each unit lights up, in seconds into the scene. */
+  times?: number[] | undefined;
 }
 
 export interface PlanLayer {
@@ -109,6 +112,17 @@ function easeFor(name: string, overshoot: number | undefined): EaseFn {
   return resolveEase(name as keyof typeof eases);
 }
 
+/**
+ * How far a unit has to travel through its mask to be completely hidden. The mask is padded so
+ * descenders and accents are not cut (more below than above), so a plain 100 percent is not
+ * enough: the tops of tall letters would peek out as small dashes. Signs follow SIGN: positive
+ * moves down or right.
+ */
+function maskHiddenPercent(direction: 1 | -1, isHorizontal: boolean): number {
+  if (isHorizontal) return 128 * direction;
+  return direction > 0 ? 165 : -135;
+}
+
 const CLIP_HIDDEN: Record<Direction, string> = {
   right: "inset(0% 100% 0% 0%)",
   left: "inset(0% 0% 0% 100%)",
@@ -160,9 +174,11 @@ function apply(
       // Units travel through an invisible line. `direction` is the way they move.
       const sign = SIGN[dir];
       const axis = horizontal(dir) ? "xPercent" : "yPercent";
-      const hidden = 110 * sign;
+      const hidden = maskHiddenPercent(sign, horizontal(dir));
       const start = entering ? { [axis]: hidden } : { [axis]: 0 };
-      const end = entering ? { [axis]: 0 } : { [axis]: -hidden };
+      const end = entering
+        ? { [axis]: 0 }
+        : { [axis]: maskHiddenPercent(sign === 1 ? -1 : 1, horizontal(dir)) };
       if (anim.mask === false) {
         const fade = {
           at: anim.at,
@@ -245,7 +261,7 @@ function apply(
       // The line rises through its mask while the number runs, so nothing shows early.
       tl.fromTo(
         targets,
-        { yPercent: 110 },
+        { yPercent: maskHiddenPercent(1, false) },
         { yPercent: 0 },
         { ...opts, duration: anim.duration * 0.6, ease: eases.out },
       );
@@ -289,6 +305,29 @@ function apply(
           ease: easeFor(anim.ease, anim.overshoot ?? 0.2),
         },
       );
+      break;
+    }
+    case "highlight": {
+      // Each unit changes color at its own time (a spoken word), optionally with a small lift.
+      const color = anim.to?.color;
+      const peak = anim.scale ?? 1;
+      const times = anim.times ?? [];
+      targets.forEach((target, i) => {
+        const at = times[i] ?? anim.at;
+        if (color !== undefined) {
+          tl.to([target], { color }, { at, duration: anim.duration, ease: opts.ease });
+        }
+        if (peak !== 1) {
+          const up = Math.min(0.09, anim.duration * 0.4);
+          tl.fromTo([target], { scale: 1 }, { scale: peak }, { at, duration: up, ease: eases.out });
+          tl.fromTo(
+            [target],
+            { scale: peak },
+            { scale: 1 },
+            { at: at + up, duration: anim.duration, ease: eases.out },
+          );
+        }
+      });
       break;
     }
     case "tween": {

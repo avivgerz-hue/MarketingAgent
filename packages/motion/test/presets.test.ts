@@ -13,7 +13,13 @@ function el() {
   };
 }
 
-function setup(layerExtra: Partial<PlanLayer>, unitCounts = { lines: 1, words: 3, chars: 6 }) {
+const GREY = (_target: unknown, property: string) => (property === "color" ? "#808080" : undefined);
+
+function setup(
+  layerExtra: Partial<PlanLayer>,
+  unitCounts = { lines: 1, words: 3, chars: 6 },
+  readInitial?: (target: unknown, property: string) => string | undefined,
+) {
   const els = {
     layer: el(),
     lines: Array.from({ length: unitCounts.lines }, el),
@@ -45,7 +51,7 @@ function setup(layerExtra: Partial<PlanLayer>, unitCounts = { lines: 1, words: 3
   const build = (extra: Partial<ScenePlan> = {}) =>
     runScene(
       { duration: 5, offset: 0, layers: [layer], ...extra },
-      { resolve: (s) => lookup[s] ?? [] },
+      { resolve: (s) => lookup[s] ?? [], readInitial },
     );
   return { els, build };
 }
@@ -67,13 +73,13 @@ describe("runScene", () => {
     });
     const tl = build();
     tl.time(0);
-    expect(els.words[0]?.css.get("transform")).toBe("translate(0%, 110%)");
+    expect(els.words[0]?.css.get("transform")).toBe("translate(0%, 165%)");
     tl.time(2.5);
     expect(els.words.map((w) => w.css.get("transform"))).toEqual(["none", "none", "none"]);
     tl.time(3.5);
-    expect(els.words[0]?.css.get("transform")).toBe("translate(0%, -55%)");
+    expect(els.words[0]?.css.get("transform")).toBe("translate(0%, -67.5%)");
     tl.time(4.6);
-    expect(els.words[2]?.css.get("transform")).toBe("translate(0%, -110%)");
+    expect(els.words[2]?.css.get("transform")).toBe("translate(0%, -135%)");
   });
 
   it("drop enters from above and rise with direction down matches", () => {
@@ -81,7 +87,7 @@ describe("runScene", () => {
       in: anim({ preset: "drop", unit: "chars", direction: "down", mask: true }),
     });
     build().time(0);
-    expect(els.chars[0]?.css.get("transform")).toBe("translate(0%, -110%)");
+    expect(els.chars[0]?.css.get("transform")).toBe("translate(0%, -135%)");
   });
 
   it("an unmasked rise adds a short opacity fade so nothing shows early", () => {
@@ -150,7 +156,7 @@ describe("runScene", () => {
     const tl = build();
     tl.time(0);
     expect(els.counter.textContent).toBe("0%");
-    expect(els.lines[0]?.css.get("transform")).toBe("translate(0%, 110%)");
+    expect(els.lines[0]?.css.get("transform")).toBe("translate(0%, 165%)");
     tl.time(2);
     expect(els.counter.textContent).toBe("80%");
     expect(els.lines[0]?.css.get("transform")).toBe("none");
@@ -214,5 +220,62 @@ describe("runScene", () => {
       units: { lines: "#l [data-l]" },
     });
     expect(() => noCounter.build()).toThrow(/Put \{n\} in its text/);
+  });
+});
+
+describe("hidden means hidden", () => {
+  it("travels far enough through a padded mask that no glyph top is left showing", () => {
+    // The mask is padded 14 percent above and 32 percent below a line. A unit that only travels 110
+    // percent would still have its top 22 percent inside the bottom pad: small dashes at rest.
+    const bottomPad = 0.32 * 100;
+    const topPad = 0.14 * 100;
+    const { els, build } = setup({
+      in: anim({ preset: "rise", unit: "words", direction: "up", mask: true }),
+      out: anim({ preset: "rise", unit: "words", direction: "up", mask: true, at: 3 }),
+    });
+    const tl = build();
+    tl.time(0);
+    const entering = Number(/(-?[\d.]+)%\)$/.exec(els.words[0]?.css.get("transform") ?? "")?.[1]);
+    expect(entering).toBeGreaterThan(100 + bottomPad);
+    tl.time(5);
+    const leaving = Number(/(-?[\d.]+)%\)$/.exec(els.words[0]?.css.get("transform") ?? "")?.[1]);
+    expect(leaving).toBeLessThan(-(100 + topPad - 1) + 0);
+  });
+});
+
+describe("highlight", () => {
+  const during = (extra: Partial<PlanAnimation>) =>
+    anim({ preset: "highlight", unit: "words", at: 1, duration: 0.1, ease: "out", ...extra });
+  const color = (w: ReturnType<typeof el> | undefined) => w?.css.get("color");
+
+  it("lights each unit at its own time, and only that unit", () => {
+    const { els, build } = setup(
+      { during: [during({ times: [1, 2, 3.5], to: { color: "#ff0000" } })] },
+      undefined,
+      GREY,
+    );
+    const tl = build();
+    tl.time(0.5);
+    expect(els.words.map(color)).toEqual(["#808080", "#808080", "#808080"]);
+    tl.time(1.5);
+    expect(color(els.words[0])).toBe("#ff0000");
+    expect(color(els.words[1])).toBe("#808080");
+    tl.time(4);
+    expect(els.words.map(color)).toEqual(["#ff0000", "#ff0000", "#ff0000"]);
+  });
+
+  it("can lift the unit a little as it lights up, and sets it back", () => {
+    const { els, build } = setup(
+      {
+        during: [during({ duration: 0.2, times: [1, 2, 3], scale: 1.1, to: { color: "#00ff00" } })],
+      },
+      undefined,
+      GREY,
+    );
+    const tl = build();
+    tl.time(1.08);
+    expect(els.words[0]?.css.get("transform")).toMatch(/scale\(1\.\d+\)/);
+    tl.time(2.6);
+    expect(els.words[0]?.css.get("transform")).toBe("none");
   });
 });
