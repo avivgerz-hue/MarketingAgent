@@ -7,7 +7,7 @@ One file describes the whole film. `marketingagent init` writes a working one. T
 {
   "schema": 1,
   "meta": { "id": "hello", "title": "Hello", "fps": 30, "aspects": ["16:9", "9:16"], "seed": 1 },
-  "style": { "pack": "paper-bold", "overrides": { "colors": { "accent": "#0e5a45" } } },
+  "style": { "pack": "swiss-minimal", "overrides": { "colors": { "accent": "#0e5a45" } } },
   "markers": { "tempo": { "bpm": 120 }, "hits": { "drop": 4.2 }, "words": [{ "text": "Say", "start": 0.3, "end": 0.6 }] },
   "scenes": [
     {
@@ -41,11 +41,16 @@ One file describes the whole film. `marketingagent init` writes a working one. T
 
 ## style
 
-`pack` is `paper-bold` (light, heavy type, vermilion accent) or `editorial-warm` (dark, warm).
+`pack` is one of the twelve style packs (see `styles.md`): `swiss-minimal`, `editorial-serif`,
+`neo-brutalist`, `soft-gradient-saas`, `cinematic-dark`, `retro-synthwave`, `y2k-chrome`,
+`paper-cutout`, `whiteboard-sketch`, `flat-explainer`, `terminal-code`, `playful-cartoon`.
+`mix` takes parts of the look from other packs: `{ "type": "editorial-serif", "motion": "swiss-minimal" }`
+(parts: `type`, `color`, `motion`, `shape`, `finish`, `audio`, `caption`).
 `overrides` changes any token: `colors`, `fonts`, `type` (per role: `size`, `tracking`,
-`leading`, `case`), `space`, `motion` (`duration`, `ease`, `stagger`, `overshoot`), `texture`.
-Colors are 6 digit hex. Fonts must be bundled: Bricolage Grotesque (700, 800), Inter (500, 600).
-Use at most two families.
+`leading`, `case`, `axes`), `grid` (per aspect), `shape`, `ground`, `motion`, `texture`, `finish`.
+Colors are 6 digit hex. Fonts must be bundled (`marketingagent styles list --fonts`). A video uses at
+most three families: a pack's display, text and accent faces. `marketingagent brand` writes the
+overrides for a logo's colors.
 
 Colors in layers are tokens, not hex, wherever possible: `ground`, `groundLift`, `surface`,
 `line`, `ink`, `muted`, `accent`, `accent2`.
@@ -54,7 +59,8 @@ Colors in layers are tokens, not hex, wherever possible: `ground`, `groundLift`,
 
 Every scene has `id`, `layers` and a length: `duration` (seconds, or `{ "beats": 4 }`,
 `{ "bars": 2 }`) or `end`. `start` is optional: a scene starts where the previous one ends,
-minus the length of the transition between them.
+minus the length of the transition between them. Give every scene a `start` and leave out the ends,
+and the transitions can change without moving a single scene.
 
 Time can be written four ways wherever a time is allowed:
 
@@ -81,8 +87,25 @@ incoming one wins. The two scenes overlap for the length of the transition, so l
 | `cover` | The new scene slides over the old, which drifts slower beneath | left, right, up, down |
 | `reveal` | The old scene slides away to uncover the new, which drifts into place | left, right, up, down |
 | `dissolve` | An eased cross blend with a slight scale | not used |
+| `match-cut` | Both scenes scale together so the eye reads one object becoming another | not used |
+| `mask-wipe` | A soft edged diagonal wipe | left, right, up, down |
+| `zoom-through` | The old scene zooms past the camera, the new one arrives from far away | not used |
+| `shape-morph` | A pill grows out of the middle and morphs into the whole frame | left, right (shape orientation) |
+| `whip-pan` | A fast sideways streak with blur at the cut | left, right, up, down |
+| `ink-reveal` | Ink blots bloom and merge into the next scene | not used |
+| `paper-reveal` | A torn paper edge sweeps across | left, right, up, down |
+| `light-sweep` | A band of light crosses the frame and the scene changes under it | not used |
+| `glitch` | Stepped slices of the new scene tear through the old | not used |
+| `iris` | A circle opens from the middle | not used |
+| `split-open` | The new scene opens from a line through the middle | left, right (vertical or horizontal split) |
+| `luma-dissolve` | A halftone matte: dots grow until they merge | not used |
+| `blinds` | Slats open | left, right, up, down |
+| `flip` | A card flip in 3D | left, right, up, down |
+| `dip` | Out to the ground color and back in | not used |
+| `flash` | A white flash covers the change | not used |
+| `auto` | The next transition in the style pack's own list, in order | decided by the pack |
 
-`duration` is optional (push 0.6 s, wipe 0.55, cover 0.6, reveal 0.6, dissolve 0.5). `ease` is
+`duration` is optional (about 0.4 to 0.9 s by type, or the pack's `transitionSec` for `auto`). A scene with no `duration` or `end` runs until the next scene's `start` plus the transition's overlap, so fixed `start` times keep the film's length whatever the transition. Transitions outside the pack's own list work, with the warning `transition-off-style`. `ease` is
 optional and defaults to the style's `motion.ease.move`. A scene must be longer than the
 transitions at both of its ends together.
 
@@ -96,6 +119,9 @@ No transition means a hard cut. Scenes may not overlap or leave a gap without on
 
 `x` and `y` are shares of the canvas width and height, `zoom` a multiplier, `rotate` degrees. It
 moves every layer except backgrounds and layers with `"camera": false`. See `animation.md`.
+A scene with no `camera` gets the pack's slow push and drift. A layer's `depth` (-1 far to 1 near)
+makes it follow more or less of the camera move (parallax), and blurs it in master renders (depth of
+field), so give decoration a depth and keep text at 0.
 
 ## Audio
 

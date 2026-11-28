@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "duration": {
-    "fast": 0.6,
-    "base": 1.3,
-    "slow": 2.2
+    "fast": 0.5,
+    "base": 1.0,
+    "slow": 1.6
   },
   "ease": {
     "enter": "outSoft",
@@ -21,27 +21,27 @@
     "display": {
       "preset": "blur",
       "unit": "words",
-      "duration": 1.6,
+      "duration": 1.2,
       "blur": 44,
-      "stagger": 0.2
+      "stagger": 0.14
     },
     "headline": {
       "preset": "blur",
       "unit": "words",
-      "duration": 1.3,
+      "duration": 1.0,
       "blur": 36,
-      "stagger": 0.14
+      "stagger": 0.1
     },
     "subhead": {
       "preset": "reveal",
       "unit": "lines",
       "direction": "right",
-      "duration": 1.2
+      "duration": 0.9
     },
     "body": {
       "preset": "blur",
       "unit": "lines",
-      "duration": 1.1,
+      "duration": 0.9,
       "blur": 16
     },
     "label": {
@@ -139,7 +139,7 @@
     }
   },
   "transitions": ["dip", "light-sweep", "zoom-through", "match-cut", "dissolve"],
-  "transitionSec": 1.1,
+  "transitionSec": 0.9,
   "camera": {
     "drift": 0.02,
     "pushIn": 0.08,

@@ -132,16 +132,16 @@ export function buildFinishGraph(input: FinishInput): FinishGraph | undefined {
     stages.push(`light leaks ${f(fin.leaks * 100, 0)}%`);
   }
 
-  // 4. Vignette. A smaller lens angle darkens more.
+  // 4. Vignette. A larger lens angle darkens the corners more (FFmpeg's falloff is cos(angle)^4).
   if (fin.vignette > 0) {
-    const angle = Math.PI / 2 - fin.vignette * (Math.PI / 2 - Math.PI / 6);
+    const angle = 0.05 + fin.vignette * 0.75;
     step(`vignette=angle=${f(angle)}:eval=init`);
     stages.push(`vignette ${f(fin.vignette * 100, 0)}%`);
   }
 
   // 5. Film grain on luma, a new pattern every frame from a fixed seed.
   if (fin.grain > 0) {
-    step(`noise=c0s=${f(fin.grain * 55, 1)}:c0f=t+u:all_seed=${(seed % 1000) + 1}`);
+    step(`noise=c0s=${f(fin.grain * 32, 1)}:c0f=t+u:all_seed=${(seed % 1000) + 1}`);
     stages.push(`grain ${f(fin.grain * 100, 0)}%`);
   }
 

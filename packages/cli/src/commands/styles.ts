@@ -1,4 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
+import { cpus } from "node:os";
 import { fileURLToPath } from "node:url";
 import { PRODUCT } from "@marketingagent/engine";
 import { loadProject, type RenderMode, renderFilm } from "@marketingagent/project";
@@ -117,7 +118,14 @@ export const stylesCommand: Command = {
         const result = await renderFilm(
           project,
           { engine: deps.engine, runner: deps.runner },
-          { aspect: "16:9", mode, output, audio: false },
+          {
+            aspect: "16:9",
+            mode,
+            output,
+            audio: false,
+            // Leave one core for the machine. Capture is CPU bound, so more workers is faster.
+            workers: Math.max(1, Math.min(4, cpus().length - 1)),
+          },
         );
         references.push({ id: pack, output, seconds: result.timings.totalMs / 1000 });
         io.stderr.write(`reference ${pack}: ${(result.timings.totalMs / 1000).toFixed(0)}s\n`);

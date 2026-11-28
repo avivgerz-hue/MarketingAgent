@@ -144,7 +144,7 @@ export function buildPathText(layer: TextLayer, ctx: BuildContext): Built {
   const html =
     `<div id="${id}" class="tb" style="left:${px(rect.x)};top:${px(rect.y)};width:${px(rect.w)};height:${px(rect.h)};color:${baseColor};` +
     `font-family:'${rt.font.family}',sans-serif;font-weight:${rt.font.weight};font-size:${round(size, 2)}px;line-height:${round(lineHeight, 2)}px;letter-spacing:${round(rt.trackingEm, 4)}em` +
-    `${variation ? `;font-variation-settings:${variation}` : ""}">` +
+    `${variation ? `;font-variation-settings:${variation}` : ""}${rt.font.variable?.wdth ? `;font-stretch:${rt.font.axes?.wdth ?? rt.font.variable.wdth[2]}%` : ""}">` +
     `<span class="ln" data-l style="left:0;top:0;width:${px(rect.w)};height:${px(rect.h)}">${wordHtml}</span></div>`;
 
   const xs = path.points.map((p) => p.x);

@@ -45,10 +45,10 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 | `packages/compiler` | `video.json` to one composition per scene, content hashes, segments (scene bodies and transitions), stitched render projects |
 | `packages/project` | Project folders, `init`, render modes, the clip cache, rendering, stills, contact sheets, exports |
 | `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
-| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
+| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `styles`, `preview`, `brand`, `grid`, `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
 | `schemas/` | Generated JSON Schemas. A test fails when they drift from the zod source |
 | `audio/` | Python 3.12 project (uv): voice (Kokoro, lexicon, G2P, alignment), captions, the music composer and beat tools, the SFX synthesizer and placement, the FFmpeg mix and measurements, and the CC0 sample pack. Called by the Node CLI as `python -m marketingagent_audio <command> --json` |
-| `styles/` | Style packs (`packs/`), bundled fonts (`fonts/`), icon license (`icons/`) |
+| `styles/` | One folder per style pack (`tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`, `README.md`), the reference film (`reference/`), bundled fonts (`fonts/`, with `fonts.json`), icon license (`icons/`) |
 | `genres/` | Genre playbooks. Empty until M5 |
 | `examples/` | `hello`: a 10 second silent kinetic typography film. `launch-30s`: a 30 second voiced, scored, captioned launch teaser. Specs only, renders and generated audio are ignored by git |
 | `evals/`, `site/` | Reserved. See the README in each |
@@ -153,7 +153,7 @@ Learned by reading its docs and source and by experiment. Keep this list current
   9 to 12 in the social frame) free in scenes. A segment's cache key includes only the cues near it.
 - The audio tools may only use permissive licenses. `kokoro-onnx`, `phonemizer`, `espeak-ng` and
   `num2words` are GPL or LGPL: do not add them. numpy and scipy are a recorded exception (D36).
-- Bump `COMPILER_VERSION` when scene pixels change (it is 3). Masks hide units by travelling
+- Bump `COMPILER_VERSION` when scene pixels change (it is 4). Masks hide units by travelling
   165 percent down or 135 percent up because the mask is padded.
 - Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
   excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0
@@ -177,3 +177,15 @@ Learned by reading its docs and source and by experiment. Keep this list current
 6. Send the owner a short report: what you built, test results, anything that did not work, and
    what the next session should watch out for.
 7. Update `docs/PROGRESS.md` and commit.
+
+## Lessons from M4 (design system)
+
+- A style pack is data. Taste goes in `styles/<id>/*.json` and in the compiler, never in a video's
+  JSON. `pnpm ma styles validate` is the gate; `styles luts` regenerates every `grade.cube`.
+- Fonts: `node scripts/vendor-fonts.mjs` (variable fonts become TrueType, see D45). Add a row to
+  `LICENSES.md` for any family.
+- Motion blur and the finishing pass are master-only. Never ask FFmpeg to trust image sequence
+  timestamps for sub-frames (D46); `renderFilm` verifies every clip's frame count.
+- `vignette=angle=` in FFmpeg: a LARGER angle is a stronger vignette.
+- Background jobs started from a tool call die with it. Use `setsid nohup ... & disown`.
+- Look at sheets of all twelve packs after any change to scenes, text layout or the compiler.

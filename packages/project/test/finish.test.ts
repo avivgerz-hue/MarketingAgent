@@ -95,17 +95,21 @@ describe("encoding", () => {
     expect(args[args.indexOf("-frames:v") + 1]).toBe("30");
   });
 
-  it("blends sub-frames: reads them at the higher rate and keeps one result per output frame", async () => {
+  it("blends sub-frames into numbered images first, then encodes them at the real rate", async () => {
     const { calls, runner } = recorder();
     await encodeClip("/f", 10, 24, 30, "/o.mp4", runner, { subframes: 4, window: 2 });
-    const args = calls[0] ?? [];
-    expect(args[args.indexOf("-framerate") + 1]).toBe("120");
-    expect(args[args.indexOf("-frames:v") + 1]).toBe("24");
+    expect(calls).toHaveLength(2);
+    const [blend, encode] = [calls[0] ?? [], calls[1] ?? []];
+    expect(blend[blend.indexOf("-framerate") + 1]).toBe("120");
+    expect(blend[blend.indexOf("-start_number") + 1]).toBe("10");
     // The filter reads only this clip's sub-frames, so frames of the next clip never leak in.
-    expect(args[args.indexOf("-vf") + 1]).toBe(
-      "trim=end_frame=96,tmix=frames=2,select='eq(mod(n,4),1)',setpts=N/(30*TB)",
+    expect(blend[blend.indexOf("-vf") + 1]).toBe(
+      "trim=end_frame=96,tmix=frames=2,select='eq(mod(n,4),1)'",
     );
-    expect(args[args.indexOf("-r") + 1]).toBe("30");
+    expect(blend).toContain("passthrough");
+    expect(encode[encode.indexOf("-framerate") + 1]).toBe("30");
+    expect(encode[encode.indexOf("-frames:v") + 1]).toBe("24");
+    expect(encode).not.toContain("-vf");
   });
 
   it("finishes a still in place", async () => {

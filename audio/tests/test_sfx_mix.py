@@ -232,3 +232,25 @@ def test_inspect_draws_a_picture_and_measures(tmp_path):
     stats = inspect_audio.stats(wav)
     assert stats["clippedSamples"] == 0 and stats["seconds"] == pytest.approx(3.0)
     assert stats["spectralBalance"]["low(60-250)"] + stats["spectralBalance"]["mid(250-2k)"] > 0.9
+
+
+def test_sound_sets_change_the_voices_not_the_timing():
+    ev = events()
+    clean, _ = place.plan_placements(ev, 20, [], "rich", 1, "clean")
+    paper, _ = place.plan_placements(ev, 20, [], "rich", 1, "paper")
+    assert [round(p.t, 3) for p in clean] == [round(p.t, 3) for p in paper]
+    assert {p.sound for p in clean} != {p.sound for p in paper}
+    assert "paper" in {p.sound for p in paper}
+    assert "whoosh" not in {p.sound for p in paper}
+    for name in place.PALETTES:
+        placed, _ = place.plan_placements(ev, 20, [], "rich", 1, name)
+        assert all(p.sound in place.BASE_DB for p in placed), name
+
+
+def test_every_transition_and_entrance_has_a_sound_that_exists():
+    for sound in place.TRANSITION_SOUND.values():
+        assert sound is None or sound in place.BASE_DB
+    for sound in place.ENTRANCE_SOUND.values():
+        assert sound in place.BASE_DB
+    with pytest.raises(AudioError):
+        place.plan_placements([], 5, [], "rich", 1, "loud")

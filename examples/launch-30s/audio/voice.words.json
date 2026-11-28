@@ -297,7 +297,7 @@
    "speed": 1.06,
    "start": 0.4,
    "end": 1.88,
-   "cached": false,
+   "cached": true,
    "unknownWords": []
   },
   {
@@ -307,7 +307,7 @@
    "speed": 1.06,
    "start": 3.48,
    "end": 7.4951,
-   "cached": false,
+   "cached": true,
    "unknownWords": []
   },
   {
@@ -317,7 +317,7 @@
    "speed": 1.06,
    "start": 9.3951,
    "end": 10.6301,
-   "cached": false,
+   "cached": true,
    "unknownWords": []
   },
   {
@@ -327,7 +327,7 @@
    "speed": 1.06,
    "start": 12.4301,
    "end": 18.3451,
-   "cached": false,
+   "cached": true,
    "unknownWords": []
   },
   {
@@ -337,7 +337,7 @@
    "speed": 1.06,
    "start": 19.2451,
    "end": 23.4001,
-   "cached": false,
+   "cached": true,
    "unknownWords": []
   },
   {
@@ -347,7 +347,7 @@
    "speed": 1.06,
    "start": 24.8001,
    "end": 27.3152,
-   "cached": false,
+   "cached": true,
    "unknownWords": []
   }
  ]

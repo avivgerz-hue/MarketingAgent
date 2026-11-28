@@ -426,16 +426,16 @@
           "component": "list",
           "props": {
             "items": ["Type", "Color", "Motion"],
-            "role": "subhead",
+            "role": "headline",
             "marker": "dash",
-            "gap": 0.35
+            "gap": 0.2
           },
           "layout": {
             "box": {
               "col": 1,
               "span": 7,
-              "row": 6,
-              "rows": 4
+              "row": 5,
+              "rows": 7
             },
             "valign": "start"
           },

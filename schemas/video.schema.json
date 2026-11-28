@@ -89,6 +89,41 @@
           "type": "string",
           "minLength": 1
         },
+        "mix": {
+          "description": "Take parts of the look from other packs, for example { type: 'editorial-serif' }.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "description": "Fonts, type scale, tracking and hanging punctuation.",
+              "type": "string"
+            },
+            "color": {
+              "description": "Palette, ground pattern, texture and the color grade.",
+              "type": "string"
+            },
+            "motion": {
+              "description": "Easing, durations, entrances, transitions, camera.",
+              "type": "string"
+            },
+            "shape": {
+              "description": "Corner radius, strokes, depth and the grid.",
+              "type": "string"
+            },
+            "finish": {
+              "description": "Grain, vignette, lens effects and depth of field.",
+              "type": "string"
+            },
+            "audio": {
+              "description": "Voice, music mood and sound effect set.",
+              "type": "string"
+            },
+            "caption": {
+              "description": "The caption style.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
         "overrides": {
           "type": "object",
           "properties": {
@@ -624,7 +659,9 @@
                     "mesh",
                     "blueprint",
                     "horizon",
-                    "chrome"
+                    "chrome",
+                    "orbs",
+                    "hills"
                   ]
                 },
                 "scale": {
@@ -1307,7 +1344,7 @@
           ]
         },
         "role": {
-          "description": "Type role. Default: subhead.",
+          "description": "Type role. Default: the pack's own caption size and font.",
           "type": "string",
           "enum": [
             "display",

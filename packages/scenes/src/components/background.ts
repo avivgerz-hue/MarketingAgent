@@ -51,8 +51,9 @@ function patternLayers(
         `background-image:radial-gradient(circle at 50% 50%, ${rgba(c.accent, 0.55 * strength)} ${cell * 0.2}px, transparent ${cell * 0.22}px);background-size:${cell}px ${cell}px;-webkit-mask-image:linear-gradient(160deg, #000 0%, transparent 62%);mask-image:linear-gradient(160deg, #000 0%, transparent 62%)`,
       ];
     case "scanlines":
+      // CRT lines: a faint light line every few pixels, and a soft phosphor glow in the middle.
       return [
-        `background-image:repeating-linear-gradient(0deg, ${rgba("#000000", 0.5 * strength)} 0px, ${rgba("#000000", 0.5 * strength)} 1px, transparent 1px, transparent ${Math.max(3, cell)}px)`,
+        `background-image:repeating-linear-gradient(0deg, ${rgba(c.ink, 0.06 * strength)} 0px, ${rgba(c.ink, 0.06 * strength)} 1px, transparent 1px, transparent ${Math.max(3, cell)}px), radial-gradient(ellipse 60% 55% at 50% 48%, ${rgba(c.accent, 0.1 * strength)} 0%, transparent 75%)`,
       ];
     case "stripes":
       return [
@@ -66,13 +67,37 @@ function patternLayers(
       return [
         `background-image:radial-gradient(ellipse 60% 55% at 18% 22%, ${rgba(c.accent, 0.5 * strength)} 0%, transparent 70%), radial-gradient(ellipse 55% 60% at 85% 30%, ${rgba(c.accent2, 0.42 * strength)} 0%, transparent 70%), radial-gradient(ellipse 70% 55% at 55% 95%, ${rgba(c.accent, 0.3 * strength)} 0%, transparent 72%)`,
       ];
-    case "horizon":
+    case "horizon": {
+      // A one point perspective floor: lines fan out from the vanishing point on the horizon, and
+      // the cross lines bunch up toward it. Drawn as an SVG so every line is exact.
+      const horizon = 66;
+      const color = c.accent2;
+      const lines: string[] = [];
+      for (let i = -14; i <= 14; i += 1) {
+        lines.push(`<line x1='50' y1='${horizon}' x2='${50 + i * 14}' y2='100'/>`);
+      }
+      for (let k = 1; k <= 12; k += 1) {
+        const y = horizon + (100 - horizon) * (k / 12) ** 2.1;
+        lines.push(`<line x1='0' y1='${round(y, 2)}' x2='100' y2='${round(y, 2)}'/>`);
+      }
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><defs><linearGradient id='f' gradientUnits='userSpaceOnUse' x1='0' y1='${horizon}' x2='0' y2='100'><stop offset='0' stop-color='${color}' stop-opacity='0.15'/><stop offset='1' stop-color='${color}' stop-opacity='${round(0.9 * strength, 2)}'/></linearGradient></defs><rect x='0' y='${horizon}' width='100' height='${100 - horizon}' fill='${c.accent}' fill-opacity='${round(0.1 * strength, 2)}'/><g stroke='url(%23f)' stroke-width='0.9' vector-effect='non-scaling-stroke' fill='none'>${lines.join("")}</g></svg>`;
       return [
-        `background-image:linear-gradient(180deg, transparent 0%, transparent 52%, ${rgba(c.accent2, 0.55 * strength)} 52.4%, ${rgba(c.accent, 0.18 * strength)} 100%), repeating-linear-gradient(90deg, ${rgba(c.accent2, 0.5 * strength)} 0px, ${rgba(c.accent2, 0.5 * strength)} 2px, transparent 2px, transparent ${cell * 1.6}px);background-position:0 0, 0 0;-webkit-mask-image:linear-gradient(180deg, transparent 0%, transparent 50%, #000 52%, #000 100%);mask-image:linear-gradient(180deg, transparent 0%, transparent 50%, #000 52%, #000 100%)`,
+        `background-image:url(&quot;data:image/svg+xml;utf8,${svg.replace(/#/g, "%23")}&quot;);background-size:100% 100%`,
       ];
+    }
     case "chrome":
       return [
-        `background-image:linear-gradient(115deg, transparent 20%, ${rgba("#ffffff", 0.16 * strength)} 34%, transparent 44%, ${rgba("#ffffff", 0.1 * strength)} 62%, transparent 72%)`,
+        `background-image:radial-gradient(ellipse 70% 45% at 18% -5%, ${rgba("#ffffff", 0.95 * strength)} 0%, transparent 70%), linear-gradient(115deg, transparent 12%, ${rgba(c.accent2, 0.2 * strength)} 28%, ${rgba("#ffffff", 0.8 * strength)} 37%, transparent 46%, ${rgba(c.accent2, 0.16 * strength)} 62%, ${rgba("#ffffff", 0.7 * strength)} 70%, transparent 82%)`,
+      ];
+    case "orbs":
+      // Big flat circles half off the frame, the way flat explainers dress an empty ground.
+      return [
+        `background-image:radial-gradient(circle at 92% 8%, ${rgba(c.accent2, 0.2 * strength)} 0, ${rgba(c.accent2, 0.2 * strength)} 21%, transparent 21.2%), radial-gradient(circle at 4% 100%, ${rgba(c.accent2, 0.14 * strength)} 0, ${rgba(c.accent2, 0.14 * strength)} 17%, transparent 17.2%), radial-gradient(circle at 80% 110%, ${rgba(c.accent2, 0.12 * strength)} 0, ${rgba(c.accent2, 0.12 * strength)} 14%, transparent 14.2%)`,
+      ];
+    case "hills":
+      // Three layers of cut paper along the bottom, each a little darker, with paper fiber on top.
+      return [
+        `background-image:radial-gradient(ellipse 70% 26% at 15% 106%, ${rgba(c.accent2, 0.42 * strength)} 0, ${rgba(c.accent2, 0.42 * strength)} 99%, transparent 100%), radial-gradient(ellipse 75% 24% at 80% 104%, ${rgba(c.accent, 0.3 * strength)} 0, ${rgba(c.accent, 0.3 * strength)} 99%, transparent 100%), radial-gradient(ellipse 90% 20% at 45% 104%, ${rgba(c.ink, 0.12 * strength)} 0, ${rgba(c.ink, 0.12 * strength)} 99%, transparent 100%), radial-gradient(${rgba("#000000", 0.05)} 1px, transparent 1.4px);background-size:100% 100%, 100% 100%, 100% 100%, ${Math.max(4, Math.round(cell))}px ${Math.max(4, Math.round(cell))}px`,
       ];
     case "paper":
       return [

@@ -35,43 +35,69 @@ export async function encodeClip(
 ): Promise<void> {
   await mkdir(dirname(output), { recursive: true });
   const { subframes, window } = blur;
-  // Motion blur: the frames on disk are `subframes` per output frame. Average `window` in a row,
-  // then keep one result per output frame, the one whose window starts at the frame's own time.
-  const blend =
-    subframes > 1
-      ? [
-          "-vf",
-          `trim=end_frame=${frames * subframes},tmix=frames=${window},select='eq(mod(n,${subframes}),${window - 1})',setpts=N/(${fps}*TB)`,
-        ]
-      : [];
-  await ffmpeg(
-    runner,
-    [
-      "-framerate",
-      String(fps * subframes),
-      "-start_number",
-      String(firstFrame),
-      "-i",
-      join(frameDir, "frame_%06d.png"),
-      ...blend,
-      "-frames:v",
-      String(frames),
-      ...(subframes > 1 ? ["-r", String(fps)] : []),
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-crf",
-      "10",
-      "-pix_fmt",
-      "yuv420p",
-      "-g",
-      String(Math.max(1, Math.round(fps))),
-      "-an",
-      output,
-    ],
-    "encoding a clip",
-  );
+  let source = join(frameDir, "frame_%06d.png");
+  let start = firstFrame;
+  let blended: string | undefined;
+  if (subframes > 1) {
+    // Motion blur: the frames on disk are `subframes` per output frame. Average `window` in a
+    // row and keep one result per output frame, the one whose window starts at the frame's own
+    // time. The blended frames are written out as numbered images first, so the encode below
+    // never has to reason about timestamps, which FFmpeg gets wrong for this chain.
+    blended = `${output}.blend`;
+    await rm(blended, { recursive: true, force: true });
+    await mkdir(blended, { recursive: true });
+    await ffmpeg(
+      runner,
+      [
+        "-framerate",
+        String(fps * subframes),
+        "-start_number",
+        String(firstFrame),
+        "-i",
+        source,
+        "-vf",
+        `trim=end_frame=${frames * subframes},tmix=frames=${window},select='eq(mod(n,${subframes}),${window - 1})'`,
+        "-fps_mode",
+        "passthrough",
+        "-start_number",
+        "1",
+        join(blended, "frame_%06d.png"),
+      ],
+      "blending sub-frames into motion blur",
+    );
+    source = join(blended, "frame_%06d.png");
+    start = 1;
+  }
+  try {
+    await ffmpeg(
+      runner,
+      [
+        "-framerate",
+        String(fps),
+        "-start_number",
+        String(start),
+        "-i",
+        source,
+        "-frames:v",
+        String(frames),
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "10",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        String(Math.max(1, Math.round(fps))),
+        "-an",
+        output,
+      ],
+      "encoding a clip",
+    );
+  } finally {
+    if (blended) await rm(blended, { recursive: true, force: true });
+  }
 }
 
 export interface AssembleOptions {
@@ -79,6 +105,8 @@ export interface AssembleOptions {
   fps: number;
   crf: number;
   preset: string;
+  /** Cap the bitrate (megabits per second) so grain cannot blow up the file. */
+  maxrateMbps?: number | undefined;
   output: string;
   workDir: string;
   /** A finished mix to put under the picture, trimmed to the length of the film. */
@@ -120,6 +148,9 @@ export async function assembleVideo(options: AssembleOptions, runner: Runner = r
         options.preset,
         "-crf",
         String(options.crf),
+        ...(options.maxrateMbps
+          ? ["-maxrate", `${options.maxrateMbps}M`, "-bufsize", `${options.maxrateMbps * 2}M`]
+          : []),
         "-pix_fmt",
         "yuv420p",
         "-r",

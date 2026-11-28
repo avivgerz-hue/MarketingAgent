@@ -330,6 +330,7 @@ export async function renderFilm(
       fps: settings.fps,
       crf: settings.crf,
       preset: settings.preset,
+      maxrateMbps: settings.maxrateMbps,
       output,
       workDir: join(project.paths.work, "assemble"),
     },

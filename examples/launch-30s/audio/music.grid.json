@@ -3,7 +3,7 @@
  "mood": "corporate-uplifting",
  "key": "G major",
  "bpm": 120.0,
- "requestedBpm": null,
+ "requestedBpm": 118,
  "bpmAdjusted": true,
  "beatsPerBar": 4,
  "duration": 30.0,

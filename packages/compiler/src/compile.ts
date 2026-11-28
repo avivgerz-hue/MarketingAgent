@@ -41,7 +41,7 @@ import { finishTime, type LayerKind, moveKeyFor, resolveAnimation, type Slot } f
 import type { CompiledFilm, CompiledScene, CompileOptions, Mount } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 3;
+export const COMPILER_VERSION = 4;
 
 const TEXT_UNITS: ReadonlySet<Unit> = new Set(["lines", "words", "chars"]);
 

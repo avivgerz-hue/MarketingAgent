@@ -705,7 +705,9 @@
             "mesh",
             "blueprint",
             "horizon",
-            "chrome"
+            "chrome",
+            "orbs",
+            "hills"
           ]
         },
         "scale": {

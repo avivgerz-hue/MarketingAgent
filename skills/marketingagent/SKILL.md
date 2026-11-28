@@ -1,6 +1,6 @@
 ---
 name: marketingagent
-description: Make professional animated videos (kinetic typography, launch and explainer scenes, title cards) with a local voice, music, sound effects and burned in captions, locally and for free, by writing a video.json and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video, with or without sound. Never for live-action footage. This version makes type-led films in 16:9, 9:16 and 1:1; read "What works today" before promising anything.
+description: Make professional animated videos (kinetic typography, launch and explainer scenes, title cards) with a local voice, music, sound effects and burned in captions, locally and for free, by writing a video.json and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video, with or without sound. Never for live-action footage. This version makes type-led films in 16:9, 9:16 and 1:1 in twelve style packs; read "What works today" before promising anything.
 ---
 
 # MarketingAgent
@@ -11,7 +11,7 @@ Animated and designed video only: never live-action or photoreal footage.
 
 ## What works today
 
-This is milestone M3. Be honest with the user about it.
+This is milestone M4. Be honest with the user about it.
 
 | Capability | Status |
 | --- | --- |
@@ -19,7 +19,13 @@ This is milestone M3. Be honest with the user about it.
 | Make a project: `init`; edit its `video.json` | works |
 | Scenes of text, titles, lists, shapes, icons, images and backgrounds on a 12 by 12 grid | works |
 | Named animation presets, eased and staggered; a 2D camera per scene | works |
-| Transitions between scenes: push, wipe, cover, reveal, dissolve | works |
+| 21 transitions between scenes (push, wipe, cover, reveal, dissolve, match cut, mask wipe, zoom through, shape morph, whip pan, ink and paper reveals, light sweep, glitch, iris, split open, luma dissolve, blinds, flip, dip, flash) | works |
+| 12 style packs (type, palette, motion, transitions, captions, sound) with a design study each; `styles list|show|validate|luts|reference` | works |
+| Style previews: the same brief in several packs, or a mix of parts, as one labeled sheet: `preview` | works |
+| Brand colors from a logo (SVG, PNG) or hex values, contrast re-checked: `brand` | works |
+| Master finishing pass: motion blur, depth of field, color grade, grain, lens effects, parallax camera | works (`render --master`; `--no-finish` to skip) |
+| 22 bundled fonts, variable font axes, type engine (optical tracking, balanced breaks, fill to box, hanging quotes), text on a path, new text presets | works |
+| A labeled grid video of several films: `grid` | works |
 | One `video.json` reflowing to 16:9, 9:16 and 1:1 | works |
 | Check every aspect for text that does not fit, overlaps, and text too short to read: `check` | works |
 | Draft (540p, 15 fps), master (1080p, 30 or 60 fps) and 4K renders; unchanged scenes reused from a cache | works |
@@ -34,7 +40,6 @@ This is milestone M3. Be honest with the user about it.
 | Mix and master (-14 LUFS, -1 dBTP, music ducked under the voice) with a measured report and a sync check: `mix` | works |
 | Picture and spectrogram of any audio, to review it without listening: `inspect` | works |
 | Chatterbox voice (GPU), music supplied by the user (beats found), other languages | Chatterbox and your own track: written, lightly tested. Other languages: **not built** |
-| Style previews, more than two style packs | **not built** (M4) |
 | Genre playbooks and templates (launch, explainer, whiteboard, charts) | **not built** (M5) |
 | Quality lint beyond the checks listed below (loudness is checked by `mix`) | **not built** (M6) |
 | Edits as versions ("punchier", "switch to retro") | **not built** (M7). Edit `video.json` yourself |
@@ -61,6 +66,10 @@ Exit codes: 0 success, 1 problem reported, 2 bad usage. Commands never ask quest
 1. **Intake.** At most 3 questions: goal and audience, platform, tone. Skip any the prompt already
    answers. Ask nothing else.
 2. **Make the project.** `marketingagent init "My Film" --dir my-film`, then work inside it.
+   **Choose the style by looking.** Put the headline in the first scene, then
+   `marketingagent preview --styles a,b,c,d` with four packs that fit the brief, open the sheet,
+   and let the user choose (`references/styles.md`). Write animations as `"preset": "auto"` and
+   transitions as `"type": "auto"` so the pack's own motion applies.
 3. **Write the script as beats.** One idea per beat. Count words against the time: a viewer needs
    `max(1.5, 2 x words / 3.3)` seconds of still, readable text. Two bold words need 1.5 s. With a
    voice, the script is the lines in `audio.voice.lines`; run `marketingagent voice` now, because
@@ -77,7 +86,8 @@ Exit codes: 0 success, 1 problem reported, 2 bad usage. Commands never ask quest
    image. It shows the settled frame of each scene and the middle of each transition. Do this for
    `--aspect 9:16` and `--aspect 1:1` as well. Do not say it is good until you have looked.
 8. **Fix and repeat**, up to three passes. Re-renders reuse every scene you did not change.
-9. **Master.** `marketingagent render --master --aspect all`. Look at `still --at <s> --master`
+9. **Master.** `marketingagent render --master --aspect all` adds the finishing pass (motion blur,
+   depth of field, grade, grain). It costs minutes: look at drafts first. Look at `still --at <s> --master`
    for the moments that matter.
 10. **Export** what the user needs: `export --format mp4|webm|gif|poster`.
 11. **Deliver** the file paths and three follow ups that work today.
@@ -94,8 +104,13 @@ marketingagent captions [--aspect 16:9|9:16|all]
 marketingagent mix [--target social|streaming|broadcast|podcast] [--no-verify]
 marketingagent inspect audio/mix.wav --out review/mix.png
 marketingagent doctor --audio [--install-models]
-marketingagent check [--aspect 9:16|all] [--browser]
-marketingagent render [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--no-audio] [--output out.mp4]
+marketingagent styles list [--fonts]
+marketingagent styles validate [pack]
+marketingagent preview --styles swiss-minimal,cinematic-dark [--scene hook] [--at 2.5] [--master] [--motion 3] [--out sheet.png]
+marketingagent brand logo.svg [--colors "#ff5a2c,#1f6feb"] [--pack swiss-minimal] [--apply]
+marketingagent grid a.mp4 b.mp4 --labels A,B [--columns 2] [--title "One prompt"] [--size 1920x1080] [--out grid.mp4]
+marketingagent check [--style cinematic-dark] [--aspect 9:16|all] [--browser]
+marketingagent render [--style cinematic-dark] [--draft|--master|--4k] [--no-finish] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--no-audio] [--output out.mp4]
 marketingagent sheet [--aspect all] [--at 1.5,4,7] [--out sheet.png]
 marketingagent still --at 3.2 [--aspect 9:16] [--master] [--out frame.png]
 marketingagent export --format gif --aspect 16:9 [--max-mb 8] [--gif-width 640] [--gif-fps 15]
@@ -110,7 +125,8 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 - `render` defaults to `--draft`. Use `--master` for delivery and `--workers 1` on weak machines.
 - Render output is `renders/<aspect>/<id>-<mode>.mp4`. Exports go to `exports/`. If `audio/mix.wav`
   exists, every render has it as AAC sound and the burned in captions; `--no-audio` leaves it out.
-- Draft renders show banding in dark gradients. Judge colour at `--master`.
+- Draft renders show banding in dark gradients. Judge colour, grain and blur at `--master`.
+  `--style <pack>` on `render`, `check`, `sheet`, `still` and `export` tries a pack without editing the file.
 - `render-html`, `lint`, `snapshot` and `title-card` work on raw HTML compositions. Prefer
   `video.json` for anything with more than one scene.
 
@@ -127,6 +143,8 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 
 ## References
 
+- `references/styles.md`: the twelve packs, previews, mixes, brand colors and the finishing pass.
+- `references/taste-rules.md`: what is enforced for you, and what is left to your judgment.
 - `references/video-json.md`: the file format, timing anchors, markers, transitions, a full example.
 - `references/components.md`: text, title, list, shape, icon, image, background, and the type roles.
 - `references/animation.md`: every preset, its units and parameters, easing, staggers, the camera.

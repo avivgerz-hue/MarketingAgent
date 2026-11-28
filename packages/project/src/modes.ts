@@ -11,6 +11,8 @@ export interface ModeSettings {
   /** x264 quality for the final encode. Lower is better. */
   crf: number;
   preset: "veryfast" | "fast" | "medium" | "slow";
+  /** Ceiling for the delivery file's bitrate in megabits per second. Film grain is incompressible, so without a cap a finished master can be ten times bigger than it needs to be. */
+  maxrateMbps: number;
 }
 
 export class ModeError extends Error {
@@ -34,17 +36,32 @@ export function modeSettings(
   }
   switch (mode) {
     case "draft":
-      return { mode, shortSide: 540, fps: fpsOverride ?? 15, crf: 26, preset: "veryfast" };
+      return {
+        mode,
+        shortSide: 540,
+        fps: fpsOverride ?? 15,
+        crf: 26,
+        preset: "veryfast",
+        maxrateMbps: 8,
+      };
     case "master":
       return {
         mode,
         shortSide: 1080,
         fps: fpsOverride ?? video.meta.fps,
-        crf: 16,
+        crf: 17,
         preset: "medium",
+        maxrateMbps: 18,
       };
     case "master-4k":
-      return { mode, shortSide: 2160, fps: fpsOverride ?? video.meta.fps, crf: 17, preset: "fast" };
+      return {
+        mode,
+        shortSide: 2160,
+        fps: fpsOverride ?? video.meta.fps,
+        crf: 18,
+        preset: "fast",
+        maxrateMbps: 50,
+      };
   }
 }
 

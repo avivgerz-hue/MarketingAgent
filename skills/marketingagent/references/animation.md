@@ -26,6 +26,13 @@ function of time, so a frame is the same however you get to it.
 | `push-in` | during: a slow scale up | | `scale` (default 1.04). Constant speed on purpose. |
 | `bump` | during: a quick scale pulse | | `scale` (default 1.08). Use on a beat or a hit. |
 | `tween` | during: any change | | `to: { x, y, scale, rotate, color }`. |
+| `auto` | The style pack's own entrance (or exit) for this layer's role | Its own exit | Change the style and the same `video.json` moves differently. Any other field you add on the animation wins over the pack's. See `styles.md`. |
+| `reveal` | A clip opens along `direction` while the unit settles a little | Closes the other way | Mask reveal. Clean on lines and words, `direction` right by default. |
+| `punch` | Slams in from `scale` (default 1.5) with a quick fade and a spring | Shrinks away | Scale punch for big statements. |
+| `blur` | Sharpens from a blur of `blur` pixels (default 24, at a 1080 short side) while fading up | Blurs away | Focus pull. Slow and cinematic. |
+| `type` | Units appear one after another, no easing, no fade | Disappear | Typewriter. Set `unit: chars` and a `stagger` of 0.02 to 0.04. |
+| `swap` | Each list item rises into the same place, the one before leaves upward | Rises away | Word swap. Use a `list` with `stack: true` and `stagger` as the time each item stays. |
+| `axis` | during, or in: a variable font animates between two axis settings | Reverse | `axes: { from: { wght: 200 }, to: { wght: 800 } }`. Layout is measured at the font's own settings, so start narrower. |
 | `highlight` | during: units change color one by one | | `unit: words`, `times` (when each unit lights up, in seconds), `to: { color }`, optional `scale`. This is how captions follow the voice. |
 
 Nothing fades in alone. Text, shapes and blocks move through a mask, a clip, a scale or a slide.
@@ -46,6 +53,8 @@ Nothing fades in alone. Text, shapes and blocks move through a mask, a clip, a s
 | `overshoot` | Spring overshoot, 0 to 0.6, for `pop`, `drop`, `bump`. |
 | `scale`, `rotate`, `to` | Preset specific values. |
 | `times` | For `highlight`: one start time per unit. |
+| `blur` | For the `blur` preset: starting radius in pixels at a 1080 short side. |
+| `axes` | For `axis`: `{ from, to }`, each a map of four letter axis tags to numbers. Both ends list the same axes. |
 | `count` | `{ "from": 0, "to": 92, "decimals": 0, "prefix": "", "suffix": "%", "separator": true }`. |
 
 An `in` and an `out` that clip text must use the same `unit`. The exit may not start before the
@@ -63,6 +72,7 @@ entrance, including its stagger, has finished: `check` reports `animation-overla
 | `inOut`, `inOutQuart` | Between two resting positions. |
 | `backOut` | A small overshoot. One per scene at most. |
 | `spring`, `springSoft`, `springBouncy` | Playful. Rare. |
+| `stepped` | Stop motion: eight held poses with a settling spacing. For paper and craft looks. |
 | `drift` | Constant speed, for continuous motion only (push-in, drift). |
 
 There is no `linear` and the linter rejects the word.

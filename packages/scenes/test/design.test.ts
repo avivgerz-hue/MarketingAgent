@@ -12,6 +12,8 @@ import {
   ensureContrast,
   findFont,
   flattenPath,
+  fontCss,
+  fontFaceRule,
   hexToOklch,
   layoutText,
   listStylePacks,
@@ -27,6 +29,7 @@ import {
   resolveStyle,
   roleType,
   StyleError,
+  variationSettings,
 } from "../src/index.js";
 
 const inter = findFont("Inter", 500);
@@ -79,6 +82,15 @@ describe("type engine", () => {
     const light = findFont("Unbounded", 200);
     const heavy = findFont("Unbounded", 900);
     expect(width(heavy as never)).toBeGreaterThan(width(light as never));
+  });
+
+  it("writes variation settings with single quotes so they survive a double quoted style attribute", () => {
+    const font = findFont("Archivo", 800, { wdth: 125 });
+    expect(variationSettings(font)).toBe("'wght' 800, 'wdth' 125");
+    expect(fontCss(font, 100, 0, 100)).not.toMatch(/"/);
+    expect(fontCss(font, 100, 0, 100)).toContain("font-stretch:125%");
+    expect(fontFaceRule(font)).toContain("font-stretch: 62% 125%");
+    expect(variationSettings(findFont("Inter", 500))).toBeUndefined();
   });
 
   it("never closes the space between words, however tight the tracking", () => {

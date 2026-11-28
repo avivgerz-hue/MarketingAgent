@@ -52,6 +52,12 @@ KIND_WEIGHT = {
     "icon": 0.5,
 }
 ENTRANCE_SOUND = {
+    "reveal": "swish",
+    "punch": "pop",
+    "blur": "swish",
+    "swap": "swish",
+    "axis": "swish",
+    "type": "swish",
     "rise": "swish",
     "slide": "swish",
     "drop": "swish",
@@ -70,6 +76,33 @@ TRANSITION_SOUND = {
     "reveal": "whoosh",
     "wipe": "swish",
     "dissolve": None,
+    "match-cut": "click",
+    "mask-wipe": "swish",
+    "zoom-through": "whoosh",
+    "shape-morph": "swish",
+    "whip-pan": "whoosh",
+    "ink-reveal": "swish",
+    "paper-reveal": "paper",
+    "light-sweep": "sparkle",
+    "glitch": "glitch",
+    "iris": "swish",
+    "split-open": "whoosh",
+    "luma-dissolve": None,
+    "blinds": "swish",
+    "flip": "swish",
+    "dip": None,
+    "flash": "impact",
+}
+# The character of a style pack's sound effects: which sounds stand in for which. The events and
+# their timing do not change, only the voices that play them.
+PALETTES = {
+    "clean": {},
+    "soft": {"whoosh": "swish", "impact": "pop", "sub-boom": "pop", "glitch": "swish", "click": "tick"},
+    "punchy": {"swish": "whoosh", "tick": "click", "pop": "click"},
+    "paper": {"whoosh": "paper", "swish": "paper", "pen-scratch": "paper", "impact": "pop"},
+    "digital": {"swish": "tick", "whoosh": "swish", "pop": "click", "chime": "sparkle"},
+    "glitch": {"whoosh": "glitch", "swish": "tick", "pop": "click"},
+    "pen": {"swish": "pen-scratch", "whoosh": "swish", "pop": "tick", "impact": "click"},
 }
 HIT_SOUNDS = {
     "logo": [("impact", 0.0, 0), ("sparkle", 0.05, 1)],
@@ -187,7 +220,13 @@ def plan_placements(
     voice_windows: list[tuple[float, float]] | None = None,
     density: str = "normal",
     seed: int = 1,
+    palette: str = "clean",
 ) -> tuple[list[Placement], list[dict]]:
+    if palette not in PALETTES:
+        raise AudioError(
+            f'Unknown sound set "{palette}".', "bad-palette", f"Use one of: {', '.join(PALETTES)}."
+        )
+    swap = PALETTES[palette]
     if density not in DENSITY:
         raise AudioError(
             f'Unknown density "{density}".', "bad-density", f"Use one of: {', '.join(DENSITY)}."
@@ -230,6 +269,7 @@ def plan_placements(
     for n, ev in enumerate(sorted(accepted, key=lambda e: e.t)):
         under_voice = speaking(ev.t)
         for j, (sound, offset, params) in enumerate(_expand(ev)):
+            sound = swap.get(sound, sound)
             gain = BASE_DB[sound] + (-4.0 + 4.0 * ev.importance)
             if under_voice:
                 gain -= 6.0

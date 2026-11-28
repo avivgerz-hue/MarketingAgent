@@ -209,7 +209,12 @@ def run_sfx(req: dict) -> dict:
     events = sfx_place.parse_events(_need(req, "events"))
     windows = [(float(a), float(b)) for a, b in req.get("voiceWindows", [])]
     placements, dropped = sfx_place.plan_placements(
-        events, duration, windows, req.get("density", "normal"), int(req.get("seed", 1))
+        events,
+        duration,
+        windows,
+        req.get("density", "normal"),
+        int(req.get("seed", 1)),
+        req.get("palette", "clean"),
     )
     audio = sfx_place.render_placements(placements, duration)
     out = Path(req.get("out", "audio/sfx.wav"))

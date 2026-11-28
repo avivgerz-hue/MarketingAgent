@@ -7,11 +7,11 @@
   "size": 46,
   "case": "none",
   "tracking": 0,
-  "color": "muted",
+  "color": "ink",
   "highlight": "accent",
   "plate": {
-    "fill": "surface",
-    "opacity": 1,
-    "radius": 1
+    "fill": "none",
+    "opacity": 0,
+    "radius": 0
   }
 }

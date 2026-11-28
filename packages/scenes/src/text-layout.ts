@@ -161,8 +161,11 @@ function layoutOnce(
   // Between two words the pen moves by the space glyph plus the tracking of the last character.
   const space = measureRun(font, " ", size, input.trackingEm);
   // Tight display tracking would close the space between words completely, so a word gap never
-  // gets narrower than a fifth of the type size.
-  const gap = Math.max((space.advances[0] ?? 0) + input.trackingEm * size, 0.2 * size);
+  // gets narrower than a fifth of the type size, nor wider than a third (extended faces have wide spaces).
+  const gap = Math.min(
+    0.34 * size,
+    Math.max((space.advances[0] ?? 0) + input.trackingEm * size, 0.2 * size),
+  );
   const COUNTER = "{n}";
   const textOf = (token: WordToken): string => {
     const raw =

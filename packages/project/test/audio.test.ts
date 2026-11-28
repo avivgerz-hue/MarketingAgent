@@ -348,6 +348,8 @@ describe("voice, captions, music and the markers", () => {
       duration: number;
     };
     expect(request.density).toBe("sparse");
+    // The sound set is the style pack's own (swiss-minimal: clean).
+    expect((request as { palette?: string }).palette).toBe("clean");
     expect(request.events.some((e) => e.kind === "transition")).toBe(true);
     expect(request.duration).toBeCloseTo(filmDuration(project), 3);
     const off = await projectWith(video({ audio: { sfx: { density: "off" } } }));
@@ -570,5 +572,83 @@ describe("the browser audit and waiting captions", () => {
     expect(dropWaitingCaptionWords(report, { captionCues: [] } as unknown as CompiledFilm)).toBe(
       report,
     );
+  });
+});
+
+describe("a style pack's audio defaults", () => {
+  const spoken = {
+    wav: "audio/voice.wav",
+    words: "audio/voice.words.json",
+    wordCount: 1,
+    duration: 1,
+    lines: [],
+    unknownWords: [],
+    skippedSymbols: [],
+  };
+
+  it("supplies the voice and pace when the video does not say", async () => {
+    const v = video();
+    v.style.pack = "cinematic-dark";
+    v.audio = { voice: { lines: [{ id: "a", text: "Hello." }] } };
+    const project = await projectWith(v);
+    await mkdir(join(work, "audio"), { recursive: true });
+    await writeFile(join(work, "audio/voice.words.json"), JSON.stringify({ words: [] }));
+    const calls: Call[] = [];
+    await buildVoice(
+      project,
+      services(
+        fakeRunner({ voice: { ...spoken, words: join(work, "audio/voice.words.json") } }, calls),
+      ),
+    );
+    expect(calls[0]?.request).toMatchObject({ voice: "am_onyx", speed: 0.92 });
+    // What the video says wins.
+    v.audio = { voice: { voice: "af_heart", speed: 1.1, lines: [{ id: "a", text: "Hello." }] } };
+    const own = await projectWith(v);
+    const again: Call[] = [];
+    await buildVoice(
+      own,
+      services(
+        fakeRunner({ voice: { ...spoken, words: join(work, "audio/voice.words.json") } }, again),
+      ),
+    );
+    expect(again[0]?.request).toMatchObject({ voice: "af_heart", speed: 1.1 });
+  });
+
+  it("supplies the music mood, tempo and energy, and the sound set", async () => {
+    const v = video();
+    v.style.pack = "retro-synthwave";
+    v.audio = { music: {}, sfx: {} };
+    const project = await projectWith(v);
+    const calls: Call[] = [];
+    const answer = {
+      provider: "procedural",
+      fallbackReason: null,
+      wav: join(work, "audio/music.wav"),
+      grid: join(work, "audio/music.grid.json"),
+      bpm: 104,
+      key: "A minor",
+      bars: 8,
+      sections: [],
+      hits: [],
+      seconds: 8,
+    };
+    await mkdir(join(work, "audio"), { recursive: true });
+    await writeFile(
+      join(work, "audio/music.grid.json"),
+      JSON.stringify({ bpm: 104, beatsPerBar: 4, offset: 0, beats: [0] }),
+    );
+    await buildMusic(project, services(fakeRunner({ music: answer }, calls)));
+    expect(calls[0]?.request).toMatchObject({ mood: "synthwave", bpm: 104, energy: "arc" });
+    const sfxCalls: Call[] = [];
+    await buildSfx(
+      project,
+      services(
+        fakeRunner(
+          { sfx: { wav: "x", placed: [], dropped: [], events: 0, soundsPerSecond: 0 } },
+          sfxCalls,
+        ),
+      ),
+    );
+    expect(sfxCalls[0]?.request).toMatchObject({ density: "normal", palette: "digital" });
   });
 });

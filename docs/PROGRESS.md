@@ -161,9 +161,37 @@ Known gaps carried forward:
 - Still open from M2: macOS and Windows CI never observed, no 2 core benchmark, 4K never rendered.
 - The `audio` CI job needs FFmpeg and Python 3.12; it was written but not observed running.
 
-## M4 Design system: next
+## M4 Design system: done (2026-11-28)
 
-- [ ] Style pack schema, six packs, fonts, previews, components
+- [x] Type engine: 22 bundled OFL families (display, text, serif, mono, handwritten) with a manifest
+      (`styles/fonts/fonts.json`) and real variable axes (Fraunces, Archivo, Unbounded); optical
+      tracking, minimum word gap, balanced breaks and orphan control, `fit: fill`, hanging quotes,
+      a type scale per aspect, text on a path; presets `reveal`, `punch`, `blur`, `type`, `swap`,
+      `axis` and `auto`
+- [x] Style pack format: `tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`,
+      `README.md`; `marketingagent styles list|show|validate|luts|reference`; contrast, type scale,
+      fonts, vocabulary and study all checked
+- [x] Twelve packs, each with a design study, all distinct (see `docs/STYLE_REVIEW.md`, none below 8)
+- [x] 21 transitions, pure functions of time, each pack declares its own list; `auto` takes the next
+- [x] Master finishing pass: motion blur by sub-frames only where things move, depth of field and
+      parallax from layer `depth`, the pack's own LUT, grain, vignette, chromatic aberration, light
+      leaks; capped bitrate. Cost measured in `docs/STYLE_REVIEW.md`
+- [x] Brand adaptation (`brand`) from SVG, PNG or hex colors, with contrast repaired by lightness
+- [x] Previews (`preview --styles`, `--mix`, `--motion`) and `grid`; `--style` on render, check, still, sheet, export
+- [x] Packs drive sound too: voice, music mood and tempo, and a sound effect set (7 sets)
+- [x] Skill: `references/styles.md`, `references/taste-rules.md`, SKILL.md and the other references
+- [x] Deliverables: `examples/style-showcase` (the grid video) and `examples/launch-30s` re-made in
+      Soft Gradient SaaS with the finishing pass
+- Known issues and what to watch:
+  - The reference film has little text; hold times and long copy are not stress tested per pack.
+  - Fonts: the variable families are TrueType (D45). A woff2 variable font would break measurement.
+  - Style attributes must never contain double quotes (the variation settings bug, see STYLE_REVIEW).
+  - FFmpeg `select` and `setpts` on a sub-frame image sequence give wrong frame counts (D46).
+  - `luma-dissolve` is a halftone matte, not a true luminance matte.
+  - Along-path text is laid out per character and rotated; very tight curves may overlap glyphs.
+  - Paper Cutout and Flat Explainer want illustration (M8); Terminal wants a window component.
+  - Master of long films with strong motion blur is minutes per 10 seconds; use `--no-finish` to iterate.
+  - Windows and macOS are still unobserved; 4K never rendered.
 
 ## M5 First eight genres
 

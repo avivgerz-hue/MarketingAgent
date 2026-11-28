@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileFilm, sfxEvents } from "@marketingagent/compiler";
 import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
+import { resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
 import { modeSettings } from "./modes.js";
 import { type Project, ProjectError } from "./project.js";
@@ -194,6 +195,12 @@ export interface VoiceStepResult {
   provider: string;
 }
 
+/** The style pack in force, for the voice, music mood and sound set it suggests. */
+function packOf(project: Project) {
+  const { pack, overrides, mix } = project.video.style;
+  return resolveStyle(pack, overrides, mix);
+}
+
 export async function buildVoice(
   project: Project,
   services: Services,
@@ -206,8 +213,9 @@ export async function buildVoice(
   );
   const request = {
     provider: overrides.provider ?? voice.provider ?? "kokoro",
-    voice: overrides.voice ?? voice.voice,
-    speed: overrides.speed ?? voice.speed,
+    // What the video does not say, the style pack does: its voice and its pace.
+    voice: overrides.voice ?? voice.voice ?? packOf(project).audio.voice,
+    speed: overrides.speed ?? voice.speed ?? packOf(project).audio.voiceSpeed,
     gap: voice.gap,
     leadIn: voice.leadIn,
     lexicon: voice.lexicon ? abs(project, voice.lexicon) : undefined,
@@ -345,15 +353,14 @@ export async function buildMusic(
       },
     };
   }
-  const mood = overrides.mood ?? music.mood;
-  if (!mood)
-    throw new ProjectError("usage", 'audio.music needs a "mood" (or a "src" file of your own).');
+  const packAudio = packOf(project).audio;
+  const mood = overrides.mood ?? music.mood ?? packAudio.mood;
   const request = {
     mood,
     duration,
-    bpm: overrides.bpm ?? music.bpm,
+    bpm: overrides.bpm ?? music.bpm ?? packAudio.bpm,
     key: music.key,
-    energy: music.energy,
+    energy: music.energy ?? packAudio.energy,
     seed: overrides.seed ?? music.seed ?? project.video.meta.seed,
     provider: overrides.provider ?? music.provider ?? "auto",
     hits: project.video.markers?.hits ?? {},
@@ -538,7 +545,9 @@ export async function buildSfx(
   services: Services,
   overrides: { density?: string; seed?: number } = {},
 ): Promise<SfxStepResult | null> {
-  const density = overrides.density ?? project.video.audio?.sfx?.density ?? "normal";
+  const packSfx = packOf(project).audio.sfx;
+  const density =
+    overrides.density ?? project.video.audio?.sfx?.density ?? packSfx.density ?? "normal";
   if (density === "off") return null;
   const aspect = project.video.meta.aspects[0] as Aspect;
   // the frame rate of the real film, so event times fall on the frames that will be rendered
@@ -559,6 +568,7 @@ export async function buildSfx(
       events,
       voiceWindows: speechWindows(words),
       density,
+      palette: packSfx.set,
       seed: overrides.seed ?? project.video.audio?.sfx?.seed ?? project.video.meta.seed,
       out: abs(project, "audio/sfx.wav"),
     },

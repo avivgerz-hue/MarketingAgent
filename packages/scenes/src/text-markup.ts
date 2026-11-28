@@ -127,6 +127,8 @@ export function fontCss(
   return (
     `font-family:'${font.family}',sans-serif;font-weight:${font.weight};font-size:${round(sizePx, 2)}px;` +
     `line-height:${round(lineHeightPx, 2)}px;letter-spacing:${round(trackingEm, 4)}em` +
-    (variation ? `;font-variation-settings:${variation}` : "")
+    (variation ? `;font-variation-settings:${variation}` : "") +
+    // The width axis is also asked for the CSS way, so the browser matches the face at that width.
+    (font.variable?.wdth ? `;font-stretch:${font.axes?.wdth ?? font.variable.wdth[2]}%` : "")
   );
 }

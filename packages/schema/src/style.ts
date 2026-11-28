@@ -87,6 +87,8 @@ export const GROUND_PATTERNS = [
   "blueprint",
   "horizon",
   "chrome",
+  "orbs",
+  "hills",
 ] as const;
 export type GroundPattern = (typeof GROUND_PATTERNS)[number];
 

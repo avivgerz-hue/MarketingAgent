@@ -182,24 +182,30 @@ Rules for the schema:
   templates map to concrete durations and eases. This is what makes "punchier" a one line edit.
 - The file contains no absolute paths and no timestamps of when it was made.
 
-## 7. Style packs (two built in M2, the full system in M4)
+## 7. Style packs (built in M4)
 
-A style pack is a folder in `styles/<name>/` with `style.json` (tokens), fonts, and optional
-textures. Tokens:
+A style pack is a folder `styles/<id>/` of four JSON files, a color table and a study:
 
-| Group | Tokens |
+| File | Holds |
 | --- | --- |
-| Color | ground, ground-lift, ink, muted, accent, accent-2, semantic colors, chart sequence. Defined in OKLCH, with computed contrast checks |
-| Type | display family, text family (at most two), scale ratio, weights, tracking, line heights |
-| Space | base unit, grid columns, margins and safe areas per ratio |
-| Shape | radius, stroke widths, shadow recipes, texture and grain amounts |
-| Motion | duration scale, default ease, spring bounce, stagger, entrance and exit styles, transition set |
-| Sound | music mood defaults, SFX palette |
+| `tokens.json` | Palette by role (ground, groundLift, surface, line, ink, muted, accent, accent2), three font slots (display, text, accent) with weights and variable axes, the six type roles, optical tracking and hanging punctuation, a type scale per aspect, grid margin and gutter per aspect, shape (radius, stroke, depth), the ground pattern, texture, and the finishing values with the grade recipe |
+| `motion.json` | Durations, easing set, stagger, overshoot, an entrance and an exit for every role and component, the transitions the pack allows (first is its default) and their length, camera push, drift and parallax, hold times, shutter angle |
+| `audio.json` | Voice and pace, music mood, tempo and energy, sound effect density and set |
+| `caption.json` | Style, position, font slot, size, case, colors, plate |
+| `grade.cube` | The pack's own 3D color lookup table, generated from its recipe by `styles luts` |
+| `README.md` | The design study and the decisions (checked by `styles validate`) |
 
-Packs planned for M4: a warm editorial pack (the look of the title card), a clean product pack,
-a bold poster pack, a retro pack, a playful flat pack, a dark cinematic pack. Previews render the
-same hero frame in each pack so the user chooses by eye. The `title-card` scene already reads a
-small palette object and two bundled fonts; M4 generalizes that into packs.
+`styles validate` loads the files, checks the schema, that fonts and axes exist, WCAG contrast
+(ink 7:1, muted 4.5:1, accents 3:1, captions 4.5:1 and 3:1 on their plate), the type scale order
+and a 28 px floor, that every preset and transition named exists, and that the study and the
+grade are there. Twelve packs ship: Swiss Minimal, Editorial Serif, Neo-Brutalist, Soft Gradient
+SaaS, Cinematic Dark, Retro Synthwave, Y2K Chrome, Paper Cutout, Whiteboard Sketch, Flat
+Explainer, Terminal / Code and Playful Cartoon. `style.mix` takes parts of the look from other
+packs; `style.overrides` changes single tokens; `brand` writes overrides from a logo. `preview`
+renders the same brief in several packs as one labeled sheet. The master finishing pass (motion
+blur by sub-frames, depth of field, grade, grain, lens and light) reads each pack's values.
+`styles/reference/video.json` is the film every pack is judged on; `docs/STYLE_REVIEW.md`
+records the scores.
 
 ## 8. Genre playbooks and templates (planned, M5 and M8)
 

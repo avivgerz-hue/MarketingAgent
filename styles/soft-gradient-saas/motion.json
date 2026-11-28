@@ -127,7 +127,7 @@
       "blur": 20
     }
   },
-  "transitions": ["luma-dissolve", "mask-wipe", "zoom-through", "light-sweep", "dissolve"],
+  "transitions": ["mask-wipe", "zoom-through", "light-sweep", "dissolve", "luma-dissolve"],
   "transitionSec": 0.8,
   "camera": {
     "drift": 0.03,

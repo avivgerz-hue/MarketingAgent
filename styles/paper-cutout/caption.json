@@ -10,8 +10,8 @@
   "color": "muted",
   "highlight": "accent",
   "plate": {
-    "fill": "surface",
-    "opacity": 0.92,
-    "radius": 0.2
+    "fill": "none",
+    "opacity": 0,
+    "radius": 0
   }
 }

@@ -19,11 +19,21 @@ export function buildShape(layer: ShapeLayer, ctx: BuildContext): Built {
           ? style.shape.stroke
           : 0)) * canvas.unit;
   const fill = props.fill ? resolveColor(props.fill, style, "ink") : "none";
+  // A pack with hard, offset shadows draws filled shapes with an outline in its ink, the way a
+  // sticker or a cartoon cel is drawn. Without a stroke width in the pack there is none.
+  const outlined =
+    !props.stroke &&
+    fill !== "none" &&
+    (props.kind === "rect" || props.kind === "ellipse") &&
+    (props.depth ?? style.shape.depth) === "hard" &&
+    style.shape.stroke > 0;
   const stroke = props.stroke
     ? resolveColor(props.stroke, style, "ink")
-    : props.kind === "line"
-      ? resolveColor(undefined, style, "ink")
-      : "none";
+    : outlined
+      ? style.colors.ink
+      : props.kind === "line"
+        ? resolveColor(undefined, style, "ink")
+        : "none";
   if (fill === "none" && stroke === "none") {
     diagnostics.push(
       diagnostic(

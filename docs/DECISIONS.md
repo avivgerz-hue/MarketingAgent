@@ -421,3 +421,62 @@ tests with stand in models, but have not run on real hardware (no GPU in the bui
 the model hosts are not reachable from it). The G2P letter to sound fallback is crude. Voices are
 English only. `check` does not yet see two tweens on one property that overlap.
 
+
+## M4: the design system
+
+### D43. A pack is a folder of four JSON files, and its motion is data the compiler reads
+
+`styles/<id>/` holds `tokens.json`, `motion.json`, `audio.json`, `caption.json`, a generated
+`grade.cube` and a `README.md` study. The compiler assembles them into one `StylePack`. The
+preset `auto` (for entrances and exits) and the transition type `auto` look up the pack's own
+move for the layer's role and the pack's own transition list, so one `video.json` becomes a
+different film in each pack with no edits. That is what makes `style-showcase` one file rendered
+twelve ways, and `preview` a fair comparison.
+
+### D44. Scene starts are fixed; transition overlap hangs off the end
+
+A scene with no length of its own now runs until the next scene's `start` plus the overlap of the
+transition between them. A pack's transition length therefore changes how long two scenes are on
+screen together, not where any scene begins, and the film keeps its length in every pack.
+
+### D45. Variable fonts are TrueType
+
+fontkit cannot apply variation settings to a woff2 file (it rebuilds the font from a plain sfnt
+directory, and woff2 stores glyphs transformed). The three variable families (Fraunces, Archivo,
+Unbounded) are converted once to TrueType by `scripts/vendor-fonts.mjs`, and the same file serves
+the browser through `font-variation-settings`. Text is measured at the exact weight and axes the
+role asks for. Axis animation changes glyph shapes inside slots measured at the final setting.
+
+### D46. Motion blur is sub-frame blending, only where something moves
+
+Master renders blend sub-frames (4 per frame on bodies, 6 on transitions, a window of
+`round(subframes x shutter / 360)` of them). To keep the cost down, `planSegments` splits a body
+into still pieces rendered once per frame and moving pieces (where a movement preset, a counted
+camera move or a moving transition is active, padded by two frames) rendered at 4 or 6 times the
+frame rate; each frame rate is its own render project. A shutter under about 130 degrees means no
+blur and no extra cost. The blend is done by numbered images, never by timestamps: FFmpeg's
+`select` and `setpts` on a 180 fps image sequence gave wrong frame counts, so every clip is also
+checked to have exactly the frames the plan expects before it is cached.
+
+### D47. The finishing pass is applied at assembly, not per clip
+
+Grade (a 17 point `.cube` generated from the pack's recipe, mixed in by `finish.grade`), chromatic
+aberration (the red channel scaled up slightly), light leaks (a soft moving blob drawn small and
+screened over), vignette and grain (fixed seed) are one FFmpeg filter graph over the assembled
+film. Clips stay raw, so changing a finishing value never re-renders anything. Depth of field and
+parallax are in the markup (layers grouped by `depth`) and so are part of the clip key. The bitrate
+of a master is capped (18 Mbit/s at 1080p) because grain does not compress: an uncapped finished
+10 second film was 87 MB.
+
+### D48. Three typefaces, not two
+
+A pack has a display, a text and an accent slot (labels, notes, captions). The lint rule became
+`max-three-typefaces`.
+
+### D49. Brand adaptation moves lightness, never hue
+
+`brand` reads colors from an SVG (fill, stroke and stop attributes) or from an image through
+FFmpeg, clusters them, and sorts brand colors from neutrals by chroma and lightness in OKLCH. The
+strongest becomes `accent`, the second `accent2`. Contrast is repaired by stepping lightness until
+the pack's own floors are met, so a pale brand color becomes a darker version of itself rather than
+a different color. The pack's fonts and motion are untouched.

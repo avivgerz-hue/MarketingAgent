@@ -134,14 +134,21 @@ export function fontFaceRule(font: FontFile): string {
   const range = font.variable?.wght
     ? `${font.variable.wght[0]} ${font.variable.wght[1]}`
     : `${font.weight}`;
-  return `@font-face { font-family: "${font.family}"; src: url("${fontProjectPath(font)}") format("${font.source.endsWith(".ttf") ? "truetype" : "woff2"}"); font-weight: ${range}; font-style: normal; font-display: block; }`;
+  // A width axis needs its range declared too, or the browser clamps font-variation-settings to normal.
+  const width = font.variable?.wdth
+    ? ` font-stretch: ${font.variable.wdth[0]}% ${font.variable.wdth[1]}%;`
+    : "";
+  return `@font-face { font-family: "${font.family}"; src: url("${fontProjectPath(font)}") format("${font.source.endsWith(".ttf") ? "truetype" : "woff2"}"); font-weight: ${range};${width} font-style: normal; font-display: block; }`;
 }
 
-/** The font-variation-settings value for a font at its weight and axes, or undefined when static. */
+/**
+ * The font-variation-settings value for a font at its weight and axes, or undefined when static.
+ * Single quotes, because the value is written into a double quoted style attribute.
+ */
 export function variationSettings(font: FontFile): string | undefined {
   if (!font.variable) return undefined;
   const axes = resolveAxes(font, font.weight, font.axes);
   return Object.entries(axes)
-    .map(([tag, value]) => `"${tag}" ${value}`)
+    .map(([tag, value]) => `'${tag}' ${value}`)
     .join(", ");
 }
