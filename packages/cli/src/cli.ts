@@ -1,7 +1,8 @@
 import { tmpdir } from "node:os";
 import { parseArgs } from "node:util";
 import { EngineError, HyperFramesEngine, MediaError, PRODUCT, run } from "@marketingagent/engine";
-import { FfmpegError, ModeError, ProjectError } from "@marketingagent/project";
+import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketingagent/project";
+import { AUDIO_COMMANDS } from "./commands/audio.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
 import { lintCommand } from "./commands/lint.js";
@@ -32,6 +33,7 @@ export const COMMANDS: readonly Command[] = [
   sheetCommand,
   exportCommand,
   checkCommand,
+  ...AUDIO_COMMANDS,
   doctorCommand,
   lintCommand,
   renderHtmlCommand,
@@ -187,6 +189,10 @@ export async function main(
     }
     if (error instanceof FfmpegError)
       return fail(io, wantsJson, command.name, "ffmpeg", error.message, 1);
+    if (error instanceof AudioToolError) {
+      const message = error.fix ? `${error.message}\nFix: ${error.fix}` : error.message;
+      return fail(io, wantsJson, command.name, error.code, message, 1);
+    }
     const message = error instanceof Error ? error.message : String(error);
     return fail(io, wantsJson, command.name, "unexpected", message, 1);
   }

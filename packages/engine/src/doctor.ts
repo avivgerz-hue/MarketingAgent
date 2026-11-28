@@ -43,7 +43,7 @@ export interface DoctorOptions {
 }
 
 export const MIN_NODE_MAJOR = 22;
-export const MIN_PYTHON = { major: 3, minor: 11 } as const;
+export const MIN_PYTHON = { major: 3, minor: 12 } as const;
 export const MIN_FFMPEG_MAJOR = 5;
 
 export type Version = [number, number, number];
@@ -107,7 +107,7 @@ const FIX = {
   },
   python: {
     default: [
-      "uv python install 3.11",
+      "uv python install 3.12",
       "Python is only needed for local voice and music (optional).",
     ],
   },
@@ -291,8 +291,8 @@ async function checkEngine(probe: DoctorOptions["probeEngine"]): Promise<DoctorC
 
 async function checkPython(runner: Runner, platform: NodeJS.Platform): Promise<DoctorCheck[]> {
   const candidates: [string, string[]][] = [
+    ["python3.13", ["--version"]],
     ["python3.12", ["--version"]],
-    ["python3.11", ["--version"]],
     ["python3", ["--version"]],
     ["python", ["--version"]],
     ...(platform === "win32" ? ([["py", ["-3", "--version"]]] as [string, string[]][]) : []),

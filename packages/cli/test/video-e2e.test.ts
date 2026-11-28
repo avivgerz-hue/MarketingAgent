@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -192,4 +192,105 @@ describe.skipIf(!haveTools)("the render pipeline with the real toolchain", () =>
     expect(info.video?.width).toBeLessThanOrEqual(640);
     expect((await stat(gif)).size).toBeLessThanOrEqual(8 * 1024 * 1024);
   }, 240_000);
+
+  describe("sound and captions", () => {
+    const cues = (second: string) => ({
+      version: 1,
+      aspect: "16:9",
+      maxCharsPerLine: 42,
+      maxLines: 2,
+      cues: [
+        {
+          id: "c1",
+          start: 1.0,
+          end: 2.4,
+          text: "Plan the week",
+          lines: [
+            [
+              { text: "Plan", start: 1.0, end: 1.3 },
+              { text: "the", start: 1.4, end: 1.55 },
+              { text: "week", start: 1.6, end: 2.0 },
+            ],
+          ],
+        },
+        {
+          id: "c2",
+          start: 9.0,
+          end: 10.6,
+          text: second,
+          lines: [
+            second
+              .split(" ")
+              .map((text, i) => ({ text, start: 9.0 + i * 0.4, end: 9.3 + i * 0.4 })),
+          ],
+        },
+      ],
+    });
+
+    it("burns captions in, only re-renders the clips they touch, and puts the mix under the picture", async () => {
+      const before = await cli(dir, ["render", "--draft", "--force"]);
+      expect(before.code, before.stderr).toBe(0);
+      const total = before.data.renders[0].segments.length as number;
+      await cli(dir, ["still", "--draft", "--at", "1.8", "--out", join(root, "plain.png")]);
+
+      await mkdir(join(dir, "audio"), { recursive: true });
+      await writeFile(join(dir, "audio", "captions.json"), JSON.stringify(cues("Then it ships")));
+      const tone = await run("ffmpeg", [
+        "-v",
+        "error",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=frequency=330:duration=14",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        join(dir, "audio", "mix.wav"),
+      ]);
+      expect(tone.code).toBe(0);
+
+      const captioned = await cli(dir, ["render", "--draft"]);
+      expect(captioned.code, captioned.stderr).toBe(0);
+      const render = captioned.data.renders[0];
+      expect(render.rendered).toBeGreaterThan(0);
+      expect(render.rendered).toBeLessThan(total);
+      expect(render.reused).toBeGreaterThan(0);
+      const info = await probeMedia(render.output);
+      expect(info.audio).toMatchObject({ codec: "aac", sampleRate: 48000, channels: 2 });
+      expect(Math.abs(info.durationSec - render.durationSec)).toBeLessThan(0.1);
+
+      await cli(dir, ["still", "--draft", "--at", "1.8", "--out", join(root, "captioned.png")]);
+      expect(await pixelHash(join(root, "captioned.png"))).not.toBe(
+        await pixelHash(join(root, "plain.png")),
+      );
+
+      // editing one caption re-renders only the clips around it
+      await writeFile(
+        join(dir, "audio", "captions.json"),
+        JSON.stringify(cues("Then it ships fast")),
+      );
+      const edited = await cli(dir, ["render", "--draft"]);
+      const touched = (edited.data.renders[0].segments as { cached: boolean }[]).filter(
+        (x) => !x.cached,
+      );
+      expect(touched.length).toBeGreaterThan(0);
+      expect(touched.length).toBeLessThan(total - 1);
+
+      const silent = await cli(dir, [
+        "render",
+        "--draft",
+        "--no-audio",
+        "--output",
+        join(root, "silent.mp4"),
+      ]);
+      expect(silent.code, silent.stderr).toBe(0);
+      expect((await probeMedia(join(root, "silent.mp4"))).audio).toBeUndefined();
+      expect((await cli(dir, ["export", "--format", "webm", "--draft"])).code).toBe(0);
+      expect((await probeMedia(join(dir, "exports", "starter-16x9.webm"))).audio?.codec).toBe(
+        "opus",
+      );
+    }, 400_000);
+  });
 });

@@ -163,13 +163,17 @@ export const initCommand: Command = {
 export const renderCommand: Command = {
   name: "render",
   summary: "Render a video.json project. Unchanged scenes are reused from the cache.",
-  usage: `${PRODUCT.cli} render [project-dir] [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps <n>] [--workers <n|auto>] [--force] [--output <file>] [--json]`,
+  usage: `${PRODUCT.cli} render [project-dir] [--draft|--master|--4k] [--aspect 16:9|9:16|1:1|all] [--fps <n>] [--workers <n|auto>] [--force] [--no-audio] [--output <file>] [--json]`,
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
     ...MODE_OPTIONS,
     aspect: ASPECT_OPTION,
     force: { type: "boolean", description: "Render every scene again, ignoring the cache." },
+    "no-audio": {
+      type: "boolean",
+      description: "Leave the finished mix (audio/mix.wav) out of the file.",
+    },
     output: {
       type: "string",
       short: "o",
@@ -194,13 +198,14 @@ export const renderCommand: Command = {
           fps: numberOption(args, "fps"),
           workers: workersFrom(args),
           force: boolOption(args, "force"),
+          audio: !boolOption(args, "no-audio"),
           output: output ? resolve(io.cwd, output) : undefined,
         }),
       );
     }
     const lines = renders.flatMap((r) => [
       `${r.aspect}  ${r.output}`,
-      `  ${r.durationSec.toFixed(2)}s, ${r.size.width}x${r.size.height} at ${r.fps} fps, ${(r.media.sizeBytes / 1024).toFixed(0)} KB`,
+      `  ${r.durationSec.toFixed(2)}s, ${r.size.width}x${r.size.height} at ${r.fps} fps, ${(r.media.sizeBytes / 1024).toFixed(0)} KB${r.audio ? ", with sound" : ", silent"}`,
       `  ${r.rendered} of ${r.segments.length} clips rendered, ${r.reused} reused. render ${seconds(r.timings.renderMs)}, encode ${seconds(r.timings.encodeMs)}, total ${seconds(r.timings.totalMs)}`,
       ...r.diagnostics.map(
         (d) =>
