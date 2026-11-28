@@ -1,0 +1,32 @@
+{
+  "name": "@marketingagent/cli",
+  "version": "0.0.1",
+  "description": "The marketingagent command line interface.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@marketingagent/engine": "workspace:*",
+    "@marketingagent/lint": "workspace:*",
+    "@marketingagent/scenes": "workspace:*"
+  },
+  "bin": {
+    "marketingagent": "./bin/marketingagent.mjs"
+  }
+}
