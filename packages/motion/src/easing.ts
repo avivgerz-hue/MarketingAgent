@@ -1,0 +1,122 @@
+/**
+ * Easing curves. Each maps progress in [0, 1] to eased progress, ending at exactly 1.
+ *
+ * UI motion never uses constant velocity: it looks mechanical. The one exception is
+ * continuous motion where constant speed is the point (a spinner, drifting background,
+ * scrolling credits). Use "drift" for that. The linter rejects the literal "linear".
+ */
+
+export type EaseFn = (t: number) => number;
+
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+
+/**
+ * CSS style cubic-bezier. Solves x(t) = progress with Newton's method, falling back to
+ * bisection, so the result is exact and does not depend on frame rate.
+ */
+export function cubicBezier(x1: number, y1: number, x2: number, y2: number): EaseFn {
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const slopeX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+
+  const solve = (x: number): number => {
+    let t = x;
+    for (let i = 0; i < 8; i += 1) {
+      const error = sampleX(t) - x;
+      if (Math.abs(error) < 1e-7) return t;
+      const slope = slopeX(t);
+      if (Math.abs(slope) < 1e-6) break;
+      t -= error / slope;
+    }
+    let low = 0;
+    let high = 1;
+    t = x;
+    for (let i = 0; i < 40; i += 1) {
+      const value = sampleX(t);
+      if (Math.abs(value - x) < 1e-7) return t;
+      if (x > value) low = t;
+      else high = t;
+      t = (low + high) / 2;
+    }
+    return t;
+  };
+
+  return (progress) => {
+    const p = clamp01(progress);
+    if (p === 0 || p === 1) return p;
+    return sampleY(solve(p));
+  };
+}
+
+/**
+ * A damped spring, as a closed form step response, so it can be seeked to any time.
+ * bounce 0 is critically damped (no overshoot); 0.5 is a lively settle; 0.8 is very bouncy.
+ */
+export function spring(bounce = 0.3): EaseFn {
+  const zeta = Math.max(0.12, 1 - clamp01(bounce) * 0.88);
+  // Natural frequency chosen so the response is within 2% of 1 at progress 1.
+  const omega = 4 / Math.min(zeta, 1);
+  const step = (t: number): number => {
+    if (zeta >= 1) return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    const damped = omega * Math.sqrt(1 - zeta * zeta);
+    const decay = Math.exp(-zeta * omega * t);
+    const phase = (zeta / Math.sqrt(1 - zeta * zeta)) * Math.sin(damped * t);
+    return 1 - decay * (Math.cos(damped * t) + phase);
+  };
+  const residual = 1 - step(1);
+  return (progress) => {
+    const p = clamp01(progress);
+    if (p === 0 || p === 1) return p;
+    // Blend out the small remaining error so the curve lands exactly on 1.
+    return step(p) + residual * p * p * (3 - 2 * p);
+  };
+}
+
+const outExpo: EaseFn = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
+const inExpo: EaseFn = (t) => (t <= 0 ? 0 : 2 ** (10 * t - 10));
+
+/** The named easings available to compositions. */
+export const eases = {
+  /** Constant velocity, for continuous mechanical motion only. */
+  drift: (t: number) => clamp01(t),
+  /** Material style standard curve: quick start, soft landing. The default for UI. */
+  standard: cubicBezier(0.2, 0, 0, 1),
+  /** Enter the frame: fast then settling. */
+  out: cubicBezier(0.16, 1, 0.3, 1),
+  outSoft: cubicBezier(0.25, 0.8, 0.25, 1),
+  outExpo,
+  outQuart: (t: number) => 1 - (1 - clamp01(t)) ** 4,
+  outCubic: (t: number) => 1 - (1 - clamp01(t)) ** 3,
+  /** Leave the frame: slow then accelerating. */
+  in: cubicBezier(0.5, 0, 0.75, 0),
+  inExpo,
+  inOut: cubicBezier(0.65, 0, 0.35, 1),
+  inOutQuart: (t: number) => {
+    const p = clamp01(t);
+    return p < 0.5 ? 8 * p ** 4 : 1 - (-2 * p + 2) ** 4 / 2;
+  },
+  /** Small overshoot then settle. Use sparingly: one per scene. */
+  backOut: cubicBezier(0.34, 1.56, 0.64, 1),
+  spring: spring(0.3),
+  springSoft: spring(0.12),
+  springBouncy: spring(0.6),
+} satisfies Record<string, EaseFn>;
+
+export type EaseName = keyof typeof eases;
+
+export function resolveEase(ease: EaseName | EaseFn | undefined): EaseFn {
+  if (ease === undefined) return eases.standard;
+  if (typeof ease === "function") return ease;
+  const found = (eases as Record<string, EaseFn | undefined>)[ease];
+  if (!found) {
+    const names = Object.keys(eases).join(", ");
+    throw new Error(`Unknown ease "${String(ease)}". Available: ${names}`);
+  }
+  return found;
+}

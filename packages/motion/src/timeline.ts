@@ -1,0 +1,413 @@
+import { type EaseFn, type EaseName, resolveEase } from "./easing.js";
+import { interpolate, type Value } from "./interpolate.js";
+
+export type Props = Record<string, Value>;
+
+export type StaggerSpec = number | { each: number; from?: "start" | "end" | "center" | undefined };
+
+export interface TweenOptions {
+  /** Absolute start time in seconds, from the start of the composition. */
+  at: number;
+  duration: number;
+  ease?: EaseName | EaseFn | undefined;
+  /** Delay between successive targets, in seconds. */
+  stagger?: StaggerSpec | undefined;
+}
+
+export interface TimelineOptions {
+  /** Length of the composition in seconds. */
+  duration: number;
+  /** Resolves a CSS selector to elements. Defaults to document.querySelectorAll. */
+  resolve?: ((selector: string) => unknown[]) | undefined;
+  /** Reads the value a property has before any animation. Defaults to computed style. */
+  readInitial?: ((target: unknown, property: string) => Value | undefined) | undefined;
+}
+
+interface Segment {
+  start: number;
+  end: number;
+  from: Value;
+  to: Value;
+  ease: EaseFn;
+}
+
+interface Track {
+  target: unknown;
+  property: string;
+  initial: Value | undefined;
+  segments: Segment[];
+}
+
+interface StyleLike {
+  setProperty(name: string, value: string): void;
+  getPropertyValue(name: string): string;
+}
+
+interface Styled {
+  style: StyleLike;
+}
+
+/** Transform shorthands collected per element and written as one transform. */
+const TRANSFORM_DEFAULTS: Record<string, number> = {
+  x: 0,
+  y: 0,
+  xPercent: 0,
+  yPercent: 0,
+  rotate: 0,
+  skewX: 0,
+  skewY: 0,
+  scale: 1,
+  scaleX: 1,
+  scaleY: 1,
+};
+
+/** Numeric CSS properties that take no unit. */
+const UNITLESS = new Set([
+  "opacity",
+  "zIndex",
+  "fontWeight",
+  "lineHeight",
+  "flexGrow",
+  "flexShrink",
+  "order",
+]);
+
+const isStyled = (target: unknown): target is Styled =>
+  typeof target === "object" &&
+  target !== null &&
+  typeof (target as Partial<Styled>).style?.setProperty === "function";
+
+const kebab = (name: string) =>
+  name.startsWith("--") ? name : name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+function defaultResolve(selector: string): unknown[] {
+  if (typeof document === "undefined") {
+    throw new Error(`Cannot resolve "${selector}": there is no document here.`);
+  }
+  return Array.from(document.querySelectorAll(selector));
+}
+
+function defaultReadInitial(target: unknown, property: string): Value | undefined {
+  if (isStyled(target)) {
+    const name = kebab(property);
+    const inline = target.style.getPropertyValue(name);
+    const raw =
+      inline ||
+      (typeof getComputedStyle === "function"
+        ? getComputedStyle(target as unknown as Element).getPropertyValue(name)
+        : "");
+    if (raw === "") return undefined;
+    return /^-?\d*\.?\d+$/.test(raw) ? Number(raw) : raw;
+  }
+  const value = (target as Record<string, unknown>)[property];
+  return typeof value === "number" || typeof value === "string" ? value : undefined;
+}
+
+function toCss(property: string, value: Value): string {
+  if (typeof value === "string") return value;
+  return UNITLESS.has(property) ? String(value) : `${value}px`;
+}
+
+function expandStagger(count: number, spec: StaggerSpec | undefined): number[] {
+  if (spec === undefined || count <= 1) return new Array<number>(count).fill(0);
+  const each = typeof spec === "number" ? spec : spec.each;
+  const from = typeof spec === "number" ? "start" : (spec.from ?? "start");
+  return Array.from({ length: count }, (_, i) => {
+    if (from === "end") return (count - 1 - i) * each;
+    if (from === "center") return Math.abs(i - (count - 1) / 2) * each;
+    return i * each;
+  });
+}
+
+/**
+ * A deterministic, seekable timeline. Every value is computed from absolute time, with
+ * no memory of earlier frames, so seeking backwards or jumping to any frame is exact.
+ *
+ * The public surface (time, totalTime, seek, progress, duration, play, pause, paused,
+ * getChildren) matches what the HyperFrames runtime expects of a registered timeline.
+ */
+export class Timeline {
+  private readonly total: number;
+  private readonly tracks = new Map<string, Track>();
+  private readonly trackOrder: Track[] = [];
+  private readonly targetIds = new WeakMap<object, number>();
+  private nextTargetId = 1;
+  private current = 0;
+  private readonly resolveSelector: (selector: string) => unknown[];
+  private readonly readInitial: (target: unknown, property: string) => Value | undefined;
+
+  constructor(options: TimelineOptions) {
+    if (!(options.duration > 0)) throw new RangeError("Timeline duration must be greater than 0");
+    this.total = options.duration;
+    this.resolveSelector = options.resolve ?? defaultResolve;
+    this.readInitial = options.readInitial ?? defaultReadInitial;
+  }
+
+  /** Animates from explicit start values to end values. */
+  fromTo(targets: unknown, from: Props, to: Props, options: TweenOptions): this {
+    return this.tween(targets, from, to, options);
+  }
+
+  /** Animates to end values, starting from whatever the property holds at that moment. */
+  to(targets: unknown, to: Props, options: TweenOptions): this {
+    return this.tween(targets, undefined, to, options);
+  }
+
+  /** Sets values at an instant. */
+  set(targets: unknown, props: Props, at: number): this {
+    for (const target of this.resolveTargets(targets)) {
+      for (const [property, value] of Object.entries(props)) {
+        // Before the instant the property holds whatever it held before, if that is known.
+        const before = this.tryValueBefore(target, property, at) ?? value;
+        this.addSegment(target, property, {
+          start: at,
+          end: at,
+          from: before,
+          to: value,
+          ease: resolveEase("drift"),
+        });
+      }
+    }
+    return this;
+  }
+
+  private tween(targets: unknown, from: Props | undefined, to: Props, options: TweenOptions): this {
+    if (!(options.duration > 0)) throw new RangeError("Tween duration must be greater than 0");
+    if (options.at < 0) throw new RangeError("Tween start time cannot be negative");
+    const ease = resolveEase(options.ease);
+    const resolved = this.resolveTargets(targets);
+    const delays = expandStagger(resolved.length, options.stagger);
+
+    resolved.forEach((target, index) => {
+      const start = options.at + (delays[index] ?? 0);
+      for (const [property, endValue] of Object.entries(to)) {
+        const startValue = from?.[property] ?? this.valueBefore(target, property, start);
+        this.addSegment(target, property, {
+          start,
+          end: start + options.duration,
+          from: startValue,
+          to: endValue,
+          ease,
+        });
+      }
+    });
+    return this;
+  }
+
+  /** The value a property will hold just before `time`, used as the implicit start of `to`. */
+  private valueBefore(target: unknown, property: string, time: number): Value {
+    const value = this.tryValueBefore(target, property, time);
+    if (value === undefined) {
+      throw new Error(
+        `Cannot animate "${property}" to a value: it has no starting value. Use fromTo and give both ends.`,
+      );
+    }
+    return value;
+  }
+
+  private tryValueBefore(target: unknown, property: string, time: number): Value | undefined {
+    const track = this.findTrack(target, property);
+    if (track) {
+      const prior = [...track.segments].reverse().find((segment) => segment.end <= time);
+      if (prior) return prior.to;
+      const first = track.segments[0];
+      if (first) return first.from;
+    }
+    return this.initialValue(target, property);
+  }
+
+  private initialValue(target: unknown, property: string): Value | undefined {
+    // Transform shorthands only mean something on elements. A plain object with an `x`
+    // property (a canvas sprite, say) keeps its own value.
+    const transformDefault = TRANSFORM_DEFAULTS[property];
+    if (transformDefault !== undefined && isStyled(target)) return transformDefault;
+    return this.readInitial(target, property);
+  }
+
+  private addSegment(target: unknown, property: string, segment: Segment): void {
+    const key = this.trackKey(target, property);
+    let track = this.tracks.get(key);
+    if (!track) {
+      track = { target, property, initial: this.initialValue(target, property), segments: [] };
+      this.tracks.set(key, track);
+      this.trackOrder.push(track);
+    }
+    for (const existing of track.segments) {
+      const overlaps = segment.start < existing.end && segment.end > existing.start;
+      if (overlaps && existing.end > existing.start) {
+        throw new Error(
+          `Two tweens animate "${property}" on the same element at the same time ` +
+            `(${existing.start}s to ${existing.end}s and ${segment.start}s to ${segment.end}s). ` +
+            "Split them so they do not overlap.",
+        );
+      }
+    }
+    track.segments.push(segment);
+    track.segments.sort((a, b) => a.start - b.start || a.end - b.end);
+  }
+
+  private findTrack(target: unknown, property: string): Track | undefined {
+    return this.tracks.get(this.trackKey(target, property));
+  }
+
+  private trackKey(target: unknown, property: string): string {
+    if (typeof target !== "object" || target === null) {
+      throw new TypeError("Animation targets must be objects or elements");
+    }
+    let id = this.targetIds.get(target);
+    if (id === undefined) {
+      id = this.nextTargetId;
+      this.nextTargetId += 1;
+      this.targetIds.set(target, id);
+    }
+    return `${id}:${property}`;
+  }
+
+  private resolveTargets(targets: unknown): unknown[] {
+    if (typeof targets === "string") return this.resolveSelector(targets);
+    if (Array.isArray(targets)) return targets.flatMap((t) => this.resolveTargets(t));
+    if (
+      typeof targets === "object" &&
+      targets !== null &&
+      !isStyled(targets) &&
+      typeof (targets as { length?: unknown }).length === "number" &&
+      typeof (targets as { item?: unknown }).item === "function"
+    ) {
+      return Array.from(targets as ArrayLike<unknown>);
+    }
+    if (typeof targets === "object" && targets !== null) return [targets];
+    throw new TypeError("Animation target must be a selector, element, list, or object");
+  }
+
+  // ---- evaluation -------------------------------------------------------------------
+
+  private valueAt(track: Track, time: number): Value | undefined {
+    const { segments } = track;
+    if (segments.length === 0) return track.initial;
+    let active: Segment | undefined;
+    for (const segment of segments) {
+      if (segment.start <= time) active = segment;
+      else break;
+    }
+    if (!active) return (segments[0] as Segment).from;
+    if (time >= active.end) return active.to;
+    const progress = (time - active.start) / (active.end - active.start);
+    return interpolate(active.from, active.to, active.ease(progress));
+  }
+
+  private apply(time: number): void {
+    const transforms = new Map<Styled, Record<string, number>>();
+
+    for (const track of this.trackOrder) {
+      const value = this.valueAt(track, time);
+      if (value === undefined) continue;
+      const { target, property } = track;
+
+      if (isStyled(target) && property in TRANSFORM_DEFAULTS) {
+        const entry = transforms.get(target) ?? {};
+        entry[property] = Number(value);
+        transforms.set(target, entry);
+      } else if (isStyled(target)) {
+        target.style.setProperty(kebab(property), toCss(property, value));
+      } else {
+        (target as Record<string, unknown>)[property] = value;
+      }
+    }
+
+    for (const [target, values] of transforms) {
+      target.style.setProperty("transform", composeTransform(values));
+    }
+  }
+
+  // ---- GSAP shaped adapter used by the HyperFrames runtime ---------------------------
+
+  duration(): number {
+    return this.total;
+  }
+
+  totalDuration(): number {
+    return this.total;
+  }
+
+  time(): number;
+  time(value: number): this;
+  time(value?: number): number | this {
+    if (value === undefined) return this.current;
+    this.current = Math.min(this.total, Math.max(0, value));
+    this.apply(this.current);
+    return this;
+  }
+
+  totalTime(): number;
+  totalTime(value: number): this;
+  totalTime(value?: number): number | this {
+    return value === undefined ? this.current : this.time(value);
+  }
+
+  seek(value: number): this {
+    return this.time(value);
+  }
+
+  progress(): number;
+  progress(value: number): this;
+  progress(value?: number): number | this {
+    return value === undefined ? this.current / this.total : this.time(value * this.total);
+  }
+
+  play(): this {
+    return this;
+  }
+
+  pause(): this {
+    return this;
+  }
+
+  paused(): boolean {
+    return true;
+  }
+
+  isActive(): boolean {
+    return false;
+  }
+
+  timeScale(): number {
+    return 1;
+  }
+
+  getChildren(): unknown[] {
+    return [];
+  }
+
+  kill(): this {
+    return this;
+  }
+}
+
+function composeTransform(values: Record<string, number>): string {
+  const get = (name: string) => values[name] ?? (TRANSFORM_DEFAULTS[name] as number);
+  const parts: string[] = [];
+  const x = get("x");
+  const y = get("y");
+  if (x !== 0 || y !== 0) parts.push(`translate(${x}px, ${y}px)`);
+  const xp = get("xPercent");
+  const yp = get("yPercent");
+  if (xp !== 0 || yp !== 0) parts.push(`translate(${xp}%, ${yp}%)`);
+  if (get("rotate") !== 0) parts.push(`rotate(${get("rotate")}deg)`);
+  if (get("skewX") !== 0) parts.push(`skewX(${get("skewX")}deg)`);
+  if (get("skewY") !== 0) parts.push(`skewY(${get("skewY")}deg)`);
+  const s = get("scale");
+  const sx = get("scaleX");
+  const sy = get("scaleY");
+  if (s !== 1) parts.push(`scale(${s})`);
+  if (sx !== 1 || sy !== 1) parts.push(`scale(${sx}, ${sy})`);
+  return parts.length > 0 ? parts.join(" ") : "none";
+}
+
+/** Registers a timeline where the HyperFrames runtime looks for it. */
+export function registerTimeline(id: string, timeline: Timeline): Timeline {
+  const host = globalThis as unknown as { __timelines?: Record<string, unknown> };
+  host.__timelines = host.__timelines ?? {};
+  host.__timelines[id] = timeline;
+  timeline.time(0);
+  return timeline;
+}
