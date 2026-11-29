@@ -220,18 +220,30 @@ Known gaps:
 - The GitHub pre-release `m5-preview` could not be created: release creation is not permitted from the build session. Attach the masters from `examples/*/renders/` to a pre-release by hand (`gh release create m5-preview --prerelease`).
 - Watch for next session: run the full test suite and `pnpm check:determinism` first; a phone viewport capture for the app demo (9:16 is a small strip); an illustrated explainer (M8).
 
-## M6 Quality department
+## M6 The Eye: in progress (2026-11-29)
 
-- [ ] Timing, type, layout, color, audio and render lint rules. Critique command. Evals
+(Filled in at the end of the session.)
 
-## M7 Skill layer and edits
+## M7 Motion craft and visual vocabulary
 
-- [ ] Edit model, versions, vocabulary maps, installers, agent tests
+- [ ] Motion vocabulary (anticipation, follow through, squash and stretch, arcs), visual vocabulary, Lottie, Rough.js, D3 adapters
 
-## M8 Hard genres
+## M8 The Director and sound
 
-- [ ] Trailer, character shorts, code walkthrough, repo to video, invitations
+- [ ] Shot lists from the genre playbooks, sound design, script to word budget, storyboard keyframes
 
-## M9 Launch kit
+## M9 Real material
 
-- [ ] README with films, docs site, installer, release automation
+- [ ] Product demos from a URL, brand to video, repo to video
+
+## M10 Cinematic, 3D and characters
+
+- [ ] Trailers, Three.js scenes, characters, invitations
+
+## M11 Edits, speed and launch
+
+- [ ] Edit model, vocabulary maps, installers, speed work, README, docs site, release automation
+
+## Ratchet rounds
+
+- [ ] Repeating: eval, fix the lowest three, accept only if nothing regressed

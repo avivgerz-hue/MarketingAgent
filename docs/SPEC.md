@@ -75,7 +75,7 @@ The agent follows these ten steps. Each step names the command that supports it 
 7. **Build** `video.json` and HTML compositions from genre templates plus style tokens.
    *Partial: `video.json`, the compiler and seven components exist (M2). Genre templates are M5.*
 8. **Draft render, check, critique.** `render --draft`, `check`, `sheet`, then the agent looks at
-   the sheet, fixes, and renders again, up to 3 passes. *Works (M2). The written rubric is M6.*
+   the sheet, fixes, and renders again, up to 3 passes. *Works. `critique` (M6) writes the pictures and the rubric.*
 9. **Master.** Full render, audio mix, captions, every aspect ratio (16:9, 9:16, 1:1, GIF).
    *Partial: `render --master --aspect all` and `export` (mp4, webm, gif, png, poster) work.
    Captions and the audio mix are M3.*
@@ -298,20 +298,30 @@ severity, a file and line, and a concrete fix. Findings can be silenced on a lin
 
 The engine's own linter (HyperFrames) also runs as part of `marketingagent lint` and `render`.
 
-**Planned (M6)**
+**Built (M6): `marketingagent critique`**
 
-- Timing: text holds at least `max(1.5, 2 x words / 3.3)` seconds fully visible and still; no
-  scene shorter than 1.2 s unless it is a deliberate rapid cut sequence; one hero motion per
-  scene; entrance durations within 0.25 to 0.9 s; exits shorter than entrances.
-- Type: minimum text size by ratio (for example 36 px at 1080p for body, 56 px for headlines);
-  line length at most 42 characters for captions; contrast at least 4.5:1 (7:1 for small text).
-- Layout: everything inside the 90% action-safe box and key text inside the 80% title-safe box;
-  captions clear of platform UI zones in 9:16; alignment to the grid.
-- Color: no default purple to blue gradients; palette size limits; semantic color misuse.
-- Audio: integrated loudness within 1 LU of target, true peak under -1 dBTP, no clipping,
-  music ducked under voice, no silence longer than 1.5 s unless intended.
-- Render checks: black frames, frozen frames, text clipped at the frame edge, duration matches
-  the audio, all aspect ratios present.
+`critique` reads the film three ways and writes `critique/` (see `skills/marketingagent/references/critique.md`
+for every rule and its fix):
+
+- **The plans** (`motion.json`, computed by running the real runtime on stand in elements, no render):
+  simultaneous starts, linear easing, dead air, too busy, missing exits, overlapping tweens (also
+  moved into `check`), direction inconsistency, focal conflict, off beat cuts, energy curve mismatch.
+  Structure: wall of text, short scenes, missing call to action, no hook, fonts, colors, orphan
+  words, transition speeds, caption collisions.
+- **The pixels** (a draft or animatic render and lossless stills): black, frozen and flickering
+  frames, real contrast of text against the pixels around its letters, clipped text, platform safe
+  zones, banding, subpixel shimmer, logos too small.
+- **The sound** (the final mix): loudness, true peak, clipping, silent gaps, voice over music,
+  caption drift.
+
+It also draws the images an agent looks at (contact sheet, onion skin strips, motion graphs,
+attention maps, a whole film timeline, the audio) and writes a rubric of ten dimensions to score.
+`pnpm eval` scores 40 briefs (the MA Score, 0 to 100, objective only) against a baseline that only
+moves up; `evals/bad/` holds 30 deliberately broken films that must be rejected; `evals/hashes.json`
+holds perceptual hashes of the example films.
+
+Still planned: audible review (a model cannot hear), type size minimums by ratio and grid alignment
+across scenes as rules, a color script across a film.
 
 ## 11. Edit model (planned, M7)
 
@@ -398,8 +408,9 @@ get a launch or code walkthrough video of it.
 
 - Unit tests for every pure module, end to end tests that really render, and a determinism test
   that renders twice and compares decoded frames.
-- `evals/` (M6) holds fixed prompts with expected properties (length, ratios, loudness, lint
-  clean) and a visual rubric used by the critic pass. Evals run the real pipeline.
+- `evals/` (built in M6) holds 40 briefs with expected properties (length, aspect, genre, must have
+  elements), the MA Score computed from objective metrics, a committed baseline and a ratchet, the
+  bad film museum, and perceptual hashes of the examples. Evals run the real pipeline.
 - Every session ships a real video (Definition of Done), which doubles as a regression artifact.
 
 ## 16. Out of scope
