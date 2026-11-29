@@ -83,10 +83,48 @@ will find problems the reference film does not.
   planned for M8) to reach a 9.
 - Terminal / Code needs a window frame component to look like a terminal rather than a dark pack
   set in a monospace face.
-- Motion scores are capped at 8 for all packs because motion was judged on a ten second film in a
-  contact sheet; it deserves a review with the film playing, and the packs' sound.
 - Whiteboard Sketch writes words with a clip wipe, not by following a pen. A real draw-on of
   handwriting needs stroke data for the font.
+
+## Round 3: with the eye (M6)
+
+The reference film was run through `marketingagent critique` in all twelve packs (`node
+scripts/rescore-packs.mjs`) and every sheet was opened. Motion is no longer capped at 8: it is
+scored from the motion lint, the graphs and the measured concurrency. Scores are lower where the
+tools found something real, and the findings below are the reasons.
+
+| Pack | Composition | Typography | Color | Motion | Distinct | Average | MA Score | Errors | Warnings |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Swiss Minimal | 8 | 9 | 8 | 7 | 8 | 8.0 | 75.3 | 0 | 7 |
+| Editorial Serif | 8 | 10 | 8 | 7 | 9 | 8.4 | 70.0 | 0 | 10 |
+| Neo-Brutalist | 8 | 8 | 8 | 8 | 8 | 8.0 | 82.2 | 0 | 5 |
+| Soft Gradient SaaS | 8 | 8 | 8 | 8 | 8 | 8.0 | 70.9 | 0 | 7 |
+| Cinematic Dark | 8 | 9 | 9 | 7 | 9 | 8.4 | 74.7 | 0 | 12 |
+| Retro Synthwave | 8 | 8 | 7 | 8 | 9 | 8.0 | 70.6 | 0 | 8 |
+| Y2K Chrome | 8 | 8 | 8 | 8 | 8 | 8.0 | 75.7 | 0 | 7 |
+| Paper Cutout | 8 | 8 | 6 | 8 | 8 | 7.6 | 66.3 | 0 | 7 |
+| Whiteboard Sketch | 8 | 9 | 8 | 7 | 9 | 8.2 | 79.2 | 0 | 7 |
+| Flat Explainer | 8 | 8 | 8 | 8 | 8 | 8.0 | 74.0 | 0 | 4 |
+| Terminal / Code | 8 | 8 | 8 | 7 | 8 | 7.8 | 74.3 | 0 | 8 |
+| Playful Cartoon | 8 | 8 | 8 | 8 | 8 | 8.0 | 79.3 | 0 | 7 |
+
+What the eye found, all of it written down rather than fixed in this session:
+
+- **Paper Cutout color is 6.** The "free" line in the ship scene measures 3.0 to 1 against the
+  pixels behind it (frame 275; text needs 4.5). Its accent on the paper ground is the weak pair.
+- **Retro Synthwave color is 7** (lowest contrast 4.3 to 1) and Soft Gradient SaaS sits just above
+  the line (4.47 to 1).
+- **Motion is 7 in the five packs that allow 4 things moving at once** (Swiss Minimal, Editorial
+  Serif, Cinematic Dark, Terminal / Code, Whiteboard Sketch): the reference film's `count` and `ship`
+  scenes put 5 things in motion together (`too-busy`). The film is the fault as much as the packs,
+  and the ship scene is only 2.8 s long, so its animations are cut off (`animation-past-end`) and
+  its lines hold under their reading time (`hold-too-short`). A longer ship scene fixes most of it.
+- No pack moves anything at constant speed (linear share 0), and every pack passes with zero errors.
+- Whiteboard Sketch and Y2K Chrome transitions look right on the sheet; the mask wipe in Editorial
+  Serif and the zoom through in Cinematic Dark are the most striking.
+- `too-many-fonts` is reported as information in the packs that carry three font slots (Paper
+  Cutout: Caveat, Bricolage Grotesque, Nunito). It cannot be an error while the packs themselves
+  ship three.
 
 ## No two packs look alike
 
