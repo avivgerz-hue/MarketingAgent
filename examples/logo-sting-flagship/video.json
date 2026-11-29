@@ -4,10 +4,7 @@
     "id": "orbit-logo-sting",
     "title": "Orbit logo sting",
     "fps": 30,
-    "aspects": [
-      "16:9",
-      "9:16"
-    ],
+    "aspects": ["16:9", "9:16"],
     "seed": 81
   },
   "style": {
@@ -148,24 +145,7 @@
       "mood": "cinematic-tension",
       "bpm": 120,
       "seed": 4,
-      "energy": [
-        [
-          0,
-          0.3
-        ],
-        [
-          8,
-          0.6
-        ],
-        [
-          16,
-          0.85
-        ],
-        [
-          26,
-          0.4
-        ]
-      ],
+      "energy": [[0, 0.3], [8, 0.6], [16, 0.85], [26, 0.4]],
       "level": 0
     },
     "sfx": {

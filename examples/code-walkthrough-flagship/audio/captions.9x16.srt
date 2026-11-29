@@ -18,50 +18,50 @@ It is a
 debounce function,
 
 5
-00:00:09,695 --> 00:00:11,945
+00:00:09,695 --> 00:00:11,970
 and it fits in
-nine lines.
+seven lines.
 
 6
-00:00:14,060 --> 00:00:16,685
+00:00:14,085 --> 00:00:16,710
 It takes a function,
 and a delay.
 
 7
-00:00:17,115 --> 00:00:19,765
+00:00:17,140 --> 00:00:19,790
 Each call clears
 the previous timer.
 
 8
-00:00:20,110 --> 00:00:22,035
+00:00:20,135 --> 00:00:22,060
 Then it starts
 a new one.
 
 9
-00:00:22,165 --> 00:00:24,590
+00:00:22,190 --> 00:00:24,615
 Only the last
 call survives.
 
 10
-00:00:25,325 --> 00:00:26,960
+00:00:25,350 --> 00:00:26,985
 Wrap your
 handler with it,
 
 11
-00:00:27,000 --> 00:00:30,275
+00:00:27,025 --> 00:00:30,300
 and the search box waits
 for you to stop typing.
 
 12
-00:00:30,970 --> 00:00:32,380
+00:00:30,995 --> 00:00:32,405
 Type five letters,
 
 13
-00:00:32,420 --> 00:00:34,920
+00:00:32,445 --> 00:00:34,945
 and the server
 hears one request.
 
 14
-00:00:35,630 --> 00:00:38,780
+00:00:35,655 --> 00:00:38,805
 Remember: debounce
 waits, throttle paces.

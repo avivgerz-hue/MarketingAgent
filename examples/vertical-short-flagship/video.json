@@ -4,10 +4,7 @@
     "id": "reach-mistakes",
     "title": "Three mistakes ruining your reach",
     "fps": 30,
-    "aspects": [
-      "9:16",
-      "16:9"
-    ],
+    "aspects": ["9:16", "16:9"],
     "seed": 61
   },
   "style": {
@@ -159,24 +156,7 @@
     "music": {
       "mood": "playful",
       "seed": 6,
-      "energy": [
-        [
-          0,
-          0.5
-        ],
-        [
-          3,
-          0.6
-        ],
-        [
-          24,
-          0.8
-        ],
-        [
-          30,
-          0.5
-        ]
-      ],
+      "energy": [[0, 0.5], [3, 0.6], [24, 0.8], [30, 0.5]],
       "level": 0
     },
     "sfx": {

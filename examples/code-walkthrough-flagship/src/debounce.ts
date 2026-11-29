@@ -1,10 +1,10 @@
-export function debounce<T extends unknown[]>(
-  fn: (...args: T) => void,
-  delay: number,
+export function debounce(
+  fn: Function,
+  ms: number,
 ) {
-  let timer: ReturnType<typeof setTimeout>;
-  return (...args: T) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => fn(...args), delay);
+  let t: number;
+  return (...a: unknown[]) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...a), ms);
   };
 }

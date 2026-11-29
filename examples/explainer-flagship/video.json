@@ -4,10 +4,7 @@
     "id": "compound-interest",
     "title": "How compound interest works",
     "fps": 30,
-    "aspects": [
-      "16:9",
-      "9:16"
-    ],
+    "aspects": ["16:9", "9:16"],
     "seed": 41
   },
   "style": {
@@ -172,11 +169,7 @@
       "template": "recap",
       "params": {
         "title": "Remember",
-        "points": [
-          "Start early",
-          "Add a little often",
-          "Let it grow"
-        ]
+        "points": ["Start early", "Add a little often", "Let it grow"]
       },
       "start": 41.279,
       "duration": 8.431
@@ -234,28 +227,7 @@
     "music": {
       "mood": "warm-acoustic",
       "seed": 12,
-      "energy": [
-        [
-          0,
-          0.2
-        ],
-        [
-          10,
-          0.3
-        ],
-        [
-          30,
-          0.4
-        ],
-        [
-          50,
-          0.5
-        ],
-        [
-          60,
-          0.25
-        ]
-      ],
+      "energy": [[0, 0.2], [10, 0.3], [30, 0.4], [50, 0.5], [60, 0.25]],
       "level": 0
     },
     "sfx": {

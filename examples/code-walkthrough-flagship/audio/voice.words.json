@@ -184,387 +184,387 @@
    "index": 8
   },
   {
-   "text": "nine",
-   "start": 10.395,
-   "end": 10.695,
+   "text": "seven",
+   "start": 10.445,
+   "end": 10.745,
    "line": "fix",
    "index": 9
   },
   {
    "text": "lines.",
-   "start": 10.745,
-   "end": 11.595,
+   "start": 10.795,
+   "end": 11.62,
    "line": "fix",
    "index": 10
   },
   {
    "text": "It",
-   "start": 14.06,
-   "end": 14.135,
+   "start": 14.085,
+   "end": 14.16,
    "line": "sig",
    "index": 0
   },
   {
    "text": "takes",
-   "start": 14.185,
-   "end": 14.41,
+   "start": 14.21,
+   "end": 14.435,
    "line": "sig",
    "index": 1
   },
   {
    "text": "a",
-   "start": 14.46,
-   "end": 14.51,
+   "start": 14.485,
+   "end": 14.535,
    "line": "sig",
    "index": 2
   },
   {
    "text": "function,",
-   "start": 14.585,
-   "end": 15.135,
+   "start": 14.61,
+   "end": 15.16,
    "line": "sig",
    "index": 3
   },
   {
    "text": "and",
-   "start": 15.26,
-   "end": 15.335,
+   "start": 15.285,
+   "end": 15.36,
    "line": "sig",
    "index": 4
   },
   {
    "text": "a",
-   "start": 15.41,
-   "end": 15.46,
+   "start": 15.435,
+   "end": 15.485,
    "line": "sig",
    "index": 5
   },
   {
    "text": "delay.",
-   "start": 15.51,
-   "end": 16.335,
+   "start": 15.535,
+   "end": 16.36,
    "line": "sig",
    "index": 6
   },
   {
    "text": "Each",
-   "start": 17.115,
-   "end": 17.29,
+   "start": 17.14,
+   "end": 17.315,
    "line": "clear",
    "index": 0
   },
   {
    "text": "call",
-   "start": 17.34,
-   "end": 17.59,
+   "start": 17.365,
+   "end": 17.615,
    "line": "clear",
    "index": 1
   },
   {
    "text": "clears",
-   "start": 17.665,
-   "end": 18.04,
+   "start": 17.69,
+   "end": 18.065,
    "line": "clear",
    "index": 2
   },
   {
    "text": "the",
-   "start": 18.065,
-   "end": 18.14,
+   "start": 18.09,
+   "end": 18.165,
    "line": "clear",
    "index": 3
   },
   {
    "text": "previous",
-   "start": 18.19,
-   "end": 18.565,
+   "start": 18.215,
+   "end": 18.59,
    "line": "clear",
    "index": 4
   },
   {
    "text": "timer.",
-   "start": 18.64,
-   "end": 19.415,
+   "start": 18.665,
+   "end": 19.44,
    "line": "clear",
    "index": 5
   },
   {
    "text": "Then",
-   "start": 20.11,
-   "end": 20.21,
+   "start": 20.135,
+   "end": 20.235,
    "line": "set",
    "index": 0
   },
   {
    "text": "it",
-   "start": 20.235,
-   "end": 20.31,
+   "start": 20.26,
+   "end": 20.335,
    "line": "set",
    "index": 1
   },
   {
    "text": "starts",
-   "start": 20.36,
-   "end": 20.76,
+   "start": 20.385,
+   "end": 20.785,
    "line": "set",
    "index": 2
   },
   {
    "text": "a",
-   "start": 20.81,
-   "end": 20.835,
+   "start": 20.835,
+   "end": 20.86,
    "line": "set",
    "index": 3
   },
   {
    "text": "new",
-   "start": 20.885,
-   "end": 21.085,
+   "start": 20.91,
+   "end": 21.11,
    "line": "set",
    "index": 4
   },
   {
    "text": "one.",
-   "start": 21.135,
-   "end": 21.685,
+   "start": 21.16,
+   "end": 21.71,
    "line": "set",
    "index": 5
   },
   {
    "text": "Only",
-   "start": 22.165,
-   "end": 22.44,
+   "start": 22.19,
+   "end": 22.465,
    "line": "set",
    "index": 6
   },
   {
    "text": "the",
-   "start": 22.49,
-   "end": 22.59,
+   "start": 22.515,
+   "end": 22.615,
    "line": "set",
    "index": 7
   },
   {
    "text": "last",
-   "start": 22.64,
-   "end": 22.915,
+   "start": 22.665,
+   "end": 22.94,
    "line": "set",
    "index": 8
   },
   {
    "text": "call",
-   "start": 22.965,
-   "end": 23.215,
+   "start": 22.99,
+   "end": 23.24,
    "line": "set",
    "index": 9
   },
   {
    "text": "survives.",
-   "start": 23.265,
-   "end": 24.24,
+   "start": 23.29,
+   "end": 24.265,
    "line": "set",
    "index": 10
   },
   {
    "text": "Wrap",
-   "start": 25.325,
-   "end": 25.55,
+   "start": 25.35,
+   "end": 25.575,
    "line": "use",
    "index": 0
   },
   {
    "text": "your",
-   "start": 25.6,
-   "end": 25.675,
+   "start": 25.625,
+   "end": 25.7,
    "line": "use",
    "index": 1
   },
   {
    "text": "handler",
-   "start": 25.725,
-   "end": 26.225,
+   "start": 25.75,
+   "end": 26.25,
    "line": "use",
    "index": 2
   },
   {
    "text": "with",
-   "start": 26.275,
-   "end": 26.425,
+   "start": 26.3,
+   "end": 26.45,
    "line": "use",
    "index": 3
   },
   {
    "text": "it,",
-   "start": 26.475,
-   "end": 26.875,
+   "start": 26.5,
+   "end": 26.9,
    "line": "use",
    "index": 4
   },
   {
    "text": "and",
-   "start": 27.0,
-   "end": 27.075,
+   "start": 27.025,
+   "end": 27.1,
    "line": "use",
    "index": 5
   },
   {
    "text": "the",
-   "start": 27.1,
-   "end": 27.175,
+   "start": 27.125,
+   "end": 27.2,
    "line": "use",
    "index": 6
   },
   {
    "text": "search",
-   "start": 27.275,
-   "end": 27.575,
+   "start": 27.3,
+   "end": 27.6,
    "line": "use",
    "index": 7
   },
   {
    "text": "box",
-   "start": 27.65,
-   "end": 27.975,
+   "start": 27.675,
+   "end": 28.0,
    "line": "use",
    "index": 8
   },
   {
    "text": "waits",
-   "start": 28.05,
-   "end": 28.325,
+   "start": 28.075,
+   "end": 28.35,
    "line": "use",
    "index": 9
   },
   {
    "text": "for",
-   "start": 28.375,
-   "end": 28.45,
+   "start": 28.4,
+   "end": 28.475,
    "line": "use",
    "index": 10
   },
   {
    "text": "you",
-   "start": 28.5,
-   "end": 28.6,
+   "start": 28.525,
+   "end": 28.625,
    "line": "use",
    "index": 11
   },
   {
    "text": "to",
-   "start": 28.65,
-   "end": 28.725,
+   "start": 28.675,
+   "end": 28.75,
    "line": "use",
    "index": 12
   },
   {
    "text": "stop",
-   "start": 28.775,
-   "end": 29.05,
+   "start": 28.8,
+   "end": 29.075,
    "line": "use",
    "index": 13
   },
   {
    "text": "typing.",
-   "start": 29.1,
-   "end": 29.925,
+   "start": 29.125,
+   "end": 29.95,
    "line": "use",
    "index": 14
   },
   {
    "text": "Type",
-   "start": 30.97,
-   "end": 31.22,
+   "start": 30.995,
+   "end": 31.245,
    "line": "run",
    "index": 0
   },
   {
    "text": "five",
-   "start": 31.295,
-   "end": 31.595,
+   "start": 31.32,
+   "end": 31.62,
    "line": "run",
    "index": 1
   },
   {
    "text": "letters,",
-   "start": 31.645,
-   "end": 32.295,
+   "start": 31.67,
+   "end": 32.32,
    "line": "run",
    "index": 2
   },
   {
    "text": "and",
-   "start": 32.42,
-   "end": 32.495,
+   "start": 32.445,
+   "end": 32.52,
    "line": "run",
    "index": 3
   },
   {
    "text": "the",
-   "start": 32.52,
-   "end": 32.595,
+   "start": 32.545,
+   "end": 32.62,
    "line": "run",
    "index": 4
   },
   {
    "text": "server",
-   "start": 32.695,
-   "end": 33.045,
+   "start": 32.72,
+   "end": 33.07,
    "line": "run",
    "index": 5
   },
   {
    "text": "hears",
-   "start": 33.095,
-   "end": 33.345,
+   "start": 33.12,
+   "end": 33.37,
    "line": "run",
    "index": 6
   },
   {
    "text": "one",
-   "start": 33.42,
-   "end": 33.62,
+   "start": 33.445,
+   "end": 33.645,
    "line": "run",
    "index": 7
   },
   {
    "text": "request.",
-   "start": 33.67,
-   "end": 34.57,
+   "start": 33.695,
+   "end": 34.595,
    "line": "run",
    "index": 8
   },
   {
    "text": "Remember:",
-   "start": 35.63,
-   "end": 36.13,
+   "start": 35.655,
+   "end": 36.155,
    "line": "rule",
    "index": 0
   },
   {
    "text": "debounce",
-   "start": 36.205,
-   "end": 36.58,
+   "start": 36.23,
+   "end": 36.605,
    "line": "rule",
    "index": 1
   },
   {
    "text": "waits,",
-   "start": 36.655,
-   "end": 37.005,
+   "start": 36.68,
+   "end": 37.03,
    "line": "rule",
    "index": 2
   },
   {
    "text": "throttle",
-   "start": 37.13,
-   "end": 37.505,
+   "start": 37.155,
+   "end": 37.53,
    "line": "rule",
    "index": 3
   },
   {
    "text": "paces.",
-   "start": 37.555,
-   "end": 38.43,
+   "start": 37.58,
+   "end": 38.455,
    "line": "rule",
    "index": 4
   }
@@ -587,16 +587,16 @@
    "speed": 0.97,
    "start": 4.695,
    "end": 7.32,
-   "cached": false,
+   "cached": true,
    "unknownWords": []
   },
   {
    "id": "fix",
-   "text": "It is a debounce function, and it fits in nine lines.",
+   "text": "It is a debounce function, and it fits in seven lines.",
    "voice": "am_michael",
    "speed": 0.97,
    "start": 7.92,
-   "end": 11.77,
+   "end": 11.795,
    "cached": false,
    "unknownWords": [
     "debounce"
@@ -607,8 +607,8 @@
    "text": "It takes a function, and a delay.",
    "voice": "am_michael",
    "speed": 0.97,
-   "start": 13.97,
-   "end": 16.535,
+   "start": 13.995,
+   "end": 16.56,
    "cached": true,
    "unknownWords": []
   },
@@ -617,8 +617,8 @@
    "text": "Each call clears the previous timer.",
    "voice": "am_michael",
    "speed": 0.97,
-   "start": 17.035,
-   "end": 19.615,
+   "start": 17.06,
+   "end": 19.64,
    "cached": true,
    "unknownWords": []
   },
@@ -627,8 +627,8 @@
    "text": "Then it starts a new one. Only the last call survives.",
    "voice": "am_michael",
    "speed": 0.97,
-   "start": 20.015,
-   "end": 24.415,
+   "start": 20.04,
+   "end": 24.44,
    "cached": true,
    "unknownWords": []
   },
@@ -637,8 +637,8 @@
    "text": "Wrap your handler with it, and the search box waits for you to stop typing.",
    "voice": "am_michael",
    "speed": 0.97,
-   "start": 25.215,
-   "end": 30.1,
+   "start": 25.24,
+   "end": 30.125,
    "cached": true,
    "unknownWords": []
   },
@@ -647,8 +647,8 @@
    "text": "Type five letters, and the server hears one request.",
    "voice": "am_michael",
    "speed": 0.97,
-   "start": 30.9,
-   "end": 34.745,
+   "start": 30.925,
+   "end": 34.77,
    "cached": true,
    "unknownWords": []
   },
@@ -657,8 +657,8 @@
    "text": "Remember: debounce waits, throttle paces.",
    "voice": "am_michael",
    "speed": 0.97,
-   "start": 35.545,
-   "end": 38.605,
+   "start": 35.57,
+   "end": 38.63,
    "cached": true,
    "unknownWords": [
     "debounce"

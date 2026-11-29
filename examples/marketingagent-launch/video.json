@@ -21,7 +21,7 @@
         "title": "Agents write **code**.",
         "tone": "ground"
       },
-      "start": 0,
+      "start": 0.0,
       "duration": 3.39,
       "transitionOut": {
         "type": "dip",
@@ -35,7 +35,7 @@
         "statement": "Ask for video, get **slides**."
       },
       "start": 2.79,
-      "duration": 3.515,
+      "duration": 3.509,
       "transitionOut": {
         "type": "light-sweep",
         "duration": 0.6
@@ -48,21 +48,22 @@
         "title": "agent",
         "headline": "Meet **MarketingAgent**",
         "cps": 28,
+        "size": 1.7,
         "commands": [
           {
-            "cmd": "make a 30 second launch video for Orbit",
-            "at": 1.31,
+            "cmd": "make a launch film",
+            "at": 1.32,
             "output": [
               "skill: marketingagent",
-              "plan: 7 scenes, 30 s, 16:9 and 9:16",
-              "voice, music, captions: done",
-              "orbit-launch.mp4 ready"
+              "plan: 7 scenes",
+              "voice, music, captions",
+              "launch.mp4 ready"
             ]
           }
         ]
       },
-      "start": 5.705,
-      "duration": 7.12,
+      "start": 5.699,
+      "duration": 7.113,
       "transitionOut": {
         "type": "zoom-through",
         "duration": 0.6
@@ -78,32 +79,32 @@
           {
             "label": "One sentence",
             "icon": "message-circle",
-            "at": 0.15
+            "at": 0.16
           },
           {
             "label": "Voice",
             "icon": "mic",
-            "at": 2.85
+            "at": 2.87
           },
           {
             "label": "Music",
             "icon": "play",
-            "at": 3.45
+            "at": 3.47
           },
           {
             "label": "Captions",
             "icon": "type",
-            "at": 3.88
+            "at": 3.89
           },
           {
             "label": "A film",
             "icon": "film",
-            "at": 1.68
+            "at": 1.69
           }
         ]
       },
-      "start": 12.225,
-      "duration": 5.49,
+      "start": 12.212,
+      "duration": 5.485,
       "transitionOut": {
         "type": "match-cut",
         "duration": 0.6
@@ -118,22 +119,22 @@
           {
             "icon": "monitor",
             "label": "On your machine",
-            "at": 0.31
+            "at": 0.33
           },
           {
             "icon": "user",
             "label": "No accounts",
-            "at": 1.86
+            "at": 1.88
           },
           {
             "icon": "lock",
             "label": "No API keys",
-            "at": 3.23
+            "at": 3.25
           }
         ]
       },
-      "start": 17.115,
-      "duration": 6.785,
+      "start": 17.097,
+      "duration": 6.803,
       "transitionOut": {
         "type": "dissolve",
         "duration": 0.6
@@ -161,7 +162,7 @@
         ]
       },
       "start": 23.3,
-      "duration": 5.825,
+      "duration": 5.796,
       "transitionOut": {
         "type": "dip",
         "duration": 0.6
@@ -176,8 +177,8 @@
         "url": "github.com/avivgerz-hue/MarketingAgent",
         "tone": "ground"
       },
-      "start": 28.525,
-      "duration": 4.045
+      "start": 28.496,
+      "duration": 4.074
     }
   ],
   "audio": {

@@ -8,36 +8,36 @@ box can fire a request.
 The fix lives in one small file.
 
 3
-00:00:07,995 --> 00:00:11,945
+00:00:07,995 --> 00:00:11,970
 It is a debounce function,
-and it fits in nine lines.
+and it fits in seven lines.
 
 4
-00:00:14,060 --> 00:00:16,685
+00:00:14,085 --> 00:00:16,710
 It takes a function, and a delay.
 
 5
-00:00:17,115 --> 00:00:19,765
+00:00:17,140 --> 00:00:19,790
 Each call clears the previous timer.
 
 6
-00:00:20,110 --> 00:00:22,035
+00:00:20,135 --> 00:00:22,060
 Then it starts a new one.
 
 7
-00:00:22,165 --> 00:00:24,590
+00:00:22,190 --> 00:00:24,615
 Only the last call survives.
 
 8
-00:00:25,325 --> 00:00:30,275
+00:00:25,350 --> 00:00:30,300
 Wrap your handler with it, and the
 search box waits for you to stop typing.
 
 9
-00:00:30,970 --> 00:00:34,920
+00:00:30,995 --> 00:00:34,945
 Type five letters, and the
 server hears one request.
 
 10
-00:00:35,630 --> 00:00:38,780
+00:00:35,655 --> 00:00:38,805
 Remember: debounce waits, throttle paces.

@@ -4,10 +4,7 @@
     "id": "remote-settled",
     "title": "Remote work settled",
     "fps": 30,
-    "aspects": [
-      "16:9",
-      "9:16"
-    ],
+    "aspects": ["16:9", "9:16"],
     "seed": 71
   },
   "style": {
@@ -70,10 +67,7 @@
         "value": "share",
         "format": "percent",
         "title": "Remote share of workdays, by industry",
-        "highlight": [
-          "Technology",
-          "Retail"
-        ],
+        "highlight": ["Technology", "Retail"],
         "source": "Illustrative data"
       },
       "start": 17.983,
@@ -155,24 +149,7 @@
     "music": {
       "mood": "minimal-tech",
       "seed": 14,
-      "energy": [
-        [
-          0,
-          0.25
-        ],
-        [
-          10,
-          0.35
-        ],
-        [
-          30,
-          0.45
-        ],
-        [
-          44,
-          0.25
-        ]
-      ],
+      "energy": [[0, 0.25], [10, 0.35], [30, 0.45], [44, 0.25]],
       "level": 0
     },
     "sfx": {

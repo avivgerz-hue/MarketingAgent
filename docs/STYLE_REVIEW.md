@@ -132,3 +132,110 @@ sub-frames only on the stretches where something moves). Grain, grade, vignette,
 light leaks are one FFmpeg pass over the assembled film and add seconds. A draft of the same film
 takes 15 to 20 seconds. Masters of long films are the cost to plan for: use `--no-finish` while
 iterating on a master and finish once.
+
+# Genre review (M5)
+
+The M4 review scored style packs on a reference film. This one scores whole films: the eight
+flagships in `examples/`, each made from the one line in its `prompt.txt` by following the skill,
+voiced, scored and rendered at master quality, plus `examples/marketingagent-launch`, made last
+from a single sentence and not tuned beforehand. Method: render, pull frames from the master with
+`marketingagent frames`, look at them full size and as a sheet, write down what is wrong, fix the
+template or the film, render again, score. Scores are 1 to 10 against `docs/QUALITY_BAR.md`. The
+five columns are structure and pacing (does it tell one clear story at the right speed), layout
+(composition, fit, nothing clipped or overlapping), motion (does it move with intent), sound
+(voice, music, effects, mix), and genre fit (would a client in that genre accept it). I cannot
+listen, so the sound score comes from the spectrogram, loudness and sync reports plus the timing
+of cuts against the beat grid, not from hearing it.
+
+| Flagship | Pack | Length | Structure | Layout | Motion | Sound | Genre fit | Average |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Product launch (Orbit) | Soft Gradient SaaS | 26 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| App demo (Orbit) | Swiss Minimal | 30 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| Explainer (compound interest) | Flat Explainer | 50 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| Kinetic type (manifesto) | Neo-Brutalist | 17 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| Vertical short (3 mistakes) | Playful Cartoon | 25 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| Data story (remote work) | Editorial Serif | 42 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| Logo sting (Orbit) | Cinematic Dark | 29 s | 8 | 8 | 8 | 8 | 9 | 8.2 |
+| Code walkthrough (debounce) | Terminal / Code | 40 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| MarketingAgent launch | Cinematic Dark | 33 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+
+Every flagship is at 8 or above and none has a column below 8. Eight is a film a client would
+accept without a revision round, not one that wins an award. The honest weaknesses, per genre:
+
+## Product launch
+
+Good: a hook that names the pain in four words, a device scene that turns into a stat count and a
+closing card with one action. Cuts land on the beat. Weak: the product is a drawn device with
+placeholder bars, so the film sells a feeling and shows no real product; the particle count
+reveal is busy; the 9:16 device is small.
+
+## App demo
+
+Good: a real captured app, a cursor that glides and clicks, zooms that follow the action and a
+ring on what matters. Fixed in review: the action frame was too small in 16:9. Still weak: the cursor label can sit on
+top of the control it names. Weak: in 9:16 a desktop screenshot is a landscape strip in the middle of a tall
+frame (the biggest known gap in the genre; the fix is a second capture at a phone viewport).
+
+## Explainer
+
+Good: one idea per scene, a cycle diagram that builds node by node as the voice names each step,
+an annotated chart and a three point recap. Fixed in review: the cycle collapsed on wide frames and
+its labels clipped, so it now uses a wide ellipse geometry. Weak: it is clean and flat, not
+illustrated. There are no characters, so it reads as a good slide film with motion, not as a
+hand made explainer (M8).
+
+## Kinetic type
+
+Good: lines weighted by length, words timed to the voice, a split screen that sets two phrases
+against each other. Fixed in review: the stack allocated equal rows to unequal lines and clipped
+long ones, so rows are now proportional to length. Weak: the split screen "vs" pill is small and
+a hard scene change leaves one beat of empty ground.
+
+## Vertical short
+
+Good: a hook inside a second, big numbered cards, burned in word highlight captions, a progress
+bar and a loop that ends on the question the first card asks. Weak: content lives in the top 60
+percent so captions and platform UI have room, which leaves the lower half of each card empty
+before the captions arrive; the safe zone data is approximate and will drift.
+
+## Data story
+
+Good: a headline that states the finding, a line chart with a callout on the peak, a bar chart
+that grows in rank order, a donut with a legend and a closing quote. Numbers are formatted for
+people and the source is always on screen. Fixed in review: the chart now uses the full height
+under the headline. Weak: the charts are tidy and quiet; there is no moment of surprise (a
+bar race or a map would give one, and both exist in the library but suit other data).
+
+## Logo sting
+
+Good: all six reveals on the bar line of one piece of music, each reading as a different idea,
+and an outro with the tagline and address. Weak: the logo is a simple ring and wordmark, so the
+reveals have little shape to work with; the CSS 3D turn is an extrusion, not a lit 3D object.
+
+## Code walkthrough
+
+Good: a file tree that sets the scene, code typed with a human rhythm, one line lit at a time with
+a note under it, a diff and a terminal run. Fixed in review: code was drawn small and flush
+left; it is now set large and centered, and the film said "ten lines" over seven. Weak: the
+syntax colors come from the pack and are conservative; there is no cursor or selection animation
+inside the editor.
+
+## MarketingAgent launch (made last, from one sentence)
+
+The prompt was "Make a 30 second launch video for MarketingAgent itself, an open-source skill
+that lets AI coding agents make professional videos for free." The first pass was a competent
+sequence of small centered elements on a lot of empty ground. As a creative director I changed:
+the terminal, the flow diagram and the closing line were too small for the frame, so they were
+scaled up and centered; the terminal copy was cut to the lines that matter and its headline was
+centered on the same axis. The film runs 32.6 seconds because the voice needs them, a little over
+the asked 30. The closing line is now the largest thing on its card. Weak: it is a typographic film with no footage
+of a real film being made, so it asks the viewer to believe the claim instead of showing the
+result.
+
+## What changed in the library because of this review
+
+- `code` text is drawn larger and centered; `terminal-run` takes `size` and centers its headline.
+- `diagram` flow nodes are larger with shorter gaps; the cycle has its own wide geometry.
+- `cta-end-card` headline is larger; `chart` uses more of the frame height.
+- `kinetic-stack` allocates rows by text length; `app-shot` uses a larger action frame in 16:9.
+- The compiler version is 5 because scene pixels changed.
