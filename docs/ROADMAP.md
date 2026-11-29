@@ -82,43 +82,96 @@ explainer, kinetic typography, vertical short, data chart story, logo intro and 
 
 Exit: for each genre, a one line prompt produces a lint clean film using the full workflow.
 
-## M6 Quality department
+## M6 The Eye (this program starts here)
 
-Make taste enforceable.
+Until M6 an agent judged a film from a contact sheet, so it could not see motion, timing or sound.
+After M6 it can see and measure everything, and every later session has to prove quality went up.
 
-- Lint rules from section 10 of SPEC.md: timing, type size, contrast, safe areas, layout, color
-  rules, audio loudness, black and frozen frame detection, clipped text.
-- Motion metadata emitted by scenes so timing rules can be checked without rendering.
-- `marketingagent critique`: produces the contact sheet and a rubric for the agent's own vision
-  pass. `evals/` with fixed prompts and expected properties.
-- Regression suite of rendered frames compared by perceptual hash.
+- Motion data (`motion.json`) computed from the compiled animation plans without rendering.
+- Motion lint (11 rules) and pixel lint (black, frozen, flicker, real text contrast, clipped text,
+  safe areas, banding, shimmer, logo size).
+- `marketingagent critique`: contact sheet, onion skin motion strips, motion graphs, attention heat
+  maps, a whole film timeline, audio pictures, and `critique.json` with a rubric for the vision pass.
+- The ten dimension rubric in `docs/QUALITY_BAR.md`, taught step by step in the skill.
+- `evals/`: 40 or more briefs, `pnpm eval`, the MA Score, a committed baseline and a ratchet test.
+- A museum of 25 or more deliberately bad films that must each fail with a fixable message.
+- A perceptual hash regression suite for the example films.
 
-Exit: deliberately bad videos fail with specific, fixable messages, and every shipped film from
-M5 passes clean.
+Exit: every bad film fails with the right message, every shipped example passes clean, the full eval
+runs end to end with a committed baseline, and the motion score cap is gone from STYLE_REVIEW.md.
 
-## M7 Skill layer and edits
+## M7 Motion craft and visual vocabulary
 
-- `video.json` edit model: patches, versions, scene level re-render, restore.
-- Vocabulary maps for "punchier", "slower", "more playful", "switch to retro" and others,
-  documented in `references/edits.md`.
-- Skill polish: intake, brief, previews, delivery with three follow ups. Install helper for
-  Claude Code, Codex, Cursor and Gemini CLI.
-- Test the skill with real agents on real prompts and record failures in evals.
+Motion that a professional would sign off, measured by the eye M6 built.
 
-Exit: ten consecutive real prompts produce a finished video without human intervention beyond the
-three intake questions, and ten edit requests each change only what was asked.
+- A vocabulary of motion: anticipation, follow through, overlap, squash and stretch, arcs, secondary
+  motion, settle, ease families per mood, all as presets and tokens, each with a graph in the skill.
+- A visual vocabulary: composition templates (rule of thirds, golden section, asymmetric hero, scale
+  contrast), hierarchy recipes, color scripts across a film, texture and grain systems.
+- Lottie import, Rough.js and D3 adapters, canvas seek adapters (carried from M2 and M5).
+- Every new preset ships with its graph, a lint rule where a rule can exist, and an eval brief.
 
-## M8 Hard genres
+Exit: eval MA Score rises on the full suite, and the motion dimension of the rubric averages 8.5 or
+more on the twelve packs.
 
-Cinematic trailer and title sequence, comedic and character shorts, code walkthrough (Shiki,
-KaTeX), repo to video, invitation and greeting videos, Lottie import, Three.js scenes.
+## M8 The Director and sound
 
-Exit: each has a playbook, templates, references and at least one lint clean example.
+An agent that plans a film the way a director does, and sound that is designed rather than placed.
 
-## M9 Launch kit
+- `director`: a shot list from the brief and the genre playbook (purpose, camera, energy, sound per
+  shot), checked against the energy curve targets by the critique.
+- Sound design: foley layers, risers and impacts timed to the picture, room tone, stingers, ducking by
+  importance, music that follows the shot list (sections that match the story), stems export.
+- Script to word budget, beat splitting and storyboard keyframes (from the old M5 list).
+- ACE-Step and Chatterbox verified on real GPU hardware when a runner is available (carried).
 
-README with real films, a documentation site in `site/`, an install script, contribution guide,
-issue templates, a showcase gallery (hosted outside git), a changelog, release automation,
-security and privacy statement (no network, no telemetry), and a public evals report.
+Exit: the `sound` and `rhythm and sync` rubric dimensions average 8.5 or more, with measured cut on
+beat error under 25 ms and loudness within 0.5 LU.
 
-Exit: a stranger installs it from the README in under 10 minutes and gets a finished video.
+## M9 Real material (product demos, brand and repo to video)
+
+Films made from what a person already has.
+
+- Product demos from a running app or a URL (capture with phone viewports, cursor choreography,
+  zoom to detail, redaction of secrets).
+- Brand to video: a logo, a site, a palette and a voice become a pack and a film.
+- Repo to video: a README, a commit history and a diff become a code walkthrough or a release film.
+- Screenshots and recorded footage as layers, with the same checks as anything else.
+
+Exit: three real products and three real repositories each produce a lint clean film from one prompt.
+
+## M10 Cinematic, 3D and characters
+
+The hard genres from the old M8.
+
+- Cinematic trailer and title sequence, depth, light and camera language.
+- Three.js scenes that seek deterministically (software rasterizer path tested for repeatability).
+- Comedic and character shorts: simple rigged or sprite characters, timing led jokes.
+- Invitation and greeting videos with names, dates and places as variables.
+
+Exit: each has a playbook, templates, references, eval briefs and at least one lint clean example.
+
+## M11 Edits, speed and launch
+
+The old M7 and M9 together, plus speed.
+
+- Edit model: patches, versions, scene level re-render, restore. Vocabulary maps ("punchier",
+  "slower", "switch to retro") in `references/edits.md`. Install helpers for Claude Code, Codex, Cursor
+  and Gemini CLI. Tests with real agents on real prompts, failures recorded in evals.
+- Speed: profile the scene cost (18 tile scenes at 2.7 fps at master), cheaper blur and finishing,
+  a 2 core and 4 GB benchmark, the fallback engine decision, 4K timing, macOS and Windows CI observed.
+- Launch kit: README with real films, documentation site in `site/`, install script, contribution
+  guide, issue templates, a showcase gallery hosted outside git, changelog, release automation,
+  security and privacy statement, a public eval report.
+
+Exit: ten consecutive real prompts produce a finished video with no human help beyond the intake
+questions, ten edit requests each change only what was asked, and a stranger installs from the README
+in under 10 minutes.
+
+## Ratchet rounds (repeating, after M11)
+
+Each round: run `pnpm eval --subset full`, pick the three lowest scoring briefs or the weakest rubric
+dimension, make a change that fixes the cause (a template, a token, a lint rule, a skill paragraph),
+run the eval again, and only then `pnpm eval:accept`. A round that lowers any score does not merge.
+The baseline only moves up. Every round also adds one bad film to the museum for any new kind of
+failure it discovers.

@@ -559,3 +559,21 @@ a hand written paragraph on how a professional approaches the genre, so the two 
 The progress bar is a line that grows across the whole film, mounted on every segment as part of the
 caption overlay scene (which already existed, spans the film and is keyed by the cues near each
 segment). A film with a progress bar and no captions still gets the overlay.
+
+### D59. The roadmap after M5 is reordered around measurement (M6 to M11, then ratchet rounds)
+
+Until M6 the agent judged films from contact sheets, which cannot show motion, timing or sound, so
+motion scores were capped at 8. The program is now: M6 The Eye (see and measure everything), M7 motion
+craft and visual vocabulary, M8 the director and sound, M9 real material (demos, brand, repo to
+video), M10 cinematic, 3D and characters, M11 edits, speed and launch, then repeating ratchet rounds
+that may only raise the committed eval baseline. Kept from the old plan: the lint rules of the old
+M6 (all folded into M6), the edit model, vocabulary maps, installers and agent tests (old M7, now
+M11), the hard genres and Lottie and Three.js (old M8, now M7 and M10), and the launch kit (old M9,
+now M11). New: the director, sound design, real material, speed work and the ratchet.
+
+### D60. Motion data comes from running the real runtime on stand in elements, not from a second model
+
+`motion.json` is produced by building each scene's real `Timeline` in Node on plain stand in
+elements and reading its tracks back (every keyframe segment, with start, end, from, to and the ease
+name). One model means the graphs, the lint rules and the browser cannot disagree. It also moves
+"two tweens on one property overlap" from a render time failure into `check`.
