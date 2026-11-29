@@ -401,8 +401,8 @@ export function dropHiddenWords<T extends AuditReport>(report: T, film: Compiled
     const scene = motion.scenes.find((s) => t >= s.start && t < s.end);
     if (!scene) return false;
     const wanted = norm(word);
-    const owners = scene.layers.filter(
-      (l) => l.text && l.text.value.split(/\s+/).some((w) => norm(w) === wanted),
+    const owners = scene.layers.filter((l) =>
+      l.text?.value.split(/\s+/).some((w) => norm(w) === wanted),
     );
     if (owners.length === 0) return false;
     // It is hidden when every layer that holds the word is still entering or already leaving.

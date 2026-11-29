@@ -44,7 +44,7 @@ export const dot = (
     layout: { box: { col: 1 + (i % 6) * 2, span: 1, row: 1 + Math.floor(i / 6) * 2, rows: 1 } },
     in: { preset: "pop", at, duration: 0.4 },
     ...extra,
-  }) as Layer;
+  }) as unknown as Layer;
 
 export function video(
   scenes: Scene[],

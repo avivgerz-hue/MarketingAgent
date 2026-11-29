@@ -11,7 +11,7 @@ const tone = (i) => spread(["ground", "ground", "lift"], i);
 
 /** What each template needs, filled from the campaign. `n` counts uses of the template so far. */
 const MAKERS = {
-  "hero-title": (s, n, sub) => ({
+  "hero-title": (s, n) => ({
     eyebrow: n === 0 ? "Introducing" : "Meet",
     title: `Meet **${s.name}**`,
     subtitle: s.tagline,
@@ -144,8 +144,6 @@ const MAKERS = {
 
 /** When a beat's own templates are not buildable without assets, these stand in, per genre. */
 const FALLBACK = { "app-demo": ["product-reveal", "feature-callout"] };
-
-const STATIC_HOLD = new Set();
 
 /** Builds the video.json for a brief. */
 export function buildVideo(brief, subjects = SUBJECTS) {
