@@ -8,6 +8,7 @@
  *   pnpm eval --subset full        all 40 briefs
  *   pnpm eval --only a,b           named briefs
  *   pnpm eval:accept               raise the baseline to this run (never lowers a score)
+ *   node evals/run.mjs --accept --reuse-latest   accept the last run in evals/results/latest.json without rerunning
  *
  * See evals/README.md for the score and its weights.
  */
@@ -46,6 +47,7 @@ const only = option("only")?.split(",");
 const accept = flag("accept");
 const noAudio = flag("no-audio");
 const keep = flag("keep");
+const reuse = flag("reuse-latest");
 const baselineFile = join(root, "baseline.json");
 const resultsDir = join(root, "results");
 
@@ -155,9 +157,20 @@ async function runBrief(brief) {
   return { entry, secs: (Date.now() - started) / 1000, stages };
 }
 
+const latestFile = join(resultsDir, "latest.json");
 const current = {};
 const t0 = Date.now();
-for (const brief of briefs) {
+if (reuse) {
+  if (!existsSync(latestFile)) {
+    console.error("--reuse-latest needs evals/results/latest.json from an earlier run.");
+    process.exit(2);
+  }
+  const earlier = JSON.parse(readFileSync(latestFile, "utf8"));
+  for (const brief of briefs) {
+    if (earlier.results[brief.id]) current[brief.id] = earlier.results[brief.id];
+  }
+}
+for (const brief of reuse ? [] : briefs) {
   process.stdout.write(`${brief.id.padEnd(34)}`);
   try {
     const { entry, secs } = await runBrief(brief);
@@ -182,7 +195,7 @@ const summary = {
   weights: SCORE_WEIGHTS,
   results: current,
 };
-writeFileSync(join(resultsDir, "latest.json"), `${JSON.stringify(summary, null, 1)}\n`);
+if (!reuse) writeFileSync(latestFile, `${JSON.stringify(summary, null, 1)}\n`);
 const scores = Object.values(current).map((e) => e.score);
 console.log(
   `\n${scores.length} briefs in ${totalSec} s. Mean MA Score ${(scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length)).toFixed(1)}.`,
