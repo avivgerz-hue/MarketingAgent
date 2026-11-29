@@ -13,6 +13,7 @@ import {
   parseProgressLine,
   type RunOptions,
   type RunResult,
+  renderTimeoutMs,
 } from "../src/index.js";
 
 const result = (partial: Partial<RunResult>): RunResult => ({
@@ -434,5 +435,20 @@ describe("progress, frames, stills, audit and fingerprint", () => {
     expect(await engine.fingerprint()).toBe("hyperframes@9.9.9; Chromium 158.0.1");
     await engine.fingerprint();
     expect(calls).toBe(1);
+  });
+});
+
+describe("renderTimeoutMs", () => {
+  it("keeps twenty minutes for short renders", () => {
+    expect(renderTimeoutMs({ fps: 30, startSec: 0, endSec: 10 })).toBe(20 * 60_000);
+    expect(renderTimeoutMs({})).toBe(20 * 60_000);
+  });
+
+  it("grows with the number of frames so a long master is not cut off", () => {
+    expect(renderTimeoutMs({ fps: 120, startSec: 0, endSec: 26.4 })).toBe(3168 * 1500);
+  });
+
+  it("obeys an explicit limit", () => {
+    expect(renderTimeoutMs({ fps: 120, endSec: 60, timeoutMs: 5000 })).toBe(5000);
   });
 });

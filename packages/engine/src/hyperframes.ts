@@ -37,7 +37,26 @@ const QUALITY_PRESET: Record<Quality, string> = {
 /** The HyperFrames release this repo is tested against. Kept equal to package.json by a test. */
 export const PINNED_ENGINE_VERSION = "0.9.104";
 
-const DEFAULT_RENDER_TIMEOUT_MS = 20 * 60_000;
+const MIN_RENDER_TIMEOUT_MS = 20 * 60_000;
+/** Allowance per frame when the film is long: a weak machine with one worker captures about one frame a second. */
+const RENDER_MS_PER_FRAME = 1500;
+
+/**
+ * How long a render may run before it is stopped. A fixed limit killed long masters (3168 frames
+ * on one worker needs about 21 minutes), so the limit grows with the number of frames.
+ */
+export function renderTimeoutMs(options: {
+  fps?: number | undefined;
+  startSec?: number | undefined;
+  endSec?: number | undefined;
+  timeoutMs?: number | undefined;
+}): number {
+  if (options.timeoutMs !== undefined) return options.timeoutMs;
+  const fps = options.fps ?? 30;
+  const span = (options.endSec ?? 0) - (options.startSec ?? 0);
+  const frames = span > 0 ? Math.ceil(span * fps) : 0;
+  return Math.max(MIN_RENDER_TIMEOUT_MS, frames * RENDER_MS_PER_FRAME);
+}
 
 export interface HyperFramesEngineOptions {
   runner?: Runner | undefined;
@@ -288,12 +307,7 @@ export class HyperFramesEngine implements RenderEngine {
     if (options.strict ?? true) args.push("--strict");
 
     const started = Date.now();
-    const result = await this.exec(
-      projectDir,
-      args,
-      options.timeoutMs ?? DEFAULT_RENDER_TIMEOUT_MS,
-      options.onProgress,
-    );
+    const result = await this.exec(projectDir, args, renderTimeoutMs(options), options.onProgress);
     if (result.timedOut) {
       throw new EngineError("timeout", "The render timed out.", tail(result.stderr));
     }
@@ -328,12 +342,7 @@ export class HyperFramesEngine implements RenderEngine {
     if (options.strict ?? true) args.push("--strict");
 
     const started = Date.now();
-    const result = await this.exec(
-      projectDir,
-      args,
-      options.timeoutMs ?? DEFAULT_RENDER_TIMEOUT_MS,
-      options.onProgress,
-    );
+    const result = await this.exec(projectDir, args, renderTimeoutMs(options), options.onProgress);
     if (result.timedOut)
       throw new EngineError("timeout", "The render timed out.", tail(result.stderr));
     const files = existsSync(outDir)
