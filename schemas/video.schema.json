@@ -69,6 +69,20 @@
           "maximum": 9007199254740991,
           "description": "Every random choice derives from this."
         },
+        "genre": {
+          "description": "The genre playbook this film follows. `critique` uses its pacing (dead air, beat cuts) as the standard.",
+          "type": "string",
+          "enum": [
+            "product-launch",
+            "app-demo",
+            "explainer",
+            "kinetic-type",
+            "vertical-short",
+            "data-story",
+            "logo-sting",
+            "code-walkthrough"
+          ]
+        },
         "poster": {
           "description": "Time of the poster frame. Defaults to the settled end of the last scene.",
           "type": "number"
@@ -3056,6 +3070,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "text"
@@ -4434,6 +4452,10 @@
                       "maximum": 1
                     },
                     "hidden": {
+                      "type": "boolean"
+                    },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
                       "type": "boolean"
                     },
                     "component": {
@@ -5816,6 +5838,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "list"
@@ -7163,6 +7189,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "shape"
@@ -8500,6 +8530,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "icon"
@@ -9785,6 +9819,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "image"
@@ -11058,6 +11096,10 @@
                       "maximum": 1
                     },
                     "hidden": {
+                      "type": "boolean"
+                    },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
                       "type": "boolean"
                     },
                     "component": {
@@ -12374,6 +12416,10 @@
                       "maximum": 1
                     },
                     "hidden": {
+                      "type": "boolean"
+                    },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
                       "type": "boolean"
                     },
                     "component": {
@@ -13850,6 +13896,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "chart"
@@ -15267,6 +15317,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "code"
@@ -16585,6 +16639,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "math"
@@ -17878,6 +17936,10 @@
                       "maximum": 1
                     },
                     "hidden": {
+                      "type": "boolean"
+                    },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
                       "type": "boolean"
                     },
                     "component": {
@@ -19189,6 +19251,10 @@
                     "hidden": {
                       "type": "boolean"
                     },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
                     "component": {
                       "type": "string",
                       "const": "logo"
@@ -19500,6 +19566,10 @@
             ],
             "additionalProperties": false,
             "description": "A 2D camera over the scene's layers. x and y are shares of the canvas width and height."
+          },
+          "hold": {
+            "description": "A deliberate held beat: `critique` does not report dead air inside this scene. Use it for a breath on purpose.",
+            "type": "boolean"
           },
           "transitionIn": {
             "type": "object",

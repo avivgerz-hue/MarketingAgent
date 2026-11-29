@@ -83,7 +83,7 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
       ),
     );
   }
-  if (result.scale < 1 && props.fit !== "fill") {
+  if (result.scale < 0.7 && props.fit !== "fill") {
     diagnostics.push(
       diagnostic(
         ctx,
@@ -151,6 +151,16 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
     },
     fonts: [font],
     readWords: words,
+    text: {
+      value: props.text.replace(/\*\*/g, "").replace("{n}", ctx.counterText ?? "0"),
+      color: baseColor,
+      sizePx: result.sizePx,
+      role,
+      lines: result.lines.map((l) => ({
+        text: l.words.map((w) => w.text).join(" "),
+        width: l.width,
+      })),
+    },
     diagnostics,
   };
 }

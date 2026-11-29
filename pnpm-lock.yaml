@@ -73,6 +73,27 @@ importers:
         specifier: workspace:*
         version: link:../lint
 
+  packages/critique:
+    dependencies:
+      '@marketingagent/compiler':
+        specifier: workspace:*
+        version: link:../compiler
+      '@marketingagent/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@marketingagent/motion':
+        specifier: workspace:*
+        version: link:../motion
+      '@marketingagent/scenes':
+        specifier: workspace:*
+        version: link:../scenes
+      '@marketingagent/schema':
+        specifier: workspace:*
+        version: link:../schema
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+
   packages/engine:
     dependencies:
       hyperframes:
@@ -105,6 +126,9 @@ importers:
       '@marketingagent/compiler':
         specifier: workspace:*
         version: link:../compiler
+      '@marketingagent/critique':
+        specifier: workspace:*
+        version: link:../critique
       '@marketingagent/engine':
         specifier: workspace:*
         version: link:../engine

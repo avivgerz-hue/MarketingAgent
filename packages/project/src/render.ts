@@ -101,8 +101,8 @@ export function formatDiagnostics(diagnostics: readonly Diagnostic[]): string {
     .join("\n");
 }
 
-/** Compiles the film for one aspect and mode, refusing to go on when it has errors. */
-export function compileProject(
+/** Compiles the film for one aspect and mode, whatever its problems are. They are in `film.diagnostics`. */
+export function compileProjectLoose(
   project: Project,
   aspect: Aspect,
   settings: ModeSettings,
@@ -115,7 +115,7 @@ export function compileProject(
       `This video is not set up for ${aspect}. Its meta.aspects are ${project.video.meta.aspects.join(", ")}.`,
     );
   }
-  const film = compileFilm({
+  return compileFilm({
     video: project.video,
     aspect,
     shortSide: settings.shortSide,
@@ -125,6 +125,17 @@ export function compileProject(
     finish,
     ...(platforms ? { platforms } : {}),
   });
+}
+
+/** Compiles the film for one aspect and mode, refusing to go on when it has errors. */
+export function compileProject(
+  project: Project,
+  aspect: Aspect,
+  settings: ModeSettings,
+  finish = false,
+  platforms?: string[],
+): CompiledFilm {
+  const film = compileProjectLoose(project, aspect, settings, finish, platforms);
   if (hasErrors(film.diagnostics)) {
     const errors = film.diagnostics.filter((d) => d.severity === "error");
     throw new ProjectError(

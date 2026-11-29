@@ -5,7 +5,8 @@
     "title": "How compound interest works",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 41
+    "seed": 41,
+    "genre": "explainer"
   },
   "style": {
     "pack": "flat-explainer"

@@ -13,6 +13,8 @@
     "minHoldSeconds": 1.2,
     "maxSceneSeconds": 5,
     "wordsPerSecond": 3.0,
+    "cutsOnBeat": true,
+    "deadAirSeconds": 1.3,
     "transitions": ["whip-pan", "push", "flash", "glitch"],
     "notes": "A visual change every two to three seconds. Captions on every second of speech. The progress bar earns watch time on longer shorts."
   },

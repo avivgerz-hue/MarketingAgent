@@ -86,6 +86,12 @@ export const GenrePlaybookSchema = z
           .number()
           .positive()
           .describe("How fast narration or on screen reading runs."),
+        cutsOnBeat: z
+          .boolean()
+          .describe("Whether scene cuts should land on the music's beats (within 40 ms)."),
+        deadAirSeconds: seconds.describe(
+          "The longest stretch in which nothing moves and nothing new appears, before it reads as dead air.",
+        ),
         transitions: z
           .array(z.string())
           .describe("Transitions that suit the genre, most common first."),

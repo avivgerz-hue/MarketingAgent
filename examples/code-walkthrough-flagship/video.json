@@ -5,7 +5,8 @@
     "title": "Debounce in ten lines",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 91
+    "seed": 91,
+    "genre": "code-walkthrough"
   },
   "style": {
     "pack": "terminal-code"

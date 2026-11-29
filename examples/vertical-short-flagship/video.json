@@ -5,7 +5,8 @@
     "title": "Three mistakes ruining your reach",
     "fps": 30,
     "aspects": ["9:16", "16:9"],
-    "seed": 61
+    "seed": 61,
+    "genre": "vertical-short"
   },
   "style": {
     "pack": "playful-cartoon"

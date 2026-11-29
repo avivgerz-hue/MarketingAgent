@@ -40,7 +40,7 @@ import {
   type VideoJson,
 } from "@marketingagent/schema";
 import { finishTime, type LayerKind, moveKeyFor, resolveAnimation, type Slot } from "./defaults.js";
-import type { CompiledFilm, CompiledScene, CompileOptions, Mount } from "./types.js";
+import type { CompiledFilm, CompiledScene, CompileOptions, LayerInfo, Mount } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
 export const COMPILER_VERSION = 5;
@@ -87,6 +87,7 @@ interface Assembled {
   world: string;
   hud: string;
   plan: ScenePlan;
+  layers: LayerInfo[];
   diagnostics: Diagnostic[];
   fonts: FontFile[];
   /** Stylesheets that composite components bring (the math typesetter's), without repeats. */
@@ -97,6 +98,7 @@ interface Assembled {
 }
 
 import { captionScene, progressLayers } from "./captions.js";
+import { isNarrated, narratedHoldSec, TRANSITION_READABLE_SHARE } from "./narration.js";
 
 const isText = (layer: Layer) => layer.component === "text" || layer.component === "title";
 
@@ -132,6 +134,7 @@ function compileScene(
     const css: string[] = [];
     const files = new Map<string, Uint8Array>();
     const planLayers: PlanLayer[] = [];
+    const layerInfos: LayerInfo[] = [];
     const moving: [number, number][] = [];
     const placed: { id: string; ink: Built["ink"]; allow: boolean; from: number; to: number }[] =
       [];
@@ -327,10 +330,22 @@ function compileScene(
       // Reading time: text has to sit still and readable long enough to read twice.
       if (built.readWords > 0) {
         const arrive = animIn ? finishTime(animIn, countOf(animIn.unit)) : 0;
-        const leave = animOut ? animOut.at : timing.duration - (outgoing?.seconds ?? 0);
+        // A transition still shows the leaving scene for the first part of it.
+        const leave = animOut
+          ? animOut.at
+          : timing.duration - (outgoing?.seconds ?? 0) * (1 - TRANSITION_READABLE_SHARE);
         const hold = leave - arrive;
-        const need = minimumHoldSec(built.readWords);
-        if (hold < need - 0.05) {
+        const narrated =
+          !overlay &&
+          isNarrated(
+            built.text?.value ?? "",
+            video.markers?.words,
+            timing.start + arrive,
+            timing.start + leave,
+          );
+        const plain = minimumHoldSec(built.readWords);
+        const need = narrated ? Math.min(plain, narratedHoldSec(built.readWords)) : plain;
+        if (hold < need - 0.1) {
           diagnostics.push({
             severity: "warning",
             code: "hold-too-short",
@@ -392,6 +407,25 @@ function compileScene(
         const selector = built.units[key];
         if (selector) units[key] = selector;
       }
+      layerInfos.push({
+        id: layer.id,
+        component: layer.component,
+        role:
+          layer.component === "text" || layer.component === "title" || layer.component === "list"
+            ? ((layer.props as { role?: Role }).role ??
+              (layer.component === "title" ? "display" : "body"))
+            : undefined,
+        ink: built.ink,
+        background: layer.component === "background",
+        focus: layer.focus === true,
+        overlap: layout.overlap === true,
+        readWords: built.readWords,
+        text: built.text,
+        counts: { ...(built.counts ?? {}), block: 1 },
+        from: animIn ? animIn.at : 0,
+        to: animOut ? finishTime(animOut, countOf(animOut.unit)) : timing.duration,
+        fixed: needs.fixed,
+      });
       planLayers.push({
         id: layer.id,
         selector: `#${ns}-${layer.id}`,
@@ -512,6 +546,7 @@ function compileScene(
       world,
       hud,
       plan,
+      layers: layerInfos,
       diagnostics,
       fonts: uniqueFonts(fonts),
       css,
@@ -579,6 +614,7 @@ function compileScene(
     composition,
     plan: (mount) => assemble(mount.id, mount).plan,
     moving: canonical.moving,
+    layers: canonical.layers,
     diagnostics: canonical.diagnostics,
     highlights: { settled: canonical.settled > 0 ? canonical.settled : timing.duration * 0.6 },
   };

@@ -13,6 +13,8 @@
     "minHoldSeconds": 1.8,
     "maxSceneSeconds": 9,
     "wordsPerSecond": 2.3,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 3.6,
     "transitions": ["push", "dissolve", "mask-wipe"],
     "notes": "Zoom in before the click, ring what changed after it. Cut away as soon as the point lands."
   },

@@ -13,6 +13,8 @@
     "minHoldSeconds": 2.5,
     "maxSceneSeconds": 14,
     "wordsPerSecond": 2.2,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 4.5,
     "transitions": ["dissolve", "push", "dip"],
     "notes": "Code needs time to be read: show it, then focus on lines as the narration reaches them."
   },

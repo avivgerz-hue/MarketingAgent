@@ -5,7 +5,8 @@
     "title": "Orbit launch",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 21
+    "seed": 21,
+    "genre": "product-launch"
   },
   "style": {
     "pack": "soft-gradient-saas"

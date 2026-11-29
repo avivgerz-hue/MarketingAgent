@@ -292,6 +292,66 @@ export async function renderSheet(
   };
 }
 
+export interface FrameFilesRequest {
+  aspect: Aspect;
+  mode?: RenderMode | undefined;
+  /** Film frame numbers (at the mode's frame rate). */
+  frames: number[];
+}
+
+export interface FrameFiles {
+  /** Lossless PNG for each requested frame. */
+  files: Map<number, string>;
+  size: { width: number; height: number };
+  fps: number;
+  cleanup(): Promise<void>;
+}
+
+/** Lossless frames at chosen moments of the film, rendered once. The caller removes them with `cleanup`. */
+export async function renderFrameFiles(
+  project: Project,
+  services: Services,
+  request: FrameFilesRequest,
+): Promise<FrameFiles> {
+  const mode = request.mode ?? "draft";
+  const settings = modeSettings(mode, project.video);
+  const film = compileProject(project, request.aspect, settings);
+  const wanted = [...new Set(request.frames)].sort((a, b) => a - b);
+  const specs = wanted.map((frame) => specAtFrame(film, frame));
+  const { dir, projectDir, stitched } = await prepare(
+    project,
+    services,
+    request.aspect,
+    settings,
+    specs,
+    "frames",
+    film,
+  );
+  const frames = await services.engine.renderFrames(projectDir, {
+    outDir: join(dir, "frames"),
+    startSec: 0,
+    endSec: stitched.totalFrames / settings.fps,
+    fps: settings.fps,
+    onProgress: services.onProgress,
+  });
+  const files = new Map<number, string>();
+  wanted.forEach((frame, i) => {
+    files.set(
+      frame,
+      join(
+        frames.dir,
+        `frame_${String(frames.firstIndex + (stitched.starts[i] ?? 0)).padStart(6, "0")}.png`,
+      ),
+    );
+  });
+  return {
+    files,
+    size: { width: film.canvas.width, height: film.canvas.height },
+    fps: settings.fps,
+    cleanup: () => rm(dir, { recursive: true, force: true }),
+  };
+}
+
 export interface AuditRequest {
   aspect: Aspect;
   mode?: RenderMode | undefined;

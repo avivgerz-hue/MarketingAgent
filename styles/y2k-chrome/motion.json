@@ -138,5 +138,8 @@
     "beat": 0.45,
     "wordsPerSecond": 3.0
   },
-  "shutter": 160
+  "shutter": 160,
+  "lint": {
+    "maxConcurrent": 6
+  }
 }

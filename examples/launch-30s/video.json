@@ -5,7 +5,8 @@
     "title": "Tessera: your week, fitted",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 11
+    "seed": 11,
+    "genre": "product-launch"
   },
   "style": {
     "pack": "soft-gradient-saas"

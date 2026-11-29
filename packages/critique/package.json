@@ -1,0 +1,31 @@
+{
+  "name": "@marketingagent/critique",
+  "version": "0.0.1",
+  "description": "The eye: motion and pixel lint, motion graphs, onion skin strips, attention maps, the film timeline, the rubric and the MA Score.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@marketingagent/compiler": "workspace:*",
+    "@marketingagent/engine": "workspace:*",
+    "@marketingagent/motion": "workspace:*",
+    "@marketingagent/scenes": "workspace:*",
+    "@marketingagent/schema": "workspace:*",
+    "playwright-core": "1.63.0"
+  }
+}

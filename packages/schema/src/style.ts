@@ -284,6 +284,18 @@ export const MotionPackSchema = z
       .min(0)
       .max(360)
       .describe("Shutter angle in degrees for master motion blur, 0 for none."),
+    lint: z
+      .object({
+        maxConcurrent: z
+          .number()
+          .int()
+          .min(2)
+          .max(12)
+          .describe("The most layers that may move at the same moment before `critique` says too busy."),
+      })
+      .strict()
+      .default({ maxConcurrent: 4 })
+      .describe("How much motion this pack's feel can carry at once."),
   })
   .strict();
 export type MotionPack = z.infer<typeof MotionPackSchema>;

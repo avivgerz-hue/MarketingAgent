@@ -5,7 +5,8 @@
     "title": "Say it. Show it. Ship it.",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 7
+    "seed": 7,
+    "genre": "kinetic-type"
   },
   "style": {
     "pack": "swiss-minimal"

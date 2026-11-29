@@ -13,6 +13,8 @@
     "minHoldSeconds": 2.5,
     "maxSceneSeconds": 12,
     "wordsPerSecond": 2.3,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 3.2,
     "transitions": ["dissolve", "push", "luma-dissolve"],
     "notes": "Give a chart time to draw (about 1.5 seconds), time to read (three seconds), then move on. Races and maps need up to six seconds."
   },

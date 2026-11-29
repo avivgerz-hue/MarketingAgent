@@ -5,7 +5,8 @@
     "title": "Remote work settled",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 71
+    "seed": 71,
+    "genre": "data-story"
   },
   "style": {
     "pack": "editorial-serif"

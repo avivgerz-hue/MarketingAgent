@@ -13,6 +13,8 @@
     "minHoldSeconds": 0.9,
     "maxSceneSeconds": 6,
     "wordsPerSecond": 3.0,
+    "cutsOnBeat": true,
+    "deadAirSeconds": 1.6,
     "transitions": ["whip-pan", "push", "flash", "glitch", "mask-wipe"],
     "notes": "Cut on the beat. A word may live for under a second if it is a single big word, but it must land cleanly and be readable at its peak."
   },

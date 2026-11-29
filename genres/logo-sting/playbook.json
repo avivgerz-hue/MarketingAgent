@@ -13,6 +13,8 @@
     "minHoldSeconds": 1,
     "maxSceneSeconds": 10,
     "wordsPerSecond": 2.0,
+    "cutsOnBeat": true,
+    "deadAirSeconds": 2.0,
     "transitions": ["flash", "dissolve", "light-sweep"],
     "notes": "The reveal lands on the downbeat, the logo holds for at least a second and a half, and the exit is quick."
   },

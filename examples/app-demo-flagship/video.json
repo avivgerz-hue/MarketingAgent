@@ -5,7 +5,8 @@
     "title": "Orbit demo",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 31
+    "seed": 31,
+    "genre": "app-demo"
   },
   "style": {
     "pack": "swiss-minimal"

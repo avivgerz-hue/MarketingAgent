@@ -1,4 +1,4 @@
-import { type EaseFn, type EaseName, resolveEase } from "./easing.js";
+import { type EaseFn, type EaseName, easeNameOf, resolveEase } from "./easing.js";
 import { formatNumber, type NumberFormat } from "./format.js";
 import { interpolate, type Value } from "./interpolate.js";
 import { type StaggerSpec, staggerDelays } from "./stagger.js";
@@ -35,6 +35,18 @@ interface Segment {
   from: Value;
   to: Value;
   ease: EaseFn;
+  /** The name the author gave the ease, or "custom" for a function. For inspection only. */
+  easeName: string;
+}
+
+/** What a timeline knows about one animated property of one target, for tools that inspect motion. */
+export interface TrackDescription {
+  target: unknown;
+  property: string;
+  initial: Value | undefined;
+  segments: { start: number; end: number; from: Value; to: Value; ease: string }[];
+  /** The value the property holds at a time on the timeline's own clock (no offset). */
+  at(time: number): Value | undefined;
 }
 
 interface Track {
@@ -165,6 +177,7 @@ export class Timeline {
           from: before,
           to: value,
           ease: resolveEase("drift"),
+          easeName: "drift",
         });
       }
     }
@@ -199,6 +212,12 @@ export class Timeline {
   private tween(targets: unknown, from: Props | undefined, to: Props, options: TweenOptions): this {
     if (!(options.duration > 0)) throw new RangeError("Tween duration must be greater than 0");
     const ease = resolveEase(options.ease);
+    const easeName =
+      typeof options.ease === "string"
+        ? options.ease
+        : options.ease
+          ? (easeNameOf(options.ease) ?? "custom")
+          : "standard";
     const resolved = this.resolveTargets(targets);
     const delays = staggerDelays(resolved.length, options.stagger);
 
@@ -212,6 +231,7 @@ export class Timeline {
           from: startValue,
           to: endValue,
           ease,
+          easeName,
         });
       }
     });
@@ -355,6 +375,28 @@ export class Timeline {
       target.style.setProperty("transform", composeTransform(values));
     }
     for (const apply of this.appliers) apply();
+  }
+
+  /** Every animated property of every target, with its keyframe segments. Does not move the clock. */
+  describe(): TrackDescription[] {
+    return this.trackOrder.map((track) => ({
+      target: track.target,
+      property: track.property,
+      initial: track.initial,
+      segments: track.segments.map((s) => ({
+        start: s.start,
+        end: s.end,
+        from: s.from,
+        to: s.to,
+        ease: s.easeName,
+      })),
+      at: (time: number) => this.valueAt(track, time),
+    }));
+  }
+
+  /** The shift between the timeline's clock and the time its tweens are written in. */
+  offset(): number {
+    return this.offsetSec;
   }
 
   // ---- GSAP shaped adapter used by the HyperFrames runtime ---------------------------

@@ -5,7 +5,8 @@
     "title": "Orbit logo sting",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 81
+    "seed": 81,
+    "genre": "logo-sting"
   },
   "style": {
     "pack": "cinematic-dark"

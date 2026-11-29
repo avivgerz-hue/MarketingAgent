@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GENRE_IDS } from "./genre.js";
 import { StyleMixSchema, StyleOverridesSchema } from "./style.js";
 import {
   ANIMATION_PRESETS,
@@ -239,6 +240,12 @@ export const MetaSchema = z
       .describe("Total length. Optional: it is derived from the scenes. If given it must match."),
     aspects: z.array(z.enum(ASPECTS)).min(1).describe("The shapes this video is delivered in."),
     seed: z.number().int().describe("Every random choice derives from this."),
+    genre: z
+      .enum(GENRE_IDS)
+      .optional()
+      .describe(
+        "The genre playbook this film follows. `critique` uses its pacing (dead air, beat cuts) as the standard.",
+      ),
     poster: seconds
       .optional()
       .describe("Time of the poster frame. Defaults to the settled end of the last scene."),
@@ -697,6 +704,12 @@ const layerBase = {
       "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
     ),
   hidden: z.boolean().optional(),
+  focus: z
+    .boolean()
+    .optional()
+    .describe(
+      "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+    ),
 };
 
 export const LayerSchema = z.discriminatedUnion("component", [
@@ -799,6 +812,12 @@ export const SceneSchema = z
       .optional()
       .describe("Hand written layers. A scene has these or a `template`, not both."),
     camera: CameraSchema.optional(),
+    hold: z
+      .boolean()
+      .optional()
+      .describe(
+        "A deliberate held beat: `critique` does not report dead air inside this scene. Use it for a breath on purpose.",
+      ),
     transitionIn: TransitionSchema.optional(),
     transitionOut: TransitionSchema.optional(),
   })

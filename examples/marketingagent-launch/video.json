@@ -5,7 +5,8 @@
     "title": "MarketingAgent launch",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 101
+    "seed": 101,
+    "genre": "product-launch"
   },
   "style": {
     "pack": "cinematic-dark"

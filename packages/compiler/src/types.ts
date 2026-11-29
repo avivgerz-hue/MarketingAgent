@@ -1,4 +1,4 @@
-import type { PlanAnimation, ScenePlan } from "@marketingagent/motion";
+import type { PlanAnimation, ScenePlan, Unit } from "@marketingagent/motion";
 import type { Canvas, Diagnostic, FontFile } from "@marketingagent/scenes";
 import type {
   Aspect,
@@ -28,6 +28,34 @@ export interface CompileOptions {
   platforms?: string[] | undefined;
 }
 
+/** What the compiler knows about one layer of a scene, for the checks that read motion and geometry. */
+export interface LayerInfo {
+  id: string;
+  component: string;
+  /** The text role for text layers. */
+  role?: string | undefined;
+  /** The rectangle the visible content covers, in canvas pixels. */
+  ink: { x: number; y: number; w: number; h: number };
+  background: boolean;
+  /** The author marked it as the focal element. */
+  focus: boolean;
+  /** Layers that may overlap others on purpose. */
+  overlap: boolean;
+  /** Words a viewer has to read. */
+  readWords: number;
+  /** For text layers: the words, the color they are set in, and their size in pixels. */
+  text?:
+    | { value: string; color: string; sizePx: number; role: string; lines: { text: string; width: number }[] }
+    | undefined;
+  /** How many of each unit the layer has. */
+  counts: Partial<Record<Unit, number>>;
+  /** Scene-local seconds when the layer first shows and when it is gone. */
+  from: number;
+  to: number;
+  /** Whether the layer is fixed to the screen (a caption, a progress bar). */
+  fixed: boolean;
+}
+
 export interface Mount {
   /** Unique on the render page. It is the composition id, the host id and the timeline key. */
   id: string;
@@ -50,6 +78,8 @@ export interface CompiledScene {
   plan(mount: Mount): ScenePlan;
   /** Scene-local seconds where something visibly moves, as [from, to] pairs. */
   moving: [number, number][];
+  /** Every layer with its geometry, text and timing. */
+  layers: LayerInfo[];
   /** Problems found while building this scene, in this aspect. */
   diagnostics: Diagnostic[];
   /** Moments worth looking at in a contact sheet, in seconds into the scene. */

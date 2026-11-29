@@ -13,6 +13,8 @@
     "minHoldSeconds": 2,
     "maxSceneSeconds": 12,
     "wordsPerSecond": 2.2,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 4.0,
     "transitions": ["push", "dissolve", "paper-reveal", "shape-morph"],
     "notes": "Let each diagram step land on the word that names it. Leave a beat of stillness after each idea."
   },

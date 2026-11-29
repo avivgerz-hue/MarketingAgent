@@ -1,5 +1,5 @@
 import { Camera, type CameraMove } from "./camera.js";
-import { type EaseFn, eases, resolveEase, springByOvershoot } from "./easing.js";
+import { type EaseFn, eases, nameEase, resolveEase, springByOvershoot } from "./easing.js";
 import { formatNumber, type NumberFormat } from "./format.js";
 import type { Value } from "./interpolate.js";
 import { createRandom } from "./random.js";
@@ -133,7 +133,7 @@ function easeFor(name: string, overshoot: number | undefined): EaseFn {
     overshoot > 0 &&
     (name === "spring" || name === "springSoft" || name === "springBouncy")
   ) {
-    return springByOvershoot(overshoot).ease;
+    return nameEase(springByOvershoot(overshoot).ease, `${name}:${overshoot}`);
   }
   return resolveEase(name as keyof typeof eases);
 }

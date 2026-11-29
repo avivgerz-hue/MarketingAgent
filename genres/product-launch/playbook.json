@@ -13,6 +13,8 @@
     "minHoldSeconds": 1.5,
     "maxSceneSeconds": 7,
     "wordsPerSecond": 2.4,
+    "cutsOnBeat": true,
+    "deadAirSeconds": 2.6,
     "transitions": ["push", "dissolve", "mask-wipe", "light-sweep"],
     "notes": "Cut on the beat of the music. Let the product reveal breathe for four seconds; everything else moves briskly."
   },

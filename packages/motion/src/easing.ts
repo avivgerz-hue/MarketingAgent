@@ -197,6 +197,31 @@ export const eases = {
 
 export type EaseName = keyof typeof eases;
 
+const easeNames = new WeakMap<object, string>();
+for (const [name, fn] of Object.entries(eases)) easeNames.set(fn, name);
+
+/** Remembers the name of an ease made on the fly, so tools that inspect motion can say what it was. */
+export function nameEase(fn: EaseFn, name: string): EaseFn {
+  easeNames.set(fn, name);
+  return fn;
+}
+
+export function easeNameOf(fn: EaseFn): string | undefined {
+  return easeNames.get(fn);
+}
+
+/**
+ * The ease a name stands for, including springs made by overshoot ("spring:0.18"). Unknown names
+ * are constant speed. This is for drawing graphs; the runtime resolves eases itself.
+ */
+export function easeFromName(name: string): EaseFn {
+  const found = (eases as Record<string, EaseFn | undefined>)[name];
+  if (found) return found;
+  const [, amount] = name.split(":");
+  if (amount !== undefined && Number.isFinite(Number(amount))) return springByOvershoot(Number(amount)).ease;
+  return eases.drift;
+}
+
 export function resolveEase(ease: EaseName | EaseFn | undefined): EaseFn {
   if (ease === undefined) return eases.standard;
   if (typeof ease === "function") return ease;

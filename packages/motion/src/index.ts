@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 export * from "./camera.js";
 export * from "./color.js";
+export * from "./describe.js";
 export * from "./easing.js";
 export * from "./format.js";
 export * from "./interpolate.js";

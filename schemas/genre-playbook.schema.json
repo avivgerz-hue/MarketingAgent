@@ -89,6 +89,15 @@
           "exclusiveMinimum": 0,
           "description": "How fast narration or on screen reading runs."
         },
+        "cutsOnBeat": {
+          "type": "boolean",
+          "description": "Whether scene cuts should land on the music's beats (within 40 ms)."
+        },
+        "deadAirSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The longest stretch in which nothing moves and nothing new appears, before it reads as dead air."
+        },
         "transitions": {
           "type": "array",
           "items": {
@@ -105,6 +114,8 @@
         "minHoldSeconds",
         "maxSceneSeconds",
         "wordsPerSecond",
+        "cutsOnBeat",
+        "deadAirSeconds",
         "transitions"
       ],
       "additionalProperties": false

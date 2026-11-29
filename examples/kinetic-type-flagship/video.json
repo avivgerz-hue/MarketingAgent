@@ -5,7 +5,8 @@
     "title": "Make it move",
     "fps": 30,
     "aspects": ["16:9", "9:16"],
-    "seed": 51
+    "seed": 51,
+    "genre": "kinetic-type"
   },
   "style": {
     "pack": "neo-brutalist"

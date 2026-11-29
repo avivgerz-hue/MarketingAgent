@@ -4,6 +4,7 @@ import { EngineError, HyperFramesEngine, MediaError, PRODUCT, run } from "@marke
 import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketingagent/project";
 import { AUDIO_COMMANDS } from "./commands/audio.js";
 import { captureCommand } from "./commands/capture.js";
+import { critiqueCommand } from "./commands/critique.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
@@ -39,6 +40,7 @@ export const COMMANDS: readonly Command[] = [
   sheetCommand,
   exportCommand,
   checkCommand,
+  critiqueCommand,
   stylesCommand,
   templatesCommand,
   genresCommand,
