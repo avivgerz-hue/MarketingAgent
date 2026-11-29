@@ -2,6 +2,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  buildMotion,
   buildStitchedProject,
   type CompiledFilm,
   planSegments,
@@ -94,7 +95,7 @@ export async function renderStillAt(
   request: StillRequest,
 ): Promise<StillOutput> {
   const settings = modeSettings(request.mode, project.video, request.fps);
-  const finish = request.finish ?? request.mode !== "draft";
+  const finish = request.finish ?? (request.mode === "master" || request.mode === "master-4k");
   const film = compileProject(project, request.aspect, settings, finish);
   const frame = Math.round(request.atSec * settings.fps + 1e-9);
   const spec = specAtFrame(film, frame);
@@ -383,6 +384,40 @@ export function dropWaitingCaptionWords<T extends AuditReport>(report: T, film: 
   return { ...report, errors, warnings, ok: errors.length === 0 };
 }
 
+/**
+ * A word that waits below or above its line's mask, or has already left through it, is still
+ * measured by the browser audit and can land outside the safe zone. It is a finding only while its
+ * layer is fully in: at that moment the word is really on screen. This reads the layers' own
+ * entrance and exit times, so it also covers words of layers that arrive later in the scene.
+ */
+export function dropHiddenWords<T extends AuditReport>(report: T, film: CompiledFilm): T {
+  const motion = buildMotion(film);
+  const norm = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  const hidden = (f: AuditFinding): boolean => {
+    if (f.code !== "outside_safe_zone" || f.timeSec === undefined) return false;
+    const word = /<span> "([^"]+)"/.exec(f.message)?.[1];
+    if (word === undefined) return false;
+    const t = f.timeSec;
+    const scene = motion.scenes.find((s) => t >= s.start && t < s.end);
+    if (!scene) return false;
+    const wanted = norm(word);
+    const owners = scene.layers.filter(
+      (l) => l.text && l.text.value.split(/\s+/).some((w) => norm(w) === wanted),
+    );
+    if (owners.length === 0) return false;
+    // It is hidden when every layer that holds the word is still entering or already leaving.
+    return owners.every((l) => {
+      const local = t - scene.start;
+      const entering = l.animations.some((a) => a.slot === "in" && local < a.finish - 1e-3);
+      const leaving = l.animations.some((a) => a.slot === "out" && local > a.at + 1e-3);
+      return entering || leaving;
+    });
+  };
+  const errors = report.errors.filter((f) => !hidden(f));
+  const warnings = report.warnings.filter((f) => !hidden(f));
+  return { ...report, errors, warnings, ok: errors.length === 0 };
+}
+
 export async function auditFilm(project: Project, services: Services, request: AuditRequest) {
   const settings = modeSettings(request.mode ?? "master", project.video);
   const film = compileProject(project, request.aspect, settings);
@@ -408,7 +443,10 @@ export async function auditFilm(project: Project, services: Services, request: A
         ).toFixed(3),
       ),
     );
-    return dropWaitingCaptionWords(await services.engine.audit(projectDir, times), film);
+    return dropHiddenWords(
+      dropWaitingCaptionWords(await services.engine.audit(projectDir, times), film),
+      film,
+    );
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

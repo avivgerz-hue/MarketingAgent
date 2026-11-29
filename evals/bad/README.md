@@ -38,6 +38,6 @@ A case folder holds `video.json`, `case.json` (what must be reported), and somet
 | `frozen-frames` | `frozen-frame` | pixels | Eight seconds with no motion and no camera: the video looks frozen. |
 | `flicker` | `flicker` | pixels | A full frame shape toggles its opacity every other frame. |
 | `banding` | `banding` | pixels | A dark background image is a gradient with only 16 levels and no dithering, so it shows steps. |
-| `shimmer` | `shimmer` | pixels | A headline drifts a few pixels over several seconds, so its edges crawl. |
+| `shimmer` | `shimmer` | pixels | A headline scales up by four percent over four and a half seconds, so its edges crawl. |
 | `music-drowns-voice` | `music-drowns-voice` | audio | The voice stem is 18 dB under the music while it speaks. |
 | `silent-gap` | `silent-gap` | audio | The mix goes silent for four seconds in the middle of the film. |

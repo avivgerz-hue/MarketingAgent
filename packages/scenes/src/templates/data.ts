@@ -304,7 +304,7 @@ const bigNumber = defineTemplate({
         color: ink.color,
         fit: "fill",
         maxLines: 2,
-        layout: L(box(1, 12, 7, 2), box(1, 12, 6, 2), undefined, { valign: "start" }),
+        layout: L(box(1, 12, 7, 2), box(1, 12, 7, 2), undefined, { valign: "start" }),
         in: enter(0.7),
       }),
     ];

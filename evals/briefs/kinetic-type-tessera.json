@@ -1,0 +1,23 @@
+{
+  "id": "kinetic-type-tessera",
+  "brief": "A 30 second kinetic type for Tessera, a calendar app that plans your week for you.",
+  "genre": "kinetic-type",
+  "subject": "tessera",
+  "aspect": "16:9",
+  "duration": 30,
+  "style": "neo-brutalist",
+  "audio": "music",
+  "seed": 116,
+  "quick": true,
+  "expect": {
+    "durationSec": [
+      25.5,
+      33
+    ],
+    "aspect": "16:9",
+    "genre": "kinetic-type",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

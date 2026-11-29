@@ -1,0 +1,24 @@
+{
+  "id": "app-demo-pulsebeat",
+  "brief": "A 90 second app demo for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "app-demo",
+  "subject": "pulsebeat",
+  "aspect": "1:1",
+  "duration": 90,
+  "style": "terminal-code",
+  "audio": "music",
+  "seed": 108,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      76.5,
+      99
+    ],
+    "aspect": "1:1",
+    "genre": "app-demo",
+    "mustHave": [
+      "hook",
+      "device"
+    ]
+  }
+}

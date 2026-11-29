@@ -213,7 +213,7 @@ export async function renderFilm(
   const { aspect } = options;
 
   emit({ type: "stage", stage: "compile", aspect, mode: options.mode });
-  const finish = options.finish ?? options.mode !== "draft";
+  const finish = options.finish ?? (options.mode === "master" || options.mode === "master-4k");
   const film = compileProject(project, aspect, settings, finish);
   const segments = planSegments(film, { finish });
   const fingerprint = await services.engine.fingerprint();

@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "the-eye",
+    "title": "The Eye",
+    "fps": 30,
+    "aspects": [
+      "16:9"
+    ],
+    "seed": 61,
+    "genre": "product-launch"
+  },
+  "style": {
+    "pack": "cinematic-dark"
+  },
+  "audio": {
+    "voice": {
+      "voice": "am_michael",
+      "speed": 1.0,
+      "leadIn": 0.35,
+      "gap": 0.3,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "Your agent can't see motion.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "problem",
+          "text": "A contact sheet is one still from a movie.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "eyes",
+          "text": "So we gave it eyes.",
+          "pauseAfter": 0.45
+        },
+        {
+          "id": "graphs",
+          "text": "Every move, drawn as a curve. Every sound, measured.",
+          "pauseAfter": 0.45
+        },
+        {
+          "id": "checks",
+          "text": "Motion. Pixels. Sound. Thirty ways a film goes wrong, caught before you see it.",
+          "pauseAfter": 0.45
+        },
+        {
+          "id": "proof",
+          "text": "Thirty broken films, every one rejected.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "cta",
+          "text": "MarketingAgent. Now it can see."
+        }
+      ]
+    },
+    "music": {
+      "mood": "cinematic-tension",
+      "seed": 14,
+      "energy": "arc",
+      "level": 0
+    },
+    "sfx": {
+      "density": "normal"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "duration": 3.6,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "headline",
+          "component": "title",
+          "props": {
+            "text": "Your agent can't **see** motion.",
+            "fit": "shrink",
+            "align": "left"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 9,
+              "row": 3,
+              "rows": 4
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.15
+          }
+        },
+        {
+          "id": "g1",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.12,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 1,
+              "row": 9,
+              "rows": 1
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.1,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "g2",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.2,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 3,
+              "span": 1,
+              "row": 9,
+              "rows": 1
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.21,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "g3",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.34,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 1,
+              "row": 9,
+              "rows": 1
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.32,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "g4",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.53,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 1,
+              "row": 9,
+              "rows": 1
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.43,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "g5",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.75,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 1,
+              "row": 9,
+              "rows": 1
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.54,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "g6",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 1.0,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 11,
+              "span": 1,
+              "row": 9,
+              "rows": 1
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.65,
+            "duration": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "duration": 4.1,
+      "template": "problem-statement",
+      "params": {
+        "statement": "A contact sheet is **one still** from a movie."
+      }
+    },
+    {
+      "id": "eyes",
+      "duration": 4.4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "label",
+          "component": "text",
+          "props": {
+            "text": "ONION SKIN",
+            "role": "label",
+            "color": "muted"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 4,
+              "row": 2,
+              "rows": 1
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.2
+          }
+        },
+        {
+          "id": "headline",
+          "component": "title",
+          "props": {
+            "text": "So we built it **eyes**.",
+            "fit": "shrink",
+            "align": "left"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 8,
+              "row": 3,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "auto",
+            "at": 0.35
+          }
+        },
+        {
+          "id": "s1",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.1,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.3,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "s2",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.15,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.42,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "s3",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.24,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 3,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.54,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "s4",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.35,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.66,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "s5",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.49,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.78,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "s6",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.64,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 6,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 1.9,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "s7",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 0.81,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 2.02,
+            "duration": 0.35
+          }
+        },
+        {
+          "id": "s8",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent",
+            "opacity": 1.0,
+            "depth": "flat"
+          },
+          "layout": {
+            "box": {
+              "col": 8,
+              "span": 1,
+              "row": 8,
+              "rows": 2
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "pop",
+            "at": 2.14,
+            "duration": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "duration": 5,
+      "template": "chart",
+      "params": {
+        "kind": "line",
+        "insight": "Every move, drawn as a **curve**",
+        "title": "Position over time, percent",
+        "data": [
+          {
+            "t": "0",
+            "linear": 0,
+            "eased": 0
+          },
+          {
+            "t": "1",
+            "linear": 10,
+            "eased": 27
+          },
+          {
+            "t": "2",
+            "linear": 20,
+            "eased": 49
+          },
+          {
+            "t": "3",
+            "linear": 30,
+            "eased": 66
+          },
+          {
+            "t": "4",
+            "linear": 40,
+            "eased": 78
+          },
+          {
+            "t": "5",
+            "linear": 50,
+            "eased": 87
+          },
+          {
+            "t": "6",
+            "linear": 60,
+            "eased": 93
+          },
+          {
+            "t": "7",
+            "linear": 70,
+            "eased": 97
+          },
+          {
+            "t": "8",
+            "linear": 80,
+            "eased": 99
+          },
+          {
+            "t": "9",
+            "linear": 90,
+            "eased": 100
+          },
+          {
+            "t": "10",
+            "linear": 100,
+            "eased": 100
+          }
+        ],
+        "label": "t",
+        "value": [
+          "linear",
+          "eased"
+        ],
+        "format": "number",
+        "unit": "%"
+      }
+    },
+    {
+      "id": "checks",
+      "duration": 5.2,
+      "template": "icon-grid",
+      "params": {
+        "title": "What it **catches**",
+        "items": [
+          {
+            "icon": "zap",
+            "label": "Motion",
+            "caption": "Easing, stagger"
+          },
+          {
+            "icon": "globe",
+            "label": "Pixels",
+            "caption": "Contrast, clipping"
+          },
+          {
+            "icon": "cloud",
+            "label": "Sound",
+            "caption": "Loudness, gaps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proof",
+      "duration": 4.0,
+      "template": "big-number",
+      "params": {
+        "value": 30,
+        "label": "broken films, all rejected"
+      }
+    },
+    {
+      "id": "cta",
+      "duration": 4.4,
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Now it can **see**.",
+        "action": "Try MarketingAgent",
+        "url": "github.com/avivgerz-hue/MarketingAgent",
+        "tone": "accent"
+      }
+    }
+  ]
+}

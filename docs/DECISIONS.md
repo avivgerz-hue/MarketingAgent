@@ -577,3 +577,79 @@ now M11). New: the director, sound design, real material, speed work and the rat
 elements and reading its tracks back (every keyframe segment, with start, end, from, to and the ease
 name). One model means the graphs, the lint rules and the browser cannot disagree. It also moves
 "two tweens on one property overlap" from a render time failure into `check`.
+
+### D61. Critique analyses at the film's own frame rate and renders a small preview
+
+`critique` compiles at draft size but at the film's frame rate (30), so every rule about frames and
+beats answers as the master would: a 15 fps compile moved cut times by up to 33 ms and made good
+cuts look late. The preview it renders is a draft (540p, 15 fps) by default and an animatic (270p,
+10 fps, `--animatic`) for the evals, which cuts a 30 second film from about 80 s to about 25 s.
+Shimmer needs a real draft and is skipped in an animatic.
+
+### D62. Banding is judged on pictures that can band; Chrome dithers its gradients
+
+Chrome dithers CSS gradients, and the draft encode keeps the dither, so a gradient made by the
+renderer does not band. Banding comes from images, from FFmpeg filters and from a grade without
+grain. The check reads the lossless still of each scene (a staircase of six or more flat runs, each
+one level from the last) and downgrades to a note when the pack's master grain hides it. The
+museum's banding film uses a 16 level image for that reason.
+
+### D63. Shimmer is measured, and `will-change: transform` on worlds and text blocks halves it
+
+The critique follows the centroid of a scene's main text across 24 frames and reports what is left
+after a smooth fit. Slowly drifting text jittered by 0.17 px; putting `will-change: transform` on
+`.world` and `.tb` composites those layers and brings it to 0.07 px, under the 0.1 px limit. It
+changes pixels, so the compiler version is 6.
+
+### D64. Text contrast is measured around the letters, not over the layer's box
+
+A layer's box can hold a pill, a card or a bright patch of the ground, and a median over the box
+read a CTA button as 2.2 to 1 when it is 4 to 1. The measurement now walks out of each glyph pixel
+(pixels of the text color) to the first other pixel and a little past the antialiased edge, and takes
+the worst of the 10th and 90th percentile of what it finds. Text that is nearly the color of its
+whole region is reported as lost (1.2 to 1). Under 4.5 is a warning, under 2.6 an error; large type
+needs 3.
+
+### D65. The eval builder is deterministic and uses no model
+
+`evals/lib/build.mjs` turns a brief into a video.json with the genre planner, the first buildable
+template of each beat and a campaign's copy. It stands in for an agent that follows the skill, so
+the suite measures the toolbox (templates, playbooks, compiler, lint, audio) and not a language
+model, runs in CI without secrets, and gives the same films every time. The cost is that the films
+are plainer than an agent's; the ratchet only cares that they do not get worse.
+
+### D66. The MA Score and the ratchet
+
+The score is the weighted mean of ten parts, each 0 to 1 from objective numbers (see
+`evals/README.md`); parts that do not apply to a film are left out. The baseline is committed;
+`pnpm eval` fails when a score falls more than 1 point or any count of findings grows; raising the
+baseline is `pnpm eval:accept`, which refuses to run over a regression. Render speed has a wide
+tolerance because CI machines differ.
+
+### D67. The museum is generated and committed
+
+`evals/bad/make.mjs` writes 30 films (video.json, case.json, sometimes a script that makes audio with
+FFmpeg) and the folders are committed, so people and agents can open them. A test requires, for
+each, the right rule, scene, element, a frame number and a fix of more than a few words. Audio films
+are made from synthetic tones so no model is needed.
+
+### D68. Hold time understands narration and transitions
+
+A text block the voice says while it is on screen needs `max(0.9, words / 3.3 + 0.3)` seconds, not
+twice the reading time, and never more than the plain rule. A transition still shows the leaving
+scene, so 40 percent of it counts as readable time. The tolerance went from 0.05 s to 0.1 s (three
+frames at 30 fps). Together they removed the false positives that M3 left in launch-30s.
+
+### D69. Words behind a mask are not reported by the browser audit
+
+The 9:16 audit measured words that wait below their mask or have left through it and reported them
+outside the safe zone. A finding about a word is now dropped when every layer holding that word is
+still entering or already leaving at that moment; the settled sample of each scene still catches
+the real ones.
+
+### D70. A perceptual hash regression suite for the examples
+
+`evals/hashes.json` holds, for each example film, a 64 bit dhash and a color signature of the
+settled frame of every scene and the middle of every transition. A test renders those frames and
+compares: a few bits of difference is noise, more is an unintended change. `node
+scripts/hash-examples.mjs --update` moves the baseline when a change is meant.

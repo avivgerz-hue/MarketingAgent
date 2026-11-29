@@ -1,0 +1,23 @@
+{
+  "id": "logo-sting-tessera",
+  "brief": "A 10 second logo sting for Tessera, a calendar app that plans your week for you.",
+  "genre": "logo-sting",
+  "subject": "tessera",
+  "aspect": "16:9",
+  "duration": 10,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 131,
+  "quick": true,
+  "expect": {
+    "durationSec": [
+      8.5,
+      11
+    ],
+    "aspect": "16:9",
+    "genre": "logo-sting",
+    "mustHave": [
+      "logo"
+    ]
+  }
+}

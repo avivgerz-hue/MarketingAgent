@@ -1,0 +1,23 @@
+{
+  "id": "logo-sting-fernly",
+  "brief": "A 8 second logo sting for Fernly, a plant care app that tells you exactly when each plant needs water.",
+  "genre": "logo-sting",
+  "subject": "fernly",
+  "aspect": "9:16",
+  "duration": 8,
+  "style": "retro-synthwave",
+  "audio": "music",
+  "seed": 134,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      6.8,
+      8.8
+    ],
+    "aspect": "9:16",
+    "genre": "logo-sting",
+    "mustHave": [
+      "logo"
+    ]
+  }
+}

@@ -30,3 +30,5 @@ audio/models/
 # Example working files
 examples/**/render-master.log
 examples/**/sheet-*.png
+critique/
+evals/results/

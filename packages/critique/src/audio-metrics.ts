@@ -10,6 +10,15 @@ import { type Finding, round } from "./types.js";
  * edited or replaced is still judged on what is really in it.
  */
 
+export const AUDIO_RULES = [
+  "loudness-off-target",
+  "true-peak",
+  "clipping",
+  "silent-gap",
+  "music-drowns-voice",
+  "caption-drift",
+] as const;
+
 export interface AudioMetrics {
   present: boolean;
   integratedLufs?: number | undefined;

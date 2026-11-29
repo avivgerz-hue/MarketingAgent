@@ -1,0 +1,24 @@
+{
+  "id": "code-walkthrough-fernly",
+  "brief": "A 45 second code walkthrough for Fernly, a plant care app that tells you exactly when each plant needs water.",
+  "genre": "code-walkthrough",
+  "subject": "fernly",
+  "aspect": "9:16",
+  "duration": 45,
+  "style": "soft-gradient-saas",
+  "audio": "music",
+  "seed": 139,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      38.3,
+      49.5
+    ],
+    "aspect": "9:16",
+    "genre": "code-walkthrough",
+    "mustHave": [
+      "hook",
+      "code"
+    ]
+  }
+}

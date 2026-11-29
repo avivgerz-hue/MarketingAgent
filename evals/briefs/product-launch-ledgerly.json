@@ -1,0 +1,24 @@
+{
+  "id": "product-launch-ledgerly",
+  "brief": "A 45 second product launch for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "product-launch",
+  "subject": "ledgerly",
+  "aspect": "16:9",
+  "duration": 45,
+  "style": "swiss-minimal",
+  "audio": "music",
+  "seed": 102,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      38.3,
+      49.5
+    ],
+    "aspect": "16:9",
+    "genre": "product-launch",
+    "mustHave": [
+      "hook",
+      "cta"
+    ]
+  }
+}

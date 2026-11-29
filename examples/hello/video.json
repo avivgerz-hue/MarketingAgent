@@ -202,6 +202,7 @@
           "id": "bg",
           "component": "background",
           "props": {
+            "kind": "solid",
             "color": "ink"
           }
         },
@@ -375,6 +376,7 @@
           "id": "bg",
           "component": "background",
           "props": {
+            "kind": "solid",
             "color": "accent"
           }
         },
@@ -523,7 +525,7 @@
         }
       ],
       "transitionOut": {
-        "type": "reveal",
+        "type": "wipe",
         "direction": "left",
         "duration": 0.5
       }

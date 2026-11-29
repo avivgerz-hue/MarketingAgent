@@ -44,7 +44,15 @@ the compiler or a style pack, not in this prose.
 - The bitrate of a master is capped, because grain does not compress.
 - Depth of field only blurs layers you gave a `depth`, so text stays sharp.
 
-## Yours to judge (look at the contact sheet)
+## Measured by critique (run `marketingagent critique`)
+
+Motion, pace and pixels are measured, not guessed: simultaneous starts, constant speed, dead air,
+too many things moving, text that never leaves, two heroes at once, cuts off the beat, the energy
+curve, contrast against the pixels actually behind text, clipped text, black, frozen and flickering
+frames, banding, shimmer. `references/critique.md` lists every rule and its fix. If critique says
+it, fix it; do not argue with a measurement because the sheet looked fine.
+
+## Yours to judge (look at the images critique writes)
 
 1. One focal point per scene. If two things shout, make one a `depth` -0.5 shape.
 2. The pack's character survives: a Swiss film should be quiet and exact, a synthwave film loud.
@@ -53,6 +61,7 @@ the compiler or a style pack, not in this prose.
 4. Do not stack effects: one hero motion, one transition style per film.
 5. Look at 9:16 and 1:1, not only 16:9.
 6. Never say a film looks good. Say what you saw in the frames: what is sharp, what is cut, what reads.
+7. Score the rubric from what you saw and cite frame numbers for every score under 9.
 
 ## Mixing rules of thumb
 

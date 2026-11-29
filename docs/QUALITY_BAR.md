@@ -122,39 +122,78 @@ These are the tells. A video that shows any of them fails review.
 13. No unmotivated motion. If you cannot say why it moves, it does not move.
 14. No inconsistent corner radii, stroke widths or shadow styles inside one film.
 
-## 8. Self review checklist (the critic pass)
+## 8. The vision pass (the critic pass)
 
-Before delivering, the agent looks at a contact sheet of at least 8 frames (hook, mid scene
-moments, and the last frame) and answers:
+Before delivering, the agent runs `marketingagent critique` and then looks at **every image** it
+wrote, one at a time, because each one shows something the others cannot:
 
-- Can I read every word of every text in the time it is on screen?
-- Is there exactly one thing my eye goes to in each frame?
-- Does the palette have one accent, and is contrast fine?
-- Is anything cut off, off-center by accident, or overlapping?
-- Would I mistake this for a template pack from a stock site? What makes it specific to this
-  brief?
+| Image | What it shows |
+| --- | --- |
+| `sheet.png` | The settled frame of each scene and the middle of each transition: layout, type, color |
+| `strips/<scene>.png` | Onion skin: 8 to 12 frames ghosted over each other with their frame numbers, so one still shows where things travel and how they ease |
+| `graphs/<scene>.png` | The motion graph, like an After Effects graph editor: position, scale, rotation and opacity curves per element with keyframes, the voice words and the beats on the time axis |
+| `attention.png` | Where the picture changes most each second, with the scene's focal element outlined: a warm spot outside the outline is a focal conflict |
+| `timeline.png` | The whole film: scenes, text on screen against the time it needs to be read, voice, music, sound effects, cuts, the energy curve against the genre's target, and every finding |
+| `audio.png` | Spectrogram, waveform and loudness over time of the final mix |
+
+Then it fills in the rubric below, in `critique.json`, and runs `marketingagent critique --verify`.
+
+### The rubric
+
+Ten dimensions, each scored from 0 to 10. The anchors say what a 4, a 7 and a 10 look like; score
+between them honestly. **Every score below 9 must cite the film frame numbers that justify it**
+and say in `notes` what is at those frames. A 10 means you looked for faults and found none.
+Averaging 8.5 or more with zero errors from the machine checks is the bar for delivery.
+
+<!-- rubric:start -->
+| Dimension | Ask | Open | 4 | 7 | 10 |
+| --- | --- | --- | --- | --- | --- |
+| **Hook** | Does the first second stop a viewer and promise something? | `sheet.png`, `strips/<first scene>.png`, `timeline.png` | Opens on a logo, a blank frame or a slow fade. The idea is not clear until several seconds in. | Motion starts at once and the first line is clear, but it is generic (a greeting or the product name) and the payoff comes late. | Within one second something moves and a specific promise or problem is on screen in six words or fewer. You could not skip it without losing the thread. |
+| **Hierarchy and readability** | In every frame, is there one thing to look at first, and can every word be read? | `sheet.png`, `attention.png`, `timeline.png` | Several things compete, some text is small or faint, a reader would have to pause the video. | A clear lead in most scenes. A few supporting lines are small or arrive too late to read once. | One focal element in every scene, sizes step down clearly, every block holds long enough to read twice, and the attention map agrees with what you meant. |
+| **Composition** | Is the frame arranged on purpose, with space, alignment and scale contrast? | `sheet.png`, `strips/<scene>.png` | Everything is centered or stacked by default, edges are crowded, nothing is aligned with anything. | Sound grid and spacing. Some scenes fall back on a centered default or leave an awkward empty area. | Asymmetry and scale contrast are chosen, at least a third of every frame is empty, edges and baselines line up across scenes, and 9:16 is recomposed, not shrunk. |
+| **Typography** | Are type choices, sizes, spacing and line breaks professional? | `sheet.png`, `strips/<scene>.png` | Mixed faces, uneven sizes, widows and orphans, awkward breaks, tracking left at default. | Two faces, a sensible scale. A few ragged lines, a stray orphan or a size that is close to its neighbour. | One display and one text face, a clear scale, tracking tuned for size, balanced breaks with no orphans, numbers and punctuation set with care. |
+| **Color and contrast** | Does the palette have a job for every color, and is everything readable against what is behind it? | `sheet.png`, `critique.json metrics.pixel` | Too many colors, or accents everywhere. Some text sits on busy or similar colors. | A coherent palette with one accent. One or two moments of weak contrast or a color that changes meaning. | Ground, ink, muted, one accent that covers under ten percent of the frame, measured contrast of 7:1 or better for body text, color meaning kept the same across scenes. |
+| **Motion craft** | Do things move with weight, easing and purpose, and does one move lead at a time? | `strips/<scene>.png`, `graphs/<scene>.png`, `attention.png` | Linear or unison movement, several things start at once, motion with no reason. | Eased and staggered, one family of easing. A few moves are mechanical or overlap their neighbours. | Every curve in the graphs is eased with a visible arrive and settle, staggers read as a sequence, exits are quicker than entrances, and only one hero move runs at a time. |
+| **Rhythm and sync** | Do cuts, words and sounds land together, and does the pace breathe? | `timeline.png`, `audio.png` | Cuts fall between beats or mid word, the pace is flat or frantic, picture and sound feel independent. | Most cuts land on beats and words. Some stretches rush or sag, and a few sounds are late. | Cuts on the beat within a frame, key words land with their visuals, energy follows the target curve, with busy moments followed by still ones. |
+| **Continuity and transitions** | Do scenes connect, and do transitions look chosen? | `sheet.png`, `timeline.png` | Transitions of different speeds and kinds with no logic, jarring jumps in color or scale between scenes. | One family of transitions. Some boundaries do not carry an element or a color from one scene to the next. | One transition language at one speed, motion direction continues across cuts, a shared element or color links each pair of scenes. |
+| **Sound** | Is the voice clear, the music supportive and the mix finished? | `audio.png`, `critique.json metrics.audio` | Voice masked or music loud, clipped peaks or long silences, sounds with no picture. | Voice clear, music ducked, loudness near target. Some effects are generic or a section of the music does not suit the picture. | Loudness within half a LU of target, true peak under -1 dBTP, the voice 10 dB or more over the music while speaking, effects placed on the picture's hits, music structure matches the story. |
+| **Message and CTA** | Is the point obvious, and does it end with one clear thing to do? | `sheet.png`, `timeline.png` | The viewer could not say what it is for. No ending action, or several competing ones. | The message is clear but generic. The ending says what to do but not where, or the last frame is crowded. | One idea per scene, in the viewer's words, building to one specific action with where to do it, held long enough on a finished final frame. |
+<!-- rubric:end -->
+
+### The questions that remain
+
+- Would I mistake this for a template pack from a stock site? What makes it specific to this brief?
 - Does the last frame look finished?
 
-Then it runs `marketingagent lint`, and fixes every error. Up to three passes.
+Then it fixes every error, weighs every warning, and runs `critique` again. Up to three passes.
 
 ## 9. What is enforced by machine today
+
+`marketingagent critique` reads the animation plans (`motion.json`, no render needed), the rendered
+frames and the mix. Every finding names the scene, the element, the frame and the fix.
 
 | Quality rule | Status |
 | --- | --- |
 | No wall clock, unseeded random, timers, network, CSS transitions | Lint rules, built |
-| No linear easing | Lint rule, built (`ease` strings and CSS timing functions) |
-| At most two typefaces | Lint rule, built |
+| No linear easing | `lint` (ease strings and CSS) and `critique` `linear-easing` (from the plans: errors when three or more moves are linear), built |
+| At most three typefaces (display, text, accent) | `lint` rule; `critique` `too-many-fonts` warns at three, errors above |
 | No emoji in visible text | Lint rule (warning), built |
 | No GSAP or Remotion | Lint rule, built |
-| Read-twice hold time | `check` warns (`hold-too-short`) from the real animation timing, built |
-| Text fits its box in every aspect, no overlap while on screen, inside the safe area | `check` errors, built; `check --browser` audits it in a real browser |
-| Contrast of text | Style pack tests (ink 7:1, muted 4.5:1, accent 3:1) and `check --browser` (WCAG AA), built |
+| Read-twice hold time | `check` warns (`hold-too-short`) from the real animation timing. Text the voice says while it is on screen needs less (spoken once, read once); 40 percent of a transition still counts as readable time. Built |
+| Text fits its box in every aspect, no overlap while on screen, inside the safe area | `check` errors, built; `check --browser` audits it in a real browser (words waiting behind a mask are not reported) |
+| Contrast of text | Style pack tests; `check --browser`; and `critique` `low-contrast`, measured on the rendered pixels around the letters, built |
 | Minimum type size 28 px | Style pack test, built |
-| Line length, grid alignment across scenes | Planned (M6) |
-| Loudness within 1 LU of target, true peak, clipping, ducking depth, voice over music | Measured by `mix` on the finished file and reported pass or fail, built. A `check` rule for supplied audio is planned (M6) |
-| Captions: 2 lines, line length per aspect, phrase breaks, no orphan word, at least 1 s, reading speed | Enforced by `captions`, warnings reported, built |
-| Captions line up with speech (drift under 80 ms) | Measured by `mix` by re-aligning the script on the final mix, built |
-| Scene cuts on beats | `snap`, reports every cut and its distance to a beat, built |
+| Wall of text, scenes under 1.2 s, orphan words, transitions at different speeds, loose colors | `critique` structure rules, built |
+| Hook in the first 0.4 s, a call to action where the genre needs one | `critique` `no-hook`, `missing-cta`, built |
+| Several things starting on one frame, too many things moving, dead air, text that never leaves, entrances fighting the layout, two heroes at once, two tweens on one property | `critique` motion rules, built |
+| Cuts on the beat (40 ms, error at 80 ms) and the energy curve against the target | `critique` `off-beat-cut`, `energy-curve-mismatch`, built |
+| Black, frozen and flickering frames; clipped text; content under platform interface; banding; shimmer; logos too small | `critique` pixel rules, built |
+| Loudness within 1 LU of target, true peak, clipping, silent gaps, voice over music | `mix` reports it; `critique` measures the final file again (`loudness-off-target`, `true-peak`, `clipping`, `silent-gap`, `music-drowns-voice`), built |
+| Captions: 2 lines, line length per aspect, phrase breaks, no orphan word, at least 1 s, reading speed | Enforced by `captions`, built. Burned in captions against scene content: `critique` `caption-collision` |
+| Captions line up with speech (drift under 80 ms) | `mix` re-aligns the script on the final mix; `critique` reports `caption-drift`, built |
+| Scene cuts on beats | `snap` moves them; `critique` measures them, built |
 | Sound effects never fight the voice | Placement rules (quieter under speech, density cap), built |
-| One hero motion per scene, entrance durations, scene length | Planned (M6). The compiler already has the plan data |
-| Black or frozen frames, clipped text in the render | Planned (M6) |
+| Anything not in a rule | The rubric above, filled in by the agent after looking at every image |
+
+Deliberately broken films for every rule above are in `evals/bad/`; a test makes `critique` reject
+each one. `pnpm eval` scores 40 briefs and a committed baseline stops quality from slipping.

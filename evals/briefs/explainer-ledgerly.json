@@ -1,0 +1,23 @@
+{
+  "id": "explainer-ledgerly",
+  "brief": "A 60 second explainer for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "explainer",
+  "subject": "ledgerly",
+  "aspect": "16:9",
+  "duration": 60,
+  "style": "whiteboard-sketch",
+  "audio": "music",
+  "seed": 112,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      51,
+      66
+    ],
+    "aspect": "16:9",
+    "genre": "explainer",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

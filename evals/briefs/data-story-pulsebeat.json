@@ -1,0 +1,24 @@
+{
+  "id": "data-story-pulsebeat",
+  "brief": "A 90 second data story for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "data-story",
+  "subject": "pulsebeat",
+  "aspect": "1:1",
+  "duration": 90,
+  "style": "editorial-serif",
+  "audio": "music",
+  "seed": 128,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      76.5,
+      99
+    ],
+    "aspect": "1:1",
+    "genre": "data-story",
+    "mustHave": [
+      "hook",
+      "chart"
+    ]
+  }
+}

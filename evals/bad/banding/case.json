@@ -11,5 +11,7 @@
       "scene": "ramp"
     }
   ],
-  "setupArgs": ["ramp"]
+  "setupArgs": [
+    "ramp"
+  ]
 }

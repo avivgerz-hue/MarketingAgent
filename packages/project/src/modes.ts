@@ -1,6 +1,6 @@
 import type { VideoJson } from "@marketingagent/schema";
 
-export const RENDER_MODES = ["draft", "master", "master-4k"] as const;
+export const RENDER_MODES = ["animatic", "draft", "master", "master-4k"] as const;
 export type RenderMode = (typeof RENDER_MODES)[number];
 
 export interface ModeSettings {
@@ -35,6 +35,15 @@ export function modeSettings(
     throw new ModeError(`--fps must be a whole number from 1 to 120, got ${fpsOverride}.`);
   }
   switch (mode) {
+    case "animatic":
+      return {
+        mode,
+        shortSide: 270,
+        fps: fpsOverride ?? 10,
+        crf: 30,
+        preset: "veryfast",
+        maxrateMbps: 4,
+      };
     case "draft":
       return {
         mode,

@@ -1,0 +1,23 @@
+{
+  "id": "vertical-short-fernly",
+  "brief": "A 20 second vertical short for Fernly, a plant care app that tells you exactly when each plant needs water.",
+  "genre": "vertical-short",
+  "subject": "fernly",
+  "aspect": "9:16",
+  "duration": 20,
+  "style": "retro-synthwave",
+  "audio": "music",
+  "seed": 124,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      17,
+      22
+    ],
+    "aspect": "9:16",
+    "genre": "vertical-short",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

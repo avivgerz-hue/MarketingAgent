@@ -1,0 +1,23 @@
+{
+  "id": "kinetic-type-pulsebeat",
+  "brief": "A 45 second kinetic type for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "kinetic-type",
+  "subject": "pulsebeat",
+  "aspect": "9:16",
+  "duration": 45,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 118,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      38.3,
+      49.5
+    ],
+    "aspect": "9:16",
+    "genre": "kinetic-type",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

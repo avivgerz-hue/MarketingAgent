@@ -51,7 +51,7 @@ describe("temporal pixel lint", () => {
   });
 
   it("frozen-frame: identical pictures for longer than the genre allows", () => {
-    const s = stack(100, (x, y, f) => (f < 10 ? 100 + ((x * 5 + f * 9) % 90) : 120 + (x % 5)));
+    const s = stack(100, (x, _y, f) => (f < 10 ? 100 + ((x * 5 + f * 9) % 90) : 120 + (x % 5)));
     const found = lintTemporal(temporalSeries(s, 15), {
       motion: { ...motion, duration: 6.6 },
       deadAirSeconds: 2,

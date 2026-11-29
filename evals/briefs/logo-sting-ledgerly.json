@@ -1,0 +1,23 @@
+{
+  "id": "logo-sting-ledgerly",
+  "brief": "A 8 second logo sting for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "logo-sting",
+  "subject": "ledgerly",
+  "aspect": "16:9",
+  "duration": 8,
+  "style": "swiss-minimal",
+  "audio": "music",
+  "seed": 132,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      6.8,
+      8.8
+    ],
+    "aspect": "16:9",
+    "genre": "logo-sting",
+    "mustHave": [
+      "logo"
+    ]
+  }
+}

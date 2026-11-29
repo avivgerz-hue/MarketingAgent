@@ -29,6 +29,9 @@ Timing for 5 seconds: reveal from 0.2 s, text settled by 1.95 s, hold 3.05 s.
 
 ## Judging a render
 
+Use `marketingagent critique` and open every image it writes (`references/critique.md`). The older
+short list below is still the right set of questions for a contact sheet.
+
 Look at a contact sheet of at least 6 frames including the first moments, mid reveal, the settled
 state and the last frame. Ask: can I read it, where does my eye go, does anything look cut off or
 unintended, does the end look finished. Banding in dark gradients at `--draft` is normal

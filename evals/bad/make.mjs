@@ -641,7 +641,7 @@ add("banding", {
 
 add("shimmer", {
   title: "Shimmering text",
-  why: "A headline drifts a few pixels over several seconds, so its edges crawl.",
+  why: "A headline scales up by four percent over four and a half seconds, so its edges crawl.",
   stage: "pixels",
   expect: [{ rule: "shimmer", severity: "warning", scene: "drift", layer: "h" }],
   video: film("shimmer", [

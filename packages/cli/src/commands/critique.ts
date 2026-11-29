@@ -25,7 +25,7 @@ export const critiqueCommand: Command = {
   name: "critique",
   summary:
     "Look at the film like a post production house: motion and pixel lint, onion skin strips, motion graphs, attention maps, a timeline, the audio, and a rubric to fill in.",
-  usage: `${PRODUCT.cli} critique [project-dir] [--scene <id>] [--aspect 16:9|9:16|1:1|all] [--out <folder>] [--no-render] [--no-images] [--platform tiktok|reels|shorts|all] [--verify] [--json]`,
+  usage: `${PRODUCT.cli} critique [project-dir] [--scene <id>] [--aspect 16:9|9:16|1:1|all] [--out <folder>] [--no-render] [--no-images] [--animatic] [--platform tiktok|reels|shorts|all] [--verify] [--json]`,
   positionals: [0, 1],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
@@ -64,6 +64,7 @@ export const critiqueCommand: Command = {
       description:
         "Check the rubric you filled in in critique.json: every score, frames for scores under 9, every image opened. Prints the average.",
     },
+    animatic: { type: "boolean", description: "Render the preview at 270p and 10 fps: much faster, less detail." },
     style: {
       type: "string",
       value: "<pack>",
@@ -126,6 +127,7 @@ export const critiqueCommand: Command = {
             scene: stringOption(args, "scene"),
             outDir: aspects.length > 1 ? join(critiqueDir, aspect.replace(":", "x")) : critiqueDir,
             render: !boolOption(args, "no-render"),
+            mode: boolOption(args, "animatic") ? "animatic" : "draft",
             images: !boolOption(args, "no-images"),
             platforms,
           },

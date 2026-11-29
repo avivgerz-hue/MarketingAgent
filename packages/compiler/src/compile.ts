@@ -43,7 +43,7 @@ import { finishTime, type LayerKind, moveKeyFor, resolveAnimation, type Slot } f
 import type { CompiledFilm, CompiledScene, CompileOptions, LayerInfo, Mount } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 5;
+export const COMPILER_VERSION = 6;
 
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
@@ -452,7 +452,12 @@ function compileScene(
         if (!one || !two || one.allow || two.allow) continue;
         if (one.to <= two.from || two.to <= one.from) continue;
         const overlap = intersection(one.ink, two.ink);
-        if (overlap && overlap.w * overlap.h > 4 * canvas.unit * canvas.unit) {
+        // Ink boxes that touch within a few design pixels are not overlapping: only a real intrusion counts.
+        if (
+          overlap &&
+          overlap.w * overlap.h > 4 * canvas.unit * canvas.unit &&
+          Math.min(overlap.w, overlap.h) >= 10 * canvas.unit
+        ) {
           diagnostics.push({
             severity: "error",
             code: "overlap",

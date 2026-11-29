@@ -36,6 +36,7 @@ import {
 const ASPECTS = ["16:9", "9:16", "1:1"] as const;
 
 const MODE_OPTIONS: Record<string, OptionSpec> = {
+  animatic: { type: "boolean", description: "270p at 10 fps. The fastest look, for timing and structure." },
   draft: { type: "boolean", description: "540p at 15 fps. Fast, for iterating." },
   master: { type: "boolean", description: "1080p at the film's frame rate. For delivery." },
   "4k": { type: "boolean", description: "2160p master." },
@@ -59,10 +60,12 @@ const JSON_OPTION: OptionSpec = {
 };
 
 export function modeFrom(args: ParsedArgs, fallback: RenderMode): RenderMode {
-  const picked = (["draft", "master", "4k"] as const).filter((flag) => boolOption(args, flag));
+  const picked = (["animatic", "draft", "master", "4k"] as const).filter((flag) =>
+    boolOption(args, flag),
+  );
   if (picked.length > 1)
     throw new UsageError(
-      `Choose one of --draft, --master and --4k, not ${picked.map((p) => `--${p}`).join(" and ")}.`,
+      `Choose one of --animatic, --draft, --master and --4k, not ${picked.map((p) => `--${p}`).join(" and ")}.`,
     );
   if (picked[0] === "4k") return "master-4k";
   return picked[0] ?? fallback;

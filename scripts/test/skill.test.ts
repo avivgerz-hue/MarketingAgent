@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COMMANDS } from "@marketingagent/cli";
 import { PRODUCT } from "@marketingagent/engine";
+import { AUDIO_RULES, MOTION_RULES, PIXEL_RULES, RUBRIC, STRUCTURE_RULES } from "@marketingagent/critique";
 import { RULES } from "@marketingagent/lint";
 import { iconNames } from "@marketingagent/scenes";
 import {
@@ -125,8 +126,18 @@ describe("skill references", () => {
       expect(audio.includes(sound), sound).toBe(true);
   });
 
+  it("critique.md documents every critique rule and every rubric dimension", () => {
+    const doc = read("critique.md");
+    for (const rule of [...MOTION_RULES, ...STRUCTURE_RULES, ...PIXEL_RULES, ...AUDIO_RULES]) {
+      expect(doc.includes(`\`${rule}\``), rule).toBe(true);
+    }
+    for (const d of RUBRIC) expect(doc.toLowerCase().includes(d.name.toLowerCase().split(" ")[0] as string), d.id).toBe(true);
+    expect(doc).toContain("--verify");
+  });
+
   it("only use em dash free writing", () => {
     for (const file of [
+      "critique.md",
       "audio.md",
       "video-json.md",
       "animation.md",

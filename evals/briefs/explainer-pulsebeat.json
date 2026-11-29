@@ -1,0 +1,23 @@
+{
+  "id": "explainer-pulsebeat",
+  "brief": "A 120 second explainer for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "explainer",
+  "subject": "pulsebeat",
+  "aspect": "1:1",
+  "duration": 120,
+  "style": "paper-cutout",
+  "audio": "music",
+  "seed": 113,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      102,
+      132
+    ],
+    "aspect": "1:1",
+    "genre": "explainer",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

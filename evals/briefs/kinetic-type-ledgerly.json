@@ -1,0 +1,23 @@
+{
+  "id": "kinetic-type-ledgerly",
+  "brief": "A 20 second kinetic type for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "kinetic-type",
+  "subject": "ledgerly",
+  "aspect": "16:9",
+  "duration": 20,
+  "style": "swiss-minimal",
+  "audio": "music",
+  "seed": 117,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      17,
+      22
+    ],
+    "aspect": "16:9",
+    "genre": "kinetic-type",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

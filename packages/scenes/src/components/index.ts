@@ -80,6 +80,7 @@ function buildOne(layer: Layer, ctx: BuildContext): Built {
  */
 export const COMPONENT_CSS = `
 .world, .hud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.world, .tb { will-change: transform; }
 .tb, .ln, .wd, .ch, .mk, .it, .sh, .im, .bg, .fx, .mkr, .dv, .cl { position: absolute; margin: 0; padding: 0; }
 .tb { font-kerning: normal; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
 .ln, .wd, .ch { white-space: pre; }

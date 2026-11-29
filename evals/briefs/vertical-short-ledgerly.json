@@ -1,0 +1,23 @@
+{
+  "id": "vertical-short-ledgerly",
+  "brief": "A 30 second vertical short for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "vertical-short",
+  "subject": "ledgerly",
+  "aspect": "9:16",
+  "duration": 30,
+  "style": "playful-cartoon",
+  "audio": "music",
+  "seed": 122,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      25.5,
+      33
+    ],
+    "aspect": "9:16",
+    "genre": "vertical-short",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

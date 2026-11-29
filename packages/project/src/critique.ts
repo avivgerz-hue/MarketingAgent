@@ -25,6 +25,7 @@ import {
   focalLayer,
   frameAt,
   graphHtml,
+  parseHex,
   indexOf,
   lintAudio,
   lintLogos,
@@ -71,6 +72,8 @@ export interface CritiqueRequest {
   render?: boolean | undefined;
   /** Platforms for 9:16 safe zone checks. */
   platforms?: string[] | undefined;
+  /** The size of the preview render: draft (540p, default) or animatic (270p, much faster). */
+  mode?: "draft" | "animatic" | undefined;
   /** Draw the pictures (graphs, strips, attention, timeline, sheet, audio). Default true. Off for evals. */
   images?: boolean | undefined;
 }
@@ -115,7 +118,8 @@ const FONT = fileURLToPath(
   new URL("../../../styles/fonts/inter/inter-latin-500-normal.woff2", import.meta.url),
 );
 
-const NEEDS_CTA = new Set(["product-launch", "app-demo", "vertical-short"]);
+// A vertical short may end on a loop that sets up the first frame again, so it is not held to a CTA.
+const NEEDS_CTA = new Set(["product-launch", "app-demo"]);
 
 function toFinding(d: Diagnostic, motion: MotionFilm): Finding {
   const scene = motion.scenes.find((s) => s.id === d.scene);
@@ -135,7 +139,9 @@ function toFinding(d: Diagnostic, motion: MotionFilm): Finding {
   };
 }
 
-function energyTargetOf(project: Project, genre: string | undefined): EnergyTarget {
+function energyTargetOf(project: Project, genre: string | undefined, hasMusic: boolean): EnergyTarget {
+  // The energy curve is the music's. A silent film has no target to follow.
+  if (!hasMusic) return undefined;
   const own = (project.video.audio?.music as { energy?: unknown } | undefined)?.energy;
   if (Array.isArray(own) && own.length > 0) return own as [number, number][];
   if (typeof own === "string" && own in ENERGY_SHAPES) return own;
@@ -187,7 +193,8 @@ export async function critiqueFilm(
   let t0 = Date.now();
   // Draft size, the film's own frame rate: pictures are cheap, but every rule about frames and
   // beats must answer the way the master would.
-  const draftSettings = modeSettings("draft", project.video);
+  const previewMode = request.mode ?? "draft";
+  const draftSettings = modeSettings(previewMode, project.video);
   const settings = { ...draftSettings, fps: project.video.meta.fps };
   const platforms =
     request.platforms ??
@@ -218,9 +225,11 @@ export async function critiqueFilm(
     };
     hookOptional = genreId === "logo-sting";
   }
-  const energyTarget = energyTargetOf(project, genreId);
   const hasMusic =
-    existsSync(join(root, "audio", "music.grid.json")) || motion.markers.beats.length > 1;
+    existsSync(join(root, "audio", "music.grid.json")) ||
+    motion.markers.beats.length > 1 ||
+    project.video.audio?.music !== undefined;
+  const energyTarget = energyTargetOf(project, genreId, hasMusic);
 
   // 2. lint what can be read from the plans
   const findings: Finding[] = [
@@ -293,7 +302,7 @@ export async function critiqueFilm(
       try {
         const rendered = await renderFilm(project, services, {
           aspect,
-          mode: "draft",
+          mode: previewMode,
           audio: audio.present,
           finish: false,
         });
@@ -459,7 +468,7 @@ export async function critiqueFilm(
       }
       const stills = await renderFrameFiles(project, services, {
         aspect,
-        mode: "draft",
+        mode: previewMode,
         frames: samples.map((s) => s.frame),
       });
       try {
@@ -498,6 +507,12 @@ export async function critiqueFilm(
         const texts = scene.layers
           .filter((l) => l.text && !l.background && !l.fixed)
           .map((l) => ({ l, w: settledWindow(l) }))
+          .map(({ l, w }) => {
+            // The window ends where the transition out begins: a scene that is leaving is not drifting slowly.
+            const leaving = motion.transitions.find((t) => t.from === scene.id);
+            const limit = scene.duration - (leaving ? leaving.end - leaving.start : 0) - 0.1;
+            return { l, w: [w[0], Math.min(w[1], limit)] as [number, number] };
+          })
           .filter(({ w }) => w[1] - w[0] >= 2.0)
           .sort((a, b) => (b.l.text?.sizePx ?? 0) - (a.l.text?.sizePx ?? 0));
         const pick = texts[0];
@@ -506,7 +521,8 @@ export async function critiqueFilm(
         const first = Math.min(maxFrame - 24, Math.round((scene.start + at) * fps));
         if (first >= 0) windows.push({ scene, layer: pick.l, at, first });
       }
-      if (windows.length > 0) {
+      // A 270p preview cannot show a tenth of a pixel; shimmer needs a real draft.
+      if (windows.length > 0 && gray.width >= 200 && previewMode !== "animatic") {
         const wanted12 = windows.flatMap((w) => Array.from({ length: 24 }, (_, i) => w.first + i));
         const stack = await decodeRgbFrames(videoFile, wanted12, {
           workDir: join(workDir, "shimmer"),
@@ -521,8 +537,13 @@ export async function critiqueFilm(
             motion,
             Math.max(8, motion.canvas.width * 0.02),
           );
-          const { rms, drift } = shimmerResidual(stack, idx, region);
-          const f = shimmerFinding(w.scene, w.layer, w.at, motion, rms, drift);
+          const { rms, drift } = shimmerResidual(
+            stack,
+            idx,
+            region,
+            parseHex(w.layer.text?.color ?? ""),
+          );
+          const f = shimmerFinding(w.scene, w.layer, w.at, motion, rms, drift, stack.width);
           if (f) findings.push(f);
         }
       }

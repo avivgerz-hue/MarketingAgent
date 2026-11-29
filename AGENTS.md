@@ -45,13 +45,15 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 | `packages/compiler` | `video.json` to one composition per scene, content hashes, segments (scene bodies and transitions), stitched render projects |
 | `packages/project` | Project folders, `init`, render modes, the clip cache, rendering, stills, contact sheets, exports |
 | `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
-| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `styles`, `preview`, `brand`, `grid`, `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
+| `packages/critique` | The eye: motion lint (from `motion.json`), structure lint, pixel lint, audio measurements, the charts (strips, graphs, attention, timeline), the rubric, the MA Score, perceptual hashes |
+| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `critique`, `styles`, `preview`, `brand`, `grid`, `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
 | `schemas/` | Generated JSON Schemas. A test fails when they drift from the zod source |
 | `audio/` | Python 3.12 project (uv): voice (Kokoro, lexicon, G2P, alignment), captions, the music composer and beat tools, the SFX synthesizer and placement, the FFmpeg mix and measurements, and the CC0 sample pack. Called by the Node CLI as `python -m marketingagent_audio <command> --json` |
 | `styles/` | One folder per style pack (`tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`, `README.md`), the reference film (`reference/`), bundled fonts (`fonts/`, with `fonts.json`), icon license (`icons/`) |
-| `genres/` | Genre playbooks. Empty until M5 |
+| `genres/` | Genre playbooks (`playbook.json` per genre, with pacing: beats on cuts, dead air allowance) |
 | `examples/` | `hello`: a 10 second silent kinetic typography film. `launch-30s`: a 30 second voiced, scored, captioned launch teaser. Specs only, renders and generated audio are ignored by git |
-| `evals/`, `site/` | Reserved. See the README in each |
+| `evals/` | 40 briefs, `pnpm eval`, the MA Score and its committed baseline, the ratchet, the bad film museum (`evals/bad`), perceptual hashes of the examples |
+| `site/` | Reserved. See the README |
 | `skills/marketingagent/` | The installable Agent Skill: `SKILL.md` and `references/` |
 | `docs/` | `SPEC.md`, `QUALITY_BAR.md`, `ROADMAP.md`, `PROGRESS.md`, `DECISIONS.md` |
 | `scripts/` | Repo checks: licenses, hygiene, determinism, offline render proof, icon vendoring |
@@ -75,6 +77,9 @@ pnpm check:offline    # renders the smoke test with the network removed (Linux)
 pnpm check:determinism # the same frame in two processes has identical pixels
 pnpm doctor           # what is installed, with fix steps
 pnpm smoke            # doctor + renders a 5 second title card and verifies the pixels
+pnpm eval             # the quick eval subset against evals/baseline.json (fails on a regression)
+pnpm eval --subset full   # all 40 briefs;  pnpm eval:accept raises the baseline
+pnpm eval:museum      # the bad film museum
 ```
 
 Python audio project:
@@ -189,3 +194,23 @@ Learned by reading its docs and source and by experiment. Keep this list current
 - `vignette=angle=` in FFmpeg: a LARGER angle is a stronger vignette.
 - Background jobs started from a tool call die with it. Use `setsid nohup ... & disown`.
 - Look at sheets of all twelve packs after any change to scenes, text layout or the compiler.
+
+## Lessons from M6 (the eye)
+
+- Judge a film with `marketingagent critique`, then open every image it writes. A contact sheet
+  cannot show motion, timing or sound. Never score a rubric dimension from memory: cite frames.
+- Motion data comes from the real runtime on stand in elements (`describeScene` in `packages/motion`),
+  so graphs, lint and the browser cannot disagree. New presets need nothing extra to be graphed.
+- A rule is only as good as its false positive rate on the shipped films. Run `critique` on every
+  example after changing a rule, and fix the rule or the example (and write down which and why).
+- Pixel rules read the draft render and lossless stills; shimmer needs a draft, not an animatic.
+  Chrome dithers gradients, so banding comes from images and filters, not CSS.
+- `meta.genre` sets the pace standard (dead air, cuts on the beat). A scene that is a deliberate
+  stillness says `"hold": true`; never use it to silence a finding.
+- When you add a rule: add a bad film to `evals/bad/make.mjs`, a unit test, a row in
+  `skills/marketingagent/references/critique.md`, and rerun `pnpm eval`. When the rubric changes, run
+  `node scripts/sync-rubric.mjs`.
+- `evals/baseline.json` only moves up (`pnpm eval:accept` refuses over a regression). The examples'
+  perceptual hashes (`evals/hashes.json`) move with `node scripts/hash-examples.mjs --update` after a
+  change that is meant.
+- Compiler version is 6: `will-change: transform` on worlds and text blocks (shimmer).

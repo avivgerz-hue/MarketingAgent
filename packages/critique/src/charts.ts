@@ -112,7 +112,7 @@ canvas{display:block}
 
 // ---- motion graphs ---------------------------------------------------------------------------
 
-function valueOf(track: MotionTrack, t: number): number | undefined {
+function valueAtTime(track: MotionTrack, t: number): number | undefined {
   const segs = track.segments;
   const first = segs[0];
   if (!first) return undefined;
@@ -212,7 +212,7 @@ function curvesFor(
       const raw =
         isReveal && (track.property === "clipPath" || track.property === "filter")
           ? progressOf(track, t)
-          : valueOf(track, t);
+          : valueAtTime(track, t);
       if (raw === undefined) continue;
       points.push([t, isReveal && track.property !== "draw" ? raw : convert(raw)]);
     }
@@ -223,7 +223,7 @@ function curvesFor(
         const raw =
           isReveal && (track.property === "clipPath" || track.property === "filter")
             ? progressOf(track, t)
-            : valueOf(track, t);
+            : valueAtTime(track, t);
         if (raw !== undefined)
           keys.push([t, isReveal && track.property !== "draw" ? raw : convert(raw)]);
       }
@@ -695,11 +695,11 @@ export function timelineHtml(input: TimelineInput): {
       `<circle cx="${n(x(hit.t))}" cy="${y + 6 + row * 10}" r="2.6" fill="${COLORS[row % COLORS.length]}"/>`,
     );
   }
-  kinds.forEach((k, row) =>
+  kinds.forEach((k, row) => {
     parts.push(
       `<text x="${left - 8}" y="${y + 9 + row * 10}" font-size="8.5" fill="${MUTED}" text-anchor="end">${esc(k)}</text>`,
-    ),
-  );
+    );
+  });
   y += Math.max(30, kinds.length * 10 + 14);
 
   // energy

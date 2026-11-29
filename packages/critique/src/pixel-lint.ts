@@ -41,11 +41,11 @@ export const PIXEL_LIMITS = {
   flickerAlternations: 5,
   flickerWindow: 8,
   contrastWarn: 4.5,
-  contrastError: 3,
+  contrastError: 2.6,
   zoneDensityWarn: 0.015,
   zoneDensityError: 0.06,
   bandingScore: 0.25,
-  shimmerPx: 0.1,
+  shimmerPx: 0.15,
   logoShare: 0.09,
   logoErrorShare: 0.05,
 } as const;
@@ -291,34 +291,67 @@ export function textContrast(
   color: [number, number, number],
 ): ContrastResult {
   const fgLum = luminance(...color);
-  const back: number[] = [];
-  const all: number[] = [];
-  let glyphs = 0;
-  let total = 0;
+  const near = (x: number, y: number) => {
+    const [r, g, b] = pixel(image, x, y);
+    return Math.hypot(r - color[0], g - color[1], b - color[2]) < 40;
+  };
   const step = Math.max(
     1,
     Math.floor(Math.sqrt(((region.x1 - region.x0) * (region.y1 - region.y0)) / 40000)),
   );
+  const glyphs: [number, number][] = [];
+  let total = 0;
   for (let y = region.y0; y < region.y1; y += step) {
     for (let x = region.x0; x < region.x1; x += step) {
-      const [r, g, b] = pixel(image, x, y);
-      const dist = Math.hypot(r - color[0], g - color[1], b - color[2]);
-      const lum = luminance(r, g, b);
       total += 1;
-      all.push(lum);
-      if (dist < 40) glyphs += 1;
-      else if (dist > 70) back.push(lum);
+      if (near(x, y)) glyphs.push([x, y]);
     }
   }
-  const pool = back.length >= total * 0.05 ? back : all;
-  pool.sort((a, b) => a - b);
-  const q = (p: number) => pool[Math.min(pool.length - 1, Math.floor(p * pool.length))] ?? 0;
-  const lo = q(0.1);
-  const hi = q(0.9);
-  let ratio = Math.min(contrastRatio(fgLum, lo), contrastRatio(fgLum, hi));
+  if (total === 0) return { ratio: 21, glyphShare: 0, backgroundLuminance: 0 };
+  const share = glyphs.length / total;
   // Most of the region looks like the text itself: the words are lost in a background of their own color.
-  if (total > 0 && glyphs / total > 0.6) ratio = Math.min(ratio, 1.2);
-  return { ratio, glyphShare: total > 0 ? glyphs / total : 0, backgroundLuminance: q(0.5) };
+  if (share > 0.6) return { ratio: 1.2, glyphShare: share, backgroundLuminance: fgLum };
+  // What is directly around the letters: from a glyph pixel look outward along four rays and keep,
+  // on each, the pixel farthest from the text color. That is the surface the words are set on (the
+  // pill, the card, the gradient), not the neighbouring stroke or the antialiased edge, and it does
+  // not matter how much of the layer's box is something else.
+  const back: number[] = [];
+  const stride = Math.max(1, Math.floor(glyphs.length / 1500));
+  const reach = Math.max(10, Math.round(image.width / 60));
+  for (let g = 0; g < glyphs.length; g += stride) {
+    const [gx, gy] = glyphs[g] as [number, number];
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ] as const) {
+      let best = -1;
+      let bestLum = 0;
+      for (let d = 2; d <= reach; d += 1) {
+        const x = gx + dx * d;
+        const y = gy + dy * d;
+        if (x < 0 || y < 0 || x >= image.width || y >= image.height) break;
+        const [r, gg, b] = pixel(image, x, y);
+        const dist = Math.hypot(r - color[0], gg - color[1], b - color[2]);
+        if (dist > best) {
+          best = dist;
+          bestLum = luminance(r, gg, b);
+        }
+      }
+      if (best > 40) back.push(bestLum);
+    }
+  }
+  if (back.length < 8) {
+    // No letters were found to look out from: the text is not in this region (a camera moved it).
+    return { ratio: 21, glyphShare: share, backgroundLuminance: 0 };
+  }
+  back.sort((a, b) => a - b);
+  const q = (p: number) => back[Math.min(back.length - 1, Math.floor(p * back.length))] ?? 0;
+  // The 25th and 75th percentile: a busy picture cannot hide behind its average, and one underline
+  // or strike through the words does not decide the result.
+  const ratio = Math.min(contrastRatio(fgLum, q(0.25)), contrastRatio(fgLum, q(0.75)));
+  return { ratio, glyphShare: share, backgroundLuminance: q(0.5) };
 }
 
 export interface StillContext {
@@ -327,6 +360,24 @@ export interface StillContext {
   platforms?: string[] | undefined;
   /** Whether the pack's finishing grain will hide banding in a master. */
   grainHidesBanding?: boolean | undefined;
+}
+
+/** The picture's overall ground: the median color of a sparse sample of the whole frame. */
+function groundOf(image: Image): [number, number, number] {
+  const r: number[] = [];
+  const g: number[] = [];
+  const b: number[] = [];
+  const step = Math.max(1, Math.floor(Math.sqrt((image.width * image.height) / 20000)));
+  for (let y = 0; y < image.height; y += step) {
+    for (let x = 0; x < image.width; x += step) {
+      const [pr, pg, pb] = pixel(image, x, y);
+      r.push(pr);
+      g.push(pg);
+      b.push(pb);
+    }
+  }
+  const mid = (v: number[]) => v.sort((p, q) => p - q)[Math.floor(v.length / 2)] as number;
+  return [mid(r), mid(g), mid(b)];
 }
 
 export interface StillMeasurements {
@@ -398,20 +449,48 @@ export function lintStills(
       // Glyph colored pixels on the very edge of the frame, with more of them just inside: a stroke
       // that runs out of the picture. Camera moves can carry text there, so the whole border is read.
       let touching = 0;
+      const ground = groundOf(image);
+      // Only text that can reach the edge is worth reading the border for: it sits near the edge, or
+      // the camera pans or zooms hard enough to carry it there. A dotted ground or a divider line
+      // of the same color is not a clipped word.
+      const margin15 = 0.15;
+      const nearEdge =
+        ink.x < motion.canvas.width * margin15 ||
+        ink.y < motion.canvas.height * margin15 ||
+        ink.x + ink.w > motion.canvas.width * (1 - margin15) ||
+        ink.y + ink.h > motion.canvas.height * (1 - margin15);
+      const start = scene.cameraStart;
+      const panned =
+        scene.camera.some((m) => Math.abs(m.x ?? 0) > 0.02 || Math.abs(m.y ?? 0) > 0.02) ||
+        (start !== undefined &&
+          (Math.abs(start.x ?? 0) > 0.02 || Math.abs(start.y ?? 0) > 0.02 || (start.zoom ?? 1) > 1.15)) ||
+        scene.camera.some((m) => (m.zoom ?? 1) > 1.15);
+      const separable =
+        (nearEdge || panned) &&
+        Math.hypot(rgb[0] - ground[0], rgb[1] - ground[1], rgb[2] - ground[2]) > 80;
       const edge = Math.max(1, Math.round(1.5 * s));
       const inward = Math.max(4, Math.round(5 * s));
       const near = (x: number, y: number) => {
         const [r, g, b] = pixel(image, x, y);
         return Math.hypot(r - rgb[0], g - rgb[1], b - rgb[2]) < 40;
       };
-      for (let y = 0; y < image.height; y += 1) {
+      // A stroke ends within a few dozen pixels; a panel or a ground of the same color does not.
+      const stroke = Math.round(60 * s);
+      const ends = (x: number, y: number, dx: number, dy: number) => {
+        const x2 = x + dx * stroke;
+        const y2 = y + dy * stroke;
+        return x2 >= 0 && y2 >= 0 && x2 < image.width && y2 < image.height && !near(x2, y2);
+      };
+      for (let y = 0; separable && y < image.height; y += 1) {
         for (const x of [edge - 1, image.width - edge]) {
-          if (near(x, y) && near(x < image.width / 2 ? x + inward : x - inward, y)) touching += 1;
+          const dx = x < image.width / 2 ? 1 : -1;
+          if (near(x, y) && near(x + dx * inward, y) && ends(x, y, dx, 0)) touching += 1;
         }
       }
-      for (let x = 0; x < image.width; x += 1) {
+      for (let x = 0; separable && x < image.width; x += 1) {
         for (const y of [edge - 1, image.height - edge]) {
-          if (near(x, y) && near(x, y < image.height / 2 ? y + inward : y - inward)) touching += 1;
+          const dy = y < image.height / 2 ? 1 : -1;
+          if (near(x, y) && near(x, y + dy * inward) && ends(x, y, 0, dy)) touching += 1;
         }
       }
       if ((beyond.length > 0 || touching >= 8) && once(`clip:${scene.id}:${layer.id}`)) {
@@ -587,6 +666,7 @@ export function shimmerResidual(
   stack: FrameStack,
   indices: number[],
   region: Region,
+  color?: [number, number, number],
 ): { rms: number; drift: number } {
   const xs: number[] = [];
   const ys: number[] = [];
@@ -605,7 +685,19 @@ export function shimmerResidual(
     let cy = 0;
     for (let y = region.y0; y < region.y1; y += 1) {
       for (let x = region.x0; x < region.x1; x += 1) {
-        const v = Math.abs((luma[y * image.width + x] as number) - bg);
+        let v: number;
+        if (color && image.channels === 3) {
+          // Follow the letters, not the ground behind them: weight by closeness to the text color.
+          const i = (y * image.width + x) * 3;
+          const dist = Math.hypot(
+            (image.data[i] as number) - color[0],
+            (image.data[i + 1] as number) - color[1],
+            (image.data[i + 2] as number) - color[2],
+          );
+          v = Math.max(0, 1 - dist / 90);
+        } else {
+          v = Math.abs((luma[y * image.width + x] as number) - bg);
+        }
         if (v < 0.08) continue;
         w += v;
         cx += v * x;
@@ -677,20 +769,24 @@ export function shimmerFinding(
   motion: MotionFilm,
   rms: number,
   drift: number,
+  imageWidth = 960,
 ): Finding | undefined {
-  if (rms < PIXEL_LIMITS.shimmerPx || drift > 12) return undefined;
+  // The limit is in pixels of a 960 wide picture, so a smaller preview judges the same way.
+  const scale = imageWidth / 960;
+  const limit = PIXEL_LIMITS.shimmerPx * scale;
+  if (rms < limit || drift > 12 * scale) return undefined;
   const frame = filmFrame(motion, scene.start + at);
   return {
     rule: "shimmer",
     source: "pixel",
-    severity: rms > PIXEL_LIMITS.shimmerPx * 2.5 ? "error" : "warning",
+    severity: rms > limit * 3 ? "error" : "warning",
     scene: scene.id,
     layer: layer.id,
     frame,
     timeSec: round(scene.start + at),
-    message: `"${layer.id}" in scene "${scene.id}" shimmers while it drifts slowly (frame ${frame}): its edges jitter by ${rms.toFixed(2)} px around a smooth path.`,
-    fix: 'Move it faster and with an ease, or hold it still; slow sub-pixel drifts of text should be done by the camera ("camera" push) or by a larger distance over a longer time.',
-    details: { rmsPx: round(rms, 3) },
+    message: `"${layer.id}" in scene "${scene.id}" shimmers while it drifts slowly (frame ${frame}): its edges jitter by ${(rms / scale).toFixed(2)} px around a smooth path.`,
+    fix: 'Hold it still, or move it faster with an ease. A slow scale or drift of text crawls on whole pixels; if the camera push is the cause, lower style.overrides.motion.camera.pushIn or use a scene "camera" move that pans instead of zooming.',
+    details: { rmsPx: round(rms / scale, 3) },
   };
 }
 

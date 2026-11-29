@@ -1,6 +1,6 @@
 ---
 name: marketingagent
-description: Make professional animated videos (product launches, app demos from real screenshots, explainers, kinetic typography, vertical shorts with captions, data stories with charts, logo stings, code walkthroughs) with a local voice, music, sound effects and burned in captions, locally and for free, by writing a video.json from scene templates and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video, with or without sound. Never for live-action footage. Films come in 16:9, 9:16 and 1:1 in twelve style packs; read "What works today" before promising anything.
+description: Make professional animated videos (product launches, app demos from real screenshots, explainers, kinetic typography, vertical shorts with captions, data stories with charts, logo stings, code walkthroughs) with a local voice, music, sound effects and burned in captions, locally and for free, by writing a video.json from scene templates and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video, with or without sound. Never for live-action footage. Films come in 16:9, 9:16 and 1:1 in twelve style packs. It checks and critiques its own work (motion graphs, onion skin strips, attention maps, a timeline, a scored rubric) before delivering. Read "What works today" before promising anything.
 ---
 
 # MarketingAgent
@@ -11,7 +11,7 @@ Animated and designed video only: never live-action or photoreal footage.
 
 ## What works today
 
-This is milestone M5. Be honest with the user about it.
+This is milestone M6. Be honest with the user about it.
 
 | Capability | Status |
 | --- | --- |
@@ -49,9 +49,16 @@ This is milestone M5. Be honest with the user about it.
 | Diagrams (flow, cycle, timeline, stack, comparison) whose steps arrive on the narration | works |
 | Logo reveals (stroke draw, shape assemble, mask, glitch, 3D turn, particle form) landing on a downbeat, with an outro | works. The 3D turn is a CSS 3D extrusion, **not Three.js** |
 | Vertical shorts: hook, beat and loop cards inside the social safe zone, a film wide progress bar, `check --platform tiktok|reels|shorts` and `safezones overlay` | works. The platform areas are approximate (data/safe-zones.json) |
-| Quality lint beyond the checks listed below (loudness is checked by `mix`) | **not built** (M6) |
-| Edits as versions ("punchier", "switch to retro") | **not built** (M7). Edit `video.json` yourself |
-| Repo to video, characters, Lottie, Three.js scenes | **not built** (M8) |
+| See and measure a film: `critique` writes `critique/` with a contact sheet, onion skin motion strips, motion graphs, attention maps, a whole film timeline, the audio picture and `critique.json` | works |
+| Motion lint from the animation plans without rendering: simultaneous starts, linear easing, dead air, too busy, missing exits, overlapping tweens, direction, focal conflict, off beat cuts, energy curve | works |
+| Pixel lint on the rendered frames: black, frozen and flickering frames, real text contrast, clipped text, platform safe zones, banding, shimmer, small logos | works (shimmer needs a draft, not an animatic) |
+| Structure lint: wall of text, short scenes, missing call to action, no hook, fonts, colors, orphans, transition speeds, caption collisions | works |
+| A rubric of ten dimensions for your own vision pass, checked by `critique --verify` | works. You score it; the tool checks that you looked and cited frames |
+| Evals (`pnpm eval`: 40 briefs, the MA Score, a baseline that only moves up) and a museum of 30 bad films | works (in the repository, for people changing the tool) |
+| Edits as versions ("punchier", "switch to retro") | **not built** (M11). Edit `video.json` yourself |
+| Repo to video, product demos from a URL, brand to video | **not built** (M9) |
+| Characters, Lottie, Three.js scenes, trailers | **not built** (M10) |
+| Motion presets beyond the current list (anticipation, follow through, squash and stretch) | **not built** (M7) |
 
 If the user asks for something marked not built, say so plainly and offer the closest thing that
 works today. Do not fake it by hand writing HTML that skips the checks.
@@ -98,10 +105,17 @@ Exit codes: 0 success, 1 problem reported, 2 bad usage. Commands never ask quest
 6. **Check.** `marketingagent check`. It builds the film in every aspect and reports text that does
    not fit, layers that overlap, text on screen too briefly, and animations that collide. Fix every
    error. Weigh every warning. Add `--browser` for a real browser audit (layout, text contrast).
-7. **Draft and look.** `marketingagent render --draft`, then `marketingagent sheet` and open the
-   image. It shows the settled frame of each scene and the middle of each transition. Do this for
-   `--aspect 9:16` and `--aspect 1:1` as well. Do not say it is good until you have looked.
-8. **Fix and repeat**, up to three passes. Re-renders reuse every scene you did not change.
+7. **Draft and critique.** `marketingagent render --draft`, then `marketingagent critique`. It
+   writes `critique/` (read `references/critique.md`): findings with the scene, element, frame and
+   fix; `timeline.png`, `sheet.png`, `strips/`, `graphs/`, `attention.png`, `audio.png`. Fix every
+   error and weigh every warning first. Do this for `--aspect all` before delivering.
+8. **The vision pass.** Open **every** image critique wrote, one at a time, and look: the timeline
+   for pace, hook and cut placement, the sheet for layout and type, the strips and graphs for how
+   things move and ease, the attention map for focal conflicts, the audio picture for the mix.
+   Fill in the rubric in `critique.json` (ten dimensions, 0 to 10, frame numbers for every score
+   under 9), run `marketingagent critique --verify`, fix what you scored lowest, and critique again.
+   Up to three passes. The bar is zero errors and a rubric average of 8.5. Re-renders reuse every
+   scene you did not change.
 9. **Master.** `marketingagent render --master --aspect all` adds the finishing pass (motion blur,
    depth of field, grade, grain). It costs minutes: look at drafts first. Look at `still --at <s> --master`
    for the moments that matter.
@@ -136,7 +150,8 @@ marketingagent preview --styles swiss-minimal,cinematic-dark [--scene hook] [--a
 marketingagent brand logo.svg [--colors "#ff5a2c,#1f6feb"] [--pack swiss-minimal] [--apply]
 marketingagent grid a.mp4 b.mp4 --labels A,B [--columns 2] [--title "One prompt"] [--size 1920x1080] [--out grid.mp4]
 marketingagent check [--style cinematic-dark] [--aspect 9:16|all] [--browser] [--platform tiktok|reels|shorts|all]
-marketingagent render [--style cinematic-dark] [--draft|--master|--4k] [--no-finish] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--no-audio] [--output out.mp4]
+marketingagent render [--style cinematic-dark] [--animatic|--draft|--master|--4k] [--no-finish] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--no-audio] [--output out.mp4]
+marketingagent critique [--scene hook] [--aspect 16:9|9:16|1:1|all] [--no-render] [--no-images] [--animatic] [--platform tiktok|reels|shorts|all] [--verify]
 marketingagent sheet [--aspect all] [--at 1.5,4,7] [--out sheet.png]
 marketingagent still --at 3.2 [--aspect 9:16] [--master] [--out frame.png]
 marketingagent export --format gif --aspect 16:9 [--max-mb 8] [--gif-width 640] [--gif-fps 15]
@@ -151,7 +166,8 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 - `render` defaults to `--draft`. Use `--master` for delivery and `--workers 1` on weak machines.
 - Render output is `renders/<aspect>/<id>-<mode>.mp4`. Exports go to `exports/`. If `audio/mix.wav`
   exists, every render has it as AAC sound and the burned in captions; `--no-audio` leaves it out.
-- Draft renders show banding in dark gradients. Judge colour, grain and blur at `--master`.
+- Draft renders are for iterating; judge grain and blur at `--master`. `--animatic` (270p, 10 fps) is
+  the fastest look, for timing and structure.
   `--style <pack>` on `render`, `check`, `sheet`, `still` and `export` tries a pack without editing the file.
 - `render-html`, `lint`, `snapshot` and `title-card` work on raw HTML compositions. Prefer
   `video.json` for anything with more than one scene.
@@ -165,6 +181,11 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 - Never commit video files.
 - Do not claim a feature works if the table above says it does not.
 - Never say a mix sounds good. Say what the measurements and the spectrogram show.
+- Never say a film is good, or fast, or clean, until `critique` has zero errors and you have opened
+  every image it wrote. Never say you opened an image you did not. Score the rubric from what you
+  saw, and cite frames for every score under 9.
+- Set `meta.genre` in `video.json`: critique judges pace, beats and calls to action against it.
+- Use `"hold": true` on a scene only when the stillness is the point, never to silence a warning.
 - Leave the caption band free (rows 10 to 12 on 16:9, rows 9 to 12 in the social frame on 9:16).
 
 ## References
@@ -182,6 +203,7 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 - `references/layout.md`: the grid, safe frames, anchors, and how to reflow to 9:16 and 1:1.
 - `references/design-principles.md`: the quality bar in short form, and how to judge a render.
 - `references/composition-format.md`: raw HTML compositions and engine gotchas.
+- `references/critique.md`: the critique command, the vision pass, how to read each image, every rule and its fix, the rubric.
 - `references/troubleshooting.md`: common failures and their fixes.
 
 ## Delivering

@@ -96,6 +96,18 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "math",
 ]);
 
+/** Entrances that reveal rather than move: they do not pull the eye like a slide or a pop. */
+const QUIET_ENTRANCES: ReadonlySet<string> = new Set([
+  "rise",
+  "fade",
+  "type",
+  "wipe",
+  "reveal",
+  "count",
+  "draw",
+  "highlight",
+]);
+
 const fmt = (t: number) => `${t.toFixed(2)} s`;
 
 interface Ctx {
@@ -105,10 +117,6 @@ interface Ctx {
 
 const scenesOf = (m: MotionFilm) => m.scenes;
 const real = (layer: MotionLayer) => !layer.background && !layer.fixed;
-
-function sceneStartOf(scene: MotionScene, anim: MotionAnimation, i: number): number {
-  return scene.start + (anim.starts[i] ?? anim.at);
-}
 
 /** The element the eye should go to: the author's choice, else the biggest headline, else the biggest layer. */
 export function focalLayer(scene: MotionScene): MotionLayer | undefined {
@@ -460,7 +468,8 @@ function directions(ctx: Ctx): Finding[] {
   for (const scene of ctx.m.scenes) {
     const used = new Map<string, { layer: string; at: number }[]>();
     for (const layer of scene.layers) {
-      if (!real(layer)) continue;
+      // Small labels and captions are asides: a headline may drop while its label rises.
+      if (!real(layer) || layer.role === "label" || layer.role === "caption") continue;
       for (const anim of layer.animations) {
         if (anim.slot !== "in" || !anim.direction) continue;
         if (!["slide", "rise", "drop"].includes(anim.preset)) continue;
@@ -511,7 +520,10 @@ function focalConflict(ctx: Ctx): Finding[] {
     const heroes = scene.layers
       .filter((l) => isHero(l, ctx.m.canvas))
       .map((layer) => {
-        const entry = layer.animations.find((a) => a.slot === "in" && !a.ambient);
+        // A masked rise or a fade is a quiet reveal; a hero move is a slide, a pop, a drop, a punch.
+        const entry = layer.animations.find(
+          (a) => a.slot === "in" && !a.ambient && !QUIET_ENTRANCES.has(a.preset),
+        );
         return entry ? { layer, from: entry.at, to: entry.finish } : undefined;
       })
       .filter((h): h is { layer: MotionLayer; from: number; to: number } => h !== undefined);

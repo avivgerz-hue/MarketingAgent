@@ -1,0 +1,24 @@
+{
+  "id": "product-launch-northwind",
+  "brief": "A 60 second product launch for Northwind Vault, encrypted backups that restore in minutes, not days.",
+  "genre": "product-launch",
+  "subject": "northwind",
+  "aspect": "9:16",
+  "duration": 60,
+  "style": "soft-gradient-saas",
+  "audio": "music",
+  "seed": 105,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      51,
+      66
+    ],
+    "aspect": "9:16",
+    "genre": "product-launch",
+    "mustHave": [
+      "hook",
+      "cta"
+    ]
+  }
+}

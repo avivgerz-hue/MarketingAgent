@@ -127,7 +127,9 @@ export function lintStructure(
   });
 
   // missing-cta -----------------------------------------------------------------------------
-  const lastTwo = motion.scenes.slice(-2);
+  const lastTwo = motion.scenes.filter(
+    (sc, i, all) => i >= all.length - 2 || sc.end > motion.duration * 0.75,
+  );
   const words = lastTwo.flatMap((s) =>
     s.layers.filter((l) => l.text).map((l) => l.text?.value ?? ""),
   );
@@ -234,8 +236,9 @@ export function lintStructure(
           looseLayer.set(hex, currentLayer);
         }
       }
-    } else if (Array.isArray(value)) value.forEach((v) => scan(v, where, key));
-    else if (typeof value === "object" && value) {
+    } else if (Array.isArray(value)) {
+      for (const v of value) scan(v, where, key);
+    } else if (typeof value === "object" && value) {
       for (const [k, v] of Object.entries(value)) scan(v, where, k);
     }
   };
@@ -266,7 +269,8 @@ export function lintStructure(
       if (lines.length < 2) continue;
       const last = lines[lines.length - 1];
       const widest = Math.max(...lines.map((l) => l.width));
-      if (!last || last.text.trim().split(/\s+/).length !== 1) continue;
+      const lastWords = last?.text.trim().split(/\s+/).length;
+      if (!last || lastWords !== 1) continue;
       const share = last.width / widest;
       if (share >= 0.3) continue;
       out.push({

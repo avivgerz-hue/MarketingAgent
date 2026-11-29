@@ -68,7 +68,16 @@ export interface MotionScene {
   conflicts: { layer: string; message: string }[];
   /** Animations that could not be built. */
   failures: { layer: string; message: string }[];
-  camera: { start: number; end: number; ease: string; zoom?: number | undefined }[];
+  camera: {
+    start: number;
+    end: number;
+    ease: string;
+    zoom?: number | undefined;
+    x?: number | undefined;
+    y?: number | undefined;
+  }[];
+  /** Where the camera starts, when the scene says (shares of the canvas and a zoom). */
+  cameraStart?: { x?: number | undefined; y?: number | undefined; zoom?: number | undefined } | undefined;
 }
 
 export interface MotionTransition {
@@ -207,7 +216,10 @@ function sceneMotion(scene: CompiledScene, hold: boolean): MotionScene {
       end: m.at + m.duration,
       ease: typeof m.ease === "string" ? m.ease : "custom",
       zoom: m.to.zoom,
+      x: m.to.x,
+      y: m.to.y,
     })),
+    ...(plan.camera?.start ? { cameraStart: plan.camera.start } : {}),
   };
 }
 
