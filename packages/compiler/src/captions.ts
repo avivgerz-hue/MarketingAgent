@@ -143,3 +143,46 @@ export function captionScene(
   });
   return { id: "captions", duration, layers } as Scene;
 }
+
+/**
+ * The progress bar: one thin line that fills left to right across the whole film. It rides the
+ * same overlay scene as the captions, so it is continuous across every segment.
+ */
+export function progressLayers(
+  settings: NonNullable<VideoJson["progress"]>,
+  duration: number,
+): Layer[] {
+  const position = settings.position ?? "safe";
+  const edge =
+    position === "top" ? { row: 1, valign: "start" as const } : { row: 12, valign: "end" as const };
+  const layout: Layer["layout"] =
+    position === "safe"
+      ? {
+          frame: "full",
+          box: { col: 1, span: 12, row: 12, rows: 1 },
+          valign: "end",
+          overlap: true,
+          at: {
+            "9:16": { frame: "social", box: { col: 1, span: 12, row: 12, rows: 1 }, valign: "end" },
+          },
+        }
+      : {
+          frame: "full",
+          box: { col: 1, span: 12, row: edge.row, rows: 1 },
+          valign: edge.valign,
+          overlap: true,
+        };
+  return [
+    {
+      id: "progress",
+      component: "shape",
+      props: {
+        kind: "line",
+        stroke: settings.color ?? "accent",
+        strokeWidth: settings.thickness ?? 10,
+      },
+      layout,
+      in: { preset: "grow", direction: "right", at: 0, duration, ease: "drift" },
+    } as Layer,
+  ];
+}

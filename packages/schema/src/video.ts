@@ -200,6 +200,26 @@ export const CaptionsSchema = z
   })
   .strict();
 
+export const ProgressSchema = z
+  .object({
+    enabled: z.boolean().optional().describe("Default: on when the `progress` block exists."),
+    position: z
+      .enum(["top", "bottom", "safe"])
+      .optional()
+      .describe(
+        "top or bottom edge of the frame, or safe: the bottom of the social safe zone on 9:16. Default: safe.",
+      ),
+    color: ColorRefSchema.optional().describe("Default: accent."),
+    thickness: z
+      .number()
+      .min(2)
+      .max(40)
+      .optional()
+      .describe("Pixels at a 1080 pixel short side. Default 10."),
+  })
+  .strict()
+  .describe("A thin bar that fills across the whole film, for short vertical videos.");
+
 export const MetaSchema = z
   .object({
     id,
@@ -295,12 +315,26 @@ export const AnimationSchema = z
       .optional()
       .describe("Clip the movement to the layer so it travels through an invisible line."),
     overshoot: z.number().min(0).max(0.6).optional().describe("Spring overshoot for pop and drop."),
-    scale: z.number().positive().optional(),
+    scale: z
+      .number()
+      .min(0)
+      .optional()
+      .describe("Size multiplier for pop and punch. For fade: the opacity it starts from."),
     rotate: z.number().optional().describe("Degrees."),
     times: z
       .array(nonNegative)
       .optional()
       .describe("For highlight: when each unit lights up, in seconds inside the scene."),
+    enter: z
+      .boolean()
+      .optional()
+      .describe(
+        "In a `during` list: play hidden to shown like an entrance, so one layer's parts can arrive at different times.",
+      ),
+    only: z
+      .array(z.number().int().min(0))
+      .optional()
+      .describe("Move only these units, by index (0 is the first). The rest stay as they are."),
     to: z
       .object({
         x: z.number().optional(),
@@ -308,6 +342,7 @@ export const AnimationSchema = z
         scale: z.number().positive().optional(),
         rotate: z.number().optional(),
         color: z.string().optional(),
+        opacity: z.number().min(0).max(1).optional(),
       })
       .strict()
       .optional()
@@ -401,7 +436,10 @@ const ListProps = z
     stack: z
       .boolean()
       .optional()
-      .describe("Put every item in the same place, for the swap preset to cycle through them."),
+      .describe(
+        "Put every item in the same place, for the swap preset to cycle through them. The size shrinks until the widest item fits.",
+      ),
+    scale: z.number().min(0.3).max(4).optional().describe("Multiplier on the role's size."),
   })
   .strict();
 const ShapeProps = z
@@ -458,6 +496,186 @@ const BackgroundProps = z
   })
   .strict();
 
+const DeviceProps = z
+  .object({
+    kind: z.enum(["laptop", "phone", "tablet", "browser"]),
+    src: z
+      .string()
+      .optional()
+      .describe("A screenshot inside the project. Without it a generic interface is drawn."),
+    screen: z
+      .enum(["dashboard", "list", "chat", "chart", "blank"])
+      .optional()
+      .describe("The generic interface drawn when there is no `src`. Default: dashboard."),
+    url: z.string().optional().describe("Address shown in a browser frame."),
+    title: z.string().optional().describe("Title shown in a browser frame's tab."),
+    fit: z.enum(["cover", "contain"]).optional(),
+    position: z.string().optional().describe("CSS object-position of the screenshot."),
+    tint: ColorRefSchema.optional().describe("Frame color. Default: a dark bezel."),
+    screens: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0).describe("When this screenshot replaces the one before it."),
+            src: z.string().min(1),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Further screenshots that replace `src` over time: the screen after a click."),
+    zooms: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0).describe("When the move starts, seconds after the track starts."),
+            x: z.number().min(0).max(1),
+            y: z.number().min(0).max(1),
+            w: z.number().min(0.05).max(1),
+            h: z.number().min(0.05).max(1),
+            duration: z.number().positive().optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Camera moves inside the screen: zoom into a region (shares of the screen)."),
+    cursor: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0).describe("When the cursor arrives."),
+            x: z.number().min(0).max(1),
+            y: z.number().min(0).max(1),
+            click: z.boolean().optional(),
+            hold: z.number().min(0).optional().describe("Seconds it rests before moving on."),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("A synthetic cursor that glides between points and ripples on a click."),
+    rings: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0),
+            x: z.number().min(0).max(1),
+            y: z.number().min(0).max(1),
+            w: z.number().min(0.01).max(1),
+            h: z.number().min(0.01).max(1),
+            hold: z.number().positive().optional(),
+            label: z.string().optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Highlight rings around regions of the screen, with an optional label."),
+  })
+  .strict();
+
+const ChartProps = z
+  .object({
+    kind: z.enum(["bar", "hbar", "line", "area", "donut", "race", "map"]),
+    data: z
+      .array(z.record(z.string(), z.union([z.string(), z.number()])))
+      .optional()
+      .describe("Rows of data. Or use `src`."),
+    src: z.string().optional().describe("A .csv or .json file in the project with the rows."),
+    label: z
+      .string()
+      .optional()
+      .describe("Field for the category or the date. Default: the first field."),
+    value: z
+      .union([z.string(), z.array(z.string())])
+      .optional()
+      .describe(
+        "Field or fields with the numbers. Default: the other fields. For `number`: the number itself.",
+      ),
+    title: z.string().optional(),
+    unit: z.string().optional().describe("For example %, USD or users."),
+    format: z.enum(["number", "percent", "currency", "compact"]).optional(),
+    currency: z.string().optional().describe("Symbol for the currency format. Default $."),
+    decimals: z.number().int().min(0).max(4).optional(),
+    highlight: z
+      .union([z.string(), z.number(), z.array(z.union([z.string(), z.number()]))])
+      .optional()
+      .describe("The category (or categories) the viewer should look at. The rest are muted."),
+    annotate: z
+      .array(z.object({ at: z.union([z.string(), z.number()]), text: z.string() }).strict())
+      .optional()
+      .describe("Callouts pinned to a category or date."),
+    sort: z.enum(["none", "asc", "desc"]).optional(),
+    top: z.number().int().min(1).max(20).optional(),
+    axis: z.boolean().optional(),
+    colors: z.array(ColorRefSchema).optional(),
+    duration: z.number().positive().optional().describe("For `race`: seconds the race takes."),
+  })
+  .strict();
+
+const CodeProps = z
+  .object({
+    code: z.string().optional(),
+    src: z.string().optional().describe("A file in the project with the code."),
+    lang: z.string().optional().describe("A language name, for example ts, python, bash, json."),
+    title: z.string().optional().describe("File name in the title bar."),
+    kind: z.enum(["editor", "terminal"]).optional(),
+    numbers: z.boolean().optional().describe("Line numbers. Default on for the editor."),
+    theme: z.enum(["dark", "light"]).optional().describe("Default: from the pack."),
+    dim: z
+      .array(z.number().int().min(1))
+      .optional()
+      .describe("Lines (1 based) shown dimmed from the start."),
+    add: z.array(z.number().int().min(1)).optional().describe("Lines marked as added."),
+    remove: z.array(z.number().int().min(1)).optional().describe("Lines marked as removed."),
+    size: z.number().min(0.4).max(2).optional().describe("Multiplier on the code size."),
+  })
+  .strict();
+
+const MathProps = z
+  .object({
+    tex: z.string().min(1),
+    display: z.boolean().optional(),
+    color: ColorRefSchema.optional(),
+    scale: z.number().min(0.3).max(4).optional(),
+    align: z.enum(["left", "center", "right"]).optional(),
+  })
+  .strict();
+
+const DiagramProps = z
+  .object({
+    kind: z.enum(["flow", "cycle", "comparison", "timeline", "stack"]),
+    nodes: z
+      .array(
+        z
+          .object({
+            label: z.string().min(1),
+            note: z.string().optional(),
+            icon: z.string().optional(),
+            tone: z.enum(["accent", "accent2", "ink", "muted"]).optional(),
+          })
+          .strict(),
+      )
+      .min(2)
+      .max(8),
+    title: z.string().optional(),
+    columns: z.array(z.string()).max(3).optional().describe("For comparison: the column headings."),
+  })
+  .strict();
+
+const LogoProps = z
+  .object({
+    style: z.enum(["stroke", "assemble", "mask", "glitch", "turn", "particles"]),
+    text: z.string().optional().describe("The wordmark. Set in the pack's display face."),
+    d: z
+      .string()
+      .optional()
+      .describe("A mark as SVG path data in a 0 to 100 box (capital M, L, Q, C, Z)."),
+    src: z.string().optional().describe("An .svg file in the project: its paths become the mark."),
+    tagline: z.string().optional(),
+    fill: ColorRefSchema.optional(),
+    stroke: ColorRefSchema.optional(),
+    out: z.boolean().optional().describe("Draw the outro: the reverse of the reveal."),
+  })
+  .strict();
+
 const layerBase = {
   id,
   layout: LayoutSchema.optional(),
@@ -495,6 +713,12 @@ export const LayerSchema = z.discriminatedUnion("component", [
       props: BackgroundProps.default({}),
     })
     .strict(),
+  z.object({ ...layerBase, component: z.literal("device"), props: DeviceProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("chart"), props: ChartProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("code"), props: CodeProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("math"), props: MathProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("diagram"), props: DiagramProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("logo"), props: LogoProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 
@@ -562,7 +786,18 @@ export const SceneSchema = z
     ),
     end: FilmTimeSchema.optional(),
     duration: DurationSchema.optional().describe("Use instead of end."),
-    layers: z.array(LayerSchema).min(1),
+    template: z
+      .string()
+      .optional()
+      .describe("A scene template from `marketingagent templates list`. It builds the layers."),
+    params: z
+      .record(z.string(), z.unknown())
+      .optional()
+      .describe("What the template needs. `marketingagent templates show <id>` lists it."),
+    layers: z
+      .array(LayerSchema)
+      .optional()
+      .describe("Hand written layers. A scene has these or a `template`, not both."),
     camera: CameraSchema.optional(),
     transitionIn: TransitionSchema.optional(),
     transitionOut: TransitionSchema.optional(),
@@ -600,6 +835,7 @@ export const VideoSchema = z
       .strict()
       .optional(),
     captions: CaptionsSchema.optional(),
+    progress: ProgressSchema.optional(),
     markers: MarkersSchema.optional(),
     scenes: z.array(SceneSchema).min(1),
   })
@@ -615,8 +851,22 @@ export const VideoSchema = z
         });
       }
       seen.add(scene.id);
+      if (scene.template && scene.layers) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scenes", i],
+          message: `Scene "${scene.id}" has both a template and layers.`,
+        });
+      }
+      if (!scene.template && !scene.layers) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scenes", i],
+          message: `Scene "${scene.id}" needs layers, or a template with params.`,
+        });
+      }
       const layerIds = new Set<string>();
-      scene.layers.forEach((layer, j) => {
+      (scene.layers ?? []).forEach((layer, j) => {
         if (layerIds.has(layer.id)) {
           ctx.addIssue({
             code: "custom",

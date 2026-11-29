@@ -54,7 +54,7 @@ describe("starter and init", () => {
     expect(
       starterVideo("Hello")
         .scenes.at(-1)
-        ?.layers.some(
+        ?.layers?.some(
           (l) => l.component === "title" && "text" in l.props && l.props.text === "Hello",
         ),
     ).toBe(true);

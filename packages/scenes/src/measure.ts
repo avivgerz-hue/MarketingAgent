@@ -74,6 +74,69 @@ export class MeasuredFont {
     });
   }
 
+  /**
+   * The outlines of a line of text as polylines in pixels, from the left of the first glyph and
+   * the baseline (y grows downward). Curves are flattened into short pieces. Used to build
+   * particles that form a wordmark.
+   */
+  outline(text: string, sizePx: number, trackingEm: number): { x: number; y: number }[][] {
+    const run = this.font.layout(text, FEATURES);
+    const scale = sizePx / this.font.unitsPerEm;
+    const lines: { x: number; y: number }[][] = [];
+    let pen = 0;
+    run.glyphs.forEach((glyph, i) => {
+      let current: { x: number; y: number }[] = [];
+      let last = { x: 0, y: 0 };
+      const to = (x: number, y: number) => ({ x: pen + x * scale, y: -y * scale });
+      const flush = () => {
+        if (current.length > 1) lines.push(current);
+        current = [];
+      };
+      for (const command of glyph.path.commands) {
+        const a = command.args;
+        if (command.command === "moveTo") {
+          flush();
+          last = to(a[0] as number, a[1] as number);
+          current.push(last);
+        } else if (command.command === "lineTo") {
+          last = to(a[0] as number, a[1] as number);
+          current.push(last);
+        } else if (command.command === "quadraticCurveTo") {
+          const c = to(a[0] as number, a[1] as number);
+          const e = to(a[2] as number, a[3] as number);
+          for (let k = 1; k <= 8; k += 1) {
+            const t = k / 8;
+            const v = 1 - t;
+            current.push({
+              x: v * v * last.x + 2 * v * t * c.x + t * t * e.x,
+              y: v * v * last.y + 2 * v * t * c.y + t * t * e.y,
+            });
+          }
+          last = e;
+        } else if (command.command === "bezierCurveTo") {
+          const c1 = to(a[0] as number, a[1] as number);
+          const c2 = to(a[2] as number, a[3] as number);
+          const e = to(a[4] as number, a[5] as number);
+          for (let k = 1; k <= 10; k += 1) {
+            const t = k / 10;
+            const v = 1 - t;
+            current.push({
+              x: v ** 3 * last.x + 3 * v * v * t * c1.x + 3 * v * t * t * c2.x + t ** 3 * e.x,
+              y: v ** 3 * last.y + 3 * v * v * t * c1.y + 3 * v * t * t * c2.y + t ** 3 * e.y,
+            });
+          }
+          last = e;
+        } else if (command.command === "closePath") {
+          if (current[0]) current.push(current[0]);
+          flush();
+        }
+      }
+      flush();
+      pen += (run.positions[i]?.xAdvance ?? 0) * scale + trackingEm * sizePx;
+    });
+    return lines;
+  }
+
   /** Whether the font has a glyph for every character. */
   covers(text: string): string[] {
     return Array.from(text).filter(

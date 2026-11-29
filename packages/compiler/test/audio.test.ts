@@ -134,7 +134,7 @@ describe("burned in captions", () => {
 describe("a count animation hides its line until it starts", () => {
   it("is masked, so the number does not sit below its row before it counts", () => {
     const video = film();
-    video.scenes[0]?.layers.push({
+    video.scenes[0]?.layers?.push({
       id: "n",
       component: "title",
       props: { text: "{n}" },
@@ -164,7 +164,7 @@ describe("sound effect events", () => {
 
   it("makes one tick per step a counter really takes", () => {
     const events = eventsFor((video) =>
-      video.scenes[0]?.layers.push({
+      video.scenes[0]?.layers?.push({
         id: "n",
         component: "title",
         props: { text: "{n}" },
@@ -176,7 +176,7 @@ describe("sound effect events", () => {
 
   it("calls long, fast character reveals typing, and short words not", () => {
     const events = eventsFor((video) => {
-      video.scenes[0]?.layers.push(
+      video.scenes[0]?.layers?.push(
         {
           id: "type",
           component: "text",
@@ -196,7 +196,7 @@ describe("sound effect events", () => {
 
   it("gives pops and icons their own kinds and weighs titles above shapes", () => {
     const events = eventsFor((video) =>
-      video.scenes[0]?.layers.push(
+      video.scenes[0]?.layers?.push(
         { id: "ic", component: "icon", props: { name: "check" }, in: { preset: "pop", at: 1 } },
         {
           id: "bar",

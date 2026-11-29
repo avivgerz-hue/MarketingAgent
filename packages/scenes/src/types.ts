@@ -41,12 +41,24 @@ export interface Built {
     words?: string;
     chars?: string;
     items?: string;
+    /** Value labels and the like: text that arrives after the thing it labels. */
+    labels?: string;
+    /** Callouts and annotations, which arrive on their own cues. */
+    notes?: string;
     paths?: string;
     counter?: string;
   };
   /** How many of each unit exist, so stagger timing can be checked before rendering. */
-  counts?: Partial<Record<"lines" | "words" | "chars" | "items", number>>;
+  counts?: Partial<
+    Record<"lines" | "words" | "chars" | "items" | "labels" | "notes" | "paths", number>
+  >;
   fonts: FontFile[];
+  /** CSS this component needs on the page, for example the math typesetter's. Added once. */
+  css?: string | undefined;
+  /** Extra files the markup refers to (fonts, images), keyed by project path. */
+  files?: Record<string, Uint8Array> | undefined;
+  /** Geometry a component reports for others (a device's screen rectangle, for example). */
+  meta?: Record<string, unknown> | undefined;
   /** Words a viewer has to read, for the hold time rule. */
   readWords: number;
   diagnostics: Diagnostic[];

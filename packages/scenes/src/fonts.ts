@@ -102,6 +102,28 @@ export function findFont(
   throw new FontError(`"${family}" is bundled in weights ${have}, not ${weight}.`);
 }
 
+/**
+ * Like findFont, but a weight the family does not have becomes the closest one it does have.
+ * For weights a component asks for in passing (a bold value label), where a missing 700 should
+ * give 800 rather than an error.
+ */
+export function findNearestFont(
+  family: string,
+  weight: number,
+  axes?: Record<string, number> | undefined,
+): FontFile {
+  const entry = fontFamilies().find((f) => f.family === family);
+  if (!entry) return findFont(family, weight, axes);
+  const variable = entry.files.find((f) => f.axes && (f.axes.wght ?? f.weights.length === 2));
+  if (variable) {
+    const [lo, hi] = variable.weights as [number, number];
+    return findFont(family, Math.min(hi, Math.max(lo, weight)), axes);
+  }
+  const all = entry.files.flatMap((f) => f.weights);
+  const best = all.reduce((a, b) => (Math.abs(b - weight) < Math.abs(a - weight) ? b : a));
+  return findFont(family, best, axes);
+}
+
 /** The font file itself, one per source whatever the weight. */
 export function fontProjectPath(font: FontFile): string {
   return `assets/fonts/${font.source.split("/").pop() ?? font.family}`;

@@ -32,6 +32,12 @@ export const COMPONENTS = [
   "icon",
   "image",
   "background",
+  "device",
+  "chart",
+  "code",
+  "math",
+  "diagram",
+  "logo",
 ] as const;
 export type ComponentName = (typeof COMPONENTS)[number];
 
@@ -139,12 +145,34 @@ export const ENTRANCE_PRESETS = [
   "blur",
   "type",
   "swap",
+  "assemble",
+  "glitch",
+  "turn",
+  "race",
+  "track",
 ] as const;
-export const AMBIENT_PRESETS = ["drift", "push-in", "bump", "tween", "highlight", "axis"] as const;
+export const AMBIENT_PRESETS = [
+  "drift",
+  "push-in",
+  "bump",
+  "tween",
+  "highlight",
+  "axis",
+  "fade",
+] as const;
 export const ANIMATION_PRESETS = [...ENTRANCE_PRESETS, ...AMBIENT_PRESETS] as const;
 export type AnimationPreset = (typeof ANIMATION_PRESETS)[number];
 
-export const TEXT_UNITS = ["block", "lines", "words", "chars", "items"] as const;
+export const TEXT_UNITS = [
+  "block",
+  "lines",
+  "words",
+  "chars",
+  "items",
+  "labels",
+  "notes",
+  "paths",
+] as const;
 export type TextUnit = (typeof TEXT_UNITS)[number];
 
 export const FRAMES = ["full", "action", "title", "social"] as const;

@@ -107,6 +107,7 @@ export function compileProject(
   aspect: Aspect,
   settings: ModeSettings,
   finish = false,
+  platforms?: string[],
 ): CompiledFilm {
   if (!project.video.meta.aspects.includes(aspect)) {
     throw new ProjectError(
@@ -122,6 +123,7 @@ export function compileProject(
     readAsset: project.readAsset,
     captions: loadCaptions(project, aspect),
     finish,
+    ...(platforms ? { platforms } : {}),
   });
   if (hasErrors(film.diagnostics)) {
     const errors = film.diagnostics.filter((d) => d.severity === "error");

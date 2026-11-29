@@ -14,7 +14,7 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
   const props = layer.props;
   const role = props.role ?? "subhead";
   const spec = style.type[role];
-  const rt = roleType(style, role, canvas);
+  const rt = roleType(style, role, canvas, { scale: props.scale });
   const { font, sizePx } = rt;
   const lineHeight = sizePx * spec.leading;
   const marker = props.marker ?? "dot";
@@ -25,21 +25,25 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
   const rect = layout.rect;
   const diagnostics = [];
 
-  const laid = props.items.map((text) =>
-    layoutText({
-      text,
-      font,
-      sizePx,
-      trackingEm: rt.trackingEm,
-      leading: spec.leading,
-      upper: spec.case === "upper",
-      maxWidth: rect.w - gutter,
-      maxLines: props.maxLines,
-      balance: false,
-      fit: "none",
-      align: "left",
-    }),
-  );
+  const input = (text: string, size: number, fit: "none" | "shrink") => ({
+    text,
+    font,
+    sizePx: size,
+    trackingEm: rt.trackingEm,
+    leading: spec.leading,
+    upper: spec.case === "upper",
+    maxWidth: rect.w - gutter,
+    maxHeight: fit === "shrink" ? rect.h : undefined,
+    maxLines: props.maxLines,
+    balance: false,
+    fit,
+    align: "left" as const,
+  });
+  // A stack swaps its items in one place, so they share one size: the one the widest fits at.
+  const common = props.stack
+    ? Math.min(1, ...props.items.map((text) => layoutText(input(text, sizePx, "shrink")).scale))
+    : 1;
+  const laid = props.items.map((text) => layoutText(input(text, sizePx * common, "none")));
   for (const [i, item] of laid.entries()) {
     for (const problem of item.problems) {
       diagnostics.push(
@@ -59,10 +63,10 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
   const itemTops: number[] = [];
   let cursor = 0;
   for (const item of laid) {
-    itemTops.push(cursor);
+    itemTops.push(props.stack ? 0 : cursor);
     cursor += inkOf(item) + gap;
   }
-  const totalInk = cursor - gap;
+  const totalInk = props.stack ? Math.max(...laid.map(inkOf)) : cursor - gap;
   const startY =
     layout.valign === "start"
       ? rect.y

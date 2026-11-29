@@ -1,6 +1,6 @@
 import type { TransitionPlan } from "@marketingagent/motion";
 import { incomingOnTop, transitionOverlay } from "@marketingagent/motion";
-import { captionsInWindow, type SegmentSpec, transitionRefs } from "./segments.js";
+import { captionsInWindow, hasProgressBar, type SegmentSpec, transitionRefs } from "./segments.js";
 import type { CompiledFilm } from "./types.js";
 
 export interface StitchedProject {
@@ -95,7 +95,10 @@ export function buildStitchedProject(
         seed: film.video.meta.seed + ref.index,
       });
     }
-    if (film.captions && captionsInWindow(film, spec.filmStart, spec.frames).length > 0) {
+    if (
+      film.captions &&
+      (hasProgressBar(film) || captionsInWindow(film, spec.filmStart, spec.frames).length > 0)
+    ) {
       const id = `k${n}`;
       files.set(
         `compositions/${id}.html`,

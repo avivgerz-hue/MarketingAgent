@@ -1,14 +1,25 @@
 export * from "./assets.js";
 export * from "./brand.js";
-export { buildLayer, COMPONENT_CSS, iconNames } from "./components/index.js";
+export {
+  buildLayer,
+  COMPONENT_CSS,
+  iconNames,
+  makeFormatter,
+  parseCsv,
+  readSvgMark,
+  tokenizeCode,
+} from "./components/index.js";
 export * from "./fonts.js";
+export * from "./genres.js";
 export * from "./grade.js";
 export * from "./layout.js";
 export { MeasuredFont, measureRun } from "./measure.js";
 export * from "./packs.js";
 export * from "./path.js";
 export * from "./project.js";
+export * from "./safe-zones.js";
 export * from "./style-validate.js";
+export * from "./templates/index.js";
 export * from "./text-layout.js";
 export * from "./text-markup.js";
 export * from "./title-card.js";

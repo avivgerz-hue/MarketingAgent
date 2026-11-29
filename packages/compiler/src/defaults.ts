@@ -112,7 +112,11 @@ export function resolveAnimation(
             : slot === "out"
               ? tokens.ease.exit
               : tokens.ease.move);
-  const stagger = anim.stagger ?? (unit === "block" ? 0 : tokens.stagger[unit]);
+  const stagger =
+    anim.stagger ??
+    (unit === "block"
+      ? 0
+      : tokens.stagger[unit === "labels" || unit === "notes" || unit === "paths" ? "items" : unit]);
 
   let at: number;
   if (anim.at !== undefined) at = resolveLocalTime(anim.at, scene, markers, path);
@@ -139,11 +143,21 @@ export function resolveAnimation(
     rotate: anim.rotate,
     to: anim.to,
     times: anim.times,
+    only: anim.only,
+    enter: anim.enter,
+    seed: seedOf(path),
     blur: preset === "blur" ? (anim.blur ?? 24) * kind.canvasUnit : undefined,
     axes: anim.axes ? axisStrings(anim.axes) : undefined,
     count: anim.count ? { ...anim.count, from: anim.count.from ?? 0 } : undefined,
   };
   return out;
+}
+
+/** A number from where an animation sits in the file, so seeded effects repeat exactly. */
+function seedOf(path: (string | number)[]): number {
+  let h = 2166136261;
+  for (const ch of path.join("/")) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return h >>> 0;
 }
 
 /** The time a staggered animation finishes, given how many units it moves. */

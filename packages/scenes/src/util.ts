@@ -39,6 +39,10 @@ export interface BuildContext {
   counterText?: string | undefined;
   /** Maps a project relative asset path to the path used in the render project. */
   asset: (src: string) => string;
+  /** Reads a project file (data, code), refusing paths outside the project. */
+  read?: ((src: string) => Uint8Array) | undefined;
+  /** Fonts used by text a component sets itself; filled in by buildLayer. */
+  usedFonts?: FontFile[] | undefined;
 }
 
 export function elementId(ctx: BuildContext): string {

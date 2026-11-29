@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import { PRODUCT, type ProgressEvent, type ProgressSink } from "@marketingagent/engine";
+import { listPlatforms } from "@marketingagent/scenes";
 import {
   boolOption,
   type Command,
@@ -388,7 +389,7 @@ export const checkCommand: Command = {
   name: "check",
   summary:
     "Check that the film fits every aspect: nothing clipped, overlapping or too short to read. Add --browser for a real browser audit.",
-  usage: `${PRODUCT.cli} check [project-dir] [--style <pack>] [--aspect 16:9|9:16|1:1|all] [--browser] [--json]`,
+  usage: `${PRODUCT.cli} check [project-dir] [--style <pack>] [--aspect 16:9|9:16|1:1|all] [--browser] [--platform tiktok|reels|shorts|all] [--json]`,
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
@@ -402,9 +403,30 @@ export const checkCommand: Command = {
       description:
         "Also load the film in a real browser and audit layout, errors and text contrast.",
     },
+    platform: {
+      type: "string",
+      value: "<tiktok|reels|shorts|all>",
+      description:
+        "On 9:16, warn about content under that platform's own buttons, header and caption area.",
+    },
   },
   async run(args, io, deps): Promise<CommandResult> {
     const project = await loadFor(args, io);
+    const platformArg = stringOption(args, "platform");
+    const platforms = platformArg
+      ? platformArg === "all"
+        ? listPlatforms()
+        : platformArg.split(",")
+      : undefined;
+    if (platforms) {
+      for (const name of platforms) {
+        if (!listPlatforms().includes(name)) {
+          throw new UsageError(
+            `Unknown platform "${name}". Use ${listPlatforms().join(", ")} or all.`,
+          );
+        }
+      }
+    }
     const wanted = stringOption(args, "aspect");
     const aspects = wanted ? aspectsFrom(args, project) : [...project.video.meta.aspects];
     const results = [];
@@ -417,6 +439,8 @@ export const checkCommand: Command = {
           project,
           aspect,
           modeSettings("master", project.video),
+          false,
+          platforms,
         ).diagnostics;
       } catch (error) {
         if (error instanceof ProjectError && Array.isArray(error.details)) {

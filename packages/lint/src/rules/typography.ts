@@ -31,11 +31,17 @@ export function primaryFamily(value: string): string | undefined {
   return first;
 }
 
+/**
+ * Families that do not count toward the limit: monospace faces, which code and terminal scenes
+ * need whatever the pack's own faces are, and the typesetter's math fonts, which draw symbols.
+ */
+const EXEMPT = /^(katex_.+|jetbrains mono|ibm plex mono|space mono)$/i;
+
 export const maxThreeTypefaces: Rule = {
   id: "max-three-typefaces",
   severity: "error",
   summary: "At most three typefaces in one video.",
-  why: "More than three families reads as unplanned. A style pack has a display face, a text face and one accent face for labels and notes, and that is all a video needs.",
+  why: "More than three families reads as unplanned (monospace code faces and math symbol fonts do not count). A style pack has a display face, a text face and one accent face for labels and notes, and that is all a video needs.",
   check: (project) => {
     const families = new Map<string, { file: string; line: number }>();
     for (const file of project.files) {
@@ -50,7 +56,7 @@ export const maxThreeTypefaces: Rule = {
         ) {
           family = decl.value.trim().replace(/^["']|["']$/g, "");
         }
-        if (family && !families.has(family.toLowerCase())) {
+        if (family && !EXEMPT.test(family) && !families.has(family.toLowerCase())) {
           families.set(family.toLowerCase(), { file: file.path, line });
         }
       });

@@ -1,0 +1,522 @@
+{
+  "$id": "https://marketingagent.dev/schemas/genre-playbook.schema.json",
+  "title": "MarketingAgent genre playbook",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "enum": [
+        "product-launch",
+        "app-demo",
+        "explainer",
+        "kinetic-type",
+        "vertical-short",
+        "data-story",
+        "logo-sting",
+        "code-walkthrough"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "durations": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "allowed": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "Lengths that work for this genre, shortest first."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "default",
+        "allowed"
+      ],
+      "additionalProperties": false
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "averageShotSeconds": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The average scene length that feels right."
+        },
+        "minHoldSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The least any piece of text should hold still."
+        },
+        "maxSceneSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wordsPerSecond": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "How fast narration or on screen reading runs."
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Transitions that suit the genre, most common first."
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "averageShotSeconds",
+        "minHoldSeconds",
+        "maxSceneSeconds",
+        "wordsPerSecond",
+        "transitions"
+      ],
+      "additionalProperties": false
+    },
+    "beats": {
+      "minItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 10,
+            "description": "What this beat has to do for the viewer."
+          },
+          "templates": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Scene templates that suit the beat, best first."
+          },
+          "share": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Share of the film's length this beat takes, as [min, max] fractions, for example [0.1, 0.2]."
+          },
+          "seconds": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "How long the beat's scene runs, in seconds."
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "copy": {
+            "description": "How to write the words for this beat.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "purpose",
+          "templates",
+          "share",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "shotTypes": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "templates": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "when": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "templates",
+          "when"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hooks": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "example": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "example",
+          "why"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Ways to open. For short vertical films the first 1.5 seconds."
+    },
+    "hookWindowSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "How long the hook has to land."
+    },
+    "voiceover": {
+      "type": "object",
+      "properties": {
+        "use": {
+          "type": "string",
+          "enum": [
+            "always",
+            "usually",
+            "optional",
+            "never"
+          ]
+        },
+        "why": {
+          "type": "string"
+        },
+        "voice": {
+          "description": "A voice id from `voice --list`.",
+          "type": "string"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        }
+      },
+      "required": [
+        "use",
+        "why"
+      ],
+      "additionalProperties": false
+    },
+    "music": {
+      "type": "object",
+      "properties": {
+        "mood": {
+          "type": "string",
+          "enum": [
+            "corporate-uplifting",
+            "warm-acoustic",
+            "cinematic-tension",
+            "lo-fi",
+            "synthwave",
+            "playful",
+            "minimal-tech",
+            "emotional-piano"
+          ]
+        },
+        "energy": {
+          "type": "string",
+          "description": "The shape of the energy: a preset name or a plain description."
+        },
+        "bpm": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "level": {
+          "description": "dB under the voice.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mood",
+        "energy",
+        "bpm"
+      ],
+      "additionalProperties": false
+    },
+    "sfx": {
+      "type": "string",
+      "enum": [
+        "off",
+        "sparse",
+        "normal",
+        "rich"
+      ]
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off",
+            "optional"
+          ]
+        },
+        "style": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "default"
+      ],
+      "additionalProperties": false
+    },
+    "styles": {
+      "type": "object",
+      "properties": {
+        "recommended": {
+          "minItems": 2,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "why": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "recommended",
+        "why"
+      ],
+      "additionalProperties": false
+    },
+    "aspects": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "string",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ]
+        },
+        "also": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1"
+            ]
+          }
+        }
+      },
+      "required": [
+        "primary",
+        "also"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "required",
+        "optional"
+      ],
+      "additionalProperties": false
+    },
+    "script": {
+      "type": "object",
+      "properties": {
+        "formula": {
+          "type": "string",
+          "description": "The named structure of the words, for example Problem, Agitate, Solve."
+        },
+        "steps": {
+          "minItems": 3,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wordsPerScene": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "formula",
+        "steps",
+        "wordsPerScene"
+      ],
+      "additionalProperties": false
+    },
+    "mistakes": {
+      "minItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checklist": {
+      "minItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What to look at in the sheet before calling it done."
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "summary",
+    "durations",
+    "pacing",
+    "beats",
+    "shotTypes",
+    "hooks",
+    "hookWindowSeconds",
+    "voiceover",
+    "music",
+    "sfx",
+    "captions",
+    "styles",
+    "aspects",
+    "assets",
+    "script",
+    "mistakes",
+    "checklist"
+  ],
+  "additionalProperties": false
+}

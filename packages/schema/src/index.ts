@@ -1,3 +1,4 @@
+export * from "./genre.js";
 export * from "./hash.js";
 export * from "./json-schema.js";
 export * from "./parse.js";

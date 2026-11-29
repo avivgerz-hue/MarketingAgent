@@ -12,7 +12,7 @@ describe("parseVideo", () => {
     const video = sampleVideo();
     const result = parseVideo(video);
     if (!result.ok) throw new Error("expected ok");
-    expect(result.video.scenes[0]?.layers[0]?.props).toEqual({});
+    expect(result.video.scenes[0]?.layers?.[0]?.props).toEqual({});
   });
 
   it("reports unknown keys with their path", () => {
@@ -28,12 +28,12 @@ describe("parseVideo", () => {
     const video = sampleVideo() as unknown as {
       scenes: { layers: { props: Record<string, unknown> }[] }[];
     };
-    const layer = video.scenes[0]?.layers[1] as { props: Record<string, unknown> };
+    const layer = video.scenes[0]?.layers?.[1] as { props: Record<string, unknown> };
     layer.props.role = "huge";
     const result = parseVideo(video);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(formatIssues(result.issues)).toContain("scenes[0].layers[1].props.role");
+    expect(formatIssues(result.issues)).toContain("scenes[0]?.layers?.[1].props.role");
   });
 
   it("picks the closest union branch for a bad time anchor", () => {
@@ -49,7 +49,7 @@ describe("parseVideo", () => {
   it("rejects duplicate scene ids, duplicate layer ids and end plus duration", () => {
     const video = sampleVideo();
     video.scenes[1]!.id = "hook";
-    video.scenes[0]!.layers[1]!.id = "bg";
+    (video.scenes[0]?.layers?.[1] as { id: string }).id = "bg";
     video.scenes[0]!.end = 3;
     const result = parseVideo(video);
     expect(result.ok).toBe(false);
@@ -62,17 +62,17 @@ describe("parseVideo", () => {
 
   it("requires path data for path shapes and rejects pixel based layout keys", () => {
     const video = sampleVideo();
-    video.scenes[1]!.layers.push({ id: "p", component: "shape", props: { kind: "path" } });
+    video.scenes[1]?.layers?.push({ id: "p", component: "shape", props: { kind: "path" } });
     const result = parseVideo(video);
     expect(result.ok).toBe(false);
     const pixels = sampleVideo() as unknown as { scenes: { layers: { layout?: unknown }[] }[] };
-    (pixels.scenes[0]!.layers[1] as { layout?: unknown }).layout = { x: 120, y: 80 };
+    (pixels.scenes[0]?.layers?.[1] as { layout?: unknown }).layout = { x: 120, y: 80 };
     expect(parseVideo(pixels).ok).toBe(false);
   });
 
   it("accepts a layout override for a single aspect", () => {
     const video = sampleVideo();
-    video.scenes[0]!.layers[1]!.layout = {
+    (video.scenes[0]?.layers?.[1] as { layout?: unknown }).layout = {
       box: { col: 1, span: 6, row: 2, rows: 4 },
       at: { "9:16": { box: { span: 12 }, valign: "end" } },
     };
@@ -81,10 +81,10 @@ describe("parseVideo", () => {
 
   it("rejects an unknown component, a bad color and a bad id", () => {
     const a = sampleVideo() as unknown as { scenes: { layers: unknown[] }[] };
-    a.scenes[0]!.layers.push({ id: "x", component: "sparkle", props: {} });
+    a.scenes[0]?.layers?.push({ id: "x", component: "sparkle", props: {} });
     expect(parseVideo(a).ok).toBe(false);
     const b = sampleVideo();
-    (b.scenes[1]!.layers[1] as { props: { color?: string } }).props.color = "red";
+    (b.scenes[1]?.layers?.[1] as { props: { color?: string } }).props.color = "red";
     expect(parseVideo(b).ok).toBe(false);
     const c = sampleVideo();
     c.scenes[0]!.id = "Hook Scene";
@@ -104,7 +104,7 @@ describe("JSON Schema", () => {
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { stylePackJsonSchema } from "../src/index.js";
+import { genrePlaybookJsonSchema, stylePackJsonSchema } from "../src/index.js";
 
 describe("committed JSON Schema files", () => {
   const read = (name: string) =>
@@ -116,6 +116,7 @@ describe("committed JSON Schema files", () => {
   it("match the zod definitions (run `pnpm --filter @marketingagent/schema schema` to update)", () => {
     expect(read("video")).toBe(`${JSON.stringify(videoJsonSchema(), null, 2)}\n`);
     expect(read("style-pack")).toBe(`${JSON.stringify(stylePackJsonSchema(), null, 2)}\n`);
+    expect(read("genre-playbook")).toBe(`${JSON.stringify(genrePlaybookJsonSchema(), null, 2)}\n`);
   });
 });
 
@@ -194,13 +195,13 @@ describe("audio and captions", () => {
     const video = sampleVideo() as unknown as {
       scenes: { layers: { during?: unknown[] }[] }[];
     };
-    video.scenes[0]?.layers[1]?.during?.push?.({
+    video.scenes[0]?.layers?.[1]?.during?.push?.({
       preset: "highlight",
       unit: "words",
       times: [0.5, 1],
     });
-    if (!video.scenes[0]?.layers[1]?.during) {
-      (video.scenes[0]?.layers[1] as { during?: unknown[] }).during = [
+    if (!video.scenes[0]?.layers?.[1]?.during) {
+      (video.scenes[0]?.layers?.[1] as { during?: unknown[] }).during = [
         { preset: "highlight", unit: "words", times: [0.5, 1] },
       ];
     }

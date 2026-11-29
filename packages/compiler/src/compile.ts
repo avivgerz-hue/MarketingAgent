@@ -13,6 +13,7 @@ import {
   canvasFor,
   contains,
   type Diagnostic,
+  expandVideo,
   type FontFile,
   fontFaceRule,
   fontKey,
@@ -25,6 +26,7 @@ import {
   resolveLayout,
   resolveStyle,
   uniqueFonts,
+  zonesHit,
 } from "@marketingagent/scenes";
 import {
   hashOf,
@@ -43,6 +45,22 @@ import type { CompiledFilm, CompiledScene, CompileOptions, Mount } from "./types
 /** Bump when a change to the compiler changes the pixels a scene produces. */
 export const COMPILER_VERSION = 4;
 
+/** Components built of many pieces: their animations may move the pieces one by one. */
+const COMPOSITES: ReadonlySet<string> = new Set([
+  "device",
+  "chart",
+  "code",
+  "math",
+  "diagram",
+  "logo",
+]);
+
+/** Ambient presets that move their units one by one, so they keep the unit they were given. */
+const KEEPS_UNIT: ReadonlySet<string> = new Set(["highlight", "track", "race"]);
+
+/** Components that expose strokes to draw. */
+const DRAWABLE: ReadonlySet<string> = new Set(["shape", "icon", "chart", "diagram", "logo"]);
+
 const TEXT_UNITS: ReadonlySet<Unit> = new Set(["lines", "words", "chars"]);
 
 /** Presets whose motion is fast enough, and big enough, to want motion blur in a master. */
@@ -57,6 +75,9 @@ const MOVING_PRESETS: ReadonlySet<string> = new Set([
   "swap",
   "bump",
   "tween",
+  "assemble",
+  "turn",
+  "track",
 ]);
 
 interface Assembled {
@@ -68,10 +89,14 @@ interface Assembled {
   plan: ScenePlan;
   diagnostics: Diagnostic[];
   fonts: FontFile[];
+  /** Stylesheets that composite components bring (the math typesetter's), without repeats. */
+  css: string[];
+  /** Files they refer to, by project path. */
+  files: Map<string, Uint8Array>;
   settled: number;
 }
 
-import { captionScene } from "./captions.js";
+import { captionScene, progressLayers } from "./captions.js";
 
 const isText = (layer: Layer) => layer.component === "text" || layer.component === "title";
 
@@ -104,6 +129,8 @@ function compileScene(
   const assemble = (ns: string, mount: { offsetSec: number; durationSec: number }): Assembled => {
     const diagnostics: Diagnostic[] = [];
     const fonts: FontFile[] = [];
+    const css: string[] = [];
+    const files = new Map<string, Uint8Array>();
     const planLayers: PlanLayer[] = [];
     const moving: [number, number][] = [];
     const placed: { id: string; ink: Built["ink"]; allow: boolean; from: number; to: number }[] =
@@ -114,7 +141,7 @@ function compileScene(
     let settled = 0;
     const action = frameRect(canvas, "action", style);
 
-    scene.layers.forEach((layer, layerIndex) => {
+    (scene.layers ?? []).forEach((layer, layerIndex) => {
       if (layer.hidden) return;
       const base: (string | number)[] = ["scenes", index, "layers", layerIndex];
       const fail = (code: string, message: string, fix?: string) =>
@@ -157,7 +184,9 @@ function compileScene(
         if (!resolved) return [];
         // A highlight lights up words one by one, so it keeps its unit. The rest move the block.
         return [
-          resolved.preset === "highlight" ? resolved : { ...resolved, unit: "block" as Unit },
+          KEEPS_UNIT.has(resolved.preset) || resolved.only || resolved.enter
+            ? resolved
+            : { ...resolved, unit: "block" as Unit },
         ];
       });
       const slots = [animIn, animOut].filter((a): a is PlanAnimation => a !== undefined);
@@ -165,7 +194,7 @@ function compileScene(
       // What each animation can move depends on the component.
       for (const anim of slots) {
         const textual = kind.isText || kind.isList;
-        if (!textual && anim.unit !== "block") {
+        if (!textual && anim.unit !== "block" && !COMPOSITES.has(layer.component)) {
           fail(
             "bad-unit",
             `The ${anim.preset} animation moves "${anim.unit}", but a ${layer.component} has only one piece.`,
@@ -175,8 +204,11 @@ function compileScene(
         if (kind.isText && anim.unit === "items")
           fail("bad-unit", 'A text layer has no "items". Use lines, words or chars.');
         if (kind.isList && anim.unit === "block") anim.unit = "items";
-        if (anim.preset === "draw" && layer.component !== "shape" && layer.component !== "icon") {
-          fail("bad-preset", `The draw animation needs a shape or icon, not a ${layer.component}.`);
+        if (anim.preset === "draw" && !DRAWABLE.has(layer.component)) {
+          fail(
+            "bad-preset",
+            `The draw animation needs a shape, icon, chart, diagram or logo, not a ${layer.component}.`,
+          );
         }
         if (anim.preset === "count" && !kind.isText)
           fail("bad-preset", "The count animation needs a text layer with {n} in its text.");
@@ -216,6 +248,7 @@ function compileScene(
         layout,
         needs,
         counterText,
+        read: (src) => film.opts.readAsset(src),
         asset: (src) => {
           try {
             return assetPath(src);
@@ -231,8 +264,28 @@ function compileScene(
       });
       diagnostics.push(...built.diagnostics);
       fonts.push(...built.fonts);
+      if (built.css && !css.includes(built.css)) css.push(built.css);
+      for (const [path, bytes] of Object.entries(built.files ?? {})) files.set(path, bytes);
 
       const countOf = (unit: Unit) => (unit === "block" ? 1 : (built.counts?.[unit] ?? 1));
+      if (COMPOSITES.has(layer.component)) {
+        for (const anim of [animIn, animOut, ...during]) {
+          if (!anim || anim.unit === "block" || anim.preset === "track" || anim.preset === "race")
+            continue;
+          const known = built.counts?.[anim.unit];
+          if (
+            !built.units[anim.unit] ||
+            known === 0 ||
+            (anim.only && known !== undefined && anim.only.every((i) => i >= known))
+          ) {
+            fail(
+              "no-units",
+              `The ${anim.preset} animation moves "${anim.unit}", but this ${layer.component} has none${known ? ` at those positions (it has ${known})` : ""}.`,
+              'Animate the whole layer (unit "block") or use a unit the component has.',
+            );
+          }
+        }
+      }
       for (const anim of [animIn, animOut, ...during]) {
         if (anim && MOVING_PRESETS.has(anim.preset)) {
           moving.push([anim.at, finishTime(anim, countOf(anim.unit))]);
@@ -258,6 +311,16 @@ function compileScene(
             message: `The ${slot} animation runs until ${finishTime(anim, countOf(anim.unit)).toFixed(2)} s but the scene is ${timing.duration.toFixed(2)} s long, so it is cut off.`,
             fix: "Shorten the animation or the stagger, or lengthen the scene.",
           });
+        }
+      }
+
+      // Parts that arrive on their own cues (a diagram's steps) count toward when the scene settles.
+      for (const anim of during) {
+        if (anim.enter) {
+          settled = Math.max(
+            settled,
+            Math.min(finishTime(anim, countOf(anim.unit)), timing.duration * 0.95),
+          );
         }
       }
 
@@ -289,6 +352,20 @@ function compileScene(
         const from = animIn ? animIn.at : 0;
         const to = animOut ? finishTime(animOut, countOf(animOut.unit)) : timing.duration;
         placed.push({ id: layer.id, ink: built.ink, allow: layout.overlap, from, to });
+        if (canvas.aspect === "9:16" && !overlay) {
+          for (const platform of film.opts.platforms ?? []) {
+            for (const zone of zonesHit(built.ink, canvas.width, canvas.height, platform)) {
+              diagnostics.push({
+                severity: "warning",
+                code: "platform-ui",
+                scene: scene.id,
+                layer: layer.id,
+                message: `"${layer.id}" sits under ${platform}'s ${zone.label}.`,
+                fix: 'Keep it inside the social frame ("layout.at" for 9:16 with "frame": "social"), or move it away from that edge.',
+              });
+            }
+          }
+        }
         if (layout.frame !== "full" && !contains(action, built.ink, 1.5)) {
           diagnostics.push({
             severity: "error",
@@ -302,7 +379,16 @@ function compileScene(
       }
 
       const units: PlanLayer["units"] = {};
-      for (const key of ["lines", "words", "chars", "items", "paths", "counter"] as const) {
+      for (const key of [
+        "lines",
+        "words",
+        "chars",
+        "items",
+        "labels",
+        "notes",
+        "paths",
+        "counter",
+      ] as const) {
         const selector = built.units[key];
         if (selector) units[key] = selector;
       }
@@ -428,6 +514,8 @@ function compileScene(
       plan,
       diagnostics,
       fonts: uniqueFonts(fonts),
+      css,
+      files,
       settled,
     };
   };
@@ -446,13 +534,14 @@ function compileScene(
     canvas: { w: canvas.width, h: canvas.height },
     fps: film.timing.fps,
     duration: timing.duration,
-    markup: [canonical.background, canonical.world, canonical.hud],
+    markup: [canonical.background, canonical.world, canonical.hud, canonical.css],
     plan: canonical.plan,
     fonts: fontHashes,
     mode: style.mode,
     ground: style.colors.ground,
   });
   for (const font of canonical.fonts) film.assets.set(fontProjectPath(font), readFontBytes(font));
+  for (const [path, bytes] of canonical.files) film.assets.set(path, bytes);
 
   const composition = (mount: Mount): string => {
     const built = assemble(mount.id, mount);
@@ -462,6 +551,7 @@ function compileScene(
   <style>
     ${faces}
     ${COMPONENT_CSS}
+    ${built.css.join("\n    ")}
     #root { position: absolute; inset: 0; overflow: hidden; ${overlay ? "" : `background: ${style.colors.ground};`} }
   </style>
   <div id="root" data-composition-id="${mount.id}" data-width="${canvas.width}" data-height="${canvas.height}">
@@ -503,9 +593,23 @@ function compileCaptions(
   index: number,
 ): CompiledScene | undefined {
   const settings = context.video.captions;
-  if (!cues || cues.cues.length === 0 || settings?.enabled === false) return undefined;
+  const progress = context.video.progress;
+  const withCaptions = Boolean(cues && cues.cues.length > 0 && settings?.enabled !== false);
+  const withProgress = Boolean(progress && progress.enabled !== false);
+  if (!withCaptions && !withProgress) return undefined;
   const duration = context.timing.duration;
-  const scene = captionScene(cues, settings ?? {}, context.style, duration);
+  const base = withCaptions
+    ? captionScene(cues as NonNullable<typeof cues>, settings ?? {}, context.style, duration)
+    : ({ id: "captions", duration, layers: [] } as Scene);
+  const scene = withProgress
+    ? ({
+        ...base,
+        layers: [
+          ...(base.layers ?? []),
+          ...progressLayers(progress as NonNullable<typeof progress>, duration),
+        ],
+      } as Scene)
+    : base;
   const timing: ResolvedScene = {
     id: "captions",
     index,
@@ -555,7 +659,8 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
     opts.video.style.overrides,
     opts.video.style.mix,
   );
-  const video = resolvePackTransitions(opts.video, style);
+  const expanded = expandVideo(opts.video, opts.readAsset);
+  const video = resolvePackTransitions(expanded.video, style);
   const canvas = canvasFor(aspect, shortSide);
   const timing = resolveTiming(video, fps);
   const assets = new Map<string, Uint8Array>();
@@ -564,7 +669,7 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
 
   const context = { video, opts, style, canvas, timing, assets };
   const scenes = video.scenes.map((scene, i) => compileScene(context, scene, i));
-  const diagnostics = scenes.flatMap((scene) => scene.diagnostics);
+  const diagnostics = [...expanded.diagnostics, ...scenes.flatMap((scene) => scene.diagnostics)];
   for (const t of timing.transitions) {
     if (!style.motion.transitions.includes(t.type)) {
       diagnostics.push({

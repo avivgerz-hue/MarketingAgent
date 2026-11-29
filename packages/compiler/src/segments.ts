@@ -106,6 +106,11 @@ const RENDER_KEY_BASE = (film: CompiledFilm) => ({
 });
 
 /** The caption cues that touch a stretch of the film. Only these can change its pixels. */
+/** Whether the film has a progress bar, which rides the overlay scene on every segment. */
+export function hasProgressBar(film: CompiledFilm): boolean {
+  return Boolean(film.video.progress && film.video.progress.enabled !== false);
+}
+
 export function captionsInWindow(film: CompiledFilm, startFrame: number, frames: number) {
   const from = startFrame / film.fps;
   const to = (startFrame + frames) / film.fps;
@@ -115,7 +120,9 @@ export function captionsInWindow(film: CompiledFilm, startFrame: number, frames:
 function captionHash(film: CompiledFilm, startFrame: number, frames: number): string | null {
   if (!film.captions) return null;
   const cues = captionsInWindow(film, startFrame, frames);
-  return cues.length === 0 ? null : hashOf({ overlay: film.captions.hash, cues });
+  return cues.length === 0 && !hasProgressBar(film)
+    ? null
+    : hashOf({ overlay: film.captions.hash, cues });
 }
 
 export interface Blur {

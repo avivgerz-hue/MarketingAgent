@@ -24,6 +24,8 @@ export interface CompileOptions {
   captions?: CaptionFile | undefined;
   /** Master finishing pass: depth of field is baked into the markup. Part of every cache key. */
   finish?: boolean | undefined;
+  /** Platforms whose interface areas to keep clear on 9:16: tiktok, reels, shorts. */
+  platforms?: string[] | undefined;
 }
 
 export interface Mount {

@@ -1,7 +1,15 @@
 # genres
 
-One folder per genre: `playbook.md` (structure, pacing, copy rules, what good looks like) and
-`templates/` (scene templates and their schemas). Genres never define colors or fonts.
+One folder per genre, each with a `playbook.json`: the beat structure, durations, pacing, shot
+types, hook patterns, voiceover and music defaults, recommended style packs, required assets, the
+script formula and the common mistakes. Genres never define colors or fonts; a style pack does.
 
-Status: empty. The first eight genres arrive in milestone M5. The list is in `docs/SPEC.md`
-section 3.
+```bash
+marketingagent genres list
+marketingagent genres show product-launch
+marketingagent genres validate
+```
+
+The prose that teaches an agent how to use each playbook is in
+`skills/marketingagent/references/genres/<genre>.md`. The schema is
+`schemas/genre-playbook.schema.json`.

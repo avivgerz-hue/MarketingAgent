@@ -1,7 +1,8 @@
 import { Camera, type CameraMove } from "./camera.js";
 import { type EaseFn, eases, resolveEase, springByOvershoot } from "./easing.js";
-import type { NumberFormat } from "./format.js";
+import { formatNumber, type NumberFormat } from "./format.js";
 import type { Value } from "./interpolate.js";
+import { createRandom } from "./random.js";
 import { Timeline } from "./timeline.js";
 
 /**
@@ -12,7 +13,7 @@ import { Timeline } from "./timeline.js";
  */
 
 export type Direction = "left" | "right" | "up" | "down";
-export type Unit = "block" | "lines" | "words" | "chars" | "items";
+export type Unit = "block" | "lines" | "words" | "chars" | "items" | "labels" | "notes" | "paths";
 
 export interface PlanAnimation {
   preset:
@@ -34,7 +35,13 @@ export interface PlanAnimation {
     | "blur"
     | "type"
     | "swap"
-    | "axis";
+    | "axis"
+    | "assemble"
+    | "glitch"
+    | "turn"
+    | "race"
+    | "track"
+    | "fade";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -55,6 +62,7 @@ export interface PlanAnimation {
         scale?: number | undefined;
         rotate?: number | undefined;
         color?: string | undefined;
+        opacity?: number | undefined;
       }
     | undefined;
   count?: ({ from: number; to: number } & NumberFormat) | undefined;
@@ -62,6 +70,12 @@ export interface PlanAnimation {
   times?: number[] | undefined;
   /** For blur: the starting blur radius in canvas pixels. */
   blur?: number | undefined;
+  /** Move only these units (by index), leaving the others where they are. */
+  only?: number[] | undefined;
+  /** In a `during` list: play hidden to shown, like an entrance. */
+  enter?: boolean | undefined;
+  /** For glitch: a seed so the same film glitches the same way. */
+  seed?: number | undefined;
   /** For axis: font-variation-settings values to animate between. Same tags in the same order. */
   axes?: { from: string; to: string } | undefined;
 }
@@ -183,7 +197,8 @@ function apply(
   const unit = anim.unit;
   const layerEls = tl.targets(layer.selector);
   const unitSelector = unit === "block" ? undefined : layer.units[unit];
-  const targets = unitSelector ? tl.targets(unitSelector) : layerEls;
+  const all = unitSelector ? tl.targets(unitSelector) : layerEls;
+  const targets = anim.only ? all.filter((_, i) => anim.only?.includes(i)) : all;
   if (targets.length === 0) {
     throw new Error(
       `The ${anim.preset} animation on layer "${layer.id}" found no ${unit} to move.`,
@@ -196,7 +211,7 @@ function apply(
     stagger: anim.stagger ? { each: anim.stagger, from: anim.from ?? "start" } : undefined,
   } as const;
   const dir: Direction = anim.direction ?? "up";
-  const entering = slot === "in";
+  const entering = slot === "in" || anim.enter === true;
 
   switch (anim.preset) {
     case "rise":
@@ -410,6 +425,19 @@ function apply(
     }
     case "type": {
       // Typewriter: every unit appears at once, one after the other. No easing, no fade.
+      if (anim.times && anim.times.length > 0) {
+        // A typing rhythm worked out in advance: each unit has its own moment.
+        targets.forEach((target, i) => {
+          const at = anim.times?.[i] ?? anim.at;
+          tl.fromTo(
+            [target],
+            { opacity: entering ? 0 : 1 },
+            { opacity: entering ? 1 : 0 },
+            { at, duration: 0.001 },
+          );
+        });
+        break;
+      }
       const step = { at: anim.at, duration: 0.001, stagger: opts.stagger } as const;
       tl.fromTo(targets, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, step);
       break;
@@ -457,6 +485,206 @@ function apply(
       );
       break;
     }
+    case "fade": {
+      // A plain opacity change, for dimming and for the units a code scene is not looking at.
+      const to = anim.to?.opacity ?? (entering ? 1 : 0);
+      const start = anim.scale ?? (entering ? 0 : 1);
+      tl.fromTo(
+        targets,
+        { opacity: slot === "during" && !anim.enter ? (anim.scale ?? 1) : start },
+        { opacity: to },
+        opts,
+      );
+      break;
+    }
+    case "assemble": {
+      // Pieces fly in from where the markup says (data-fx, data-fy, data-fr, data-fs) and settle.
+      const read = (target: unknown, name: string): number => {
+        const el = target as {
+          getAttribute?: (n: string) => string | null;
+          dataset?: Record<string, string | undefined>;
+        };
+        const raw = el.getAttribute?.(`data-${name}`) ?? el.dataset?.[name];
+        return raw === undefined || raw === null ? 0 : Number(raw);
+      };
+      targets.forEach((target, i) => {
+        const delay = opts.stagger ? (opts.stagger.each ?? 0) * i : 0;
+        const fx = read(target, "fx");
+        const fy = read(target, "fy");
+        const fr = read(target, "fr");
+        const fs = read(target, "fs") || 1;
+        const t = { at: anim.at + delay, duration: anim.duration, ease: opts.ease };
+        tl.fromTo(
+          [target],
+          {
+            x: entering ? fx : 0,
+            y: entering ? fy : 0,
+            rotate: entering ? fr : 0,
+            scale: entering ? fs : 1,
+          },
+          {
+            x: entering ? 0 : fx,
+            y: entering ? 0 : fy,
+            rotate: entering ? 0 : fr,
+            scale: entering ? 1 : fs,
+          },
+          t,
+        );
+        tl.fromTo(
+          [target],
+          { opacity: entering ? 0 : 1 },
+          { opacity: entering ? 1 : 0 },
+          { at: t.at, duration: anim.duration * 0.35, ease: eases.out },
+        );
+      });
+      break;
+    }
+    case "glitch": {
+      // Stepped slices and shifts that settle: a seeded flicker, then the unit is still.
+      const steps = Math.max(5, Math.round(anim.duration * 20));
+      const stepSec = anim.duration / steps;
+      targets.forEach((target, i) => {
+        const rand = createRandom(`${anim.seed ?? 0}:${anim.at.toFixed(3)}:${i}`);
+        const wide = layer.size.width;
+        for (let k = 0; k < steps; k += 1) {
+          const last = k === steps - 1;
+          const at = anim.at + (opts.stagger ? (opts.stagger.each ?? 0) * i : 0) + k * stepSec;
+          const band = last
+            ? CLIP_SHOWN
+            : `inset(${rand.range(0, 70).toFixed(1)}% 0% ${rand.range(0, 30).toFixed(1)}% 0%)`;
+          const shown = entering ? !(k < 2 && rand.next() < 0.5) : last ? false : rand.next() > 0.3;
+          tl.set(
+            [target],
+            {
+              x: last ? 0 : rand.range(-0.04, 0.04) * wide,
+              clipPath: band,
+              opacity: shown ? 1 : 0,
+            },
+            at,
+          );
+        }
+      });
+      break;
+    }
+    case "turn": {
+      // A turn about the vertical axis out of edge-on, like a coin settling.
+      tl.fromTo(
+        targets,
+        { rotateY: entering ? -96 : 0, opacity: entering ? 0 : 1 },
+        { rotateY: entering ? 0 : 96, opacity: entering ? 1 : 0 },
+        opts,
+      );
+      break;
+    }
+    case "track": {
+      // Keyframed motion worked out in advance by a component: every unit carries
+      // data-kf = [[t, x, y, scale, opacity, rotate], ...] (seconds from the start of this
+      // animation, pixels, and unitless numbers) and data-ease = "linear" for samples that are
+      // already dense, or "smooth" (the default) to ease between sparse keyframes.
+      const state = { p: 0 };
+      tl.fromTo(
+        state as unknown as object,
+        { p: 0 },
+        { p: anim.duration },
+        { at: anim.at, duration: anim.duration, ease: eases.drift },
+      );
+      const tracks = targets.map((target) => {
+        const el = target as { getAttribute?: (n: string) => string | null };
+        return {
+          kf: JSON.parse(el.getAttribute?.("data-kf") ?? "[]") as number[][],
+          smooth: (el.getAttribute?.("data-ease") ?? "smooth") === "smooth",
+        };
+      });
+      tl.addApplier(() => {
+        const t = Math.min(anim.duration, Math.max(0, state.p));
+        targets.forEach((target, i) => {
+          const track = tracks[i];
+          const kf = track?.kf ?? [];
+          if (!track || kf.length === 0) return;
+          let k = 0;
+          while (k < kf.length - 2 && (kf[k + 1]?.[0] ?? 0) <= t) k += 1;
+          const a = kf[k] as number[];
+          const b = (kf[k + 1] ?? a) as number[];
+          const span = (b[0] ?? 0) - (a[0] ?? 0);
+          let u = span <= 0 || t <= (a[0] ?? 0) ? 0 : Math.min(1, (t - (a[0] ?? 0)) / span);
+          if (t >= (b[0] ?? 0)) u = 1;
+          if (track.smooth) u = u * u * (3 - 2 * u);
+          const mix = (n: number, fallback: number) =>
+            (a[n] ?? fallback) + ((b[n] ?? fallback) - (a[n] ?? fallback)) * u;
+          const el = target as { style: { setProperty(n: string, v: string): void } };
+          el.style.setProperty(
+            "transform",
+            `translate(${mix(1, 0).toFixed(2)}px, ${mix(2, 0).toFixed(2)}px) rotate(${mix(5, 0).toFixed(2)}deg) scale(${mix(3, 1).toFixed(4)})`,
+          );
+          el.style.setProperty("opacity", String(Number(mix(4, 1).toFixed(3))));
+        });
+      });
+      break;
+    }
+    case "race": {
+      // A bar chart race: every unit carries its own keyframes (data-kf: [[t, y, width, value], ...],
+      // t in seconds from the start) and is placed by interpolating them at the current time.
+      const state = { p: 0 };
+      tl.fromTo(
+        state as unknown as object,
+        { p: 0 },
+        { p: anim.duration },
+        { at: anim.at, duration: anim.duration, ease: eases.drift },
+      );
+      const frames = targets.map((target) => {
+        const el = target as { getAttribute?: (n: string) => string | null };
+        return JSON.parse(el.getAttribute?.("data-kf") ?? "[]") as number[][];
+      });
+      const root = (
+        targets[0] as
+          | {
+              closest?: (s: string) => {
+                getAttribute(n: string): string | null;
+                querySelector(s: string): { textContent: string | null } | null;
+              } | null;
+            }
+          | undefined
+      )?.closest?.("[data-chart]");
+      const years = JSON.parse(root?.getAttribute("data-years") ?? "[]") as [number, string][];
+      const yearEl = root?.querySelector("[data-year]");
+      tl.addApplier(() => {
+        const t = Math.min(anim.duration, Math.max(0, state.p));
+        if (yearEl && years.length > 0) {
+          let label = years[0]?.[1] ?? "";
+          for (const [at, text] of years) if (at <= t + 1e-6) label = text;
+          yearEl.textContent = label;
+        }
+        targets.forEach((target, i) => {
+          const kf = frames[i] ?? [];
+          if (kf.length === 0) return;
+          let k = 0;
+          while (k < kf.length - 2 && (kf[k + 1]?.[0] ?? 0) <= t) k += 1;
+          const a = kf[k] as number[];
+          const b = (kf[k + 1] ?? a) as number[];
+          const span = (b[0] ?? 0) - (a[0] ?? 0);
+          const u = span <= 0 ? 1 : Math.min(1, Math.max(0, (t - (a[0] ?? 0)) / span));
+          const ease = u * u * (3 - 2 * u);
+          const mix = (n: number) => (a[n] ?? 0) + ((b[n] ?? 0) - (a[n] ?? 0)) * ease;
+          const el = target as {
+            style: { setProperty(n: string, v: string): void };
+            querySelector?: (s: string) => { textContent: string | null } | null;
+            getAttribute?: (n: string) => string | null;
+          };
+          el.style.setProperty("transform", `translateY(${mix(1).toFixed(2)}px)`);
+          const bar = el.querySelector?.("[data-bar]") as unknown as
+            | { style: { setProperty(n: string, v: string): void } }
+            | null
+            | undefined;
+          bar?.style.setProperty("width", `${mix(2).toFixed(2)}px`);
+          const label = el.querySelector?.("[data-v]");
+          if (label) {
+            const decimals = Number(el.getAttribute?.("data-dec") ?? 0);
+            label.textContent = `${el.getAttribute?.("data-pre") ?? ""}${formatNumber(mix(3), { decimals, separator: true })}${el.getAttribute?.("data-suf") ?? ""}`;
+          }
+        });
+      });
+      break;
+    }
     case "tween": {
       const to = anim.to ?? {};
       const end: Record<string, Value> = {};
@@ -465,6 +693,7 @@ function apply(
       if (to.scale !== undefined) end.scale = to.scale;
       if (to.rotate !== undefined) end.rotate = to.rotate;
       if (to.color !== undefined) end.color = to.color;
+      if (to.opacity !== undefined) end.opacity = to.opacity;
       tl.to(targets, end, opts);
       break;
     }

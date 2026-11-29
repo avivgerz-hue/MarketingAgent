@@ -1,5 +1,5 @@
 import type { Aspect, Role, StylePack } from "@marketingagent/schema";
-import { type FontFile, findFont } from "./fonts.js";
+import { type FontFile, findFont, findNearestFont } from "./fonts.js";
 
 /**
  * The type engine's rules that are not about measuring: how tracking tightens as type gets
@@ -56,7 +56,8 @@ export function roleType(
   const spec = style.type[role];
   const slot = style.fonts[overrides.slot ?? spec.font];
   const axes = { ...slot.axes, ...spec.axes };
-  const font = findFont(
+  const pick = overrides.weight === undefined ? findFont : findNearestFont;
+  const font = pick(
     slot.family,
     overrides.weight ?? slot.weight,
     Object.keys(axes).length ? axes : undefined,

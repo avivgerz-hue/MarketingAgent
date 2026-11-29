@@ -24,6 +24,12 @@ const IMPORTANCE: Record<string, number> = {
   image: 0.6,
   icon: 0.55,
   shape: 0.3,
+  device: 0.6,
+  chart: 0.6,
+  code: 0.4,
+  logo: 0.85,
+  diagram: 0.5,
+  math: 0.5,
 };
 
 /**
@@ -37,7 +43,7 @@ export function sfxEvents(film: CompiledFilm): SfxEvent[] {
     const source = film.video.scenes[si];
     const plan = scene.plan({ id: "x", offsetSec: 0, durationSec: scene.timing.duration });
     for (const layer of plan.layers) {
-      const authored = source?.layers.find((l) => l.id === layer.id);
+      const authored = (source?.layers ?? []).find((l) => l.id === layer.id);
       const component = authored?.component ?? "text";
       if (component === "background") continue;
       const base = IMPORTANCE[component] ?? 0.4;

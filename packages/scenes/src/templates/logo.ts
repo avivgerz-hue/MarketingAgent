@@ -1,0 +1,339 @@
+import type { Animation } from "@marketingagent/schema";
+import { z } from "zod";
+import {
+  anim,
+  background,
+  box,
+  clean,
+  enter,
+  inkOn,
+  L,
+  type LocalTime,
+  layer,
+  localTime,
+  shift,
+  ToneParam,
+  text,
+  Words,
+} from "./kit.js";
+import { defineTemplate } from "./types.js";
+
+const STYLES = ["stroke", "assemble", "mask", "glitch", "turn", "particles"] as const;
+type LogoStyle = (typeof STYLES)[number];
+
+const MarkParams = {
+  text: Words("The wordmark.", 30).optional(),
+  d: z.string().optional().describe("The mark as SVG path data in a 0 to 100 box (M, L, Q, C, Z)."),
+  src: z
+    .string()
+    .optional()
+    .describe("The mark as an .svg file in the project. Its paths become the mark."),
+  tagline: Words("A line under the logo.", 60).optional(),
+};
+
+/**
+ * What plays at the downbeat. Every reveal is timed backwards from `at` so the logo is whole on
+ * the beat: the mark arrives on the hit, the wordmark and tagline follow it.
+ */
+function revealFor(
+  style: LogoStyle,
+  at: LocalTime,
+  hasText: boolean,
+  hasMark: boolean,
+): { in?: Animation; during: Animation[] } {
+  const before = (s: number) => shift(at, -s);
+  const after = (s: number) => shift(at, s);
+  const during: Animation[] = [];
+  const word = (delay = 0.1): void => {
+    if (hasText)
+      during.push({
+        preset: "rise",
+        unit: "lines",
+        enter: true,
+        at: after(delay),
+        duration: 0.5,
+        mask: true,
+      });
+  };
+  switch (style) {
+    case "stroke":
+      if (hasMark) {
+        during.push(
+          {
+            preset: "draw",
+            unit: "paths",
+            enter: true,
+            at: before(1.0),
+            duration: 1.0,
+            ease: "inOut",
+            stagger: 0.12,
+          },
+          {
+            preset: "fade",
+            unit: "items",
+            enter: true,
+            scale: 0,
+            to: { opacity: 1 },
+            at: before(0.2),
+            duration: 0.35,
+          },
+        );
+      }
+      word(0.05);
+      return { during };
+    case "assemble":
+      if (hasMark)
+        during.push({
+          preset: "assemble",
+          unit: "items",
+          enter: true,
+          at: before(0.95),
+          duration: 0.8,
+          stagger: 0.05,
+          ease: "outExpo",
+        });
+      if (hasText)
+        during.push({
+          preset: "pop",
+          unit: "chars",
+          enter: true,
+          at: after(0.05),
+          duration: 0.4,
+          stagger: 0.03,
+        });
+      return { during };
+    case "mask":
+      if (hasMark)
+        during.push({
+          preset: "wipe",
+          unit: "items",
+          enter: true,
+          direction: "right",
+          at: before(0.55),
+          duration: 0.6,
+          ease: "outExpo",
+        });
+      word(0.15);
+      return { during };
+    case "glitch":
+      during.push({
+        preset: "glitch",
+        unit: "items",
+        enter: true,
+        at: before(0.6),
+        duration: 0.6,
+        stagger: 0.08,
+      });
+      return { during };
+    case "turn":
+      return { in: anim("turn", before(0.9), { duration: 0.9, ease: "outExpo" }), during };
+    case "particles":
+      during.push({
+        preset: "assemble",
+        unit: "items",
+        enter: true,
+        at: before(1.2),
+        duration: 1.0,
+        stagger: 0.0012,
+        ease: "outExpo",
+      });
+      return { during };
+  }
+}
+
+/** Logo reveal: six ways in, always landing on the downbeat. */
+const logoReveal = defineTemplate({
+  id: "logo-reveal",
+  genre: "logo-sting",
+  title: "Logo reveal",
+  description:
+    "A logo revealed six possible ways (stroke draw, shape assemble, mask, glitch, 3D turn, particle form), landing on a musical downbeat.",
+  use: "The whole sting, or the last scene of a longer film. Give `at` the downbeat of the music (for example { bar: 1 }) so the reveal lands on the hit. `stroke` is elegant, `assemble` is playful, `mask` is corporate, `glitch` is tech, `turn` is solid, `particles` is magical. Give a mark (`d` or `src`), a wordmark (`text`) or both.",
+  params: z
+    .object({
+      style: z.enum(STYLES),
+      ...MarkParams,
+      at: localTime.optional().describe("When the logo lands: the downbeat. Default 1.2 seconds."),
+      flash: z.boolean().optional().describe("A soft flash on the downbeat. Default: yes."),
+      tone: ToneParam,
+    })
+    .strict()
+    .refine(
+      (v) => v.text || v.d || v.src,
+      "Give a wordmark (`text`), a mark (`d` or `src`), or both.",
+    ),
+  example: {
+    style: "stroke",
+    text: "Orbit",
+    d: "M 50 8 A 42 42 0 1 1 49.9 8 M 50 30 A 20 20 0 1 0 50.1 30",
+    tagline: "Plan less. Do more.",
+    at: 1.4,
+  },
+  expand(p) {
+    const ink = inkOn(p.tone);
+    const at: LocalTime = p.at ?? 1.2;
+    const hasMark = Boolean(p.d || p.src);
+    const plan = revealFor(p.style, at, Boolean(p.text), hasMark);
+    const layers = [background(p.tone)];
+    if (p.flash !== false) {
+      layers.push(
+        layer(
+          "flash",
+          "shape",
+          { kind: "rect", fill: p.tone === "ink" ? "ground" : "ink", opacity: 0.16 },
+          {
+            layout: L(box(1, 12, 1, 12), box(1, 12, 1, 12), undefined, {
+              frame: "full",
+              overlap: true,
+            }),
+            in: anim("fade", at, { duration: 0.04, unit: "block" }),
+            out: anim("fade", shift(at, 0.04), { duration: 0.4, unit: "block" }),
+          },
+        ),
+      );
+    }
+    layers.push(
+      layer(
+        "logo",
+        "logo",
+        clean({
+          style: p.style,
+          text: p.text,
+          d: p.d,
+          src: p.src,
+          tagline: p.tagline,
+          fill: p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "ink",
+          stroke:
+            p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "accent",
+        }),
+        {
+          layout: L(box(2, 10, 3, 7), box(1, 12, 4, 5), undefined, {
+            valign: "center",
+            align: "center",
+          }),
+          ...(plan.in ? { in: plan.in } : {}),
+          during: [
+            ...plan.during,
+            ...(p.tagline
+              ? [
+                  {
+                    preset: "rise" as const,
+                    unit: "notes" as const,
+                    enter: true,
+                    at: shift(at, 0.5),
+                    duration: 0.5,
+                  },
+                ]
+              : []),
+          ],
+        },
+      ),
+    );
+    void ink;
+    return { layers };
+  },
+});
+
+/** Logo outro: the logo as the last thing on screen, with where to go next. */
+const logoOutro = defineTemplate({
+  id: "logo-outro",
+  genre: "logo-sting",
+  title: "Logo outro",
+  description: "The closing logo with a line and a URL, holding, then leaving the way it came in.",
+  use: "The last scene of a film. The logo is already there; it holds for most of the scene and then reverses its reveal in the last second. Use the same `style` as the opening sting.",
+  params: z
+    .object({
+      style: z.enum(STYLES),
+      ...MarkParams,
+      url: Words("Where to go. A short URL.", 40).optional(),
+      leave: z.number().min(0.4).max(2).optional().describe("Seconds the exit takes. Default 0.9."),
+      tone: ToneParam,
+    })
+    .strict()
+    .refine(
+      (v) => v.text || v.d || v.src,
+      "Give a wordmark (`text`), a mark (`d` or `src`), or both.",
+    ),
+  example: {
+    style: "stroke",
+    text: "Orbit",
+    d: "M 50 8 A 42 42 0 1 1 49.9 8",
+    url: "orbit.app",
+    tone: "ground",
+  },
+  expand(p) {
+    const ink = inkOn(p.tone);
+    const leave = p.leave ?? 0.9;
+    const exitAt: LocalTime = { fromEnd: leave + 0.05 };
+    const hasMark = Boolean(p.d || p.src);
+    const out: Animation =
+      !hasMark && (p.style === "stroke" || p.style === "assemble" || p.style === "mask")
+        ? { preset: "fade", unit: "block", at: exitAt, duration: leave }
+        : p.style === "stroke"
+          ? { preset: "draw", unit: "paths", at: exitAt, duration: leave, ease: "inOut" }
+          : p.style === "assemble" || p.style === "particles"
+            ? {
+                preset: "assemble",
+                unit: "items",
+                at: exitAt,
+                duration: leave,
+                ease: "in",
+                stagger: p.style === "particles" ? 0.001 : 0.04,
+              }
+            : p.style === "glitch"
+              ? { preset: "glitch", unit: "items", at: exitAt, duration: leave }
+              : p.style === "turn"
+                ? { preset: "turn", unit: "block", at: exitAt, duration: leave, ease: "in" }
+                : {
+                    preset: "wipe",
+                    unit: "items",
+                    direction: "right",
+                    at: exitAt,
+                    duration: leave,
+                    ease: "in",
+                  };
+    const layers = [
+      background(p.tone),
+      layer(
+        "logo",
+        "logo",
+        clean({
+          style: p.style,
+          text: p.text,
+          d: p.d,
+          src: p.src,
+          tagline: p.tagline,
+          fill: p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "ink",
+          stroke:
+            p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "accent",
+        }),
+        {
+          layout: L(box(2, 10, 3, 6), box(1, 12, 4, 5), undefined, {
+            valign: "center",
+            align: "center",
+          }),
+          in: anim("fade", 0, { duration: 0.35, unit: "block" }),
+          out,
+        },
+      ),
+    ];
+    if (p.url) {
+      layers.push(
+        text("url", p.url, {
+          role: "headline",
+          scale: 0.8,
+          color: ink.color,
+          align: "center",
+          fit: "fill",
+          maxLines: 1,
+          layout: L(box(3, 8, 9, 2), box(1, 12, 9, 1), undefined, { valign: "center" }),
+          in: enter(0.7),
+          out: anim("fade", exitAt, { duration: 0.4, unit: "lines" }),
+        }),
+      );
+    }
+    return { layers };
+  },
+});
+
+export const LOGO_TEMPLATES = [logoReveal, logoOutro];

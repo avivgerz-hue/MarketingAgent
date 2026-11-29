@@ -1,0 +1,10 @@
+{
+  "serve": "site",
+  "viewport": { "width": 1440, "height": 900 },
+  "scale": 2,
+  "shots": [
+    { "name": "week", "setup": [{ "navigate": "/" }], "then": [{ "click": "#plan", "label": "Auto-plan" }] },
+    { "name": "planned", "then": [{ "click": "#share", "label": "Share the plan" }] },
+    { "name": "share", "then": [{ "click": "#copy", "label": "Copy link" }] }
+  ]
+}

@@ -62,7 +62,7 @@ describe("compileFilm", () => {
     recolored.style.overrides = { colors: { ground: "#eee8da" } };
     expect(compile(recolored).scenes[0]?.hash).not.toBe(base);
     const edited = film();
-    const title = edited.scenes[0]?.layers[1] as Extract<Layer, { component: "title" }>;
+    const title = edited.scenes[0]?.layers?.[1] as Extract<Layer, { component: "title" }>;
     title.props.scale = 0.9;
     expect(compile(edited).scenes[0]?.hash).not.toBe(base);
   });
@@ -91,7 +91,7 @@ describe("compileFilm", () => {
 
   it("fills animation defaults from the style pack's motion tokens", () => {
     const layer = compile(film()).scenes[0]?.plan({ id: "x", offsetSec: 0, durationSec: 3 })
-      .layers[1];
+      .layers?.[1];
     const motion = resolveStyle("swiss-minimal").motion;
     expect(layer?.in?.duration).toBe(motion.duration.base);
     expect(layer?.in?.ease).toBe(motion.ease.enter);
@@ -99,7 +99,7 @@ describe("compileFilm", () => {
     const slower = film();
     slower.style.overrides = { motion: { duration: { base: 1.2 }, stagger: { words: 0.2 } } };
     const slow = compile(slower).scenes[0]?.plan({ id: "x", offsetSec: 0, durationSec: 3 })
-      .layers[1];
+      .layers?.[1];
     expect(slow?.in?.duration).toBe(1.2);
     expect(slow?.in?.stagger).toBe(0.2);
   });
@@ -119,7 +119,7 @@ describe("diagnostics", () => {
     mutate?: (v: VideoJson) => void,
   ): VideoJson => {
     const video = film();
-    video.scenes[2]?.layers.push(layer as Layer);
+    video.scenes[2]?.layers?.push(layer as Layer);
     mutate?.(video);
     return video;
   };
@@ -143,9 +143,9 @@ describe("diagnostics", () => {
 
   it("does not call layers overlapping when they are never on screen together", () => {
     const swap = film();
-    const headline = swap.scenes[2]?.layers[1] as Extract<Layer, { component: "title" }>;
+    const headline = swap.scenes[2]?.layers?.[1] as Extract<Layer, { component: "title" }>;
     headline.out = { preset: "rise", at: 1, duration: 0.4 };
-    swap.scenes[2]?.layers.push({
+    swap.scenes[2]?.layers?.push({
       id: "later",
       component: "title",
       props: { text: "Later", fit: "shrink" },
@@ -174,11 +174,11 @@ describe("diagnostics", () => {
 
   it("reports animation timing mistakes", () => {
     const clash = film();
-    const headline = clash.scenes[0]?.layers[1] as Extract<Layer, { component: "title" }>;
+    const headline = clash.scenes[0]?.layers?.[1] as Extract<Layer, { component: "title" }>;
     headline.out = { preset: "rise", at: 0.3, duration: 0.4 };
     expect(codes(clash)).toContain("animation-overlap");
     const past = film();
-    (past.scenes[0]?.layers[1] as Extract<Layer, { component: "title" }>).in = {
+    (past.scenes[0]?.layers?.[1] as Extract<Layer, { component: "title" }>).in = {
       preset: "rise",
       unit: "words",
       at: 3,
@@ -260,7 +260,7 @@ describe("diagnostics", () => {
 
   it("finds a problem that only happens in one aspect, and says which", () => {
     const narrow = film();
-    narrow.scenes[0]!.layers[1] = {
+    (narrow.scenes[0]?.layers as Layer[])[1] = {
       id: "headline",
       component: "title",
       props: { text: "Wonderfully" },

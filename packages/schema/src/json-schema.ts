@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GenrePlaybookSchema } from "./genre.js";
 import { StylePackSchema } from "./style.js";
 import { VideoSchema } from "./video.js";
 
@@ -19,4 +20,8 @@ export function videoJsonSchema(): Record<string, unknown> {
 
 export function stylePackJsonSchema(): Record<string, unknown> {
   return build(StylePackSchema, "style-pack", "MarketingAgent style pack");
+}
+
+export function genrePlaybookJsonSchema(): Record<string, unknown> {
+  return build(GenrePlaybookSchema, "genre-playbook", "MarketingAgent genre playbook");
 }
