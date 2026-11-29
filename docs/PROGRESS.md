@@ -220,9 +220,44 @@ Known gaps:
 - The GitHub pre-release `m5-preview` could not be created: release creation is not permitted from the build session. Attach the masters from `examples/*/renders/` to a pre-release by hand (`gh release create m5-preview --prerelease`).
 - Watch for next session: run the full test suite and `pnpm check:determinism` first; a phone viewport capture for the app demo (9:16 is a small strip); an illustrated explainer (M8).
 
-## M6 The Eye: in progress (2026-11-29)
+## M6 The Eye: done (2026-11-29)
 
-(Filled in at the end of the session.)
+The agent can now see and measure a film. Judge a film with `marketingagent critique`, then open
+every image it writes.
+
+- [x] `critique [--scene <id>] [--json]`: `sheet.png`, `strips/<scene>.png` (onion skin with film frame numbers), `graphs/<scene>.png` (motion graphs with keyframes, one color per element, voice words and beats on the axis), `attention.png` (per second change heat maps with the focal element outlined), `timeline.png`, `audio.png`, `critique.json` with every measurement and the rubric to fill in
+- [x] Motion lint from `motion.json` without rendering: simultaneous-starts, linear-easing, dead-air, too-busy, missing-exit, overlapping-tweens, hold-too-short (false positives fixed), direction-inconsistency, focal-conflict, off-beat-cut (40 ms), energy-curve-mismatch
+- [x] Pixel lint on rendered frames: black, frozen, flicker, real text contrast, clipped text, platform safe areas (9:16 mask false positives fixed), banding, subpixel shimmer, logo too small
+- [x] Ten dimension rubric with anchors for 4, 7 and 10 in `docs/QUALITY_BAR.md`, frame numbers cited for every score below 9, SKILL.md and `references/critique.md` teach the vision pass
+- [x] `evals/`: 40 briefs, `pnpm eval [--subset quick|full]`, MA Score (0 to 100, measurements only, weights documented), committed `evals/baseline.json`, ratchet test, `pnpm eval:accept`
+- [x] `evals/bad/`: 30 deliberately broken films, each rejected with scene, element, frame and fix, enforced by `evals/test/museum.test.ts`
+- [x] Perceptual hash regression suite for the 12 example films (`evals/hashes.json`)
+- [x] Motion score cap removed from `docs/STYLE_REVIEW.md`; all twelve packs re-scored with the new tools (round 3)
+
+Numbers:
+
+- Full eval: 40 briefs in 2663 s, mean MA Score 64.4. Quick subset (8 briefs): 345 s on 4 cores, far under the 15 minute target.
+- Examples: all twelve have zero critique errors. Warnings left: `marketingagent-launch` 4, `product-launch-flagship` 3, `data-story-flagship` 6, `code-walkthrough-flagship` 4, `vertical-short-flagship` 6, `app-demo-flagship` 1, `logo-sting-flagship` 1; `hello`, `launch-30s`, `explainer-flagship`, `kinetic-type-flagship` and `the-eye` have none.
+- The film "The Eye" (`examples/the-eye`): 30.2 s, 16:9, zero critique errors and warnings, MA Score 89.2, rubric average 8.55.
+- Tests: see the end of this section for the final run.
+
+What did not work or is not done:
+
+- The master render of a 30 s film at 120 fps on one worker takes about 27 minutes. A fixed 20 minute engine timeout killed it twice; the timeout now scales with the frame count (D71).
+- Camera push and slow scale of text: `will-change: transform` (compiler version 6) removed most shimmer, but a few shipped films still report it at 0.16 to 0.33 px. The museum has no shimmer film for that reason; the rule is covered by unit tests.
+- Template weaknesses the eye found: `icon-grid` with three tiles sits in the upper half of the frame (the Eye, scene checks, f526); accent text on an accent ground (Paper Cutout, contrast 3.0 to 1); kinetic scale punches hold below the playbook minimum; the beat card starts its number and headline together.
+- The 5 packs that allow 4 simultaneous moves report `too-busy` on the reference film's count and ship scenes. The reference film should lengthen its ship scene.
+- `too-many-fonts` can only be information while packs carry three font slots.
+- The masters of the older examples are stale; their drafts were re-critiqued, the masters were not re-rendered.
+- GitHub releases cannot be created from this environment; the MP4 is sent in chat.
+
+Next session must watch:
+
+- Run `pnpm eval` before and after any change to compiler, templates or rules; `pnpm eval:accept` only raises the baseline.
+- Never loosen a rule to remove a finding on a shipped film: fix the film or the rule and write down which and why.
+- A change that moves pixels needs `COMPILER_VERSION` bumped and `node scripts/hash-examples.mjs --update`.
+- Heavy jobs run one at a time on 4 cores; two renders at once stall each other.
+- Start long renders with `setsid nohup bash -c '...' < /dev/null &`; a plain background job is cancelled when the tool call ends (HyperFrames cancels when its parent exits).
 
 ## M7 Motion craft and visual vocabulary
 

@@ -653,3 +653,21 @@ the real ones.
 settled frame of every scene and the middle of every transition. A test renders those frames and
 compares: a few bits of difference is noise, more is an unintended change. `node
 scripts/hash-examples.mjs --update` moves the baseline when a change is meant.
+
+### D71. The render timeout grows with the frame count
+
+The engine stopped any render after 20 minutes. A 30 second master at 120 fps (3168 frames, one
+worker, about 2.5 frames a second) needs about 27 minutes, so it died at frame 2680 twice. The
+limit is now the larger of 20 minutes and 1.5 s per frame (`renderTimeoutMs`). An explicit
+`timeoutMs` still wins.
+
+### D72. The shimmer film leaves the museum, the clipped text check learns its limits
+
+Marking text and worlds `will-change: transform` (compiler version 6) made slow drifts, scales and
+pushes smooth in the draft, so no honest film shimmers any more in the museum; the case was
+replaced by `hold-too-short`. The shimmer rule stays, with unit tests on synthetic frames, because a
+few shipped films still show 0.16 to 0.33 px of crawl. The clipped text check now accepts a
+neighbouring letter after a cut stroke (the old check wanted bare ground 60 px in), and when the
+camera is still it only counts edge pixels near the words' own box, so a divider tip on the frame
+edge is not a clipped word. The focal conflict case uses two loud entrances: masked rises count as
+quiet reveals.
