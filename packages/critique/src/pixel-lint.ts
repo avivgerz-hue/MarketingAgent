@@ -486,13 +486,20 @@ export function lintStills(
         }
         return false;
       };
-      for (let y = 0; separable && y < image.height; y += 1) {
+      // Without a camera move the letters stay inside their own box: a cream tick or a divider on
+      // the frame edge far from the words is not a clipped word.
+      const pad = 0.04 * motion.canvas.width * s;
+      const xFrom = panned ? 0 : ink.x * s - pad;
+      const xTo = panned ? image.width : (ink.x + ink.w) * s + pad;
+      const yFrom = panned ? 0 : ink.y * s - pad;
+      const yTo = panned ? image.height : (ink.y + ink.h) * s + pad;
+      for (let y = Math.max(0, Math.floor(yFrom)); separable && y < Math.min(image.height, yTo); y += 1) {
         for (const x of [edge - 1, image.width - edge]) {
           const dx = x < image.width / 2 ? 1 : -1;
           if (near(x, y) && near(x + dx * inward, y) && ends(x, y, dx, 0)) touching += 1;
         }
       }
-      for (let x = 0; separable && x < image.width; x += 1) {
+      for (let x = Math.max(0, Math.floor(xFrom)); separable && x < Math.min(image.width, xTo); x += 1) {
         for (const y of [edge - 1, image.height - edge]) {
           const dy = y < image.height / 2 ? 1 : -1;
           if (near(x, y) && near(x, y + dy * inward) && ends(x, y, 0, dy)) touching += 1;
