@@ -216,7 +216,7 @@ reveals have little shape to work with; the CSS 3D turn is an extrusion, not a l
 
 Good: a file tree that sets the scene, code typed with a human rhythm, one line lit at a time with
 a note under it, a diff and a terminal run. Fixed in review: code was drawn small and flush
-left; it is now set large and centered, and the film said "ten lines" over seven. Weak: the
+left; it is now set large and centered. Weak: the
 syntax colors come from the pack and are conservative; there is no cursor or selection animation
 inside the editor.
 

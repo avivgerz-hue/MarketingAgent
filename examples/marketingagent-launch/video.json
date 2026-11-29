@@ -4,10 +4,7 @@
     "id": "marketingagent-launch",
     "title": "MarketingAgent launch",
     "fps": 30,
-    "aspects": [
-      "16:9",
-      "9:16"
-    ],
+    "aspects": ["16:9", "9:16"],
     "seed": 101
   },
   "style": {
@@ -222,32 +219,7 @@
     "music": {
       "mood": "corporate-uplifting",
       "seed": 2,
-      "energy": [
-        [
-          0,
-          0.25
-        ],
-        [
-          5,
-          0.4
-        ],
-        [
-          10,
-          0.6
-        ],
-        [
-          18,
-          0.75
-        ],
-        [
-          25,
-          0.85
-        ],
-        [
-          31,
-          0.4
-        ]
-      ],
+      "energy": [[0, 0.25], [5, 0.4], [10, 0.6], [18, 0.75], [25, 0.85], [31, 0.4]],
       "level": 0
     },
     "sfx": {

@@ -1,6 +1,6 @@
 {
   "file": "/home/user/MarketingAgent/examples/code-walkthrough-flagship/audio/mix.wav",
-  "seconds": 40.267,
+  "seconds": 40.133,
   "target": {
     "name": "social",
     "lufs": -14,
@@ -10,7 +10,7 @@
     "integratedLufs": -14,
     "truePeakDb": -1.4,
     "loudnessRange": 1.9,
-    "samplePeakDb": -1.4,
+    "samplePeakDb": -1.39,
     "clippedSamples": 0
   },
   "passes": [
@@ -23,17 +23,17 @@
     }
   ],
   "gains": {
-    "voiceDb": 5.22,
+    "voiceDb": 5.23,
     "musicDb": 1,
     "sfxDb": 0
   },
   "pass": true,
   "balance": {
-    "voiceToMusicDb": 10.25,
-    "musicDuckDb": 7.49
+    "voiceToMusicDb": 10.34,
+    "musicDuckDb": 7.4
   },
   "ducking": {
     "ratio": 20,
-    "measuredDb": 7.49
+    "measuredDb": 7.4
   }
 }
