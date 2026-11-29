@@ -255,7 +255,7 @@ export function buildChart(layer: ChartLayer, ctx: BuildContext): Built {
     words += value.split(/\s+/).length;
     return staticText(ctx, value, {
       role: o.role ?? "body",
-      scale: o.scale ?? (o.role && o.role !== "body" ? 1 : 0.68),
+      scale: o.scale ?? (o.role && o.role !== "body" ? 1 : 0.8),
       x,
       y,
       maxWidth,
@@ -276,7 +276,7 @@ export function buildChart(layer: ChartLayer, ctx: BuildContext): Built {
       y: 0,
       maxWidth: 4000,
       color: c.ink,
-      scale: o.scale ?? (o.role && o.role !== "body" ? 1 : 0.68),
+      scale: o.scale ?? (o.role && o.role !== "body" ? 1 : 0.8),
       ...(o.weight !== undefined ? { weight: o.weight } : {}),
       maxLines: 1,
     });
@@ -350,7 +350,7 @@ export function buildChart(layer: ChartLayer, ctx: BuildContext): Built {
       paths: chart.paths,
       rows: rows.length,
     },
-    readWords: Math.min(40, words),
+    readWords: Math.min(10, words),
     diagnostics,
   };
 

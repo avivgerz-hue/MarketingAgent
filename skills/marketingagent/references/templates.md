@@ -1,0 +1,309 @@
+# Scene templates
+
+Every template builds one scene from a few params and lays it out for 16:9, 9:16 and 1:1. Use them first; write layers by hand only for what they do not cover. `marketingagent templates show <id>` prints the full params as JSON Schema; the example below each is a working scene.
+
+Times inside params (`at`, `time`) take seconds, or a marker like `{ "word": 12 }` so a part lands on the word that names it. Mark the word to light with **double asterisks**. `tone` (ground, lift, accent, accent2, ink) sets the background color. Never put sizes or colors in params: the style pack decides.
+
+## app-demo
+
+### `app-shot`
+
+A real screenshot in a device frame. A cursor glides to each target and clicks, the camera zooms in, rings highlight what matters.
+
+**Use:** One scene per screen. Capture the screenshots with `capture` (it also reports where each element is, so you can pass `capture` and `shot` instead of numbers). Two or three steps per screen at most; the camera needs about two and a half seconds per step. Use a push or dissolve transition between screens.
+
+Example params: `{"src":"assets/shots/dashboard.png","device":"browser","url":"app.orbit.com","headline":"Plan the week in **one click**","steps":[{"target":{"x":0.62,"y":0.2,"w":0.3,"h":0.1},"label":"Auto-plan","click":true}]}`
+
+## code-walkthrough
+
+### `code-block`
+
+Highlighted code in an editor window, typed in with a human rhythm or shown whole, with focus stepping through the lines.
+
+**Use:** One idea per block, at most 14 lines of 50 characters. Focus steps tell the story in order: each step lights some lines and dims the rest, timed to what the narration says about them. Use `typing` for short snippets (under 8 lines).
+
+Example params: `{"file":"greet.ts","lang":"ts","headline":"A **function** in four lines","code":"export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}","focus":[{"lines":[[2,2]],"at":1.5,"note":"Build the message"},{"lines":[[3,4]],"at":3,"note":"Print it, then hand it back"}]}`
+
+### `code-compare`
+
+Two code blocks side by side (stacked in 9:16), for before and after or this approach and that one.
+
+**Use:** Under 8 short lines each. Give both the same `lang`. The right block arrives after the left so the eye reads in order.
+
+Example params: `{"headline":"Callbacks vs **async/await**","lang":"js","left":{"file":"before.js","code":"fetch(url, (err, res) => {\n  if (err) return fail(err);\n  done(res);\n});"},"right":{"file":"after.js","code":"const res = await fetch(url);\ndone(res);"}}`
+
+### `code-diff`
+
+A change shown as a diff: removed lines in red, added lines sliding in in green.
+
+**Use:** Show a fix or a refactor. Write the change as a unified diff body (lines starting with +, - or a space). Keep it under 12 lines. The new lines arrive at `at`; the old ones fade back.
+
+Example params: `{"file":"total.ts","lang":"ts","headline":"One line to **fix the bug**","diff":" function total(items: number[]) {\n-  return items.reduce((a, b) => a + b);\n+  return items.reduce((a, b) => a + b, 0);\n }","at":1.8}`
+
+### `file-tree`
+
+A folder tree drawn from a list of paths, building row by row, with chosen files highlighted.
+
+**Use:** Orient the viewer before diving into code: where things live. Up to 14 paths. Highlight the files you are about to open.
+
+Example params: `{"root":"my-film","headline":"What is **in the folder**","paths":["video.json","assets/logo.svg","audio/voice.wav","out/launch.mp4"],"highlight":["video.json"]}`
+
+### `math-formula`
+
+An equation typeset with KaTeX, large, with a one line explanation.
+
+**Use:** Math inside a technical film: a loss, a complexity bound, a formula. One equation per scene. Escape backslashes in JSON (write \\frac).
+
+Example params: `{"headline":"The **cost** of a loop","tex":"T(n) = \\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}","caption":"Quadratic: double the input, quadruple the time."}`
+
+### `terminal-run`
+
+A terminal where commands are typed with a human rhythm and their output arrives line by line.
+
+**Use:** Install steps, a build, a test run. Up to three commands. Output lines should be short; keep the one that matters (the result) last.
+
+Example params: `{"title":"zsh","headline":"Three commands, one **film**","commands":[{"cmd":"npx marketingagent init launch","output":["Created launch/video.json"]},{"cmd":"npx marketingagent render","output":["Rendering 16:9","Done: launch/out/launch.mp4"]}]}`
+
+## data-story
+
+### `big-number`
+
+One huge number that counts up, what it measures, and an optional change pill.
+
+**Use:** When one number is the whole point. Round it. Say what it measures in plain words. A change pill (+18% vs last year) gives it context.
+
+Example params: `{"value":48200,"prefix":"$","label":"monthly recurring revenue","change":{"text":"+18% vs last month","direction":"up"},"context":"Crossed the target three weeks early."}`
+
+### `chart`
+
+One chart (bar, horizontal bar, line, area, donut, bar race or world map) under a one sentence insight.
+
+**Use:** One insight per scene. The `insight` is the sentence the viewer should leave with, with the key number **marked**. Highlight the bar, point or slice that proves it and let the rest fade back. Data comes inline or from a .csv or .json file.
+
+Example params: `{"kind":"bar","insight":"Revenue grew **3x** in two years","title":"Annual revenue, millions of dollars","data":[{"year":"2022","revenue":12},{"year":"2023","revenue":21},{"year":"2024","revenue":36}],"format":"currency","unit":"M","highlight":"2024","source":"Company filings"}`
+
+### `insight-callout`
+
+A single sentence in large type with the number lit, an accent rule beside it and a line of detail.
+
+**Use:** The sentence between charts that says what it means. Put the number in **double asterisks**. Then say why it matters in one line.
+
+Example params: `{"statement":"Customers who onboard in a day stay **4x longer**.","detail":"Speed to first value is the strongest predictor of retention.","icon":"trending-up"}`
+
+## explainer
+
+### `concept-card`
+
+A big icon, a term and a one sentence definition.
+
+**Use:** Introduce one idea at a time. The term is two or three words; the definition is one plain sentence a ten year old could repeat.
+
+Example params: `{"eyebrow":"Idea 1","term":"**Compound** interest","definition":"Interest that earns interest, so growth speeds up over time.","icon":"trending-up"}`
+
+### `diagram`
+
+A flow, cycle, timeline or stack of two to six steps, each arriving at its own time.
+
+**Use:** Explain a process or a structure. Give every step an `at` that lands on the word naming it in the voiceover, or leave it out for an even rhythm. Labels are two to four words.
+
+Example params: `{"kind":"flow","headline":"How a **request** travels","steps":[{"label":"Browser","icon":"globe"},{"label":"Server","icon":"database"},{"label":"Response","icon":"send"}]}`
+
+### `icon-grid`
+
+A heading and a grid of three to six icons with labels, arriving one by one.
+
+**Use:** Lists of parts, types or examples. One word or two per label. Give each item an `at` to land it on the word it names in the voiceover.
+
+Example params: `{"title":"Three kinds of **memory**","items":[{"icon":"zap","label":"Short term","caption":"Seconds"},{"icon":"database","label":"Working","caption":"Minutes"},{"icon":"infinity","label":"Long term","caption":"Years"}]}`
+
+### `metaphor`
+
+Two big icons with a relation between them: the abstract thing and the everyday thing it resembles.
+
+**Use:** When a concept needs an analogy. Left is the hard thing, right is the familiar one. The relation is two or three words.
+
+Example params: `{"a":{"icon":"cloud","label":"The cloud"},"b":{"icon":"house","label":"A rented storage unit"},"relation":"is like","caption":"You pay for the space, someone else keeps the building."}`
+
+### `recap`
+
+A heading and the two to five things to remember, as a numbered list that builds.
+
+**Use:** The last content scene of an explainer. Repeat the takeaways in the same words used earlier. Each point is a short phrase.
+
+Example params: `{"title":"What to **remember**","points":["Interest earns interest","Start early","Time does the heavy lifting"]}`
+
+## kinetic-type
+
+### `along-path`
+
+Text set along an arc, wave, diagonal or loop, with the curve drawing itself beneath it.
+
+**Use:** A flourish for one short phrase, a transition between ideas or a title with energy. Keep it to eight words.
+
+Example params: `{"text":"everything in motion","shape":"wave"}`
+
+### `kinetic-stack`
+
+Two to six lines stacked and set to fill the width, each landing on its own beat.
+
+**Use:** The classic kinetic type scene. Give each line an `at` from the voice markers. Make one line the accent. Short lines of one to three words fill best.
+
+Example params: `{"lines":[{"text":"Make"},{"text":"motion","accent":true},{"text":"matter"}]}`
+
+### `scale-punch`
+
+One huge word at a time, punched in on its beat and replaced by the next.
+
+**Use:** Rapid emphasis: a sentence delivered one word per beat. Time each word to the voice. Two to ten words.
+
+Example params: `{"words":[{"text":"Fast"},{"text":"Simple"},{"text":"Yours","accent":true}]}`
+
+### `split-screen`
+
+The frame splits in two colored halves (stacked in 9:16) with a statement on each.
+
+**Use:** Contrast: before and after, this and that, old and new. Few words per half. The halves wipe in from opposite sides.
+
+Example params: `{"left":{"text":"Slow","tone":"ink"},"right":{"text":"**Fast**","tone":"accent"},"versus":"vs"}`
+
+### `statement-reveal`
+
+A sentence that arrives word by word with its key words in the accent color.
+
+**Use:** A line of narration shown as type. Mark the key words with **double asterisks**. Slow the stagger for a thoughtful line, speed it up for a punchy one.
+
+Example params: `{"text":"Every **frame** is a pure function of **time**.","stagger":0.14}`
+
+### `word-swap`
+
+A fixed phrase and one word that swaps through a list, rising through a mask.
+
+**Use:** For lists said fast: 'We make it fast / simple / yours'. Three to six words, an interval of 0.6 to 1.2 seconds.
+
+Example params: `{"lead":"Software that feels","words":["fast","calm","yours"],"tail":"That is the whole idea."}`
+
+## logo-sting
+
+### `logo-outro`
+
+The closing logo with a line and a URL, holding, then leaving the way it came in.
+
+**Use:** The last scene of a film. The logo is already there; it holds for most of the scene and then reverses its reveal in the last second. Use the same `style` as the opening sting.
+
+Example params: `{"style":"stroke","text":"Orbit","d":"M 50 8 A 42 42 0 1 1 49.9 8","url":"orbit.app","tone":"ground"}`
+
+### `logo-reveal`
+
+A logo revealed six possible ways (stroke draw, shape assemble, mask, glitch, 3D turn, particle form), landing on a musical downbeat.
+
+**Use:** The whole sting, or the last scene of a longer film. Give `at` the downbeat of the music (for example { bar: 1 }) so the reveal lands on the hit. `stroke` is elegant, `assemble` is playful, `mask` is corporate, `glitch` is tech, `turn` is solid, `particles` is magical. Give a mark (`d` or `src`), a wordmark (`text`) or both.
+
+Example params: `{"style":"stroke","text":"Orbit","d":"M 50 8 A 42 42 0 1 1 49.9 8 M 50 30 A 20 20 0 1 0 50.1 30","tagline":"Plan less. Do more.","at":1.4}`
+
+## product-launch
+
+### `benefit-list`
+
+A headline and up to four benefits, each with an icon, a short title and a line of detail.
+
+**Use:** When the product has several small wins rather than one big one. Three is the sweet spot.
+
+Example params: `{"title":"Why teams **switch**","items":[{"title":"Setup in a minute","body":"Connect a calendar and you are done.","icon":"zap"},{"title":"No more back and forth","body":"It proposes, they pick.","icon":"message-circle"},{"title":"Protects deep work","body":"Focus blocks are respected.","icon":"shield-check"}]}`
+
+### `comparison`
+
+Two columns of short points, the old way and the new way, building row by row.
+
+**Use:** Show the gap between the old way and the product. Same number of points on both sides, three at most, parallel wording.
+
+Example params: `{"title":"Before and after","leftLabel":"Before","rightLabel":"With Orbit","left":["Ten emails to book one call","Meetings eat the mornings","Time zones by hand"],"right":["One link","Focus blocks stay free","Zones handled for you"]}`
+
+### `cta-end-card`
+
+The closing card: a line, the one thing to do, and where to do it.
+
+**Use:** The last scene. One action only. Make the URL or command impossible to miss and hold it for at least three seconds.
+
+Example params: `{"headline":"Plan less. **Do more.**","action":"Try Orbit free","url":"orbit.app","tone":"accent"}`
+
+### `feature-callout`
+
+One feature with an icon or a device, in three layouts: split, reverse and stacked.
+
+**Use:** One scene per feature, three at most per film. Name the benefit in the title, say how in the body. `split` and `reverse` alternate nicely across features; `stacked` suits a feature with no visual.
+
+Example params: `{"variant":"split","eyebrow":"Feature 01","title":"It finds the **best time**","body":"Orbit reads everyone's calendar and proposes the slot that costs the least focus.","icon":"calendar"}`
+
+### `hero-title`
+
+A big opening title with an optional eyebrow above and subtitle below.
+
+**Use:** The first scene of a launch or brand film. Keep the title to 2 to 6 words; put the proof in the subtitle.
+
+Example params: `{"eyebrow":"Introducing","title":"Meet **Orbit**","subtitle":"The calendar that plans itself.","tone":"ground"}`
+
+### `logo-wall`
+
+A heading and a grid of customer or partner logos. Only the logo files you provide are used.
+
+**Use:** Social proof. Four to eight logos, all in one color or one style. Never draw or invent a logo; put the files in the project.
+
+Example params: `{"title":"Trusted by teams at","logos":["assets/logos/a.svg","assets/logos/b.svg","assets/logos/c.svg","assets/logos/d.svg"]}`
+
+### `problem-statement`
+
+A large statement of the problem with up to three pain points underneath.
+
+**Use:** Scene two of a launch: make the viewer nod. One sentence, in their words. Pain points are fragments, not sentences.
+
+Example params: `{"statement":"Your week is a **puzzle** nobody asked you to solve.","points":["Double bookings","Endless back and forth","Zero focus time"]}`
+
+### `product-reveal`
+
+A device rises into frame with the product on its screen, next to a headline.
+
+**Use:** The first look at the product. Use a real screenshot when you have one (`screenshot`); otherwise the device shows a generic interface drawn from the style.
+
+Example params: `{"headline":"Everything in **one view**","subhead":"Calendar, tasks and focus time together.","device":"laptop","screen":"dashboard"}`
+
+### `stat-proof`
+
+A big number that counts up, a label, and an optional source or customer quote.
+
+**Use:** Proof. One number per scene. Round it, name what it measures in plain words, and cite where it came from.
+
+Example params: `{"value":3.2,"suffix":"x","decimals":1,"label":"faster scheduling for teams that switch","source":"Based on 1,200 teams, 2025","tone":"accent"}`
+
+## vertical-short
+
+### `beat-card`
+
+One punchy point: an optional number or icon, a few big words and a small line of support.
+
+**Use:** The body of a short, one card per point, two to three seconds each. Keep the headline under seven words. A number badge makes a countdown or a list feel finished.
+
+Example params: `{"number":1,"headline":"Cut the **first three seconds**","support":"Start on the answer, not the setup."}`
+
+### `follow-card`
+
+A closing card: one line, the handle, and a pill that says what to do.
+
+**Use:** End a short that teaches something and has a series. One action. Keep the handle readable at arm's length.
+
+Example params: `{"line":"That was **part one**.","handle":"@orbit.app","action":"Follow for part 2","tone":"accent"}`
+
+### `hook-card`
+
+The opening card of a short: a bold claim, question or POV in huge type, on screen from the first frame.
+
+**Use:** Always scene one. Three hook patterns work: a surprising claim ('You are charging too little'), a question the viewer answers in their head, or a 'POV:' that puts them inside a situation. Eight words at most. Nothing fades in slowly.
+
+Example params: `{"pattern":"claim","tag":"Stop scrolling","hook":"Your videos are **too slow**","tone":"accent"}`
+
+### `loop-card`
+
+The last card: it sets the hook up again as a question or a half sentence, so the replay flows into the first frame.
+
+**Use:** End a short that should loop. Write the last line so it leads into the hook ('...and that is why' into 'Your videos are too slow'). Do not add a call to action; the replay is the call.
+
+Example params: `{"text":"And that is exactly why...","hook":"Your videos are **too slow**","tone":"accent"}`

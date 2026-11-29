@@ -1,0 +1,602 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "remote-settled",
+    "title": "Remote work settled",
+    "fps": 30,
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
+    "seed": 71
+  },
+  "style": {
+    "pack": "editorial-serif"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "template": "hero-title",
+      "params": {
+        "title": "Remote work **settled**.",
+        "tone": "ground"
+      },
+      "start": 0.0,
+      "duration": 5.342,
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "trend",
+      "template": "chart",
+      "params": {
+        "kind": "line",
+        "insight": "From **5 percent** to 42, then settled near 27",
+        "src": "data/remote-share.csv",
+        "value": "share",
+        "format": "percent",
+        "title": "Share of workdays done from home",
+        "highlight": "2021",
+        "notes": [
+          {
+            "at": "2021",
+            "text": "Peak: 42%",
+            "time": 4.76
+          },
+          {
+            "at": "2024",
+            "text": "Now: 27%",
+            "time": 9.46
+          }
+        ],
+        "source": "Illustrative data"
+      },
+      "start": 4.842,
+      "duration": 13.642,
+      "transitionOut": {
+        "type": "mask-wipe",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "split",
+      "template": "chart",
+      "params": {
+        "kind": "hbar",
+        "insight": "In **tech**, six in ten days are remote",
+        "src": "data/by-industry.csv",
+        "value": "share",
+        "format": "percent",
+        "title": "Remote share of workdays, by industry",
+        "highlight": [
+          "Technology",
+          "Retail"
+        ],
+        "source": "Illustrative data"
+      },
+      "start": 17.983,
+      "duration": 8.8,
+      "transitionOut": {
+        "type": "match-cut",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "mix",
+      "template": "chart",
+      "params": {
+        "kind": "donut",
+        "insight": "Half of workers are still **on site**",
+        "src": "data/work-mode.csv",
+        "value": "share",
+        "format": "percent",
+        "title": "How workers work",
+        "highlight": "On site",
+        "source": "Illustrative data"
+      },
+      "start": 26.283,
+      "duration": 8.108,
+      "transitionOut": {
+        "type": "dip",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "close",
+      "template": "insight-callout",
+      "params": {
+        "statement": "The office is **optional** for some, essential for others.",
+        "icon": "users"
+      },
+      "start": 33.892,
+      "duration": 7.603
+    }
+  ],
+  "audio": {
+    "voice": {
+      "voice": "am_michael",
+      "speed": 0.98,
+      "leadIn": 0.45,
+      "gap": 0.4,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "Remote work did not disappear. It settled.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "rise",
+          "text": "Before 2020, five percent of workdays were at home. By 2021, forty two.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "hold",
+          "text": "Then it eased, and has held near twenty seven percent ever since.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "split",
+          "text": "But the average hides a split. In tech, six in ten days are remote. In retail, five percent.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "mix",
+          "text": "Across all workers, half are on site, three in ten hybrid, and one in five fully remote.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "close",
+          "text": "The office is not dead. It is optional for some, and essential for others."
+        }
+      ]
+    },
+    "music": {
+      "mood": "minimal-tech",
+      "seed": 14,
+      "energy": [
+        [
+          0,
+          0.25
+        ],
+        [
+          10,
+          0.35
+        ],
+        [
+          30,
+          0.45
+        ],
+        [
+          44,
+          0.25
+        ]
+      ],
+      "level": 0
+    },
+    "sfx": {
+      "density": "sparse"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "markers": {
+    "words": [
+      {
+        "text": "Remote",
+        "start": 0.545,
+        "end": 0.92
+      },
+      {
+        "text": "work",
+        "start": 0.97,
+        "end": 1.195
+      },
+      {
+        "text": "did",
+        "start": 1.245,
+        "end": 1.345
+      },
+      {
+        "text": "not",
+        "start": 1.395,
+        "end": 1.595
+      },
+      {
+        "text": "disappear.",
+        "start": 1.645,
+        "end": 2.57
+      },
+      {
+        "text": "It",
+        "start": 3.09,
+        "end": 3.19
+      },
+      {
+        "text": "settled.",
+        "start": 3.265,
+        "end": 4.04
+      },
+      {
+        "text": "Before",
+        "start": 5.09,
+        "end": 5.44
+      },
+      {
+        "text": "2020,",
+        "start": 5.49,
+        "end": 6.515
+      },
+      {
+        "text": "five",
+        "start": 6.74,
+        "end": 7.04
+      },
+      {
+        "text": "percent",
+        "start": 7.09,
+        "end": 7.39
+      },
+      {
+        "text": "of",
+        "start": 7.415,
+        "end": 7.49
+      },
+      {
+        "text": "workdays",
+        "start": 7.54,
+        "end": 8.09
+      },
+      {
+        "text": "were",
+        "start": 8.14,
+        "end": 8.215
+      },
+      {
+        "text": "at",
+        "start": 8.265,
+        "end": 8.315
+      },
+      {
+        "text": "home.",
+        "start": 8.39,
+        "end": 9.14
+      },
+      {
+        "text": "By",
+        "start": 9.605,
+        "end": 9.73
+      },
+      {
+        "text": "2021,",
+        "start": 9.78,
+        "end": 10.73
+      },
+      {
+        "text": "forty",
+        "start": 10.88,
+        "end": 11.205
+      },
+      {
+        "text": "two.",
+        "start": 11.28,
+        "end": 11.88
+      },
+      {
+        "text": "Then",
+        "start": 12.78,
+        "end": 12.955
+      },
+      {
+        "text": "it",
+        "start": 13.005,
+        "end": 13.105
+      },
+      {
+        "text": "eased,",
+        "start": 13.18,
+        "end": 13.88
+      },
+      {
+        "text": "and",
+        "start": 14.005,
+        "end": 14.08
+      },
+      {
+        "text": "has",
+        "start": 14.105,
+        "end": 14.255
+      },
+      {
+        "text": "held",
+        "start": 14.305,
+        "end": 14.53
+      },
+      {
+        "text": "near",
+        "start": 14.58,
+        "end": 14.755
+      },
+      {
+        "text": "twenty",
+        "start": 14.83,
+        "end": 15.105
+      },
+      {
+        "text": "seven",
+        "start": 15.18,
+        "end": 15.455
+      },
+      {
+        "text": "percent",
+        "start": 15.505,
+        "end": 15.88
+      },
+      {
+        "text": "ever",
+        "start": 15.93,
+        "end": 16.155
+      },
+      {
+        "text": "since.",
+        "start": 16.255,
+        "end": 17.005
+      },
+      {
+        "text": "But",
+        "start": 18.225,
+        "end": 18.325
+      },
+      {
+        "text": "the",
+        "start": 18.35,
+        "end": 18.45
+      },
+      {
+        "text": "average",
+        "start": 18.55,
+        "end": 18.925
+      },
+      {
+        "text": "hides",
+        "start": 19,
+        "end": 19.325
+      },
+      {
+        "text": "a",
+        "start": 19.375,
+        "end": 19.425
+      },
+      {
+        "text": "split.",
+        "start": 19.5,
+        "end": 20.225
+      },
+      {
+        "text": "In",
+        "start": 20.735,
+        "end": 20.835
+      },
+      {
+        "text": "tech,",
+        "start": 20.91,
+        "end": 21.21
+      },
+      {
+        "text": "six",
+        "start": 21.335,
+        "end": 21.585
+      },
+      {
+        "text": "in",
+        "start": 21.635,
+        "end": 21.735
+      },
+      {
+        "text": "ten",
+        "start": 21.81,
+        "end": 22.035
+      },
+      {
+        "text": "days",
+        "start": 22.085,
+        "end": 22.435
+      },
+      {
+        "text": "are",
+        "start": 22.485,
+        "end": 22.535
+      },
+      {
+        "text": "remote.",
+        "start": 22.585,
+        "end": 23.335
+      },
+      {
+        "text": "In",
+        "start": 23.845,
+        "end": 23.945
+      },
+      {
+        "text": "retail,",
+        "start": 23.995,
+        "end": 24.42
+      },
+      {
+        "text": "five",
+        "start": 24.52,
+        "end": 24.82
+      },
+      {
+        "text": "percent.",
+        "start": 24.87,
+        "end": 25.67
+      },
+      {
+        "text": "Across",
+        "start": 26.92,
+        "end": 27.27
+      },
+      {
+        "text": "all",
+        "start": 27.345,
+        "end": 27.545
+      },
+      {
+        "text": "workers,",
+        "start": 27.595,
+        "end": 28.22
+      },
+      {
+        "text": "half",
+        "start": 28.37,
+        "end": 28.62
+      },
+      {
+        "text": "are",
+        "start": 28.645,
+        "end": 28.695
+      },
+      {
+        "text": "on",
+        "start": 28.745,
+        "end": 28.895
+      },
+      {
+        "text": "site,",
+        "start": 28.995,
+        "end": 29.345
+      },
+      {
+        "text": "three",
+        "start": 29.47,
+        "end": 29.67
+      },
+      {
+        "text": "in",
+        "start": 29.72,
+        "end": 29.82
+      },
+      {
+        "text": "ten",
+        "start": 29.87,
+        "end": 30.095
+      },
+      {
+        "text": "hybrid,",
+        "start": 30.145,
+        "end": 30.82
+      },
+      {
+        "text": "and",
+        "start": 30.92,
+        "end": 30.995
+      },
+      {
+        "text": "one",
+        "start": 31.07,
+        "end": 31.27
+      },
+      {
+        "text": "in",
+        "start": 31.32,
+        "end": 31.42
+      },
+      {
+        "text": "five",
+        "start": 31.495,
+        "end": 31.82
+      },
+      {
+        "text": "fully",
+        "start": 31.895,
+        "end": 32.12
+      },
+      {
+        "text": "remote.",
+        "start": 32.17,
+        "end": 32.945
+      },
+      {
+        "text": "The",
+        "start": 34.18,
+        "end": 34.28
+      },
+      {
+        "text": "office",
+        "start": 34.38,
+        "end": 34.78
+      },
+      {
+        "text": "is",
+        "start": 34.83,
+        "end": 34.93
+      },
+      {
+        "text": "not",
+        "start": 34.98,
+        "end": 35.205
+      },
+      {
+        "text": "dead.",
+        "start": 35.28,
+        "end": 35.905
+      },
+      {
+        "text": "It",
+        "start": 36.42,
+        "end": 36.495
+      },
+      {
+        "text": "is",
+        "start": 36.545,
+        "end": 36.645
+      },
+      {
+        "text": "optional",
+        "start": 36.745,
+        "end": 37.17
+      },
+      {
+        "text": "for",
+        "start": 37.22,
+        "end": 37.32
+      },
+      {
+        "text": "some,",
+        "start": 37.395,
+        "end": 37.845
+      },
+      {
+        "text": "and",
+        "start": 37.995,
+        "end": 38.07
+      },
+      {
+        "text": "essential",
+        "start": 38.095,
+        "end": 38.57
+      },
+      {
+        "text": "for",
+        "start": 38.62,
+        "end": 38.695
+      },
+      {
+        "text": "others.",
+        "start": 38.745,
+        "end": 39.495
+      }
+    ],
+    "tempo": {
+      "bpm": 86.747,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  },
+  "captions": {
+    "enabled": false
+  }
+}

@@ -128,20 +128,21 @@ export function buildDiagram(layer: DiagramLayer, ctx: BuildContext): Built {
   } else if (props.kind === "cycle") {
     const cx = rect.w / 2;
     const cy = rect.h / 2;
-    const r = Math.min(rect.w, rect.h) * 0.36;
-    const nodeW = Math.min(rect.w, rect.h) * (n > 4 ? 0.3 : 0.34);
-    const nodeH = nodeW * 0.62;
+    const nodeW = Math.min(rect.w * (n > 4 ? 0.22 : 0.26), Math.min(rect.w, rect.h) * (n > 4 ? 0.5 : 0.62));
+    const nodeH = nodeW * (portrait ? 0.95 : 0.74);
+    const r = Math.max(10, rect.h / 2 - nodeH / 2 - 8 * u);
+    const rxAll = Math.max(10, Math.min(rect.w / 2 - nodeW / 2 - 8 * u, r * 1.9));
     props.nodes.forEach((node, i) => {
       const ang = -Math.PI / 2 + (i / n) * Math.PI * 2;
       const box: Rect = {
-        x: cx + Math.cos(ang) * r * (rect.w / Math.min(rect.w, rect.h)) * 0.8 - nodeW / 2,
+        x: cx + Math.cos(ang) * rxAll - nodeW / 2,
         y: cy + Math.sin(ang) * r - nodeH / 2,
         w: nodeW,
         h: nodeH,
       };
       nodes += nodeHtml(node, box, i, { compact: true });
       const next = -Math.PI / 2 + ((i + 1) / n) * Math.PI * 2;
-      const rx = r * (rect.w / Math.min(rect.w, rect.h)) * 0.8;
+      const rx = rxAll;
       const span = (next - ang) * 0.5;
       const a0 = ang + span * 0.42;
       const a1 = next - span * 0.42;

@@ -34,6 +34,12 @@ function of time, so a frame is the same however you get to it.
 | `swap` | Each list item rises into the same place, the one before leaves upward | Rises away | Word swap. Use a `list` with `stack: true` and `stagger` as the time each item stays. |
 | `axis` | during, or in: a variable font animates between two axis settings | Reverse | `axes: { from: { wght: 200 }, to: { wght: 800 } }`. Layout is measured at the font's own settings, so start narrower. |
 | `highlight` | during: units change color one by one | | `unit: words`, `times` (when each unit lights up, in seconds), `to: { color }`, optional `scale`. This is how captions follow the voice. |
+| `fade` | An opacity change. In a `during` list with `enter: true` it starts at `scale` (default 0) and ends at `to.opacity` (default 1) | Fades out | Dims code lines (`to: { opacity: 0.3 }`) and brings labels in after bars. |
+| `assemble` | Pieces fly in from where the markup says (logo pieces, particles) and settle | Fly back out | Logo marks. The pieces carry their own start offsets, set from the seed. |
+| `glitch` | Seeded slices and shifts flicker, then settle | Flickers away | Logo and title glitch. The same seed always glitches the same way. |
+| `turn` | A turn about the vertical axis out of edge-on | Turns away | The 3D turn of a logo. A CSS 3D turn, not a WebGL scene. |
+| `race` | Bars place themselves by rank from keyframes and count their values | not supported | For `chart` kind `race`. `duration` is the whole race. |
+| `track` | Keyframed motion computed by a component (a cursor, zoom, rings) | not supported | For `device` layers: `unit: items`, `duration` the length of the longest track. `app-shot` sets it for you. |
 
 Nothing fades in alone. Text, shapes and blocks move through a mask, a clip, a scale or a slide.
 
@@ -91,3 +97,29 @@ There is no `linear` and the linter rejects the word.
 `camera.moves` entries have `at`, `duration`, `to` (`x`, `y`, `zoom`, `rotate`), optional `ease`
 and `focus` (`{ x, y }` as shares of the frame to zoom and rotate around, default the middle).
 Unspecified values hold where the previous move left them. Keep moves small: 2 to 6 percent zoom.
+
+## Units for composite layers, and animating one part at a time
+
+Composite components (device, chart, code, diagram, logo) expose parts that an animation can move:
+
+| Unit | What it is |
+| --- | --- |
+| `items` | The main parts: a chart's bars, a diagram's steps, a code block's lines, a logo's pieces, a device's tracks |
+| `paths` | Strokes to draw: chart lines and donut slices, diagram connectors, a logo's outline |
+| `labels` | Text that should arrive after the thing it labels: value labels, legends, a donut's centre |
+| `notes` | Callouts and annotations, and a logo's tagline |
+| `lines`, `words`, `chars` | Text parts. In `code` the characters are typed one by one |
+
+`only: [2, 3]` moves just those units, by index. `enter: true` in a `during` list plays the
+animation hidden to shown like an entrance, which is how one layer's parts arrive at different
+moments: a diagram step on the word that names it, a chart callout on its cue.
+
+```json
+"during": [
+  { "preset": "pop",  "unit": "items",  "only": [1], "enter": true, "at": { "word": 14 } },
+  { "preset": "draw", "unit": "paths",  "only": [0], "enter": true, "at": { "word": 14, "offset": -0.3 } },
+  { "preset": "fade", "unit": "labels", "enter": true, "scale": 0, "to": { "opacity": 1 }, "at": 2.4 }
+]
+```
+
+`check` says `no-units` when an animation names a unit the component does not have.

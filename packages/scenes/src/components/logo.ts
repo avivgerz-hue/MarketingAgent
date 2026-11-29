@@ -205,6 +205,8 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
         );
         items += 1;
       }
+      // The solid mark the particles settle into, faded in by the template.
+      html += `${svgOpen("data-lb")}${mark.parts.map((d) => `<path d="${escapeHtml(d)}" fill="${fill}"/>`).join("")}</svg>`;
     } else if (props.style === "turn") {
       const layers = 9;
       for (let i = layers; i >= 0; i -= 1) {
@@ -256,6 +258,14 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
           carry = (carry + d) % spacing;
         }
       }
+      const solid = renderLines(word, {
+        baseColor: fill,
+        emphasisColor: accent,
+        wantWords: false,
+        wantChars: false,
+        tabularNumbers: false,
+      });
+      html += `<div class="tb" data-lb style="left:${px(w.x)};top:${px(w.y)};width:${px(word.width)};height:${px(word.height)};color:${fill};${fontCss(rt.font, word.sizePx, rt.trackingEm, word.lineHeight)}">${solid}</div>`;
     } else {
       const wantChars = props.style === "glitch" || props.style === "assemble";
       const inner = renderLines(word, {
@@ -298,6 +308,7 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
       chars: `#${id} [data-c]`,
       words: `#${id} [data-w]`,
       notes: `#${id} [data-tag]`,
+      labels: `#${id} [data-lb]`,
     },
     counts: {
       items,

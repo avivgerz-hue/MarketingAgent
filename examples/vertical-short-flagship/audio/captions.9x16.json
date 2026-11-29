@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "aspect": "9:16",
+  "maxCharsPerLine": 24,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.25,
+      "end": 1.925,
+      "text": "Your videos\nare too slow.",
+      "lines": [
+        [
+          {
+            "text": "Your",
+            "start": 0.25,
+            "end": 0.35
+          },
+          {
+            "text": "videos",
+            "start": 0.4,
+            "end": 0.75
+          }
+        ],
+        [
+          {
+            "text": "are",
+            "start": 0.775,
+            "end": 0.85
+          },
+          {
+            "text": "too",
+            "start": 0.9,
+            "end": 1.05
+          },
+          {
+            "text": "slow.",
+            "start": 1.1,
+            "end": 1.575
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 2.135,
+      "end": 4.555,
+      "text": "Here are three mistakes\nkilling your reach.",
+      "lines": [
+        [
+          {
+            "text": "Here",
+            "start": 2.135,
+            "end": 2.285
+          },
+          {
+            "text": "are",
+            "start": 2.31,
+            "end": 2.385
+          },
+          {
+            "text": "three",
+            "start": 2.485,
+            "end": 2.66
+          },
+          {
+            "text": "mistakes",
+            "start": 2.685,
+            "end": 3.085
+          }
+        ],
+        [
+          {
+            "text": "killing",
+            "start": 3.135,
+            "end": 3.385
+          },
+          {
+            "text": "your",
+            "start": 3.41,
+            "end": 3.485
+          },
+          {
+            "text": "reach.",
+            "start": 3.535,
+            "end": 4.06
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 4.595,
+      "end": 7.19,
+      "text": "One. You start\nwith an intro.",
+      "lines": [
+        [
+          {
+            "text": "One.",
+            "start": 4.595,
+            "end": 5.12
+          },
+          {
+            "text": "You",
+            "start": 5.59,
+            "end": 5.69
+          },
+          {
+            "text": "start",
+            "start": 5.74,
+            "end": 5.99
+          }
+        ],
+        [
+          {
+            "text": "with",
+            "start": 6.015,
+            "end": 6.115
+          },
+          {
+            "text": "an",
+            "start": 6.14,
+            "end": 6.19
+          },
+          {
+            "text": "intro.",
+            "start": 6.24,
+            "end": 6.84
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 7.335,
+      "end": 9.11,
+      "text": "Nobody waits\nfor your logo.",
+      "lines": [
+        [
+          {
+            "text": "Nobody",
+            "start": 7.335,
+            "end": 7.66
+          },
+          {
+            "text": "waits",
+            "start": 7.71,
+            "end": 7.935
+          }
+        ],
+        [
+          {
+            "text": "for",
+            "start": 7.985,
+            "end": 8.06
+          },
+          {
+            "text": "your",
+            "start": 8.085,
+            "end": 8.16
+          },
+          {
+            "text": "logo.",
+            "start": 8.21,
+            "end": 8.76
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 9.29,
+      "end": 11.91,
+      "text": "Two. Your captions\nare tiny.",
+      "lines": [
+        [
+          {
+            "text": "Two.",
+            "start": 9.29,
+            "end": 9.765
+          },
+          {
+            "text": "Your",
+            "start": 10.285,
+            "end": 10.385
+          },
+          {
+            "text": "captions",
+            "start": 10.435,
+            "end": 10.86
+          }
+        ],
+        [
+          {
+            "text": "are",
+            "start": 10.885,
+            "end": 10.935
+          },
+          {
+            "text": "tiny.",
+            "start": 10.985,
+            "end": 11.56
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 12.03,
+      "end": 13.83,
+      "text": "Most people\nwatch on mute.",
+      "lines": [
+        [
+          {
+            "text": "Most",
+            "start": 12.03,
+            "end": 12.255
+          },
+          {
+            "text": "people",
+            "start": 12.305,
+            "end": 12.555
+          }
+        ],
+        [
+          {
+            "text": "watch",
+            "start": 12.605,
+            "end": 12.805
+          },
+          {
+            "text": "on",
+            "start": 12.83,
+            "end": 12.93
+          },
+          {
+            "text": "mute.",
+            "start": 12.98,
+            "end": 13.48
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c7",
+      "start": 14.035,
+      "end": 16.935,
+      "text": "Three. Every scene\nlasts too long.",
+      "lines": [
+        [
+          {
+            "text": "Three.",
+            "start": 14.035,
+            "end": 14.61
+          },
+          {
+            "text": "Every",
+            "start": 15.085,
+            "end": 15.335
+          },
+          {
+            "text": "scene",
+            "start": 15.385,
+            "end": 15.56
+          }
+        ],
+        [
+          {
+            "text": "lasts",
+            "start": 15.585,
+            "end": 15.835
+          },
+          {
+            "text": "too",
+            "start": 15.885,
+            "end": 16.035
+          },
+          {
+            "text": "long.",
+            "start": 16.085,
+            "end": 16.585
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c8",
+      "start": 17.04,
+      "end": 18.79,
+      "text": "Cut every two seconds.",
+      "lines": [
+        [
+          {
+            "text": "Cut",
+            "start": 17.04,
+            "end": 17.24
+          },
+          {
+            "text": "every",
+            "start": 17.29,
+            "end": 17.54
+          },
+          {
+            "text": "two",
+            "start": 17.59,
+            "end": 17.74
+          },
+          {
+            "text": "seconds.",
+            "start": 17.79,
+            "end": 18.44
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c9",
+      "start": 18.955,
+      "end": 21.255,
+      "text": "Fix these, and watch\nyour views climb.",
+      "lines": [
+        [
+          {
+            "text": "Fix",
+            "start": 18.955,
+            "end": 19.18
+          },
+          {
+            "text": "these,",
+            "start": 19.23,
+            "end": 19.53
+          },
+          {
+            "text": "and",
+            "start": 19.605,
+            "end": 19.68
+          },
+          {
+            "text": "watch",
+            "start": 19.73,
+            "end": 19.955
+          }
+        ],
+        [
+          {
+            "text": "your",
+            "start": 19.98,
+            "end": 20.055
+          },
+          {
+            "text": "views",
+            "start": 20.105,
+            "end": 20.355
+          },
+          {
+            "text": "climb.",
+            "start": 20.405,
+            "end": 20.905
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c10",
+      "start": 21.465,
+      "end": 22.715,
+      "text": "And that is exactly why",
+      "lines": [
+        [
+          {
+            "text": "And",
+            "start": 21.465,
+            "end": 21.54
+          },
+          {
+            "text": "that",
+            "start": 21.59,
+            "end": 21.865
+          },
+          {
+            "text": "is",
+            "start": 21.915,
+            "end": 21.99
+          },
+          {
+            "text": "exactly",
+            "start": 22.04,
+            "end": 22.54
+          },
+          {
+            "text": "why",
+            "start": 22.59,
+            "end": 22.715
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c11",
+      "start": 22.74,
+      "end": 24.44,
+      "text": "your videos\nare too slow.",
+      "lines": [
+        [
+          {
+            "text": "your",
+            "start": 22.74,
+            "end": 22.815
+          },
+          {
+            "text": "videos",
+            "start": 22.865,
+            "end": 23.215
+          }
+        ],
+        [
+          {
+            "text": "are",
+            "start": 23.24,
+            "end": 23.29
+          },
+          {
+            "text": "too",
+            "start": 23.34,
+            "end": 23.49
+          },
+          {
+            "text": "slow.",
+            "start": 23.565,
+            "end": 24.09
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "code": "reading-speed",
+      "cue": "c2",
+      "charsPerSecond": 17.8,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    },
+    {
+      "code": "reading-speed",
+      "cue": "c10",
+      "charsPerSecond": 18.4,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    }
+  ]
+}

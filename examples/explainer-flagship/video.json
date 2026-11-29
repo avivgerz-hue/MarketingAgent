@@ -1,0 +1,830 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "compound-interest",
+    "title": "How compound interest works",
+    "fps": 30,
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
+    "seed": 41
+  },
+  "style": {
+    "pack": "flat-explainer"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "template": "hero-title",
+      "params": {
+        "title": "What if money could make **more money**?"
+      },
+      "start": 0.0,
+      "duration": 4.479,
+      "transitionOut": {
+        "type": "push",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "term",
+      "template": "concept-card",
+      "params": {
+        "eyebrow": "The idea",
+        "term": "**Compound** interest",
+        "definition": "Interest on your savings, plus interest on the interest you already earned.",
+        "icon": "trending-up"
+      },
+      "start": 3.979,
+      "duration": 7.96,
+      "transitionOut": {
+        "type": "wipe",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "cycle",
+      "template": "diagram",
+      "params": {
+        "kind": "cycle",
+        "headline": "How **interest compounds**",
+        "center": "Compounding",
+        "steps": [
+          {
+            "label": "Deposit",
+            "icon": "dollar-sign",
+            "at": 2.21
+          },
+          {
+            "label": "Earn interest",
+            "icon": "trending-up",
+            "at": 4.48
+          },
+          {
+            "label": "Add to balance",
+            "icon": "layers",
+            "at": 6.93
+          },
+          {
+            "label": "Bigger balance",
+            "icon": "chart-bar",
+            "at": 10.69
+          }
+        ]
+      },
+      "start": 11.439,
+      "duration": 17.409,
+      "transitionOut": {
+        "type": "iris",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "growth",
+      "template": "chart",
+      "params": {
+        "kind": "area",
+        "insight": "$1,000 grows to almost **$8,000**",
+        "data": [
+          {
+            "year": "0",
+            "balance": 1000
+          },
+          {
+            "year": "5",
+            "balance": 1403
+          },
+          {
+            "year": "10",
+            "balance": 1967
+          },
+          {
+            "year": "15",
+            "balance": 2759
+          },
+          {
+            "year": "20",
+            "balance": 3870
+          },
+          {
+            "year": "25",
+            "balance": 5427
+          },
+          {
+            "year": "30",
+            "balance": 7612
+          }
+        ],
+        "label": "year",
+        "value": "balance",
+        "format": "currency",
+        "title": "Balance at 7 percent a year, starting from $1,000",
+        "notes": [
+          {
+            "at": "10",
+            "text": "Almost $2,000",
+            "time": 4.03
+          },
+          {
+            "at": "30",
+            "text": "Almost $8,000",
+            "time": 7.15
+          }
+        ],
+        "source": "Illustrative: 7 percent, compounded yearly"
+      },
+      "start": 28.348,
+      "duration": 10.447,
+      "transitionOut": {
+        "type": "shape-morph",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "time",
+      "template": "kinetic-stack",
+      "params": {
+        "lines": [
+          {
+            "text": "Time"
+          },
+          {
+            "text": "does the",
+            "at": 0.4
+          },
+          {
+            "text": "heavy lifting.",
+            "accent": true,
+            "at": 0.8
+          }
+        ]
+      },
+      "start": 38.295,
+      "duration": 3.484,
+      "transitionOut": {
+        "type": "cover",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "recap",
+      "template": "recap",
+      "params": {
+        "title": "Remember",
+        "points": [
+          "Start early",
+          "Add a little often",
+          "Let it grow"
+        ]
+      },
+      "start": 41.279,
+      "duration": 8.431
+    }
+  ],
+  "audio": {
+    "voice": {
+      "voice": "af_heart",
+      "speed": 0.97,
+      "leadIn": 0.45,
+      "gap": 0.4,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "What if your money could make more money, all by itself?",
+          "pauseAfter": 0.7
+        },
+        {
+          "id": "term",
+          "text": "That is compound interest. Interest on your savings, plus interest on the interest you already earned.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "how",
+          "text": "Here is how it works.",
+          "pauseAfter": 0.5
+        },
+        {
+          "id": "cycle",
+          "text": "You deposit money. The bank pays you interest. That interest is added to your balance. And next year, you earn interest on the bigger balance.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "lap",
+          "text": "It is a cycle, and every lap is bigger than the last.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "numbers",
+          "text": "Put away one thousand dollars at seven percent. After ten years, you have almost two thousand. After thirty years, almost eight thousand.",
+          "pauseAfter": 0.9
+        },
+        {
+          "id": "time",
+          "text": "Time does the heavy lifting.",
+          "pauseAfter": 0.9
+        },
+        {
+          "id": "recap",
+          "text": "So remember three things. Start early. Add a little often. And let it grow.",
+          "pauseAfter": 0.4
+        }
+      ]
+    },
+    "music": {
+      "mood": "warm-acoustic",
+      "seed": 12,
+      "energy": [
+        [
+          0,
+          0.2
+        ],
+        [
+          10,
+          0.3
+        ],
+        [
+          30,
+          0.4
+        ],
+        [
+          50,
+          0.5
+        ],
+        [
+          60,
+          0.25
+        ]
+      ],
+      "level": 0
+    },
+    "sfx": {
+      "density": "sparse"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "markers": {
+    "words": [
+      {
+        "text": "What",
+        "start": 0.525,
+        "end": 0.65
+      },
+      {
+        "text": "if",
+        "start": 0.675,
+        "end": 0.75
+      },
+      {
+        "text": "your",
+        "start": 0.775,
+        "end": 0.85
+      },
+      {
+        "text": "money",
+        "start": 0.9,
+        "end": 1.15
+      },
+      {
+        "text": "could",
+        "start": 1.2,
+        "end": 1.275
+      },
+      {
+        "text": "make",
+        "start": 1.3,
+        "end": 1.475
+      },
+      {
+        "text": "more",
+        "start": 1.525,
+        "end": 1.7
+      },
+      {
+        "text": "money,",
+        "start": 1.75,
+        "end": 2.15
+      },
+      {
+        "text": "all",
+        "start": 2.3,
+        "end": 2.425
+      },
+      {
+        "text": "by",
+        "start": 2.475,
+        "end": 2.6
+      },
+      {
+        "text": "itself?",
+        "start": 2.65,
+        "end": 3.375
+      },
+      {
+        "text": "That",
+        "start": 4.295,
+        "end": 4.445
+      },
+      {
+        "text": "is",
+        "start": 4.495,
+        "end": 4.595
+      },
+      {
+        "text": "compound",
+        "start": 4.645,
+        "end": 5.095
+      },
+      {
+        "text": "interest.",
+        "start": 5.145,
+        "end": 5.87
+      },
+      {
+        "text": "Interest",
+        "start": 6.355,
+        "end": 6.73
+      },
+      {
+        "text": "on",
+        "start": 6.755,
+        "end": 6.83
+      },
+      {
+        "text": "your",
+        "start": 6.855,
+        "end": 6.955
+      },
+      {
+        "text": "savings,",
+        "start": 7.005,
+        "end": 7.73
+      },
+      {
+        "text": "plus",
+        "start": 7.905,
+        "end": 8.155
+      },
+      {
+        "text": "interest",
+        "start": 8.205,
+        "end": 8.555
+      },
+      {
+        "text": "on",
+        "start": 8.58,
+        "end": 8.655
+      },
+      {
+        "text": "the",
+        "start": 8.68,
+        "end": 8.755
+      },
+      {
+        "text": "interest",
+        "start": 8.805,
+        "end": 9.23
+      },
+      {
+        "text": "you",
+        "start": 9.28,
+        "end": 9.38
+      },
+      {
+        "text": "already",
+        "start": 9.43,
+        "end": 9.755
+      },
+      {
+        "text": "earned.",
+        "start": 9.805,
+        "end": 10.405
+      },
+      {
+        "text": "Here",
+        "start": 11.685,
+        "end": 11.885
+      },
+      {
+        "text": "is",
+        "start": 11.935,
+        "end": 12.035
+      },
+      {
+        "text": "how",
+        "start": 12.085,
+        "end": 12.26
+      },
+      {
+        "text": "it",
+        "start": 12.285,
+        "end": 12.335
+      },
+      {
+        "text": "works.",
+        "start": 12.385,
+        "end": 12.985
+      },
+      {
+        "text": "You",
+        "start": 13.75,
+        "end": 13.85
+      },
+      {
+        "text": "deposit",
+        "start": 13.9,
+        "end": 14.4
+      },
+      {
+        "text": "money.",
+        "start": 14.45,
+        "end": 15.05
+      },
+      {
+        "text": "The",
+        "start": 15.54,
+        "end": 15.64
+      },
+      {
+        "text": "bank",
+        "start": 15.69,
+        "end": 15.94
+      },
+      {
+        "text": "pays",
+        "start": 16.015,
+        "end": 16.265
+      },
+      {
+        "text": "you",
+        "start": 16.29,
+        "end": 16.365
+      },
+      {
+        "text": "interest.",
+        "start": 16.415,
+        "end": 17.14
+      },
+      {
+        "text": "That",
+        "start": 17.64,
+        "end": 17.79
+      },
+      {
+        "text": "interest",
+        "start": 17.84,
+        "end": 18.215
+      },
+      {
+        "text": "is",
+        "start": 18.265,
+        "end": 18.365
+      },
+      {
+        "text": "added",
+        "start": 18.465,
+        "end": 18.74
+      },
+      {
+        "text": "to",
+        "start": 18.79,
+        "end": 18.84
+      },
+      {
+        "text": "your",
+        "start": 18.865,
+        "end": 18.94
+      },
+      {
+        "text": "balance.",
+        "start": 18.99,
+        "end": 19.715
+      },
+      {
+        "text": "And",
+        "start": 20.205,
+        "end": 20.305
+      },
+      {
+        "text": "next",
+        "start": 20.355,
+        "end": 20.605
+      },
+      {
+        "text": "year,",
+        "start": 20.655,
+        "end": 21.055
+      },
+      {
+        "text": "you",
+        "start": 21.205,
+        "end": 21.305
+      },
+      {
+        "text": "earn",
+        "start": 21.355,
+        "end": 21.555
+      },
+      {
+        "text": "interest",
+        "start": 21.63,
+        "end": 21.98
+      },
+      {
+        "text": "on",
+        "start": 22.005,
+        "end": 22.08
+      },
+      {
+        "text": "the",
+        "start": 22.105,
+        "end": 22.18
+      },
+      {
+        "text": "bigger",
+        "start": 22.23,
+        "end": 22.455
+      },
+      {
+        "text": "balance.",
+        "start": 22.505,
+        "end": 23.23
+      },
+      {
+        "text": "It",
+        "start": 24.25,
+        "end": 24.325
+      },
+      {
+        "text": "is",
+        "start": 24.375,
+        "end": 24.5
+      },
+      {
+        "text": "a",
+        "start": 24.55,
+        "end": 24.6
+      },
+      {
+        "text": "cycle,",
+        "start": 24.675,
+        "end": 25.275
+      },
+      {
+        "text": "and",
+        "start": 25.4,
+        "end": 25.5
+      },
+      {
+        "text": "every",
+        "start": 25.575,
+        "end": 25.825
+      },
+      {
+        "text": "lap",
+        "start": 25.875,
+        "end": 26.125
+      },
+      {
+        "text": "is",
+        "start": 26.175,
+        "end": 26.275
+      },
+      {
+        "text": "bigger",
+        "start": 26.35,
+        "end": 26.625
+      },
+      {
+        "text": "than",
+        "start": 26.65,
+        "end": 26.725
+      },
+      {
+        "text": "the",
+        "start": 26.75,
+        "end": 26.85
+      },
+      {
+        "text": "last.",
+        "start": 26.9,
+        "end": 27.575
+      },
+      {
+        "text": "Put",
+        "start": 28.805,
+        "end": 28.905
+      },
+      {
+        "text": "away",
+        "start": 28.93,
+        "end": 29.18
+      },
+      {
+        "text": "one",
+        "start": 29.255,
+        "end": 29.48
+      },
+      {
+        "text": "thousand",
+        "start": 29.555,
+        "end": 29.905
+      },
+      {
+        "text": "dollars",
+        "start": 29.955,
+        "end": 30.38
+      },
+      {
+        "text": "at",
+        "start": 30.455,
+        "end": 30.555
+      },
+      {
+        "text": "seven",
+        "start": 30.63,
+        "end": 30.905
+      },
+      {
+        "text": "percent.",
+        "start": 30.955,
+        "end": 31.63
+      },
+      {
+        "text": "After",
+        "start": 32.1,
+        "end": 32.325
+      },
+      {
+        "text": "ten",
+        "start": 32.375,
+        "end": 32.55
+      },
+      {
+        "text": "years,",
+        "start": 32.6,
+        "end": 33.075
+      },
+      {
+        "text": "you",
+        "start": 33.175,
+        "end": 33.225
+      },
+      {
+        "text": "have",
+        "start": 33.25,
+        "end": 33.375
+      },
+      {
+        "text": "almost",
+        "start": 33.4,
+        "end": 33.675
+      },
+      {
+        "text": "two",
+        "start": 33.725,
+        "end": 33.875
+      },
+      {
+        "text": "thousand.",
+        "start": 33.925,
+        "end": 34.7
+      },
+      {
+        "text": "After",
+        "start": 35.17,
+        "end": 35.42
+      },
+      {
+        "text": "thirty",
+        "start": 35.495,
+        "end": 35.72
+      },
+      {
+        "text": "years,",
+        "start": 35.77,
+        "end": 36.22
+      },
+      {
+        "text": "almost",
+        "start": 36.345,
+        "end": 36.67
+      },
+      {
+        "text": "eight",
+        "start": 36.745,
+        "end": 36.92
+      },
+      {
+        "text": "thousand.",
+        "start": 36.97,
+        "end": 37.695
+      },
+      {
+        "text": "Time",
+        "start": 38.83,
+        "end": 39.155
+      },
+      {
+        "text": "does",
+        "start": 39.205,
+        "end": 39.355
+      },
+      {
+        "text": "the",
+        "start": 39.38,
+        "end": 39.455
+      },
+      {
+        "text": "heavy",
+        "start": 39.505,
+        "end": 39.73
+      },
+      {
+        "text": "lifting.",
+        "start": 39.78,
+        "end": 40.53
+      },
+      {
+        "text": "So",
+        "start": 41.7,
+        "end": 41.85
+      },
+      {
+        "text": "remember",
+        "start": 41.9,
+        "end": 42.25
+      },
+      {
+        "text": "three",
+        "start": 42.325,
+        "end": 42.525
+      },
+      {
+        "text": "things.",
+        "start": 42.575,
+        "end": 43.2
+      },
+      {
+        "text": "Start",
+        "start": 43.74,
+        "end": 43.965
+      },
+      {
+        "text": "early.",
+        "start": 44.015,
+        "end": 44.69
+      },
+      {
+        "text": "Add",
+        "start": 45.225,
+        "end": 45.4
+      },
+      {
+        "text": "a",
+        "start": 45.425,
+        "end": 45.45
+      },
+      {
+        "text": "little",
+        "start": 45.475,
+        "end": 45.675
+      },
+      {
+        "text": "often.",
+        "start": 45.75,
+        "end": 46.425
+      },
+      {
+        "text": "And",
+        "start": 46.935,
+        "end": 47.035
+      },
+      {
+        "text": "let",
+        "start": 47.085,
+        "end": 47.185
+      },
+      {
+        "text": "it",
+        "start": 47.21,
+        "end": 47.26
+      },
+      {
+        "text": "grow.",
+        "start": 47.31,
+        "end": 47.91
+      }
+    ],
+    "tempo": {
+      "bpm": 120.6434,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  },
+  "captions": {
+    "enabled": false
+  }
+}

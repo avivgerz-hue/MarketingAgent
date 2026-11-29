@@ -1,0 +1,631 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "marketingagent-launch",
+    "title": "MarketingAgent launch",
+    "fps": 30,
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
+    "seed": 101
+  },
+  "style": {
+    "pack": "cinematic-dark"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "template": "hero-title",
+      "params": {
+        "title": "Agents write **code**.",
+        "tone": "ground"
+      },
+      "start": 0,
+      "duration": 3.39,
+      "transitionOut": {
+        "type": "dip",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "slideshow",
+      "template": "problem-statement",
+      "params": {
+        "statement": "Ask for video, get **slides**."
+      },
+      "start": 2.79,
+      "duration": 3.515,
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "meet",
+      "template": "terminal-run",
+      "params": {
+        "title": "agent",
+        "headline": "Meet **MarketingAgent**",
+        "cps": 28,
+        "commands": [
+          {
+            "cmd": "make a 30 second launch video for Orbit",
+            "at": 1.31,
+            "output": [
+              "skill: marketingagent",
+              "plan: 7 scenes, 30 s, 16:9 and 9:16",
+              "voice, music, captions: done",
+              "orbit-launch.mp4 ready"
+            ]
+          }
+        ]
+      },
+      "start": 5.705,
+      "duration": 7.12,
+      "transitionOut": {
+        "type": "zoom-through",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "one",
+      "template": "diagram",
+      "params": {
+        "kind": "flow",
+        "headline": "One sentence **in**. A film **out**.",
+        "steps": [
+          {
+            "label": "One sentence",
+            "icon": "message-circle",
+            "at": 0.15
+          },
+          {
+            "label": "Voice",
+            "icon": "mic",
+            "at": 2.85
+          },
+          {
+            "label": "Music",
+            "icon": "play",
+            "at": 3.45
+          },
+          {
+            "label": "Captions",
+            "icon": "type",
+            "at": 3.88
+          },
+          {
+            "label": "A film",
+            "icon": "film",
+            "at": 1.68
+          }
+        ]
+      },
+      "start": 12.225,
+      "duration": 5.49,
+      "transitionOut": {
+        "type": "match-cut",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "free",
+      "template": "icon-grid",
+      "params": {
+        "title": "**Free** forever",
+        "items": [
+          {
+            "icon": "monitor",
+            "label": "On your machine",
+            "at": 0.31
+          },
+          {
+            "icon": "user",
+            "label": "No accounts",
+            "at": 1.86
+          },
+          {
+            "icon": "lock",
+            "label": "No API keys",
+            "at": 3.23
+          }
+        ]
+      },
+      "start": 17.115,
+      "duration": 6.785,
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "count",
+      "template": "kinetic-stack",
+      "params": {
+        "tone": "accent",
+        "lines": [
+          {
+            "text": "8 genres",
+            "at": 0.35
+          },
+          {
+            "text": "12 styles",
+            "at": 1.78
+          },
+          {
+            "text": "36 templates",
+            "at": 3.27,
+            "accent": true
+          }
+        ]
+      },
+      "start": 23.3,
+      "duration": 5.825,
+      "transitionOut": {
+        "type": "dip",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "cta",
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Say what you **want to see**.",
+        "action": "Install the skill",
+        "url": "github.com/avivgerz-hue/MarketingAgent",
+        "tone": "ground"
+      },
+      "start": 28.525,
+      "duration": 4.045
+    }
+  ],
+  "audio": {
+    "voice": {
+      "voice": "af_heart",
+      "speed": 1.1,
+      "leadIn": 0.45,
+      "gap": 0.4,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "Your coding agent can build the whole app. Ask for a video, and you get a slideshow.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "meet",
+          "text": "Meet MarketingAgent. An open source skill that gives any coding agent a motion designer's eye.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "one",
+          "text": "One sentence in. A finished film out, with voice, music and captions.",
+          "pauseAfter": 0.35
+        },
+        {
+          "id": "free",
+          "text": "All on your machine. No accounts. No API keys. Free forever.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "count",
+          "text": "Eight genres. Twelve styles. Thirty six scene templates.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "cta",
+          "text": "Install it, and say what you want to see."
+        }
+      ]
+    },
+    "music": {
+      "mood": "corporate-uplifting",
+      "seed": 2,
+      "energy": [
+        [
+          0,
+          0.25
+        ],
+        [
+          5,
+          0.4
+        ],
+        [
+          10,
+          0.6
+        ],
+        [
+          18,
+          0.75
+        ],
+        [
+          25,
+          0.85
+        ],
+        [
+          31,
+          0.4
+        ]
+      ],
+      "level": 0
+    },
+    "sfx": {
+      "density": "normal"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "captions": {
+    "enabled": false
+  },
+  "markers": {
+    "words": [
+      {
+        "text": "Your",
+        "start": 0.495,
+        "end": 0.595
+      },
+      {
+        "text": "coding",
+        "start": 0.645,
+        "end": 0.945
+      },
+      {
+        "text": "agent",
+        "start": 0.995,
+        "end": 1.445
+      },
+      {
+        "text": "can",
+        "start": 1.52,
+        "end": 1.67
+      },
+      {
+        "text": "build",
+        "start": 1.72,
+        "end": 1.92
+      },
+      {
+        "text": "the",
+        "start": 1.945,
+        "end": 2.02
+      },
+      {
+        "text": "whole",
+        "start": 2.07,
+        "end": 2.245
+      },
+      {
+        "text": "app.",
+        "start": 2.295,
+        "end": 2.72
+      },
+      {
+        "text": "Ask",
+        "start": 3.19,
+        "end": 3.415
+      },
+      {
+        "text": "for",
+        "start": 3.465,
+        "end": 3.54
+      },
+      {
+        "text": "a",
+        "start": 3.565,
+        "end": 3.59
+      },
+      {
+        "text": "video,",
+        "start": 3.615,
+        "end": 4.065
+      },
+      {
+        "text": "and",
+        "start": 4.19,
+        "end": 4.265
+      },
+      {
+        "text": "you",
+        "start": 4.29,
+        "end": 4.34
+      },
+      {
+        "text": "get",
+        "start": 4.39,
+        "end": 4.49
+      },
+      {
+        "text": "a",
+        "start": 4.515,
+        "end": 4.54
+      },
+      {
+        "text": "slideshow.",
+        "start": 4.59,
+        "end": 5.265
+      },
+      {
+        "text": "Meet",
+        "start": 5.91,
+        "end": 6.11
+      },
+      {
+        "text": "MarketingAgent.",
+        "start": 6.16,
+        "end": 7.185
+      },
+      {
+        "text": "An",
+        "start": 7.62,
+        "end": 7.72
+      },
+      {
+        "text": "open",
+        "start": 7.795,
+        "end": 8.07
+      },
+      {
+        "text": "source",
+        "start": 8.145,
+        "end": 8.37
+      },
+      {
+        "text": "skill",
+        "start": 8.42,
+        "end": 8.945
+      },
+      {
+        "text": "that",
+        "start": 9.02,
+        "end": 9.12
+      },
+      {
+        "text": "gives",
+        "start": 9.145,
+        "end": 9.32
+      },
+      {
+        "text": "any",
+        "start": 9.37,
+        "end": 9.52
+      },
+      {
+        "text": "coding",
+        "start": 9.57,
+        "end": 9.92
+      },
+      {
+        "text": "agent",
+        "start": 9.995,
+        "end": 10.37
+      },
+      {
+        "text": "a",
+        "start": 10.42,
+        "end": 10.445
+      },
+      {
+        "text": "motion",
+        "start": 10.495,
+        "end": 10.82
+      },
+      {
+        "text": "designer's",
+        "start": 10.87,
+        "end": 11.32
+      },
+      {
+        "text": "eye.",
+        "start": 11.37,
+        "end": 11.845
+      },
+      {
+        "text": "One",
+        "start": 12.475,
+        "end": 12.675
+      },
+      {
+        "text": "sentence",
+        "start": 12.725,
+        "end": 13.125
+      },
+      {
+        "text": "in.",
+        "start": 13.2,
+        "end": 13.575
+      },
+      {
+        "text": "A",
+        "start": 14.03,
+        "end": 14.155
+      },
+      {
+        "text": "finished",
+        "start": 14.205,
+        "end": 14.455
+      },
+      {
+        "text": "film",
+        "start": 14.505,
+        "end": 14.705
+      },
+      {
+        "text": "out,",
+        "start": 14.755,
+        "end": 15.08
+      },
+      {
+        "text": "with",
+        "start": 15.18,
+        "end": 15.305
+      },
+      {
+        "text": "voice,",
+        "start": 15.355,
+        "end": 15.705
+      },
+      {
+        "text": "music",
+        "start": 15.78,
+        "end": 16.055
+      },
+      {
+        "text": "and",
+        "start": 16.08,
+        "end": 16.155
+      },
+      {
+        "text": "captions.",
+        "start": 16.205,
+        "end": 16.98
+      },
+      {
+        "text": "All",
+        "start": 17.525,
+        "end": 17.675
+      },
+      {
+        "text": "on",
+        "start": 17.7,
+        "end": 17.8
+      },
+      {
+        "text": "your",
+        "start": 17.825,
+        "end": 17.9
+      },
+      {
+        "text": "machine.",
+        "start": 17.925,
+        "end": 18.6
+      },
+      {
+        "text": "No",
+        "start": 19.08,
+        "end": 19.23
+      },
+      {
+        "text": "accounts.",
+        "start": 19.28,
+        "end": 19.98
+      },
+      {
+        "text": "No",
+        "start": 20.45,
+        "end": 20.6
+      },
+      {
+        "text": "API",
+        "start": 20.65,
+        "end": 21.05
+      },
+      {
+        "text": "keys.",
+        "start": 21.1,
+        "end": 21.675
+      },
+      {
+        "text": "Free",
+        "start": 22.1651,
+        "end": 22.3401
+      },
+      {
+        "text": "forever.",
+        "start": 22.3901,
+        "end": 23.0651
+      },
+      {
+        "text": "Eight",
+        "start": 23.7001,
+        "end": 23.8751
+      },
+      {
+        "text": "genres.",
+        "start": 23.9251,
+        "end": 24.6501
+      },
+      {
+        "text": "Twelve",
+        "start": 25.1301,
+        "end": 25.4301
+      },
+      {
+        "text": "styles.",
+        "start": 25.4801,
+        "end": 26.1801
+      },
+      {
+        "text": "Thirty",
+        "start": 26.6251,
+        "end": 26.8251
+      },
+      {
+        "text": "six",
+        "start": 26.8751,
+        "end": 27.1001
+      },
+      {
+        "text": "scene",
+        "start": 27.1501,
+        "end": 27.3501
+      },
+      {
+        "text": "templates.",
+        "start": 27.4001,
+        "end": 28.1251
+      },
+      {
+        "text": "Install",
+        "start": 28.7202,
+        "end": 29.1452
+      },
+      {
+        "text": "it,",
+        "start": 29.1952,
+        "end": 29.3702
+      },
+      {
+        "text": "and",
+        "start": 29.4702,
+        "end": 29.5452
+      },
+      {
+        "text": "say",
+        "start": 29.6202,
+        "end": 29.7702
+      },
+      {
+        "text": "what",
+        "start": 29.7952,
+        "end": 29.8952
+      },
+      {
+        "text": "you",
+        "start": 29.9202,
+        "end": 29.9702
+      },
+      {
+        "text": "want",
+        "start": 30.0202,
+        "end": 30.1702
+      },
+      {
+        "text": "to",
+        "start": 30.1952,
+        "end": 30.2452
+      },
+      {
+        "text": "see.",
+        "start": 30.3202,
+        "end": 30.7702
+      }
+    ],
+    "tempo": {
+      "bpm": 73.695,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  }
+}

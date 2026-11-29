@@ -33,7 +33,7 @@ describe("parseVideo", () => {
     const result = parseVideo(video);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(formatIssues(result.issues)).toContain("scenes[0]?.layers?.[1].props.role");
+    expect(formatIssues(result.issues)).toContain("scenes[0].layers[1].props.role");
   });
 
   it("picks the closest union branch for a bad time anchor", () => {

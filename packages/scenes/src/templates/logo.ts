@@ -40,7 +40,7 @@ function revealFor(
   at: LocalTime,
   hasText: boolean,
   hasMark: boolean,
-): { in?: Animation; during: Animation[] } {
+): { in?: Animation; out?: Animation; during: Animation[] } {
   const before = (s: number) => shift(at, -s);
   const after = (s: number) => shift(at, s);
   const during: Animation[] = [];
@@ -128,16 +128,20 @@ function revealFor(
     case "turn":
       return { in: anim("turn", before(0.9), { duration: 0.9, ease: "outExpo" }), during };
     case "particles":
-      during.push({
-        preset: "assemble",
-        unit: "items",
-        enter: true,
-        at: before(1.2),
-        duration: 1.0,
-        stagger: 0.0012,
-        ease: "outExpo",
-      });
-      return { during };
+      during.push(
+        {
+          preset: "assemble",
+          unit: "items",
+          enter: true,
+          at: before(1.5),
+          duration: 0.9,
+          stagger: 0.0009,
+          ease: "outExpo",
+        },
+        // Once the particles have gathered, the solid mark and wordmark take their place.
+        { preset: "fade", unit: "labels", enter: true, scale: 0, to: { opacity: 1 }, at: after(0.05), duration: 0.5 },
+      );
+      return { during, out: anim("fade", after(0.1), { unit: "items", duration: 0.5 }) };
   }
 }
 
@@ -212,6 +216,7 @@ const logoReveal = defineTemplate({
             align: "center",
           }),
           ...(plan.in ? { in: plan.in } : {}),
+          ...(plan.out ? { out: plan.out } : {}),
           during: [
             ...plan.during,
             ...(p.tagline

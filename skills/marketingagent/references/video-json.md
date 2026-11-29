@@ -145,3 +145,26 @@ All of it is optional, and a film without it is silent. `voice`, `music`, `sfx` 
 commands that read these settings and write files under `audio/`; the finished mix is put under
 every render. `voice` fills `markers.words`; `music` fills `markers.tempo` and moves
 `markers.hits` onto beats. Everything about it is in `references/audio.md`.
+
+## Templates, progress and platforms
+
+A scene has `layers` or a `template` with `params`, not both. Anything else on the scene
+(`start`, `duration`, `camera`, transitions) is yours and wins over the template's.
+
+```json
+{ "id": "proof", "start": 14.2, "duration": 4.4, "template": "stat-proof",
+  "params": { "value": 3.2, "suffix": "x", "decimals": 1, "label": "faster scheduling", "tone": "accent" },
+  "transitionOut": { "type": "mask-wipe", "duration": 0.5 } }
+```
+
+`marketingagent templates show <id>` prints the params as JSON Schema with a working example.
+A scene with wrong params becomes an empty scene and `check` reports `bad-template-params`
+naming the field. Times inside params (`at`, `time`) accept seconds or a marker such as
+`{ "word": 12 }`, resolved on the film clock.
+
+`progress` adds a thin bar that fills across the whole film: `"progress": { "position": "safe",
+"color": "accent2", "thickness": 10 }` (`safe` is the bottom of the social safe zone on 9:16,
+`top` and `bottom` are the frame edges).
+
+`check --platform tiktok|reels|shorts|all` warns (`platform-ui`) about content under that
+platform's buttons, header or caption area on 9:16.

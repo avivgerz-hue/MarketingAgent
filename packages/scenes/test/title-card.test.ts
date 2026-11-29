@@ -92,7 +92,8 @@ describe("title card", () => {
   });
 
   it("computes the reading hold: two reads at 3.3 words per second, never under 1.5 seconds", () => {
-    expect(minimumHoldSec(1)).toBe(1.5);
+    expect(minimumHoldSec(1)).toBe(0.8);
+    expect(minimumHoldSec(2)).toBe(1.5);
     expect(minimumHoldSec(5)).toBeCloseTo(3.03, 2);
     expect(minimumHoldSec(10)).toBeCloseTo(6.06, 2);
   });

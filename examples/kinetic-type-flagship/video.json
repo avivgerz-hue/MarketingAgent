@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "make-it-move",
+    "title": "Make it move",
+    "fps": 30,
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
+    "seed": 51
+  },
+  "style": {
+    "pack": "neo-brutalist"
+  },
+  "scenes": [
+    {
+      "id": "a",
+      "template": "statement-reveal",
+      "params": {
+        "text": "Words are not **decoration**.",
+        "stagger": 0.11
+      },
+      "start": 0,
+      "duration": 3.167,
+      "transitionOut": {
+        "type": "cover",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "rhythm",
+      "template": "kinetic-stack",
+      "params": {
+        "lines": [
+          {
+            "text": "Words",
+            "at": 0.53
+          },
+          {
+            "text": "are",
+            "at": 0.98
+          },
+          {
+            "text": "rhythm.",
+            "accent": true,
+            "at": 1.16
+          }
+        ]
+      },
+      "start": 2.767,
+      "duration": 2.706,
+      "transitionOut": {
+        "type": "push",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "punch",
+      "template": "scale-punch",
+      "params": {
+        "words": [
+          {
+            "text": "Fast",
+            "at": 0.45,
+            "accent": true
+          },
+          {
+            "text": "Loud",
+            "at": 1.61
+          },
+          {
+            "text": "Quiet",
+            "at": 2.7
+          },
+          {
+            "text": "Fast",
+            "at": 3.85,
+            "accent": true
+          }
+        ]
+      },
+      "start": 5.072,
+      "duration": 5.472,
+      "transitionOut": {
+        "type": "wipe",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "split",
+      "template": "split-screen",
+      "params": {
+        "left": {
+          "text": "Say less",
+          "tone": "ink"
+        },
+        "right": {
+          "text": "**Mean more**",
+          "tone": "accent"
+        },
+        "versus": "vs"
+      },
+      "start": 10.144,
+      "duration": 4.089,
+      "transitionOut": {
+        "type": "flash",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "move",
+      "template": "kinetic-stack",
+      "params": {
+        "lines": [
+          {
+            "text": "Make",
+            "at": 0.28
+          },
+          {
+            "text": "it",
+            "at": 0.5
+          },
+          {
+            "text": "move.",
+            "at": 0.65,
+            "accent": true
+          }
+        ]
+      },
+      "start": 13.833,
+      "duration": 2.767
+    }
+  ],
+  "audio": {
+    "voice": {
+      "voice": "am_michael",
+      "speed": 1.04,
+      "leadIn": 0.4,
+      "gap": 0.3,
+      "lines": [
+        {
+          "id": "a",
+          "text": "Words are not decoration.",
+          "pauseAfter": 0.7
+        },
+        {
+          "id": "b",
+          "text": "Words are rhythm.",
+          "pauseAfter": 0.7
+        },
+        {
+          "id": "c",
+          "text": "Fast. Loud. Quiet. Fast.",
+          "pauseAfter": 0.8,
+          "speed": 1.1
+        },
+        {
+          "id": "d",
+          "text": "Say less. Mean more.",
+          "pauseAfter": 0.9
+        },
+        {
+          "id": "e",
+          "text": "Make it move.",
+          "pauseAfter": 0.4
+        }
+      ]
+    },
+    "music": {
+      "mood": "cinematic-tension",
+      "seed": 3,
+      "energy": [
+        [
+          0,
+          0.3
+        ],
+        [
+          4,
+          0.5
+        ],
+        [
+          9,
+          0.75
+        ],
+        [
+          14,
+          0.95
+        ],
+        [
+          19,
+          0.5
+        ]
+      ],
+      "level": 0
+    },
+    "sfx": {
+      "density": "rich"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "markers": {
+    "words": [
+      {
+        "text": "Words",
+        "start": 0.5,
+        "end": 0.85
+      },
+      {
+        "text": "are",
+        "start": 0.925,
+        "end": 1.025
+      },
+      {
+        "text": "not",
+        "start": 1.075,
+        "end": 1.3
+      },
+      {
+        "text": "decoration.",
+        "start": 1.35,
+        "end": 2.325
+      },
+      {
+        "text": "Words",
+        "start": 3.3,
+        "end": 3.7
+      },
+      {
+        "text": "are",
+        "start": 3.75,
+        "end": 3.85
+      },
+      {
+        "text": "rhythm.",
+        "start": 3.925,
+        "end": 4.575
+      },
+      {
+        "text": "Fast.",
+        "start": 5.56,
+        "end": 6.185
+      },
+      {
+        "text": "Loud.",
+        "start": 6.725,
+        "end": 7.325
+      },
+      {
+        "text": "Quiet.",
+        "start": 7.8151,
+        "end": 8.4401
+      },
+      {
+        "text": "Fast.",
+        "start": 8.9651,
+        "end": 9.5901
+      },
+      {
+        "text": "Say",
+        "start": 10.7002,
+        "end": 10.8752
+      },
+      {
+        "text": "less.",
+        "start": 10.9252,
+        "end": 11.5252
+      },
+      {
+        "text": "Mean",
+        "start": 12.0702,
+        "end": 12.3202
+      },
+      {
+        "text": "more.",
+        "start": 12.3702,
+        "end": 12.9702
+      },
+      {
+        "text": "Make",
+        "start": 14.1502,
+        "end": 14.3502
+      },
+      {
+        "text": "it",
+        "start": 14.3752,
+        "end": 14.4752
+      },
+      {
+        "text": "move.",
+        "start": 14.5252,
+        "end": 15.2002
+      }
+    ],
+    "tempo": {
+      "bpm": 130.1205,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  },
+  "captions": {
+    "enabled": false
+  }
+}

@@ -52,8 +52,8 @@ const heroTitle = defineTemplate({
     const ink = inkOn(p.tone);
     const align = center ? "center" : "left";
     // The group (eyebrow, title, subtitle) sits as one block around the middle rows.
-    const startRow = p.eyebrow ? 5 : 4;
-    const endRow = p.subtitle ? 7 : 8;
+    const startRow = p.eyebrow ? 5 : p.subtitle ? 4 : 3;
+    const endRow = p.subtitle ? 7 : 10;
     const rows = endRow - startRow + 1;
     const span = center ? 10 : 11;
     const col = center ? 2 : 1;
@@ -73,7 +73,7 @@ const heroTitle = defineTemplate({
     layers.push(
       title("title", p.title, {
         role: "display",
-        scale: 1.5,
+        scale: 2.6,
         color: ink.color,
         emphasis: ink.emphasis,
         align,
@@ -128,7 +128,7 @@ const problemStatement = defineTemplate({
       background(p.tone),
       title("statement", p.statement, {
         role: "headline",
-        scale: 1.25,
+        scale: 2.0,
         color: ink.color,
         emphasis: ink.emphasis,
         fit: "fill",
@@ -202,11 +202,12 @@ const productReveal = defineTemplate({
       background(p.tone),
       title("headline", p.headline, {
         role: "headline",
+        scale: 1.7,
         color: ink.color,
         emphasis: ink.emphasis,
         fit: "fill",
         maxLines: 4,
-        layout: L(p.subhead ? { ...textBox, rows: 4 } : textBox, box(1, 12, 2, 3), undefined, {
+        layout: L(p.subhead ? { ...textBox, rows: 4 } : textBox, box(1, 12, 1, p.subhead ? 4 : 5), undefined, {
           valign: p.subhead ? "end" : "center",
         }),
         in: enter(0.5),
@@ -218,7 +219,7 @@ const productReveal = defineTemplate({
           role: "body",
           color: ink.muted,
           maxLines: 4,
-          layout: L(right ? box(1, 5, 7, 3) : box(8, 5, 7, 3), box(1, 12, 5, 2), undefined, {
+          layout: L(right ? box(1, 5, 7, 3) : box(8, 5, 7, 3), box(1, 12, 6, 1), undefined, {
             valign: "start",
           }),
           in: enter(1),
@@ -343,6 +344,7 @@ const featureCallout = defineTemplate({
     layers.push(
       title("title", p.title, {
         role: "headline",
+        scale: 1.7,
         color: ink.color,
         emphasis: ink.emphasis,
         align,
@@ -544,7 +546,7 @@ const statProof = defineTemplate({
         maxLines: 1,
         color:
           p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "accent",
-        layout: L(box(1, quote ? 6 : 11, 3, 4), box(1, 12, 3, 4), undefined, { valign: "center" }),
+        layout: L(box(1, quote ? 6 : 11, 2, 4), box(1, 12, 2, 4), undefined, { valign: "center" }),
         in: anim("count", 0.1, {
           duration: 1.4,
           ease: "outExpo",
@@ -767,7 +769,7 @@ const ctaEndCard = defineTemplate({
       background(p.tone),
       title("headline", p.headline, {
         role: "display",
-        scale: 0.85,
+        scale: 1.35,
         color: ink.color,
         emphasis: ink.emphasis,
         align: "center",
@@ -790,7 +792,7 @@ const ctaEndCard = defineTemplate({
       ),
       text("action", p.action, {
         role: "subhead",
-        scale: 0.9,
+        scale: 1.2,
         weight: 700,
         color: solid
           ? p.tone === "ink"
@@ -814,12 +816,12 @@ const ctaEndCard = defineTemplate({
       layers.push(
         text("url", p.url, {
           role: "headline",
-          scale: 0.75,
+          scale: 1.0,
           color: ink.color,
           align: "center",
           fit: "fill",
           maxLines: 1,
-          layout: L(box(3, 8, 9, 1), box(1, 12, 9, 1), undefined, { valign: "center" }),
+          layout: L(box(3, 8, 9, 2), box(1, 12, 9, 2), undefined, { valign: "center" }),
           in: enter(1.0),
         }),
       );

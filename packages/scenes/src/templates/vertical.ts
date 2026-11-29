@@ -96,7 +96,7 @@ const hookCard = defineTemplate({
         emphasis: ink.emphasis,
         fit: "fill",
         maxLines: 5,
-        layout: L(box(1, 11, 3, 8), box(1, 12, 2, 7), undefined, {
+        layout: L(box(1, 11, 3, 8), box(1, 12, 2, 6), undefined, {
           social: true,
           valign: "center",
         }),
@@ -203,7 +203,7 @@ const beatCard = defineTemplate({
         maxLines: 5,
         layout: L(
           box(hasBadge ? 4 : 1, hasBadge ? 9 : 12, 3, p.support ? 5 : 7),
-          box(1, 12, hasBadge ? 3 : 1, p.support ? 4 : 6),
+          box(1, 12, hasBadge ? 3 : 1, p.support ? 3 : 5),
           undefined,
           { social: true, valign: "center" },
         ),
@@ -218,7 +218,7 @@ const beatCard = defineTemplate({
           color: ink.muted,
           fit: "fill",
           maxLines: 3,
-          layout: L(box(hasBadge ? 4 : 1, hasBadge ? 9 : 12, 8, 2), box(1, 12, 7, 2), undefined, {
+          layout: L(box(hasBadge ? 4 : 1, hasBadge ? 9 : 12, 8, 2), box(1, 12, 6, 2), undefined, {
             social: true,
             valign: "start",
           }),
@@ -264,7 +264,7 @@ const loopCard = defineTemplate({
         emphasis: ink.emphasis,
         fit: "fill",
         maxLines: 4,
-        layout: L(box(1, 11, 3, p.hook ? 4 : 7), box(1, 12, 2, p.hook ? 3 : 6), undefined, {
+        layout: L(box(1, 11, 3, p.hook ? 4 : 7), box(1, 12, 1, p.hook ? 4 : 6), undefined, {
           social: true,
           valign: "center",
         }),
@@ -325,7 +325,7 @@ const followCard = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 3,
-        layout: L(box(1, 12, 3, 4), box(1, 12, 2, 3), undefined, { social: true, valign: "end" }),
+        layout: L(box(1, 12, 3, 4), box(1, 12, 1, 4), undefined, { social: true, valign: "end" }),
         in: anim("punch", 0, { unit: "words", stagger: 0.07, duration: 0.3, scale: 1.3 }),
       }),
       text("handle", p.handle, {
@@ -335,7 +335,7 @@ const followCard = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 1,
-        layout: L(box(1, 12, 8, 1), box(1, 12, 6, 1), undefined, {
+        layout: L(box(1, 12, 8, 1), box(1, 12, 5, 1), undefined, {
           social: true,
           valign: "center",
         }),
@@ -349,7 +349,7 @@ const followCard = defineTemplate({
           "shape",
           { kind: "rect", fill: solid ? "ground" : "accent", radius: 0.5 },
           {
-            layout: L(box(4, 6, 10, 2), box(2, 10, 7, 1), undefined, {
+            layout: L(box(4, 6, 10, 2), box(2, 10, 6, 1), undefined, {
               social: true,
               align: "center",
               valign: "center",
@@ -371,7 +371,7 @@ const followCard = defineTemplate({
           align: "center",
           fit: "fill",
           maxLines: 1,
-          layout: L(box(4, 6, 10, 2), box(2, 10, 7, 1), undefined, {
+          layout: L(box(4, 6, 10, 2), box(2, 10, 6, 1), undefined, {
             social: true,
             align: "center",
             valign: "center",

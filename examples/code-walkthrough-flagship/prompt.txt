@@ -1,0 +1,1 @@
+Make a 40 second video explaining a debounce function line by line, then showing the diff that uses it and the terminal output.

@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "aspect": "16:9",
+  "maxCharsPerLine": 42,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.52,
+      "end": 4.37,
+      "text": "Every keystroke in a search\nbox can fire a request.",
+      "lines": [
+        [
+          {
+            "text": "Every",
+            "start": 0.52,
+            "end": 0.795
+          },
+          {
+            "text": "keystroke",
+            "start": 0.87,
+            "end": 1.345
+          },
+          {
+            "text": "in",
+            "start": 1.37,
+            "end": 1.42
+          },
+          {
+            "text": "a",
+            "start": 1.445,
+            "end": 1.495
+          },
+          {
+            "text": "search",
+            "start": 1.57,
+            "end": 1.845
+          }
+        ],
+        [
+          {
+            "text": "box",
+            "start": 1.895,
+            "end": 2.295
+          },
+          {
+            "text": "can",
+            "start": 2.345,
+            "end": 2.495
+          },
+          {
+            "text": "fire",
+            "start": 2.595,
+            "end": 2.945
+          },
+          {
+            "text": "a",
+            "start": 2.995,
+            "end": 3.045
+          },
+          {
+            "text": "request.",
+            "start": 3.095,
+            "end": 4.02
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 4.745,
+      "end": 7.495,
+      "text": "The fix lives in one small file.",
+      "lines": [
+        [
+          {
+            "text": "The",
+            "start": 4.745,
+            "end": 4.845
+          },
+          {
+            "text": "fix",
+            "start": 4.92,
+            "end": 5.17
+          },
+          {
+            "text": "lives",
+            "start": 5.245,
+            "end": 5.595
+          },
+          {
+            "text": "in",
+            "start": 5.62,
+            "end": 5.695
+          },
+          {
+            "text": "one",
+            "start": 5.745,
+            "end": 5.92
+          },
+          {
+            "text": "small",
+            "start": 5.995,
+            "end": 6.32
+          },
+          {
+            "text": "file.",
+            "start": 6.42,
+            "end": 7.145
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 7.995,
+      "end": 11.945,
+      "text": "It is a debounce function,\nand it fits in nine lines.",
+      "lines": [
+        [
+          {
+            "text": "It",
+            "start": 7.995,
+            "end": 8.07
+          },
+          {
+            "text": "is",
+            "start": 8.12,
+            "end": 8.22
+          },
+          {
+            "text": "a",
+            "start": 8.295,
+            "end": 8.37
+          },
+          {
+            "text": "debounce",
+            "start": 8.445,
+            "end": 8.795
+          },
+          {
+            "text": "function,",
+            "start": 8.845,
+            "end": 9.57
+          }
+        ],
+        [
+          {
+            "text": "and",
+            "start": 9.695,
+            "end": 9.77
+          },
+          {
+            "text": "it",
+            "start": 9.795,
+            "end": 9.87
+          },
+          {
+            "text": "fits",
+            "start": 9.945,
+            "end": 10.195
+          },
+          {
+            "text": "in",
+            "start": 10.245,
+            "end": 10.345
+          },
+          {
+            "text": "nine",
+            "start": 10.395,
+            "end": 10.695
+          },
+          {
+            "text": "lines.",
+            "start": 10.745,
+            "end": 11.595
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 14.06,
+      "end": 16.685,
+      "text": "It takes a function, and a delay.",
+      "lines": [
+        [
+          {
+            "text": "It",
+            "start": 14.06,
+            "end": 14.135
+          },
+          {
+            "text": "takes",
+            "start": 14.185,
+            "end": 14.41
+          },
+          {
+            "text": "a",
+            "start": 14.46,
+            "end": 14.51
+          },
+          {
+            "text": "function,",
+            "start": 14.585,
+            "end": 15.135
+          },
+          {
+            "text": "and",
+            "start": 15.26,
+            "end": 15.335
+          },
+          {
+            "text": "a",
+            "start": 15.41,
+            "end": 15.46
+          },
+          {
+            "text": "delay.",
+            "start": 15.51,
+            "end": 16.335
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 17.115,
+      "end": 19.765,
+      "text": "Each call clears the previous timer.",
+      "lines": [
+        [
+          {
+            "text": "Each",
+            "start": 17.115,
+            "end": 17.29
+          },
+          {
+            "text": "call",
+            "start": 17.34,
+            "end": 17.59
+          },
+          {
+            "text": "clears",
+            "start": 17.665,
+            "end": 18.04
+          },
+          {
+            "text": "the",
+            "start": 18.065,
+            "end": 18.14
+          },
+          {
+            "text": "previous",
+            "start": 18.19,
+            "end": 18.565
+          },
+          {
+            "text": "timer.",
+            "start": 18.64,
+            "end": 19.415
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 20.11,
+      "end": 22.035,
+      "text": "Then it starts a new one.",
+      "lines": [
+        [
+          {
+            "text": "Then",
+            "start": 20.11,
+            "end": 20.21
+          },
+          {
+            "text": "it",
+            "start": 20.235,
+            "end": 20.31
+          },
+          {
+            "text": "starts",
+            "start": 20.36,
+            "end": 20.76
+          },
+          {
+            "text": "a",
+            "start": 20.81,
+            "end": 20.835
+          },
+          {
+            "text": "new",
+            "start": 20.885,
+            "end": 21.085
+          },
+          {
+            "text": "one.",
+            "start": 21.135,
+            "end": 21.685
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c7",
+      "start": 22.165,
+      "end": 24.59,
+      "text": "Only the last call survives.",
+      "lines": [
+        [
+          {
+            "text": "Only",
+            "start": 22.165,
+            "end": 22.44
+          },
+          {
+            "text": "the",
+            "start": 22.49,
+            "end": 22.59
+          },
+          {
+            "text": "last",
+            "start": 22.64,
+            "end": 22.915
+          },
+          {
+            "text": "call",
+            "start": 22.965,
+            "end": 23.215
+          },
+          {
+            "text": "survives.",
+            "start": 23.265,
+            "end": 24.24
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c8",
+      "start": 25.325,
+      "end": 30.275,
+      "text": "Wrap your handler with it, and the\nsearch box waits for you to stop typing.",
+      "lines": [
+        [
+          {
+            "text": "Wrap",
+            "start": 25.325,
+            "end": 25.55
+          },
+          {
+            "text": "your",
+            "start": 25.6,
+            "end": 25.675
+          },
+          {
+            "text": "handler",
+            "start": 25.725,
+            "end": 26.225
+          },
+          {
+            "text": "with",
+            "start": 26.275,
+            "end": 26.425
+          },
+          {
+            "text": "it,",
+            "start": 26.475,
+            "end": 26.875
+          },
+          {
+            "text": "and",
+            "start": 27.0,
+            "end": 27.075
+          },
+          {
+            "text": "the",
+            "start": 27.1,
+            "end": 27.175
+          }
+        ],
+        [
+          {
+            "text": "search",
+            "start": 27.275,
+            "end": 27.575
+          },
+          {
+            "text": "box",
+            "start": 27.65,
+            "end": 27.975
+          },
+          {
+            "text": "waits",
+            "start": 28.05,
+            "end": 28.325
+          },
+          {
+            "text": "for",
+            "start": 28.375,
+            "end": 28.45
+          },
+          {
+            "text": "you",
+            "start": 28.5,
+            "end": 28.6
+          },
+          {
+            "text": "to",
+            "start": 28.65,
+            "end": 28.725
+          },
+          {
+            "text": "stop",
+            "start": 28.775,
+            "end": 29.05
+          },
+          {
+            "text": "typing.",
+            "start": 29.1,
+            "end": 29.925
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c9",
+      "start": 30.97,
+      "end": 34.92,
+      "text": "Type five letters, and the\nserver hears one request.",
+      "lines": [
+        [
+          {
+            "text": "Type",
+            "start": 30.97,
+            "end": 31.22
+          },
+          {
+            "text": "five",
+            "start": 31.295,
+            "end": 31.595
+          },
+          {
+            "text": "letters,",
+            "start": 31.645,
+            "end": 32.295
+          },
+          {
+            "text": "and",
+            "start": 32.42,
+            "end": 32.495
+          },
+          {
+            "text": "the",
+            "start": 32.52,
+            "end": 32.595
+          }
+        ],
+        [
+          {
+            "text": "server",
+            "start": 32.695,
+            "end": 33.045
+          },
+          {
+            "text": "hears",
+            "start": 33.095,
+            "end": 33.345
+          },
+          {
+            "text": "one",
+            "start": 33.42,
+            "end": 33.62
+          },
+          {
+            "text": "request.",
+            "start": 33.67,
+            "end": 34.57
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c10",
+      "start": 35.63,
+      "end": 38.78,
+      "text": "Remember: debounce waits, throttle paces.",
+      "lines": [
+        [
+          {
+            "text": "Remember:",
+            "start": 35.63,
+            "end": 36.13
+          },
+          {
+            "text": "debounce",
+            "start": 36.205,
+            "end": 36.58
+          },
+          {
+            "text": "waits,",
+            "start": 36.655,
+            "end": 37.005
+          },
+          {
+            "text": "throttle",
+            "start": 37.13,
+            "end": 37.505
+          },
+          {
+            "text": "paces.",
+            "start": 37.555,
+            "end": 38.43
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -207,12 +207,40 @@ blur by sub-frames, depth of field, grade, grain, lens and light) reads each pac
 `styles/reference/video.json` is the film every pack is judged on; `docs/STYLE_REVIEW.md`
 records the scores.
 
-## 8. Genre playbooks and templates (planned, M5 and M8)
+## 8. Genre playbooks and templates (built in M5; code walkthroughs included, repo to video in M8)
 
-`genres/<genre>/playbook.md` is for the agent: structure, pacing numbers, copy rules, examples of
-good and bad. `genres/<genre>/templates/` holds scene templates (functions in `packages/scenes`
-plus their JSON schemas). The playbook cites templates by name and gives default scene order and
-duration ranges. Genre never contains colors or fonts. Style never contains structure.
+A genre is data plus teaching. `genres/<id>/playbook.json` (schema in `schemas/genre-playbook.schema.json`)
+holds the beats with their templates and lengths, pacing, shot types, hook patterns and the hook
+window, voiceover and music defaults, recommended styles, required assets, the script formula,
+the common mistakes and a checklist. `genres list|show|plan|validate` read them; `validate`
+cross checks every template, style pack and transition they name. The prose that teaches an agent
+how a professional approaches the genre is `skills/marketingagent/references/genres/<id>.md`.
+
+The eight genres: `product-launch`, `app-demo`, `explainer`, `kinetic-type`, `vertical-short`,
+`data-story`, `logo-sting`, `code-walkthrough`. Genre and style stay separate axes: a playbook
+never names a color or a font.
+
+A scene template (`packages/scenes/src/templates`) is a pure function from validated params to
+layers, expanded before timing. There are 36, listed by `templates list`:
+
+- **Marketing:** hero-title, problem-statement, product-reveal, feature-callout (split, reverse,
+  stacked), benefit-list, stat-proof, comparison, logo-wall, cta-end-card
+- **App demo:** app-shot (a real screenshot on a device with cursor, zooms and rings, built from the
+  output of `capture`)
+- **Explainer:** concept-card, icon-grid, diagram (flow, cycle, timeline, stack; steps arrive on
+  cues), metaphor, recap
+- **Kinetic type:** kinetic-stack, scale-punch, word-swap, split-screen, along-path, statement-reveal
+- **Vertical:** hook-card, beat-card, loop-card, follow-card, plus the film wide progress bar and
+  the platform safe zones (`data/safe-zones.json`, `check --platform`, `safezones`)
+- **Data:** chart (bar, hbar, line, area, donut, race, map; CSV or JSON), big-number, insight-callout
+- **Logo:** logo-reveal (stroke, assemble, mask, glitch, turn, particles; lands on a downbeat),
+  logo-outro
+- **Code:** code-block (typed, with line focus), code-diff, terminal-run, file-tree, code-compare,
+  math-formula
+
+Components behind them: `device`, `chart`, `code`, `math`, `diagram`, `logo` (see `references/components.md`).
+Not built: Three.js scenes (the logo turn is CSS 3D), video clips in devices (use screenshot
+sequences), characters, Lottie, repo to video.
 
 ## 9. Audio pipeline (built in M3)
 

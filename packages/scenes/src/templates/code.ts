@@ -102,7 +102,7 @@ const codeBlock = defineTemplate({
       file: Words("The file name in the title bar.", 40).optional(),
       headline: Words("A short line above the code.", 70).optional(),
       typing: z
-        .object({ at: z.number().min(0).optional(), cps: z.number().min(6).max(40).optional() })
+        .object({ at: z.number().min(0).optional(), cps: z.number().min(6).max(120).optional() })
         .strict()
         .optional()
         .describe("Type the code in instead of showing it whole."),
@@ -147,7 +147,7 @@ const codeBlock = defineTemplate({
           emphasis: "accent",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(1, 12, 2, 2), box(1, 12, 2, 2), undefined, { valign: "center" }),
+          layout: L(box(1, 12, 1, 2), box(1, 12, 1, 2), undefined, { valign: "center" }),
           in: enter(0),
         }),
       );
@@ -195,12 +195,7 @@ const codeBlock = defineTemplate({
         clean({ code: p.code, src: p.src, lang: p.lang, title: p.file, size: p.size }),
         {
           layout: L(
-            box(
-              2,
-              10,
-              withHeadline ? 4 : 2,
-              notes.length ? (withHeadline ? 6 : 8) : withHeadline ? 8 : 10,
-            ),
+            box(1, 12, withHeadline ? 3 : 1, withHeadline ? 9 : 11),
             box(1, 12, withHeadline ? 4 : 2, notes.length ? 6 : 8),
             undefined,
             { valign: "center" },
@@ -221,7 +216,7 @@ const codeBlock = defineTemplate({
           align: "center",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(2, 10, 11, 2), box(1, 12, 11, 2), undefined, {
+          layout: L(box(2, 10, 12, 1), box(1, 12, 11, 2), undefined, {
             valign: "center",
             overlap: true,
           }),
@@ -283,7 +278,7 @@ const codeDiff = defineTemplate({
           emphasis: "accent",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(1, 12, 2, 2), box(1, 12, 2, 2), undefined, { valign: "center" }),
+          layout: L(box(1, 12, 1, 2), box(1, 12, 1, 2), undefined, { valign: "center" }),
           in: enter(0),
         }),
       );
@@ -317,7 +312,7 @@ const codeDiff = defineTemplate({
         clean({ code: code.join("\n"), lang: p.lang, title: p.file, add, remove }),
         {
           layout: L(
-            box(2, 10, hasHead ? 4 : 2, hasHead ? 8 : 10),
+            box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10),
             box(1, 12, hasHead ? 4 : 2, hasHead ? 7 : 9),
             undefined,
             { valign: "center" },
@@ -355,7 +350,7 @@ const terminalRun = defineTemplate({
         )
         .min(1)
         .max(3),
-      cps: z.number().min(6).max(40).optional(),
+      cps: z.number().min(6).max(120).optional(),
     })
     .strict(),
   example: {
@@ -405,7 +400,7 @@ const terminalRun = defineTemplate({
           emphasis: "accent",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(1, 12, 2, 2), box(1, 12, 2, 2), undefined, { valign: "center" }),
+          layout: L(box(1, 12, 1, 2), box(1, 12, 1, 2), undefined, { valign: "center" }),
           in: enter(0),
         }),
       );
@@ -422,7 +417,7 @@ const terminalRun = defineTemplate({
         }),
         {
           layout: L(
-            box(2, 10, hasHead ? 4 : 2, hasHead ? 8 : 10),
+            box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10),
             box(1, 12, hasHead ? 4 : 2, hasHead ? 7 : 9),
             undefined,
             { valign: "center" },
@@ -506,7 +501,7 @@ const fileTree = defineTemplate({
           emphasis: "accent",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(1, 12, 2, 2), box(1, 12, 2, 2), undefined, { valign: "center" }),
+          layout: L(box(1, 12, 1, 2), box(1, 12, 1, 2), undefined, { valign: "center" }),
           in: enter(0),
         }),
       );
@@ -577,7 +572,7 @@ const codeCompare = defineTemplate({
           emphasis: "accent",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(1, 12, 2, 2), box(1, 12, 2, 2), undefined, { valign: "center" }),
+          layout: L(box(1, 12, 1, 2), box(1, 12, 1, 2), undefined, { valign: "center" }),
           in: enter(0),
         }),
       );
@@ -636,7 +631,7 @@ const mathFormula = defineTemplate({
           emphasis: "accent",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(1, 12, 2, 2), box(1, 12, 2, 2), undefined, { valign: "center" }),
+          layout: L(box(1, 12, 1, 2), box(1, 12, 1, 2), undefined, { valign: "center" }),
           in: enter(0),
         }),
       );

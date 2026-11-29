@@ -90,3 +90,71 @@ The file lives inside the project folder. Paths that leave it are refused. A mis
 paper, scanlines, halftone, sunburst, stripes, mesh, blueprint, horizon, chrome, orbs, hills), with a soft
 vignette and fine grain that stops dark gradients banding. `duotone` blends two close tones. Keep them in one hue family. Put it first in
 every scene. It is never moved by the camera.
+
+## Composite components
+
+Five components are built of many parts. Templates use them for you; write them by hand when a
+scene needs something a template does not do. Each exposes units (see `animation.md`) so presets
+can move its parts one at a time.
+
+### device
+
+A laptop, phone, tablet or browser window drawn in code, with no brand's design. It shows your
+screenshot, or a generic interface from the pack's own colors.
+
+```json
+{ "id": "device", "component": "device", "props": { "kind": "browser", "src": "captures/week.png", "url": "app.orbit.com",
+  "zooms":  [{ "t": 1.2, "x": 0.6, "y": 0.1, "w": 0.35, "h": 0.2 }],
+  "cursor": [{ "t": 1.8, "x": 0.8, "y": 0.14, "click": true }],
+  "rings":  [{ "t": 2.1, "x": 0.8, "y": 0.14, "w": 0.1, "h": 0.07, "label": "Auto-plan" }],
+  "screens": [{ "t": 2.0, "src": "captures/planned.png" }] },
+  "in": { "preset": "track", "unit": "items", "duration": 8 } }
+```
+
+`zooms`, `cursor`, `rings` and `screens` take positions as shares of the screenshot and times in
+seconds after the `track` animation starts. The cursor glides along a slight arc with an ease
+like a hand, clicks press it down and send out a ripple. The `app-shot` template builds all of
+this from a list of targets.
+
+### chart
+
+`bar`, `hbar`, `line`, `area`, `donut`, `race` and `map`, typeset with proper axes, formatted
+numbers (`format`: number, percent, currency, compact; 1.2M, 48.2K, 12%), one highlighted mark and
+callouts. Data comes inline (`data`) or from a `.csv` or `.json` file (`src`). `label` names the
+category field and `value` the number field or fields (a race takes one field per period; a map
+takes country names in English). Units: `items` (marks), `paths` (lines and slices), `labels`
+(value labels, legend), `notes` (callouts).
+
+```json
+{ "id": "chart", "component": "chart", "props": { "kind": "hbar", "src": "data/industry.csv", "value": "share",
+  "format": "percent", "top": 6, "highlight": ["Technology"], "title": "Remote share by industry" } }
+```
+
+### code
+
+Highlighted code in an `editor` or `terminal` window. Highlighting is Shiki at compile time using
+the pack's own colors (16 languages: ts, js, tsx, jsx, python, bash, json, css, html, rust, go,
+yaml, sql, markdown, toml, diff). `add` and `remove` mark diff lines, `dim` starts lines
+dimmed. Every line is an `item`, every character a `char` (for typing). The font is JetBrains Mono,
+which does not count toward the three typeface limit. The code shrinks to fit and `check` reports
+`code-small` below 22 px and an error below 15 px: show fewer or shorter lines instead.
+
+### math
+
+`{ "component": "math", "props": { "tex": "E = mc^2", "display": true } }`. Typeset by KaTeX with
+its own fonts, in the pack's ink color. Escape backslashes in JSON.
+
+### diagram
+
+`flow`, `cycle`, `timeline`, `stack` and `comparison` of 2 to 8 `nodes` (`label`, optional `note`,
+`icon`, `tone`). Nodes are `items` and connectors are `paths`, in reading order: a flow has one
+connector fewer than nodes, a cycle as many as nodes (the last closes the loop).
+
+### logo
+
+`{ "style": "stroke|assemble|mask|glitch|turn|particles", "text": "Orbit", "d": "<path data>", "src": "logo.svg", "tagline": "..." }`.
+The mark is path data in a 0 to 100 box (capital M, L, Q, C, Z) or an `.svg` file whose paths
+become the mark. Units: `items`, `paths`, `lines` (the wordmark), `chars`, `notes` (the tagline)
+and, for `particles`, `labels` (the solid logo the particles settle into). The `logo-reveal`
+template times each style to land on a downbeat. Never draw someone else's logo: use the files
+the user gives you.

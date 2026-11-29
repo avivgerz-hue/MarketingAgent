@@ -87,7 +87,7 @@ const appShot = defineTemplate({
         .describe("Screenshots that follow, by name, for `then`."),
       hold: z
         .number()
-        .min(0.5)
+        .min(0)
         .max(6)
         .optional()
         .describe("Seconds to rest after the last step. Default 1.4."),
@@ -225,17 +225,18 @@ const appShot = defineTemplate({
           position: "top center",
         }),
         {
-          layout: L(
-            box(
-              kind === "phone" ? 4 : 2,
-              kind === "phone" ? 6 : 10,
-              hasHead ? 3 : 1,
-              hasHead ? 10 : 12,
-            ),
-            box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10),
-            undefined,
-            { valign: "center" },
-          ),
+          // Wide: the action frame, because a demo is about the screen. Tall and square: the title
+          // frame, below the headline.
+          layout: {
+            box: box(kind === "phone" ? 4 : 1, kind === "phone" ? 6 : 12, hasHead ? 3 : 1, hasHead ? 10 : 12),
+            frame: "action",
+            valign: "center",
+            ...(hasHead ? { overlap: true } : {}),
+            at: {
+              "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
+              "1:1": { frame: "title", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
+            },
+          },
           in: track,
           during: live,
         },

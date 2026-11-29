@@ -42,6 +42,8 @@ export interface TitleCardPlan {
 
 /** How long a block of text must sit still on screen: enough to read it twice. */
 export function minimumHoldSec(wordCount: number): number {
+  // One big word is read in a glance: kinetic type may flash it for under a second.
+  if (wordCount <= 1) return 0.8;
   return Math.max(1.5, (2 * wordCount) / 3.3);
 }
 

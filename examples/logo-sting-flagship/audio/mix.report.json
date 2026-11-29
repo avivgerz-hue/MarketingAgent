@@ -1,0 +1,33 @@
+{
+  "file": "/home/user/MarketingAgent/examples/logo-sting-flagship/audio/mix.wav",
+  "seconds": 28.5,
+  "target": {
+    "name": "social",
+    "lufs": -14,
+    "truePeakDb": -1
+  },
+  "measured": {
+    "integratedLufs": -13.8,
+    "truePeakDb": -2.8,
+    "loudnessRange": 1.7,
+    "samplePeakDb": -2.85,
+    "clippedSamples": 0
+  },
+  "passes": [
+    {
+      "targetLufs": -14,
+      "targetTp": -1.4,
+      "integratedLufs": -13.8,
+      "loudnessRange": 1.7,
+      "truePeakDb": -2.8
+    }
+  ],
+  "gains": {
+    "voiceDb": 0,
+    "musicDb": 2.02,
+    "sfxDb": 0
+  },
+  "pass": true,
+  "balance": {},
+  "ducking": {}
+}

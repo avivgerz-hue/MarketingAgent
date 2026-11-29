@@ -480,3 +480,82 @@ FFmpeg, clusters them, and sorts brand colors from neutrals by chroma and lightn
 strongest becomes `accent`, the second `accent2`. Contrast is repaired by stepping lightness until
 the pack's own floors are met, so a pale brand color becomes a darker version of itself rather than
 a different color. The pack's fonts and motion are untouched.
+
+## Milestone M5: genres and the scene library
+
+### D50. A template is a pure function from params to layers, expanded before timing
+
+A scene may carry `template` and `params` instead of `layers`. `expandVideo` runs first in
+`compileFilm`, validates the params with the template's zod schema, and replaces the scene with the
+layers the template builds. Everything after it (timing, layout, checks, caching, the audio steps
+that read `film.video`) sees ordinary layers, so templates need no special cases anywhere. Wrong
+params become an empty scene plus an error naming the field, never an exception. Templates know
+nothing about pixels: they use roles, color tokens and grid boxes, with the 16:9, 9:16 and 1:1
+boxes written out by hand (a square canvas defaults to the 9:16 boxes, which fit it better than the
+wide ones).
+
+### D51. Composite components expose units; animations pick parts by unit and index
+
+A chart, a diagram, a code block, a device and a logo are single layers made of many parts. Each
+part carries a data attribute and the component reports selectors for `items`, `paths`, `labels`,
+`notes`, `lines`, `chars`. Presets already worked on units, so a bar chart grows its bars with
+`grow` on `items`, draws its line with `draw` on `paths` and fades its value labels in after with
+`fade` on `labels`, with no chart specific code in the motion package. Two small additions make one
+layer's parts arrive on separate cues: `only` (indexes) and `enter` (play hidden to shown inside a
+`during` list). A diagram step lands on the word that names it with
+`{ "preset": "pop", "unit": "items", "only": [2], "enter": true, "at": { "word": 14 } }`. Counts are
+derived from the markup, and an animation that names a unit the component does not have is a
+compile error (`no-units`) instead of a render time failure.
+
+### D52. Motion that depends on geometry is computed by the component, played by one preset
+
+A cursor that glides to an element, a zoom into a region and a ring around a target need pixel
+positions, which a template cannot know per aspect. The device component computes keyframes in its
+own screen coordinates (a cursor path with a slight arc and a hand like ease, click ripples, zoom
+transforms, rings) and writes them as `data-kf`. The `track` preset only interpolates keyframes at
+the current time. `race` works the same way for bar races. Both are pure functions of time.
+
+### D53. Text in code and charts is typeset by us, highlighted and formatted at compile time
+
+Shiki (sync core, JavaScript regex engine, 16 grammars imported statically) highlights code into
+nine categories painted with the pack's own colors, adjusted until they reach a contrast floor on
+the panel. The monospace face is exempt from the three typeface limit and so are KaTeX's math fonts
+(the lint rule exempts them by name). d3 scales, shapes, formats and geo do the chart math; world-atlas
+gives the map. Numbers are formatted for people (12.4K, $4.8M, 42%). Nothing runs at render time.
+
+### D54. The 3D logo turn is CSS 3D, not Three.js
+
+WebGL needs a GPU or a software rasterizer and its output varies between machines, which breaks the
+"same frames from the same video.json" rule. The turn is a stack of the mark's layers translated in
+Z (an extrusion) rotated about the vertical axis. It is honest to call it a CSS 3D turn. Three.js
+scenes are not built.
+
+### D55. Screens are captured by driving a page with Playwright core and a system Chrome
+
+`capture` takes a spec (a URL or a static folder served on a local port, a viewport, a scale, shots
+with `setup` and `then` steps), photographs each shot at 2x, and records the bounding box of every
+element it will interact with as shares of the screen. The `app-shot` template reads that manifest.
+Clips are sequences of screenshots swapped on cue (`screens`), not video. Capture is a build time
+step like `voice`; rendering still needs no network.
+
+### D56. Platform safe zones are data
+
+`data/safe-zones.json` holds the interface areas of TikTok, Reels and Shorts as pixel rectangles on
+a 1080 by 1920 frame, from the platforms' public guidance. They are approximate and say so. The
+`social` frame (the intersection) already keeps scenes clear of all three. `check --platform` warns
+when a layer's ink overlaps a zone by more than 4 percent, and `safezones overlay` draws the zones
+on any image so a person or an agent can look.
+
+### D57. Playbooks are data with a schema; the prose lives in the skill
+
+`genres/<id>/playbook.json` is validated by a zod schema (JSON Schema in `schemas/`) and cross
+checked against the template registry, the style packs and the transition list (`genres validate`).
+`genres plan <id> --duration N` turns the beats into a scene list whose lengths add up. The reference
+page for each genre in `skills/marketingagent/references/genres/` is generated from the playbook plus
+a hand written paragraph on how a professional approaches the genre, so the two cannot disagree.
+
+### D58. Captions and the progress bar share one overlay scene
+
+The progress bar is a line that grows across the whole film, mounted on every segment as part of the
+caption overlay scene (which already existed, spans the film and is keyed by the cues near each
+segment). A film with a progress bar and no captions still gets the overlay.

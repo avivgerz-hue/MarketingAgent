@@ -1,0 +1,483 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.525,
+   "end": 0.675,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "week",
+   "start": 0.725,
+   "end": 0.925,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "is",
+   "start": 0.975,
+   "end": 1.25,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "a",
+   "start": 1.325,
+   "end": 1.375,
+   "line": "hook",
+   "index": 3
+  },
+  {
+   "text": "puzzle",
+   "start": 1.425,
+   "end": 1.725,
+   "line": "hook",
+   "index": 4
+  },
+  {
+   "text": "nobody",
+   "start": 1.775,
+   "end": 2.075,
+   "line": "hook",
+   "index": 5
+  },
+  {
+   "text": "asked",
+   "start": 2.125,
+   "end": 2.35,
+   "line": "hook",
+   "index": 6
+  },
+  {
+   "text": "you",
+   "start": 2.375,
+   "end": 2.425,
+   "line": "hook",
+   "index": 7
+  },
+  {
+   "text": "to",
+   "start": 2.475,
+   "end": 2.55,
+   "line": "hook",
+   "index": 8
+  },
+  {
+   "text": "solve.",
+   "start": 2.625,
+   "end": 3.225,
+   "line": "hook",
+   "index": 9
+  },
+  {
+   "text": "Ten",
+   "start": 3.955,
+   "end": 4.155,
+   "line": "pain",
+   "index": 0
+  },
+  {
+   "text": "emails",
+   "start": 4.205,
+   "end": 4.605,
+   "line": "pain",
+   "index": 1
+  },
+  {
+   "text": "to",
+   "start": 4.655,
+   "end": 4.705,
+   "line": "pain",
+   "index": 2
+  },
+  {
+   "text": "book",
+   "start": 4.755,
+   "end": 4.905,
+   "line": "pain",
+   "index": 3
+  },
+  {
+   "text": "one",
+   "start": 4.955,
+   "end": 5.13,
+   "line": "pain",
+   "index": 4
+  },
+  {
+   "text": "call.",
+   "start": 5.18,
+   "end": 5.73,
+   "line": "pain",
+   "index": 5
+  },
+  {
+   "text": "Meetings",
+   "start": 6.205,
+   "end": 6.655,
+   "line": "pain",
+   "index": 6
+  },
+  {
+   "text": "that",
+   "start": 6.705,
+   "end": 6.805,
+   "line": "pain",
+   "index": 7
+  },
+  {
+   "text": "eat",
+   "start": 6.855,
+   "end": 6.98,
+   "line": "pain",
+   "index": 8
+  },
+  {
+   "text": "your",
+   "start": 7.005,
+   "end": 7.08,
+   "line": "pain",
+   "index": 9
+  },
+  {
+   "text": "mornings.",
+   "start": 7.13,
+   "end": 7.855,
+   "line": "pain",
+   "index": 10
+  },
+  {
+   "text": "Meet",
+   "start": 8.615,
+   "end": 8.815,
+   "line": "meet",
+   "index": 0
+  },
+  {
+   "text": "Orbit,",
+   "start": 8.865,
+   "end": 9.34,
+   "line": "meet",
+   "index": 1
+  },
+  {
+   "text": "the",
+   "start": 9.44,
+   "end": 9.515,
+   "line": "meet",
+   "index": 2
+  },
+  {
+   "text": "calendar",
+   "start": 9.565,
+   "end": 9.94,
+   "line": "meet",
+   "index": 3
+  },
+  {
+   "text": "that",
+   "start": 9.965,
+   "end": 10.065,
+   "line": "meet",
+   "index": 4
+  },
+  {
+   "text": "plans",
+   "start": 10.115,
+   "end": 10.39,
+   "line": "meet",
+   "index": 5
+  },
+  {
+   "text": "itself.",
+   "start": 10.415,
+   "end": 11.115,
+   "line": "meet",
+   "index": 6
+  },
+  {
+   "text": "It",
+   "start": 11.94,
+   "end": 12.015,
+   "line": "best",
+   "index": 0
+  },
+  {
+   "text": "finds",
+   "start": 12.065,
+   "end": 12.315,
+   "line": "best",
+   "index": 1
+  },
+  {
+   "text": "the",
+   "start": 12.34,
+   "end": 12.415,
+   "line": "best",
+   "index": 2
+  },
+  {
+   "text": "best",
+   "start": 12.465,
+   "end": 12.69,
+   "line": "best",
+   "index": 3
+  },
+  {
+   "text": "time",
+   "start": 12.74,
+   "end": 12.99,
+   "line": "best",
+   "index": 4
+  },
+  {
+   "text": "for",
+   "start": 13.04,
+   "end": 13.115,
+   "line": "best",
+   "index": 5
+  },
+  {
+   "text": "everyone.",
+   "start": 13.165,
+   "end": 13.915,
+   "line": "best",
+   "index": 6
+  },
+  {
+   "text": "And",
+   "start": 14.535,
+   "end": 14.635,
+   "line": "focus",
+   "index": 0
+  },
+  {
+   "text": "it",
+   "start": 14.66,
+   "end": 14.71,
+   "line": "focus",
+   "index": 1
+  },
+  {
+   "text": "protects",
+   "start": 14.76,
+   "end": 15.185,
+   "line": "focus",
+   "index": 2
+  },
+  {
+   "text": "the",
+   "start": 15.21,
+   "end": 15.31,
+   "line": "focus",
+   "index": 3
+  },
+  {
+   "text": "hours",
+   "start": 15.385,
+   "end": 15.71,
+   "line": "focus",
+   "index": 4
+  },
+  {
+   "text": "you",
+   "start": 15.76,
+   "end": 15.81,
+   "line": "focus",
+   "index": 5
+  },
+  {
+   "text": "need",
+   "start": 15.86,
+   "end": 16.01,
+   "line": "focus",
+   "index": 6
+  },
+  {
+   "text": "to",
+   "start": 16.06,
+   "end": 16.135,
+   "line": "focus",
+   "index": 7
+  },
+  {
+   "text": "focus.",
+   "start": 16.185,
+   "end": 16.91,
+   "line": "focus",
+   "index": 8
+  },
+  {
+   "text": "Teams",
+   "start": 17.625,
+   "end": 17.9,
+   "line": "proof",
+   "index": 0
+  },
+  {
+   "text": "that",
+   "start": 17.925,
+   "end": 18.025,
+   "line": "proof",
+   "index": 1
+  },
+  {
+   "text": "switch",
+   "start": 18.075,
+   "end": 18.275,
+   "line": "proof",
+   "index": 2
+  },
+  {
+   "text": "schedule",
+   "start": 18.325,
+   "end": 18.725,
+   "line": "proof",
+   "index": 3
+  },
+  {
+   "text": "three",
+   "start": 18.8,
+   "end": 18.975,
+   "line": "proof",
+   "index": 4
+  },
+  {
+   "text": "times",
+   "start": 19.025,
+   "end": 19.3,
+   "line": "proof",
+   "index": 5
+  },
+  {
+   "text": "faster.",
+   "start": 19.35,
+   "end": 20.075,
+   "line": "proof",
+   "index": 6
+  },
+  {
+   "text": "Plan",
+   "start": 20.82,
+   "end": 21.095,
+   "line": "cta",
+   "index": 0
+  },
+  {
+   "text": "less.",
+   "start": 21.145,
+   "end": 21.72,
+   "line": "cta",
+   "index": 1
+  },
+  {
+   "text": "Do",
+   "start": 22.205,
+   "end": 22.355,
+   "line": "cta",
+   "index": 2
+  },
+  {
+   "text": "more.",
+   "start": 22.405,
+   "end": 22.93,
+   "line": "cta",
+   "index": 3
+  },
+  {
+   "text": "Try",
+   "start": 23.455,
+   "end": 23.68,
+   "line": "cta",
+   "index": 4
+  },
+  {
+   "text": "Orbit",
+   "start": 23.73,
+   "end": 24.005,
+   "line": "cta",
+   "index": 5
+  },
+  {
+   "text": "free.",
+   "start": 24.055,
+   "end": 24.63,
+   "line": "cta",
+   "index": 6
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your week is a puzzle nobody asked you to solve.",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "start": 0.45,
+   "end": 3.375,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "pain",
+   "text": "Ten emails to book one call. Meetings that eat your mornings.",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "start": 3.875,
+   "end": 8.005,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "meet",
+   "text": "Meet Orbit, the calendar that plans itself.",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "start": 8.505,
+   "end": 11.265,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "best",
+   "text": "It finds the best time for everyone.",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "start": 11.865,
+   "end": 14.065,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "focus",
+   "text": "And it protects the hours you need to focus.",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "start": 14.465,
+   "end": 17.06,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "proof",
+   "text": "Teams that switch schedule three times faster.",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "start": 17.56,
+   "end": 20.25,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "cta",
+   "text": "Plan less. Do more. Try Orbit free.",
+   "voice": "af_heart",
+   "speed": 1.0,
+   "start": 20.75,
+   "end": 24.805,
+   "cached": false,
+   "unknownWords": []
+  }
+ ]
+}

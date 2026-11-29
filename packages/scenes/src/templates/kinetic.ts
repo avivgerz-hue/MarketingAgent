@@ -54,8 +54,8 @@ const kineticStack = defineTemplate({
   expand(p) {
     const ink = inkOn(p.tone);
     const n = p.lines.length;
-    const each = Math.max(1, Math.floor(10 / n));
-    const first = 2 + Math.floor((10 - each * n) / 2);
+    const each = Math.max(1, Math.floor(12 / n));
+    const first = 1 + Math.floor((12 - each * n) / 2);
     const align = p.align ?? "left";
     const layers = [background(p.tone)];
     p.lines.forEach((line, i) => {
@@ -133,7 +133,7 @@ const scalePunch = defineTemplate({
           align: "center",
           fit: "fill",
           maxLines: 2,
-          layout: L(box(1, 12, 3, 8), box(1, 12, 3, 8), undefined, {
+          layout: L(box(1, 12, 1, 12), box(1, 12, 1, 12), undefined, {
             valign: "center",
             overlap: true,
           }),
@@ -298,7 +298,7 @@ const splitScreen = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 3,
-        layout: L(box(1, 6, 3, 8), box(1, 12, 2, 4), undefined, {
+        layout: L(box(1, 5, 3, 8), box(1, 12, 2, 4), undefined, {
           frame: "title",
           valign: "center",
           overlap: true,
@@ -313,7 +313,7 @@ const splitScreen = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 3,
-        layout: L(box(7, 6, 3, 8), box(1, 12, 8, 4), undefined, {
+        layout: L(box(8, 5, 3, 8), box(1, 12, 8, 4), undefined, {
           frame: "title",
           valign: "center",
           overlap: true,

@@ -193,9 +193,29 @@ Known gaps carried forward:
   - Master of long films with strong motion blur is minutes per 10 seconds; use `--no-finish` to iterate.
   - Windows and macOS are still unobserved; 4K never rendered.
 
-## M5 First eight genres
+## M5 First eight genres: done (2026-11-29)
 
-- [ ] `video.json` v1, build command, eight genre playbooks and templates
+- [x] Scene templates: `template` + `params` on a scene, expanded before timing (`expandVideo`), 36 templates in 8 genres, every example compiles in 16:9, 9:16 and 1:1 (a test)
+- [x] Components: `device`, `chart`, `code`, `math`, `diagram`, `logo`; presets `fade`, `assemble`, `glitch`, `turn`, `race`, `track`; animation fields `only` and `enter`; units `labels`, `notes`, `paths`
+- [x] Charts: bar, hbar, line, area, donut, bar race, world map; CSV and JSON input; numbers formatted for people; highlight and callouts
+- [x] Code: Shiki highlighting in the pack's colors (16 languages), typing with a human rhythm, line focus, diffs, terminal, file tree, side by side, KaTeX math
+- [x] Devices drawn in code with screenshots, a gliding cursor, click ripples, zooms, rings and screen swaps
+- [x] `capture`: real screenshots and element positions from a URL, dev server or static folder (Playwright core and system Chrome)
+- [x] Logo reveals (stroke, assemble, mask, glitch, 3D turn as CSS 3D, particles) landing on a downbeat, plus an outro
+- [x] Vertical: hook, beat, loop and follow cards in the social frame, film wide progress bar, platform safe zones as data, `check --platform`, `safezones overlay`
+- [x] Eight playbooks (`genres/<id>/playbook.json`, schema, `genres list|show|plan|validate`) and eight reference pages
+- [x] `templates list|show|example`, JSON Schema for playbooks, skill and references updated, evals prompts (3 per genre)
+- [x] Eight flagships and a launch film for MarketingAgent itself, voiced, scored and rendered at master quality in 16:9 and 9:16 (see docs/STYLE_REVIEW.md for the scores)
+- [x] Tests: every template in every aspect and several packs, planned genres add up, safe zones, CSV, number formats, code highlighting, new presets
+
+Known gaps:
+
+- The 3D logo turn is CSS 3D, not Three.js. Video clips in devices are screenshot sequences. No characters, Lottie or repo to video (M8).
+- Desktop screenshots in 9:16 are a small landscape strip; a responsive site captured at a phone viewport reads far better.
+- Captions are placed for the caption band of the title and social frames; templates that fill the middle of a 9:16 frame collide with them, so only the vertical flagship burns captions in.
+- Platform safe zones are approximate and will drift as the apps change.
+- Map data uses English country names; unmatched names are reported as `map-unmatched`.
+- Master renders are slow on a busy machine: about 10 minutes per aspect per 30 seconds on 3 workers.
 
 ## M6 Quality department
 
