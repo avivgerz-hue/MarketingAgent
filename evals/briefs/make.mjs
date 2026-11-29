@@ -14,7 +14,16 @@ import { SUBJECT_IDS, SUBJECTS } from "../lib/subjects.mjs";
 const root = dirname(fileURLToPath(import.meta.url));
 for (const f of readdirSync(root)) if (f.endsWith(".json")) rmSync(join(root, f));
 
-const GENRES = ["product-launch", "app-demo", "explainer", "kinetic-type", "vertical-short", "data-story", "logo-sting", "code-walkthrough"];
+const GENRES = [
+  "product-launch",
+  "app-demo",
+  "explainer",
+  "kinetic-type",
+  "vertical-short",
+  "data-story",
+  "logo-sting",
+  "code-walkthrough",
+];
 /** What each genre's film must contain, as component names found in the compiled layers. */
 const MUST = {
   "product-launch": ["hook", "cta"],
@@ -38,8 +47,14 @@ for (const genre of GENRES) {
   SUBJECT_IDS.forEach((subject, i) => {
     const s = SUBJECTS[subject];
     // the first campaign of each genre is the quick one: the shortest length at most 30 s, 16:9 or the genre's own shape
-    const duration = i === 0 ? quickDuration : allowed[(i * 2) % allowed.length] ?? allowed[0];
-    const aspects = ASPECT_CYCLE[genre] ?? [playbook.aspects.primary, playbook.aspects.primary, ...playbook.aspects.also, "9:16", "1:1"];
+    const duration = i === 0 ? quickDuration : (allowed[(i * 2) % allowed.length] ?? allowed[0]);
+    const aspects = ASPECT_CYCLE[genre] ?? [
+      playbook.aspects.primary,
+      playbook.aspects.primary,
+      ...playbook.aspects.also,
+      "9:16",
+      "1:1",
+    ];
     const aspect = i === 0 ? playbook.aspects.primary : aspects[i % aspects.length];
     const style = i === 0 ? styles[0] : styles[i % styles.length];
     seed += 1;
@@ -63,5 +78,6 @@ for (const genre of GENRES) {
     });
   });
 }
-for (const b of briefs) writeFileSync(join(root, `${b.id}.json`), `${JSON.stringify(b, null, 2)}\n`);
+for (const b of briefs)
+  writeFileSync(join(root, `${b.id}.json`), `${JSON.stringify(b, null, 2)}\n`);
 console.log(`wrote ${briefs.length} briefs (${briefs.filter((b) => b.quick).length} quick)`);

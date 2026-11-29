@@ -11,12 +11,12 @@
  *
  * See evals/README.md for the score and its weights.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { maScore, SCORE_WEIGHTS, TOLERANCES } from "@marketingagent/critique";
 import { HyperFramesEngine, run } from "@marketingagent/engine";
-import { TOLERANCES, maScore, SCORE_WEIGHTS } from "@marketingagent/critique";
 import {
   buildMix,
   buildMusic,
@@ -68,18 +68,27 @@ function checkExpectations(brief, critique, motion) {
   const d = critique.metrics.duration;
   const [lo, hi] = brief.expect.durationSec;
   if (d < lo || d > hi) failures.push(`duration ${d} s is outside ${lo} to ${hi} s`);
-  if (critique.aspect !== brief.expect.aspect) failures.push(`aspect ${critique.aspect}, wanted ${brief.expect.aspect}`);
+  if (critique.aspect !== brief.expect.aspect)
+    failures.push(`aspect ${critique.aspect}, wanted ${brief.expect.aspect}`);
   const layers = motion.scenes.flatMap((s) => s.layers);
   for (const need of brief.expect.mustHave) {
     const ok =
       need === "hook"
-        ? motion.scenes[0]?.layers.some((l) => l.readWords > 0 && l.animations.some((a) => a.slot === "in" && a.finish <= 3))
+        ? motion.scenes[0]?.layers.some(
+            (l) => l.readWords > 0 && l.animations.some((a) => a.slot === "in" && a.finish <= 3),
+          )
         : need === "cta"
           ? !critique.findings.some((f) => f.rule === "missing-cta") &&
             motion.scenes
               .slice(-2)
               .flatMap((s) => s.layers)
-              .some((l) => l.text && /\b(try|start|get|follow|download|join|visit|free)\b|\.\w{2,4}\b|@/i.test(l.text.value))
+              .some(
+                (l) =>
+                  l.text &&
+                  /\b(try|start|get|follow|download|join|visit|free)\b|\.\w{2,4}\b|@/i.test(
+                    l.text.value,
+                  ),
+              )
           : layers.some((l) => l.component === need);
     if (!ok) failures.push(`missing ${need}`);
   }
@@ -114,16 +123,26 @@ async function runBrief(brief) {
     project = await loadProject(dir);
   }
   const critique = await timed("critique", () =>
-    critiqueFilm(project, services, { aspect: brief.aspect, images: false, mode: "animatic", outDir: join(dir, "critique") }),
+    critiqueFilm(project, services, {
+      aspect: brief.aspect,
+      images: false,
+      mode: "animatic",
+      outDir: join(dir, "critique"),
+    }),
   );
   const motion = JSON.parse(readFileSync(join(dir, "critique", "motion.json"), "utf8"));
   const expectFailures = checkExpectations(brief, critique, motion);
   const metrics = { ...critique.metrics };
   delete metrics.audio;
-  for (const k of ["duration", "scenes", "minContrastLayer", "stillSeconds", "peakAttention"]) delete metrics[k];
-  const score = maScore({ ...metrics, checkErrors: metrics.checkErrors + expectFailures.length * 0 }).score;
+  for (const k of ["duration", "scenes", "minContrastLayer", "stillSeconds", "peakAttention"])
+    delete metrics[k];
+  const score = maScore({
+    ...metrics,
+    checkErrors: metrics.checkErrors + expectFailures.length * 0,
+  }).score;
   const findings = {};
-  for (const f of critique.findings) findings[`${f.rule}:${f.severity}`] = (findings[`${f.rule}:${f.severity}`] ?? 0) + 1;
+  for (const f of critique.findings)
+    findings[`${f.rule}:${f.severity}`] = (findings[`${f.rule}:${f.severity}`] ?? 0) + 1;
   const entry = {
     score,
     metrics,
@@ -144,7 +163,9 @@ for (const brief of briefs) {
     const { entry, secs } = await runBrief(brief);
     current[brief.id] = entry;
     const e = entry.metrics;
-    console.log(`score ${String(entry.score).padStart(5)}  errors ${e.lintErrors + e.checkErrors}  warnings ${e.lintWarnings + e.checkWarnings}  ${secs.toFixed(0)} s${entry.expectFailures ? `  EXPECT: ${entry.expectNotes.join("; ")}` : ""}`);
+    console.log(
+      `score ${String(entry.score).padStart(5)}  errors ${e.lintErrors + e.checkErrors}  warnings ${e.lintWarnings + e.checkWarnings}  ${secs.toFixed(0)} s${entry.expectFailures ? `  EXPECT: ${entry.expectNotes.join("; ")}` : ""}`,
+    );
   } catch (error) {
     console.log("FAILED");
     console.error(`  ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`);
@@ -153,18 +174,32 @@ for (const brief of briefs) {
 }
 const totalSec = Math.round((Date.now() - t0) / 1000);
 mkdirSync(resultsDir, { recursive: true });
-const summary = { version: 1, subset, briefs: Object.keys(current).length, seconds: totalSec, weights: SCORE_WEIGHTS, results: current };
+const summary = {
+  version: 1,
+  subset,
+  briefs: Object.keys(current).length,
+  seconds: totalSec,
+  weights: SCORE_WEIGHTS,
+  results: current,
+};
 writeFileSync(join(resultsDir, "latest.json"), `${JSON.stringify(summary, null, 1)}\n`);
 const scores = Object.values(current).map((e) => e.score);
-console.log(`\n${scores.length} briefs in ${totalSec} s. Mean MA Score ${(scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length)).toFixed(1)}.`);
+console.log(
+  `\n${scores.length} briefs in ${totalSec} s. Mean MA Score ${(scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length)).toFixed(1)}.`,
+);
 
-const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, "utf8")) : { version: 1, tolerances: TOLERANCES, briefs: {} };
+const baseline = existsSync(baselineFile)
+  ? JSON.parse(readFileSync(baselineFile, "utf8"))
+  : { version: 1, tolerances: TOLERANCES, briefs: {} };
 const { regressions, fresh, improved } = compareRun(baseline.briefs, current);
 if (fresh.length) console.log(`New briefs (not in the baseline): ${fresh.join(", ")}`);
-if (improved.length) console.log(`Improved: ${improved.map((i) => `${i.id} ${i.was} to ${i.is}`).join(", ")}`);
+if (improved.length)
+  console.log(`Improved: ${improved.map((i) => `${i.id} ${i.was} to ${i.is}`).join(", ")}`);
 if (regressions.length) {
   console.log("\nREGRESSIONS against evals/baseline.json:");
-  for (const r of regressions) for (const g of r.regressions) console.log(`  ${r.id}: ${g.metric} was ${g.was}, now ${g.is} (tolerance ${g.tolerance})`);
+  for (const r of regressions)
+    for (const g of r.regressions)
+      console.log(`  ${r.id}: ${g.metric} was ${g.was}, now ${g.is} (tolerance ${g.tolerance})`);
 }
 
 if (accept) {
@@ -174,9 +209,13 @@ if (accept) {
   }
   const next = { ...baseline, version: 1, tolerances: TOLERANCES, briefs: { ...baseline.briefs } };
   for (const [id, entry] of Object.entries(current)) next.briefs[id] = entry;
-  next.briefs = Object.fromEntries(Object.entries(next.briefs).sort(([a], [b]) => a.localeCompare(b)));
+  next.briefs = Object.fromEntries(
+    Object.entries(next.briefs).sort(([a], [b]) => a.localeCompare(b)),
+  );
   writeFileSync(baselineFile, `${JSON.stringify(next, null, 1)}\n`);
-  console.log(`\nBaseline updated: ${Object.keys(current).length} briefs written to evals/baseline.json.`);
+  console.log(
+    `\nBaseline updated: ${Object.keys(current).length} briefs written to evals/baseline.json.`,
+  );
   process.exit(process.exitCode ?? 0);
 }
 if (regressions.length) process.exit(1);

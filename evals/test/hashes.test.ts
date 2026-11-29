@@ -17,7 +17,10 @@ describe("perceptual hashes of the example films", () => {
   it.skipIf(skip)(
     "every example still looks the way it did (unintended pixel changes fail here)",
     () => {
-      const out = spawnSync("node", ["scripts/hash-examples.mjs", "--check"], { cwd: root, encoding: "utf8" });
+      const out = spawnSync("node", ["scripts/hash-examples.mjs", "--check"], {
+        cwd: root,
+        encoding: "utf8",
+      });
       expect(out.status, out.stdout + out.stderr).toBe(0);
     },
     900_000,

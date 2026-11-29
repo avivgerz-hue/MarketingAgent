@@ -32,10 +32,20 @@ export function compareEntry(base, now, tolerances = TOLERANCES) {
     n.renderSecPerFilmSec !== null &&
     n.renderSecPerFilmSec > Math.max(m.renderSecPerFilmSec * tolerances.renderSpeedFactor, 6)
   ) {
-    out.push({ metric: "renderSecPerFilmSec", was: m.renderSecPerFilmSec, is: n.renderSecPerFilmSec, tolerance: tolerances.renderSpeedFactor });
+    out.push({
+      metric: "renderSecPerFilmSec",
+      was: m.renderSecPerFilmSec,
+      is: n.renderSecPerFilmSec,
+      tolerance: tolerances.renderSpeedFactor,
+    });
   }
   if (now.expectFailures > base.expectFailures) {
-    out.push({ metric: "expectFailures", was: base.expectFailures, is: now.expectFailures, tolerance: 0 });
+    out.push({
+      metric: "expectFailures",
+      was: base.expectFailures,
+      is: now.expectFailures,
+      tolerance: 0,
+    });
   }
   return out;
 }

@@ -36,7 +36,9 @@ if (a < 0 || b < 0) {
 const next = text.slice(0, a) + rubricMarkdown() + text.slice(b + END.length);
 if (process.argv.includes("--check")) {
   if (next !== text) {
-    console.error("The rubric in docs/QUALITY_BAR.md is out of date. Run: node scripts/sync-rubric.mjs");
+    console.error(
+      "The rubric in docs/QUALITY_BAR.md is out of date. Run: node scripts/sync-rubric.mjs",
+    );
     process.exit(1);
   }
 } else {

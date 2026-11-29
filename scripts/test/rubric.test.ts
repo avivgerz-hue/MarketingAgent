@@ -8,7 +8,10 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 
 describe("the rubric in docs/QUALITY_BAR.md", () => {
   it("is generated from the data critique.json carries", () => {
-    const out = spawnSync("node", ["scripts/sync-rubric.mjs", "--check"], { cwd: root, encoding: "utf8" });
+    const out = spawnSync("node", ["scripts/sync-rubric.mjs", "--check"], {
+      cwd: root,
+      encoding: "utf8",
+    });
     expect(out.status, out.stderr).toBe(0);
   });
 

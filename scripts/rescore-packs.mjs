@@ -29,10 +29,28 @@ for (const pack of listStylePacks().filter((p) => !only || only.includes(p))) {
   video.meta.genre = "product-launch";
   writeFileSync(join(dir, "video.json"), JSON.stringify(video, null, 2));
   const project = await loadProject(dir);
-  const result = await critiqueFilm(project, services, { aspect: "16:9", outDir: join(dir, "critique") });
+  const result = await critiqueFilm(project, services, {
+    aspect: "16:9",
+    outDir: join(dir, "critique"),
+  });
   const m = result.metrics;
-  rows.push({ pack, score: result.maScore, errors: result.summary.errors, warnings: result.summary.warnings, contrast: m.minContrast, linear: m.linearShare, simul: m.maxSimultaneous, peak: `${m.peakConcurrent}/${m.concurrentLimit}`, energy: m.energyDistance });
-  console.log(`${pack.padEnd(20)} score ${result.maScore}  ${result.summary.errors} errors  ${result.summary.warnings} warnings  contrast ${m.minContrast}  linear ${m.linearShare}  peak ${m.peakConcurrent}/${m.concurrentLimit}`);
-  for (const f of result.findings) console.log(`    ${f.severity[0]} ${f.rule} ${f.scene ?? ""}/${f.layer ?? ""}: ${f.message.slice(0, 170)}`);
+  rows.push({
+    pack,
+    score: result.maScore,
+    errors: result.summary.errors,
+    warnings: result.summary.warnings,
+    contrast: m.minContrast,
+    linear: m.linearShare,
+    simul: m.maxSimultaneous,
+    peak: `${m.peakConcurrent}/${m.concurrentLimit}`,
+    energy: m.energyDistance,
+  });
+  console.log(
+    `${pack.padEnd(20)} score ${result.maScore}  ${result.summary.errors} errors  ${result.summary.warnings} warnings  contrast ${m.minContrast}  linear ${m.linearShare}  peak ${m.peakConcurrent}/${m.concurrentLimit}`,
+  );
+  for (const f of result.findings)
+    console.log(
+      `    ${f.severity[0]} ${f.rule} ${f.scene ?? ""}/${f.layer ?? ""}: ${f.message.slice(0, 170)}`,
+    );
 }
 writeFileSync(join(base, "summary.json"), JSON.stringify(rows, null, 1));

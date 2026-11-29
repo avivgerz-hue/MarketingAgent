@@ -59,12 +59,23 @@ async function hashFilm(name) {
   }
   const last = Math.floor(motion.duration * fps) - 1;
   for (const w of wanted) w.frame = Math.max(0, Math.min(last, w.frame));
-  const stills = await renderFrameFiles(project, services, { aspect, mode: "draft", frames: wanted.map((w) => w.frame) });
+  const stills = await renderFrameFiles(project, services, {
+    aspect,
+    mode: "draft",
+    frames: wanted.map((w) => w.frame),
+  });
   try {
     const out = [];
     for (const w of wanted) {
-      const image = await decodeImage(stills.files.get(w.frame), { workDir: join(project.paths.work, "hash") });
-      out.push({ label: w.label, frame: w.frame, dhash: dhash(image), color: colorSignature(image) });
+      const image = await decodeImage(stills.files.get(w.frame), {
+        workDir: join(project.paths.work, "hash"),
+      });
+      out.push({
+        label: w.label,
+        frame: w.frame,
+        dhash: dhash(image),
+        color: colorSignature(image),
+      });
     }
     return { aspect, frames: out };
   } finally {
@@ -81,8 +92,12 @@ for (const name of films) {
 }
 
 if (update) {
-  const before = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { version: 1, mode: "draft", films: {} };
-  before.films = Object.fromEntries(Object.entries({ ...before.films, ...current }).sort(([a], [b]) => a.localeCompare(b)));
+  const before = existsSync(file)
+    ? JSON.parse(readFileSync(file, "utf8"))
+    : { version: 1, mode: "draft", films: {} };
+  before.films = Object.fromEntries(
+    Object.entries({ ...before.films, ...current }).sort(([a], [b]) => a.localeCompare(b)),
+  );
   writeFileSync(file, `${JSON.stringify(before, null, 1)}\n`);
   console.log(`wrote ${Object.keys(current).length} films to evals/hashes.json`);
   process.exit(0);
@@ -98,7 +113,9 @@ for (const [name, now] of Object.entries(current)) {
     continue;
   }
   if (was.frames.length !== now.frames.length) {
-    console.log(`  ${name}: ${now.frames.length} frames now, ${was.frames.length} in the baseline (the scenes changed)`);
+    console.log(
+      `  ${name}: ${now.frames.length} frames now, ${was.frames.length} in the baseline (the scenes changed)`,
+    );
     bad += 1;
     continue;
   }
@@ -107,10 +124,16 @@ for (const [name, now] of Object.entries(current)) {
     const bits = hamming(f.dhash, b.dhash);
     const color = colorDistance(f.color, b.color);
     if (bits > LIMITS.bits || color > LIMITS.color) {
-      console.log(`  ${name} ${f.label} (frame ${f.frame}): ${bits} bits and ${color} color steps from the baseline (limits ${LIMITS.bits} and ${LIMITS.color})`);
+      console.log(
+        `  ${name} ${f.label} (frame ${f.frame}): ${bits} bits and ${color} color steps from the baseline (limits ${LIMITS.bits} and ${LIMITS.color})`,
+      );
       bad += 1;
     }
   });
 }
-console.log(bad === 0 ? "\nEvery frame matches its perceptual hash." : `\n${bad} frames changed. If that is meant, run: node scripts/hash-examples.mjs --update`);
+console.log(
+  bad === 0
+    ? "\nEvery frame matches its perceptual hash."
+    : `\n${bad} frames changed. If that is meant, run: node scripts/hash-examples.mjs --update`,
+);
 process.exit(bad === 0 ? 0 : 1);

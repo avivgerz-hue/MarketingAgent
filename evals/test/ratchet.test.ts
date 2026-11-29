@@ -30,11 +30,14 @@ const entry = (over: Record<string, unknown> = {}, metrics: Record<string, unkno
 describe("the ratchet", () => {
   it("accepts the same run and small noise", () => {
     expect(compareEntry(entry(), entry())).toEqual([]);
-    expect(compareEntry(entry(), entry({ score: 79.4 }, { minContrast: 5.8, cutOnBeatMs: 15 }))).toEqual([]);
+    expect(
+      compareEntry(entry(), entry({ score: 79.4 }, { minContrast: 5.8, cutOnBeatMs: 15 })),
+    ).toEqual([]);
   });
 
   it("fails on a lower score, a new finding, worse contrast or a missed expectation", () => {
-    const names = (now: unknown) => compareEntry(entry(), now).map((r: { metric: string }) => r.metric);
+    const names = (now: unknown) =>
+      compareEntry(entry(), now).map((r: { metric: string }) => r.metric);
     expect(names(entry({ score: 78.5 }))).toEqual(["score"]);
     expect(names(entry({}, { lintWarnings: 2 }))).toEqual(["lintWarnings"]);
     expect(names(entry({}, { lintErrors: 1 }))).toEqual(["lintErrors"]);
@@ -69,14 +72,23 @@ describe("the committed baseline", () => {
     expect(briefs).toBeGreaterThanOrEqual(40);
   });
 
-  it.skipIf(!existsSync(baselineFile))("covers every brief and every score follows from its metrics", () => {
-    const baseline = JSON.parse(readFileSync(baselineFile, "utf8"));
-    const ids = Object.keys(baseline.briefs);
-    expect(ids.length).toBe(briefs);
-    for (const [id, e] of Object.entries(baseline.briefs) as [string, { score: number; metrics: never }][]) {
-      expect(maScore(e.metrics).score, `${id}: stored score matches its metrics`).toBeCloseTo(e.score, 1);
-    }
-  });
+  it.skipIf(!existsSync(baselineFile))(
+    "covers every brief and every score follows from its metrics",
+    () => {
+      const baseline = JSON.parse(readFileSync(baselineFile, "utf8"));
+      const ids = Object.keys(baseline.briefs);
+      expect(ids.length).toBe(briefs);
+      for (const [id, e] of Object.entries(baseline.briefs) as [
+        string,
+        { score: number; metrics: never },
+      ][]) {
+        expect(maScore(e.metrics).score, `${id}: stored score matches its metrics`).toBeCloseTo(
+          e.score,
+          1,
+        );
+      }
+    },
+  );
 
   it("exists once the full eval has run (see pnpm eval --subset full)", () => {
     expect(existsSync(baselineFile)).toBe(true);

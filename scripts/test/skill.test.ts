@@ -2,8 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COMMANDS } from "@marketingagent/cli";
+import {
+  AUDIO_RULES,
+  MOTION_RULES,
+  PIXEL_RULES,
+  RUBRIC,
+  STRUCTURE_RULES,
+} from "@marketingagent/critique";
 import { PRODUCT } from "@marketingagent/engine";
-import { AUDIO_RULES, MOTION_RULES, PIXEL_RULES, RUBRIC, STRUCTURE_RULES } from "@marketingagent/critique";
 import { RULES } from "@marketingagent/lint";
 import { iconNames } from "@marketingagent/scenes";
 import {
@@ -131,7 +137,10 @@ describe("skill references", () => {
     for (const rule of [...MOTION_RULES, ...STRUCTURE_RULES, ...PIXEL_RULES, ...AUDIO_RULES]) {
       expect(doc.includes(`\`${rule}\``), rule).toBe(true);
     }
-    for (const d of RUBRIC) expect(doc.toLowerCase().includes(d.name.toLowerCase().split(" ")[0] as string), d.id).toBe(true);
+    for (const d of RUBRIC)
+      expect(doc.toLowerCase().includes(d.name.toLowerCase().split(" ")[0] as string), d.id).toBe(
+        true,
+      );
     expect(doc).toContain("--verify");
   });
 
