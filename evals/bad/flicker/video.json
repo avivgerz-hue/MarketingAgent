@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "flicker",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "strobe",
+      "duration": 3,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "flash",
+          "component": "shape",
+          "props": {
+            "kind": "rect",
+            "fill": "ink"
+          },
+          "layout": {
+            "frame": "full",
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "during": [
+            {
+              "preset": "tween",
+              "at": 0.5,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 0
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 0.5700000000000001,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 1
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 0.64,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 0
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 0.71,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 1
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 0.78,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 0
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 0.8500000000000001,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 1
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 0.92,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 0
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 0.99,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 1
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 1.06,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 0
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 1.1300000000000001,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 1
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 1.2000000000000002,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 0
+              }
+            },
+            {
+              "preset": "tween",
+              "at": 1.27,
+              "duration": 0.066,
+              "ease": "out",
+              "to": {
+                "opacity": 1
+              }
+            }
+          ],
+          "camera": false
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Careful",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ],
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1,
+            "to": {
+              "zoom": 1
+            },
+            "ease": "drift"
+          }
+        ]
+      }
+    }
+  ]
+}

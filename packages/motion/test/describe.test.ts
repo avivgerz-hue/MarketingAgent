@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { describeScene, easeFromName, easeNameOf, eases, type ScenePlan } from "../src/index.js";
 
-const layer = (id: string, extra: Partial<ScenePlan["layers"][number]> = {}): ScenePlan["layers"][number] => ({
+const layer = (
+  id: string,
+  extra: Partial<ScenePlan["layers"][number]> = {},
+): ScenePlan["layers"][number] => ({
   id,
   selector: `#${id}`,
   size: { width: 400, height: 100 },
@@ -14,7 +17,18 @@ const plan = (layers: ScenePlan["layers"]): ScenePlan => ({ duration: 4, offset:
 describe("describeScene", () => {
   it("lists every track of every piece with its keyframes and ease name", () => {
     const d = describeScene(
-      plan([layer("a", { in: { preset: "rise", at: 0.2, duration: 0.6, ease: "outExpo", unit: "words", stagger: 0.1 } })]),
+      plan([
+        layer("a", {
+          in: {
+            preset: "rise",
+            at: 0.2,
+            duration: 0.6,
+            ease: "outExpo",
+            unit: "words",
+            stagger: 0.1,
+          },
+        }),
+      ]),
       { a: { words: 3 } },
     );
     const y = d.tracks.filter((t) => t.property === "yPercent");
@@ -40,7 +54,18 @@ describe("describeScene", () => {
 
   it("names the springs that an overshoot makes, and can draw them again from the name", () => {
     const d = describeScene(
-      plan([layer("p", { in: { preset: "pop", at: 0, duration: 0.5, ease: "spring", unit: "block", overshoot: 0.2 } })]),
+      plan([
+        layer("p", {
+          in: {
+            preset: "pop",
+            at: 0,
+            duration: 0.5,
+            ease: "spring",
+            unit: "block",
+            overshoot: 0.2,
+          },
+        }),
+      ]),
     );
     const name = d.tracks[0]?.segments[0]?.ease ?? "";
     expect(name).toBe("spring:0.2");

@@ -1,0 +1,15 @@
+{
+  "id": "clipped-text",
+  "title": "Clipped text",
+  "why": "A camera pan pushes the headline off the left edge of the frame.",
+  "stage": "pixels",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "clipped-text",
+      "severity": "error",
+      "scene": "pan",
+      "layer": "h"
+    }
+  ]
+}

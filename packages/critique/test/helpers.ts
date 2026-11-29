@@ -10,7 +10,14 @@ export const bg: Layer = { id: "bg", component: "background", props: {} };
 export const title = (
   id: string,
   text: string,
-  opts: { at?: number; row?: number; rows?: number; col?: number; span?: number; extra?: Partial<Layer> } = {},
+  opts: {
+    at?: number;
+    row?: number;
+    rows?: number;
+    col?: number;
+    span?: number;
+    extra?: Partial<Layer>;
+  } = {},
 ): Layer =>
   ({
     id,
@@ -24,7 +31,12 @@ export const title = (
     ...(opts.extra ?? {}),
   }) as Layer;
 
-export const dot = (id: string, i: number, at: number, extra: Record<string, unknown> = {}): Layer =>
+export const dot = (
+  id: string,
+  i: number,
+  at: number,
+  extra: Record<string, unknown> = {},
+): Layer =>
   ({
     id,
     component: "shape",

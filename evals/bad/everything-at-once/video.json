@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "everything-at-once",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "pile",
+      "duration": 4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "d0",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 1,
+              "row": 1,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d1",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 3,
+              "span": 1,
+              "row": 1,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d2",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 1,
+              "row": 1,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d3",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 1,
+              "row": 1,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d4",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 1,
+              "row": 1,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d5",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 11,
+              "span": 1,
+              "row": 1,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d6",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 1,
+              "row": 4,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d7",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 3,
+              "span": 1,
+              "row": 4,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "d8",
+          "component": "shape",
+          "props": {
+            "kind": "ellipse",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 1,
+              "row": 4,
+              "rows": 1
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "All at once",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 8,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

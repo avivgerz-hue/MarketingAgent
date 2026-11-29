@@ -14,12 +14,24 @@ importers:
       '@marketingagent/cli':
         specifier: workspace:*
         version: link:packages/cli
+      '@marketingagent/compiler':
+        specifier: workspace:*
+        version: link:packages/compiler
+      '@marketingagent/critique':
+        specifier: workspace:*
+        version: link:packages/critique
       '@marketingagent/engine':
         specifier: workspace:*
         version: link:packages/engine
       '@marketingagent/lint':
         specifier: workspace:*
         version: link:packages/lint
+      '@marketingagent/motion':
+        specifier: workspace:*
+        version: link:packages/motion
+      '@marketingagent/project':
+        specifier: workspace:*
+        version: link:packages/project
       '@marketingagent/scenes':
         specifier: workspace:*
         version: link:packages/scenes

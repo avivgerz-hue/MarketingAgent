@@ -14,7 +14,16 @@ import type { Finding } from "./types.js";
  * installed and the result is the same on every machine.
  */
 
-const COLORS = ["#e69f00", "#56b4e9", "#2fbf8f", "#f0e442", "#4f8bd6", "#e8643c", "#cc79a7", "#b8b8c0"];
+const COLORS = [
+  "#e69f00",
+  "#56b4e9",
+  "#2fbf8f",
+  "#f0e442",
+  "#4f8bd6",
+  "#e8643c",
+  "#cc79a7",
+  "#b8b8c0",
+];
 const BG = "#101214";
 const PANEL = "#16191c";
 const GRID = "#2a2e33";
@@ -26,7 +35,9 @@ const esc = (s: string) =>
 const n = (v: number, places = 2) => Number(v.toFixed(places));
 
 export class ChartRenderer {
-  private browser: Awaited<ReturnType<(typeof import("playwright-core"))["chromium"]["launch"]>> | undefined;
+  private browser:
+    | Awaited<ReturnType<typeof import("playwright-core")["chromium"]["launch"]>>
+    | undefined;
 
   constructor(
     private readonly workDir: string,
@@ -37,7 +48,9 @@ export class ChartRenderer {
     if (this.browser) return this.browser;
     const found = findBrowser();
     if (!found) {
-      throw new Error("No Chrome or Chromium found. Run `marketingagent doctor` for how to install one.");
+      throw new Error(
+        "No Chrome or Chromium found. Run `marketingagent doctor` for how to install one.",
+      );
     }
     const { chromium } = await import("playwright-core");
     this.browser = await chromium.launch({
@@ -146,10 +159,18 @@ interface Curve {
 }
 
 const PANELS = [
-  { id: "position", title: "Position (percent of the frame)", props: ["x", "y", "xPercent", "yPercent"] },
+  {
+    id: "position",
+    title: "Position (percent of the frame)",
+    props: ["x", "y", "xPercent", "yPercent"],
+  },
   { id: "scale", title: "Scale", props: ["scale", "scaleX", "scaleY", "zoom"] },
   { id: "rotation", title: "Rotation (degrees)", props: ["rotate", "rotateX", "rotateY"] },
-  { id: "opacity", title: "Opacity and reveal (0 hidden, 1 shown)", props: ["opacity", "draw", "clipPath", "filter"] },
+  {
+    id: "opacity",
+    title: "Opacity and reveal (0 hidden, 1 shown)",
+    props: ["opacity", "draw", "clipPath", "filter"],
+  },
 ] as const;
 
 function curvesFor(
@@ -167,7 +188,8 @@ function curvesFor(
     if (!layer && track.layer !== "camera") continue;
     const color = COLORS[(colorIndex.get(track.layer) as number) % COLORS.length] as string;
     const second = ["y", "yPercent", "scaleY", "rotateY", "rotateX"].includes(track.property);
-    const isReveal = track.property === "draw" || track.property === "clipPath" || track.property === "filter";
+    const isReveal =
+      track.property === "draw" || track.property === "clipPath" || track.property === "filter";
     const scaleX = motion.canvas.width;
     const scaleY = motion.canvas.height;
     const points: [number, number][] = [];
@@ -178,18 +200,19 @@ function curvesFor(
         case "y":
           return (v / scaleY) * 100;
         case "xPercent":
-          return ((v / 100) * (layer?.ink.w ?? scaleX)) / scaleX * 100;
+          return (((v / 100) * (layer?.ink.w ?? scaleX)) / scaleX) * 100;
         case "yPercent":
-          return ((v / 100) * (layer?.ink.h ?? scaleY)) / scaleY * 100;
+          return (((v / 100) * (layer?.ink.h ?? scaleY)) / scaleY) * 100;
         default:
           return v;
       }
     };
     for (let i = 0; i <= steps; i += 1) {
       const t = (i / steps) * scene.duration;
-      const raw = isReveal && (track.property === "clipPath" || track.property === "filter")
-        ? progressOf(track, t)
-        : valueOf(track, t);
+      const raw =
+        isReveal && (track.property === "clipPath" || track.property === "filter")
+          ? progressOf(track, t)
+          : valueOf(track, t);
       if (raw === undefined) continue;
       points.push([t, isReveal && track.property !== "draw" ? raw : convert(raw)]);
     }
@@ -197,13 +220,16 @@ function curvesFor(
     for (const s of track.segments) {
       for (const t of [s.start, s.end]) {
         if (t < -1e-6 || t > scene.duration + 1e-6) continue;
-        const raw = isReveal && (track.property === "clipPath" || track.property === "filter")
-          ? progressOf(track, t)
-          : valueOf(track, t);
-        if (raw !== undefined) keys.push([t, isReveal && track.property !== "draw" ? raw : convert(raw)]);
+        const raw =
+          isReveal && (track.property === "clipPath" || track.property === "filter")
+            ? progressOf(track, t)
+            : valueOf(track, t);
+        if (raw !== undefined)
+          keys.push([t, isReveal && track.property !== "draw" ? raw : convert(raw)]);
       }
     }
-    const more = track.unit !== "block" && track.unit !== "camera" ? `${track.unit} ${track.index + 1}` : "";
+    const more =
+      track.unit !== "block" && track.unit !== "camera" ? `${track.unit} ${track.index + 1}` : "";
     curves.push({
       layer: track.layer,
       color,
@@ -217,7 +243,10 @@ function curvesFor(
 }
 
 /** The After Effects style graph editor for one scene: curves per property, keyframes, voice and beats. */
-export function graphHtml(motion: MotionFilm, scene: MotionScene): { html: string; width: number; height: number } {
+export function graphHtml(
+  motion: MotionFilm,
+  scene: MotionScene,
+): { html: string; width: number; height: number } {
   const width = 1500;
   const left = 70;
   const right = 300;
@@ -229,7 +258,9 @@ export function graphHtml(motion: MotionFilm, scene: MotionScene): { html: strin
   const x = (t: number) => left + (t / duration) * plotW;
   const height = top + PANELS.length * (panelH + gap) + 40;
   const parts: string[] = [];
-  parts.push(`<text x="${left}" y="30" font-size="22" font-weight="700" fill="${TEXT}">Scene "${esc(scene.id)}" motion graph</text>`);
+  parts.push(
+    `<text x="${left}" y="30" font-size="22" font-weight="700" fill="${TEXT}">Scene "${esc(scene.id)}" motion graph</text>`,
+  );
   parts.push(
     `<text x="${left}" y="52" font-size="13" fill="${MUTED}">${n(scene.duration)} s, ${motion.pack} pack, film frame rate ${motion.masterFps} fps. Dots mark keyframes. Dashed amber lines are beats, green ticks are voice words, dotted curves are reveals.</text>`,
   );
@@ -239,14 +270,21 @@ export function graphHtml(motion: MotionFilm, scene: MotionScene): { html: strin
     const a = x(Math.max(0, w.start - scene.start));
     const b = x(Math.min(duration, w.end - scene.start));
     const row = i % 2;
-    parts.push(`<rect x="${n(a)}" y="${64 + row * 14}" width="${n(Math.max(2, b - a))}" height="11" rx="2" fill="#1f3a2e" stroke="#2fbf8f" stroke-width="0.6"/>`);
-    parts.push(`<text x="${n(a + 2)}" y="${73 + row * 14}" font-size="9" fill="#9be3c6">${esc(w.text)}</text>`);
+    parts.push(
+      `<rect x="${n(a)}" y="${64 + row * 14}" width="${n(Math.max(2, b - a))}" height="11" rx="2" fill="#1f3a2e" stroke="#2fbf8f" stroke-width="0.6"/>`,
+    );
+    parts.push(
+      `<text x="${n(a + 2)}" y="${73 + row * 14}" font-size="9" fill="#9be3c6">${esc(w.text)}</text>`,
+    );
   });
   const beats = motion.markers.beats.filter((b) => b >= scene.start && b <= scene.end);
-  const hits = Object.entries(motion.markers.hits).filter(([, t]) => t >= scene.start && t <= scene.end);
+  const hits = Object.entries(motion.markers.hits).filter(
+    ([, t]) => t >= scene.start && t <= scene.end,
+  );
   const legend = new Map<string, string>();
   const colorIndex = new Map<string, number>();
-  for (const track of scene.tracks) if (!colorIndex.has(track.layer)) colorIndex.set(track.layer, colorIndex.size);
+  for (const track of scene.tracks)
+    if (!colorIndex.has(track.layer)) colorIndex.set(track.layer, colorIndex.size);
 
   PANELS.forEach((panel, pi) => {
     const y0 = top + pi * (panelH + gap);
@@ -261,38 +299,67 @@ export function graphHtml(motion: MotionFilm, scene: MotionScene): { html: strin
     lo -= pad;
     hi += pad;
     const y = (v: number) => y0 + panelH - ((v - lo) / (hi - lo)) * panelH;
-    parts.push(`<rect x="${left}" y="${y0}" width="${plotW}" height="${panelH}" fill="${PANEL}" stroke="${GRID}"/>`);
-    parts.push(`<text x="${left}" y="${y0 - 8}" font-size="13" font-weight="600" fill="${TEXT}">${panel.title}</text>`);
+    parts.push(
+      `<rect x="${left}" y="${y0}" width="${plotW}" height="${panelH}" fill="${PANEL}" stroke="${GRID}"/>`,
+    );
+    parts.push(
+      `<text x="${left}" y="${y0 - 8}" font-size="13" font-weight="600" fill="${TEXT}">${panel.title}</text>`,
+    );
     // horizontal grid and labels
     for (let k = 0; k <= 4; k += 1) {
       const v = lo + ((hi - lo) * k) / 4;
-      parts.push(`<line x1="${left}" x2="${left + plotW}" y1="${n(y(v))}" y2="${n(y(v))}" stroke="${GRID}" stroke-width="0.6"/>`);
-      parts.push(`<text x="${left - 8}" y="${n(y(v) + 4)}" font-size="10" fill="${MUTED}" text-anchor="end">${n(v, Math.abs(hi - lo) < 3 ? 2 : 0)}</text>`);
+      parts.push(
+        `<line x1="${left}" x2="${left + plotW}" y1="${n(y(v))}" y2="${n(y(v))}" stroke="${GRID}" stroke-width="0.6"/>`,
+      );
+      parts.push(
+        `<text x="${left - 8}" y="${n(y(v) + 4)}" font-size="10" fill="${MUTED}" text-anchor="end">${n(v, Math.abs(hi - lo) < 3 ? 2 : 0)}</text>`,
+      );
     }
     // time grid
     const tickEvery = duration > 12 ? 2 : duration > 5 ? 1 : 0.5;
     for (let t = 0; t <= duration + 1e-6; t += tickEvery) {
-      parts.push(`<line x1="${n(x(t))}" x2="${n(x(t))}" y1="${y0}" y2="${y0 + panelH}" stroke="${GRID}" stroke-width="0.6"/>`);
+      parts.push(
+        `<line x1="${n(x(t))}" x2="${n(x(t))}" y1="${y0}" y2="${y0 + panelH}" stroke="${GRID}" stroke-width="0.6"/>`,
+      );
       if (pi === PANELS.length - 1) {
-        parts.push(`<text x="${n(x(t))}" y="${y0 + panelH + 15}" font-size="10" fill="${MUTED}" text-anchor="middle">${n(t, 1)} s</text>`);
-        parts.push(`<text x="${n(x(t))}" y="${y0 + panelH + 27}" font-size="9" fill="#6b7178" text-anchor="middle">f${Math.round((scene.start + t) * motion.masterFps)}</text>`);
+        parts.push(
+          `<text x="${n(x(t))}" y="${y0 + panelH + 15}" font-size="10" fill="${MUTED}" text-anchor="middle">${n(t, 1)} s</text>`,
+        );
+        parts.push(
+          `<text x="${n(x(t))}" y="${y0 + panelH + 27}" font-size="9" fill="#6b7178" text-anchor="middle">f${Math.round((scene.start + t) * motion.masterFps)}</text>`,
+        );
       }
     }
     for (const b of beats) {
-      parts.push(`<line x1="${n(x(b - scene.start))}" x2="${n(x(b - scene.start))}" y1="${y0}" y2="${y0 + panelH}" stroke="#e8a838" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>`);
+      parts.push(
+        `<line x1="${n(x(b - scene.start))}" x2="${n(x(b - scene.start))}" y1="${y0}" y2="${y0 + panelH}" stroke="#e8a838" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>`,
+      );
     }
     for (const [name, t] of hits) {
-      parts.push(`<line x1="${n(x(t - scene.start))}" x2="${n(x(t - scene.start))}" y1="${y0}" y2="${y0 + panelH}" stroke="#ff6b9d" stroke-width="1.2"/>`);
-      if (pi === 0) parts.push(`<text x="${n(x(t - scene.start) + 3)}" y="${y0 + 11}" font-size="9" fill="#ff6b9d">${esc(name)}</text>`);
+      parts.push(
+        `<line x1="${n(x(t - scene.start))}" x2="${n(x(t - scene.start))}" y1="${y0}" y2="${y0 + panelH}" stroke="#ff6b9d" stroke-width="1.2"/>`,
+      );
+      if (pi === 0)
+        parts.push(
+          `<text x="${n(x(t - scene.start) + 3)}" y="${y0 + 11}" font-size="9" fill="#ff6b9d">${esc(name)}</text>`,
+        );
     }
     if (curves.length === 0) {
-      parts.push(`<text x="${left + plotW / 2}" y="${y0 + panelH / 2}" font-size="13" fill="${MUTED}" text-anchor="middle">nothing in this scene animates ${panel.id}</text>`);
+      parts.push(
+        `<text x="${left + plotW / 2}" y="${y0 + panelH / 2}" font-size="13" fill="${MUTED}" text-anchor="middle">nothing in this scene animates ${panel.id}</text>`,
+      );
     }
     for (const c of curves) {
-      const d = c.points.map(([t, v], i) => `${i === 0 ? "M" : "L"}${n(x(t))},${n(y(v))}`).join(" ");
-      parts.push(`<path d="${d}" fill="none" stroke="${c.color}" stroke-width="2" ${c.dash ? `stroke-dasharray="${c.dash}"` : ""} stroke-linejoin="round"/>`);
+      const d = c.points
+        .map(([t, v], i) => `${i === 0 ? "M" : "L"}${n(x(t))},${n(y(v))}`)
+        .join(" ");
+      parts.push(
+        `<path d="${d}" fill="none" stroke="${c.color}" stroke-width="2" ${c.dash ? `stroke-dasharray="${c.dash}"` : ""} stroke-linejoin="round"/>`,
+      );
       for (const [t, v] of c.keys) {
-        parts.push(`<circle cx="${n(x(t))}" cy="${n(y(v))}" r="3.4" fill="${BG}" stroke="${c.color}" stroke-width="1.6"/>`);
+        parts.push(
+          `<circle cx="${n(x(t))}" cy="${n(y(v))}" r="3.4" fill="${BG}" stroke="${c.color}" stroke-width="1.6"/>`,
+        );
       }
       legend.set(c.layer, c.color);
     }
@@ -302,11 +369,19 @@ export function graphHtml(motion: MotionFilm, scene: MotionScene): { html: strin
   let ly = top;
   for (const [layerId, color] of legend) {
     const layer = scene.layers.find((l) => l.id === layerId);
-    parts.push(`<rect x="${left + plotW + 24}" y="${ly}" width="12" height="12" rx="3" fill="${color}"/>`);
-    parts.push(`<text x="${left + plotW + 44}" y="${ly + 10}" font-size="12" font-weight="600" fill="${TEXT}">${esc(layerId)}</text>`);
-    const lines = (layer?.animations ?? []).slice(0, 3).map((a) => `${a.slot} ${a.preset} ${n(a.duration)}s ${a.ease}`);
+    parts.push(
+      `<rect x="${left + plotW + 24}" y="${ly}" width="12" height="12" rx="3" fill="${color}"/>`,
+    );
+    parts.push(
+      `<text x="${left + plotW + 44}" y="${ly + 10}" font-size="12" font-weight="600" fill="${TEXT}">${esc(layerId)}</text>`,
+    );
+    const lines = (layer?.animations ?? [])
+      .slice(0, 3)
+      .map((a) => `${a.slot} ${a.preset} ${n(a.duration)}s ${a.ease}`);
     lines.forEach((line, i) => {
-      parts.push(`<text x="${left + plotW + 44}" y="${ly + 24 + i * 12}" font-size="10" fill="${MUTED}">${esc(line)}</text>`);
+      parts.push(
+        `<text x="${left + plotW + 44}" y="${ly + 24 + i * 12}" font-size="10" fill="${MUTED}">${esc(line)}</text>`,
+      );
     });
     ly += 30 + Math.max(0, lines.length) * 12;
     if (ly > height - 40) break;
@@ -341,7 +416,11 @@ export function stripPage(
   const legendH = 34;
   const headH = 34;
   const height = size.height + legendH + headH;
-  const data = frames.map((f) => ({ src: pathToFileURL(f.file).href, frame: f.frame, t: f.timeSec }));
+  const data = frames.map((f) => ({
+    src: pathToFileURL(f.file).href,
+    frame: f.frame,
+    t: f.timeSec,
+  }));
   const body = `<div style="width:${size.width}px"><div style="height:${headH}px;padding:8px 12px;box-sizing:border-box;font-size:15px;font-weight:700">${esc(title)}</div><canvas id="c" width="${size.width}" height="${size.height}"></canvas><div id="legend" style="height:${legendH}px;padding:9px 12px;box-sizing:border-box;font-size:12px;color:${MUTED};white-space:nowrap;overflow:hidden"></div></div>`;
   const script = `
 const frames = ${JSON.stringify(data)};
@@ -465,14 +544,26 @@ window.__ready = true;`;
 export interface TimelineInput {
   motion: MotionFilm;
   /** Text blocks with how long they need and how long they get. */
-  readings: { scene: string; layer: string; words: number; from: number; to: number; need: number; arrive: number }[];
+  readings: {
+    scene: string;
+    layer: string;
+    words: number;
+    from: number;
+    to: number;
+    need: number;
+    arrive: number;
+  }[];
   sfx: { t: number; kind: string }[];
   energyTarget?: EnergyTarget;
   findings: Finding[];
 }
 
 /** Scene bars, text on screen against reading time, voice, music, sound effects, cuts and the energy curve. */
-export function timelineHtml(input: TimelineInput): { html: string; width: number; height: number } {
+export function timelineHtml(input: TimelineInput): {
+  html: string;
+  width: number;
+  height: number;
+} {
   const { motion } = input;
   const width = 1600;
   const left = 190;
@@ -482,87 +573,144 @@ export function timelineHtml(input: TimelineInput): { html: string; width: numbe
   const x = (t: number) => left + (t / D) * plotW;
   const parts: string[] = [];
   let y = 58;
-  parts.push(`<text x="20" y="28" font-size="22" font-weight="700" fill="${TEXT}">${esc(motion.film)} timeline (${n(motion.duration, 1)} s, ${esc(motion.aspect)})</text>`);
-  parts.push(`<text x="20" y="46" font-size="12" fill="${MUTED}">Text rows: grey is time on screen, green is the time it needs to be read twice, red where it gets less. Orange diamonds are findings.</text>`);
+  parts.push(
+    `<text x="20" y="28" font-size="22" font-weight="700" fill="${TEXT}">${esc(motion.film)} timeline (${n(motion.duration, 1)} s, ${esc(motion.aspect)})</text>`,
+  );
+  parts.push(
+    `<text x="20" y="46" font-size="12" fill="${MUTED}">Text rows: grey is time on screen, green is the time it needs to be read twice, red where it gets less. Orange diamonds are findings.</text>`,
+  );
 
   const tickEvery = D > 40 ? 5 : D > 15 ? 2 : 1;
   const axis = (yy: number) => {
     for (let t = 0; t <= D + 1e-6; t += tickEvery) {
-      parts.push(`<line x1="${n(x(t))}" x2="${n(x(t))}" y1="${yy}" y2="${yy + 8}" stroke="${MUTED}"/>`);
-      parts.push(`<text x="${n(x(t))}" y="${yy + 20}" font-size="10" fill="${MUTED}" text-anchor="middle">${t} s</text>`);
+      parts.push(
+        `<line x1="${n(x(t))}" x2="${n(x(t))}" y1="${yy}" y2="${yy + 8}" stroke="${MUTED}"/>`,
+      );
+      parts.push(
+        `<text x="${n(x(t))}" y="${yy + 20}" font-size="10" fill="${MUTED}" text-anchor="middle">${t} s</text>`,
+      );
     }
   };
   axis(y);
   y += 30;
 
   // scenes
-  parts.push(`<text x="20" y="${y + 17}" font-size="12" font-weight="600" fill="${TEXT}">Scenes</text>`);
+  parts.push(
+    `<text x="20" y="${y + 17}" font-size="12" font-weight="600" fill="${TEXT}">Scenes</text>`,
+  );
   motion.scenes.forEach((s, i) => {
-    parts.push(`<rect x="${n(x(s.start))}" y="${y}" width="${n(Math.max(2, x(s.end) - x(s.start)) - 1)}" height="26" rx="3" fill="${i % 2 ? "#243447" : "#2c3f55"}" stroke="#3a526d"/>`);
-    parts.push(`<text x="${n(x(s.start) + 6)}" y="${y + 17}" font-size="11" fill="${TEXT}">${esc(s.id)} ${n(s.duration, 1)}s</text>`);
+    parts.push(
+      `<rect x="${n(x(s.start))}" y="${y}" width="${n(Math.max(2, x(s.end) - x(s.start)) - 1)}" height="26" rx="3" fill="${i % 2 ? "#243447" : "#2c3f55"}" stroke="#3a526d"/>`,
+    );
+    parts.push(
+      `<text x="${n(x(s.start) + 6)}" y="${y + 17}" font-size="11" fill="${TEXT}">${esc(s.id)} ${n(s.duration, 1)}s</text>`,
+    );
   });
   y += 32;
-  parts.push(`<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Cuts</text>`);
+  parts.push(
+    `<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Cuts</text>`,
+  );
   for (const t of motion.transitions) {
-    parts.push(`<rect x="${n(x(t.start))}" y="${y}" width="${n(Math.max(3, x(t.end) - x(t.start)))}" height="16" fill="#8a5fd1" opacity="0.8"/>`);
-    parts.push(`<text x="${n(x(t.start))}" y="${y + 28}" font-size="9" fill="#c8b0f0">${esc(t.type)}</text>`);
+    parts.push(
+      `<rect x="${n(x(t.start))}" y="${y}" width="${n(Math.max(3, x(t.end) - x(t.start)))}" height="16" fill="#8a5fd1" opacity="0.8"/>`,
+    );
+    parts.push(
+      `<text x="${n(x(t.start))}" y="${y + 28}" font-size="9" fill="#c8b0f0">${esc(t.type)}</text>`,
+    );
   }
   for (const c of motion.cuts.filter((c) => c.kind === "cut")) {
-    parts.push(`<line x1="${n(x(c.time))}" x2="${n(x(c.time))}" y1="${y - 2}" y2="${y + 18}" stroke="#ff6b9d" stroke-width="2"/>`);
+    parts.push(
+      `<line x1="${n(x(c.time))}" x2="${n(x(c.time))}" y1="${y - 2}" y2="${y + 18}" stroke="#ff6b9d" stroke-width="2"/>`,
+    );
   }
   y += 40;
 
   // text blocks
-  parts.push(`<text x="20" y="${y + 6}" font-size="12" font-weight="600" fill="${TEXT}">Text on screen</text>`);
+  parts.push(
+    `<text x="20" y="${y + 6}" font-size="12" font-weight="600" fill="${TEXT}">Text on screen</text>`,
+  );
   y += 12;
   for (const r of input.readings) {
-    parts.push(`<text x="${left - 8}" y="${y + 10}" font-size="10" fill="${MUTED}" text-anchor="end">${esc(r.layer)} (${r.words}w)</text>`);
-    parts.push(`<rect x="${n(x(r.from))}" y="${y}" width="${n(Math.max(2, x(r.to) - x(r.from)))}" height="13" rx="2" fill="#3b4148"/>`);
+    parts.push(
+      `<text x="${left - 8}" y="${y + 10}" font-size="10" fill="${MUTED}" text-anchor="end">${esc(r.layer)} (${r.words}w)</text>`,
+    );
+    parts.push(
+      `<rect x="${n(x(r.from))}" y="${y}" width="${n(Math.max(2, x(r.to) - x(r.from)))}" height="13" rx="2" fill="#3b4148"/>`,
+    );
     const hold = r.to - r.arrive;
     const readEnd = r.arrive + r.need;
     const bad = hold < r.need - 0.1;
-    parts.push(`<rect x="${n(x(r.arrive))}" y="${y + 3}" width="${n(Math.max(2, x(Math.min(readEnd, Math.max(r.to, r.arrive + 0.05))) - x(r.arrive)))}" height="7" rx="2" fill="${bad ? "#e8503c" : "#2fbf8f"}"/>`);
+    parts.push(
+      `<rect x="${n(x(r.arrive))}" y="${y + 3}" width="${n(Math.max(2, x(Math.min(readEnd, Math.max(r.to, r.arrive + 0.05))) - x(r.arrive)))}" height="7" rx="2" fill="${bad ? "#e8503c" : "#2fbf8f"}"/>`,
+    );
     y += 17;
   }
   y += 10;
 
   // voice
   const words = motion.markers.words;
-  parts.push(`<text x="20" y="${y + 14}" font-size="12" font-weight="600" fill="${TEXT}">Voice</text>`);
+  parts.push(
+    `<text x="20" y="${y + 14}" font-size="12" font-weight="600" fill="${TEXT}">Voice</text>`,
+  );
   words.forEach((w, i) => {
     const a = x(w.start);
     const b = x(w.end);
-    parts.push(`<rect x="${n(a)}" y="${y + (i % 2) * 15}" width="${n(Math.max(2, b - a))}" height="13" rx="2" fill="#1f3a2e" stroke="#2fbf8f" stroke-width="0.6"/>`);
-    if (b - a > 22) parts.push(`<text x="${n(a + 2)}" y="${y + 10 + (i % 2) * 15}" font-size="8.5" fill="#9be3c6">${esc(w.text)}</text>`);
+    parts.push(
+      `<rect x="${n(a)}" y="${y + (i % 2) * 15}" width="${n(Math.max(2, b - a))}" height="13" rx="2" fill="#1f3a2e" stroke="#2fbf8f" stroke-width="0.6"/>`,
+    );
+    if (b - a > 22)
+      parts.push(
+        `<text x="${n(a + 2)}" y="${y + 10 + (i % 2) * 15}" font-size="8.5" fill="#9be3c6">${esc(w.text)}</text>`,
+      );
   });
   y += 38;
 
   // music
-  parts.push(`<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Music</text>`);
+  parts.push(
+    `<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Music</text>`,
+  );
   motion.markers.sections.forEach((s, i) => {
-    parts.push(`<rect x="${n(x(s.start))}" y="${y}" width="${n(Math.max(2, x(s.end) - x(s.start)) - 1)}" height="18" fill="${["#3a3320", "#3a2c20", "#2a3a20", "#20343a"][i % 4]}" stroke="#555"/>`);
-    parts.push(`<text x="${n(x(s.start) + 4)}" y="${y + 13}" font-size="10" fill="#e8d9a8">${esc(s.name)}</text>`);
+    parts.push(
+      `<rect x="${n(x(s.start))}" y="${y}" width="${n(Math.max(2, x(s.end) - x(s.start)) - 1)}" height="18" fill="${["#3a3320", "#3a2c20", "#2a3a20", "#20343a"][i % 4]}" stroke="#555"/>`,
+    );
+    parts.push(
+      `<text x="${n(x(s.start) + 4)}" y="${y + 13}" font-size="10" fill="#e8d9a8">${esc(s.name)}</text>`,
+    );
   });
   for (const b of motion.markers.beats) {
-    parts.push(`<line x1="${n(x(b))}" x2="${n(x(b))}" y1="${y + 20}" y2="${y + 28}" stroke="#e8a838" stroke-width="1"/>`);
+    parts.push(
+      `<line x1="${n(x(b))}" x2="${n(x(b))}" y1="${y + 20}" y2="${y + 28}" stroke="#e8a838" stroke-width="1"/>`,
+    );
   }
   y += 40;
 
   // sound effects
-  parts.push(`<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Sound effects</text>`);
+  parts.push(
+    `<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Sound effects</text>`,
+  );
   const kinds = [...new Set(input.sfx.map((s) => s.kind))];
   for (const hit of input.sfx) {
     const row = kinds.indexOf(hit.kind);
-    parts.push(`<circle cx="${n(x(hit.t))}" cy="${y + 6 + row * 10}" r="2.6" fill="${COLORS[row % COLORS.length]}"/>`);
+    parts.push(
+      `<circle cx="${n(x(hit.t))}" cy="${y + 6 + row * 10}" r="2.6" fill="${COLORS[row % COLORS.length]}"/>`,
+    );
   }
-  kinds.forEach((k, row) => parts.push(`<text x="${left - 8}" y="${y + 9 + row * 10}" font-size="8.5" fill="${MUTED}" text-anchor="end">${esc(k)}</text>`));
+  kinds.forEach((k, row) =>
+    parts.push(
+      `<text x="${left - 8}" y="${y + 9 + row * 10}" font-size="8.5" fill="${MUTED}" text-anchor="end">${esc(k)}</text>`,
+    ),
+  );
   y += Math.max(30, kinds.length * 10 + 14);
 
   // energy
-  parts.push(`<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Energy</text>`);
+  parts.push(
+    `<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Energy</text>`,
+  );
   const fit = energyFit(motion, input.energyTarget);
   const eh = 70;
-  parts.push(`<rect x="${left}" y="${y}" width="${plotW}" height="${eh}" fill="${PANEL}" stroke="${GRID}"/>`);
+  parts.push(
+    `<rect x="${left}" y="${y}" width="${plotW}" height="${eh}" fill="${PANEL}" stroke="${GRID}"/>`,
+  );
   const measured = fit?.measured ?? [];
   if (fit && measured.length > 0) {
     const bin = D / fit.bins;
@@ -570,21 +718,30 @@ export function timelineHtml(input: TimelineInput): { html: string; width: numbe
       `<path d="${values.map((v, i) => `${i === 0 ? "M" : "L"}${n(x((i + 0.5) * bin))},${n(y + eh - 6 - v * (eh - 12))}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
     parts.push(line(fit.target, "#e8a838", "6 4"));
     parts.push(line(measured, "#56b4e9"));
-    parts.push(`<text x="${left + plotW - 4}" y="${y + 12}" font-size="10" fill="${MUTED}" text-anchor="end">blue: measured picture energy   amber: target   distance ${fit.distance.toFixed(2)}</text>`);
+    parts.push(
+      `<text x="${left + plotW - 4}" y="${y + 12}" font-size="10" fill="${MUTED}" text-anchor="end">blue: measured picture energy   amber: target   distance ${fit.distance.toFixed(2)}</text>`,
+    );
   } else if (measured.length === 0) {
-    parts.push(`<text x="${left + 8}" y="${y + 20}" font-size="10" fill="${MUTED}">no target energy curve</text>`);
+    parts.push(
+      `<text x="${left + 8}" y="${y + 20}" font-size="10" fill="${MUTED}">no target energy curve</text>`,
+    );
   }
   y += eh + 16;
 
   // findings
   const marks = input.findings.filter((f) => f.timeSec !== undefined);
   if (marks.length > 0) {
-    parts.push(`<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Findings</text>`);
+    parts.push(
+      `<text x="20" y="${y + 12}" font-size="12" font-weight="600" fill="${TEXT}">Findings</text>`,
+    );
     marks.forEach((f, i) => {
       const cx = x(f.timeSec as number);
-      const color = f.severity === "error" ? "#ff5a4d" : f.severity === "warning" ? "#ffb347" : "#7a8590";
+      const color =
+        f.severity === "error" ? "#ff5a4d" : f.severity === "warning" ? "#ffb347" : "#7a8590";
       parts.push(`<path d="M${n(cx)},${y} l5,6 l-5,6 l-5,-6 z" fill="${color}"/>`);
-      parts.push(`<text x="${n(cx + 8)}" y="${y + 10 + (i % 3) * 11}" font-size="9" fill="${color}">${esc(f.rule)}</text>`);
+      parts.push(
+        `<text x="${n(cx + 8)}" y="${y + 10 + (i % 3) * 11}" font-size="9" fill="${color}">${esc(f.rule)}</text>`,
+      );
     });
     y += 48;
   }

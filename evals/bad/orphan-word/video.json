@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "orphan-word",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "orphan",
+      "duration": 5,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Plan the whole of your\nweek in one beautiful\ngo",
+            "fit": "shrink",
+            "balance": false,
+            "role": "subhead"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 6,
+              "row": 3,
+              "rows": 6
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

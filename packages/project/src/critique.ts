@@ -3,10 +3,10 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  buildMotion,
   type CompiledFilm,
   hasErrors,
   type MotionFilm,
-  buildMotion,
   sfxEvents,
 } from "@marketingagent/compiler";
 import {
@@ -36,17 +36,17 @@ import {
   measureAudio,
   motionMetrics,
   type PaceStandard,
+  type Reading,
   RUBRIC,
   type RubricTemplate,
-  type Reading,
   readingsOf,
   regionOf,
   round,
   rubricTemplate,
+  type StillSample,
+  settledWindow,
   shimmerFinding,
   shimmerResidual,
-  settledWindow,
-  type StillSample,
   stillTimes,
   stripPage,
   temporalSeries,
@@ -57,8 +57,8 @@ import { type Diagnostic, loadGenre } from "@marketingagent/scenes";
 import type { Aspect } from "@marketingagent/schema";
 import { inspectAudio } from "./audio.js";
 import { modeSettings } from "./modes.js";
-import { type Project, ProjectError } from "./project.js";
 import { renderFrameFiles, renderSheet } from "./probe.js";
+import { type Project, ProjectError } from "./project.js";
 import { aspectDir, compileProjectLoose, renderFilm, type Services } from "./render.js";
 
 export interface CritiqueRequest {
@@ -71,6 +71,8 @@ export interface CritiqueRequest {
   render?: boolean | undefined;
   /** Platforms for 9:16 safe zone checks. */
   platforms?: string[] | undefined;
+  /** Draw the pictures (graphs, strips, attention, timeline, sheet, audio). Default true. Off for evals. */
+  images?: boolean | undefined;
 }
 
 export interface CritiqueResult {
@@ -93,9 +95,17 @@ export interface CritiqueResult {
   scenes: { id: string; start: number; end: number; focal: string | null; stripFrames: number[] }[];
   stages: Record<string, "done" | "skipped" | string>;
   /** The score and rubric of the critique this one replaced, so a change can be compared. */
-  previous?: { maScore: number; rubricAverage: number | null; scores: RubricTemplate["scores"] } | undefined;
+  previous?:
+    | { maScore: number; rubricAverage: number | null; scores: RubricTemplate["scores"] }
+    | undefined;
   rubric: ReturnType<typeof rubricTemplate> & {
-    dimensions: { id: string; name: string; question: string; evidence: string[]; anchors: Record<string, string> }[];
+    dimensions: {
+      id: string;
+      name: string;
+      question: string;
+      evidence: string[];
+      anchors: Record<string, string>;
+    }[];
   };
   outDir: string;
   timingsMs: Record<string, number>;
@@ -109,14 +119,18 @@ const NEEDS_CTA = new Set(["product-launch", "app-demo", "vertical-short"]);
 
 function toFinding(d: Diagnostic, motion: MotionFilm): Finding {
   const scene = motion.scenes.find((s) => s.id === d.scene);
+  const message =
+    d.scene && !d.message.includes(d.scene) ? `In scene "${d.scene}": ${d.message}` : d.message;
   return {
     rule: d.code,
     source: "compile",
     severity: d.severity,
     scene: d.scene,
     layer: d.layer,
-    ...(scene ? { frame: Math.round(scene.start * motion.masterFps), timeSec: round(scene.start) } : {}),
-    message: d.message,
+    ...(scene
+      ? { frame: Math.round(scene.start * motion.masterFps), timeSec: round(scene.start) }
+      : {}),
+    message,
     fix: d.fix ?? "See the message.",
   };
 }
@@ -205,7 +219,8 @@ export async function critiqueFilm(
     hookOptional = genreId === "logo-sting";
   }
   const energyTarget = energyTargetOf(project, genreId);
-  const hasMusic = existsSync(join(root, "audio", "music.grid.json")) || motion.markers.beats.length > 1;
+  const hasMusic =
+    existsSync(join(root, "audio", "music.grid.json")) || motion.markers.beats.length > 1;
 
   // 2. lint what can be read from the plans
   const findings: Finding[] = [
@@ -225,7 +240,13 @@ export async function critiqueFilm(
   let audio: AudioMetrics = { present: false, targetLufs: -14, silentGaps: [] };
   try {
     audio = await measureAudio(root, { words: project.video.markers?.words, runner });
-    findings.push(...lintAudio(audio, { duration: motion.duration, fps: motion.masterFps }));
+    findings.push(
+      ...lintAudio(audio, {
+        duration: motion.duration,
+        fps: motion.masterFps,
+        speechStart: project.video.markers?.words?.[0]?.start,
+      }),
+    );
     stages.audio = audio.present ? "done" : "skipped (no audio/mix.wav)";
   } catch (error) {
     stages.audio = `failed: ${error instanceof Error ? error.message : String(error)}`;
@@ -246,19 +267,22 @@ export async function critiqueFilm(
   let minContrastLayer: string | undefined;
   let peakAttention: number | undefined;
 
+  const draw = request.images !== false;
   const charts = new ChartRenderer(join(workDir, "charts"), FONT);
   try {
     // 4. graphs need no render
     t0 = Date.now();
     const graphs: Record<string, string> = {};
-    for (const scene of motion.scenes.filter((s) => wanted(s.id))) {
+    for (const scene of motion.scenes.filter((s) => draw && wanted(s.id))) {
       const g = graphHtml(motion, scene);
       const file = join(out, "graphs", `${scene.id}.png`);
       await charts.shoot(`graph-${scene.id}`, g.html, { width: g.width, height: g.height }, file);
       graphs[scene.id] = relative(out, file);
     }
-    images.graphs = graphs;
-    stages.graphs = "done";
+    if (draw) {
+      images.graphs = graphs;
+      stages.graphs = "done";
+    }
     lap("graphs", t0);
 
     // 5. pixels
@@ -275,7 +299,9 @@ export async function critiqueFilm(
         });
         videoFile = rendered.output;
         lap("render", t0);
-        timings.renderSecPerFilmSec = round(rendered.timings.renderMs / 1000 / Math.max(1, motion.duration));
+        timings.renderSecPerFilmSec = round(
+          rendered.timings.renderMs / 1000 / Math.max(1, motion.duration),
+        );
         stages.render = "done";
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
@@ -289,7 +315,8 @@ export async function critiqueFilm(
         });
       }
     } else {
-      stages.render = request.render === false ? "skipped (--no-render)" : "skipped (the film has errors)";
+      stages.render =
+        request.render === false ? "skipped (--no-render)" : "skipped (the film has errors)";
     }
 
     if (videoFile) {
@@ -297,11 +324,13 @@ export async function critiqueFilm(
       const maxFrame = Math.floor(motion.duration * fps) - 1;
       // 5a. over time
       t0 = Date.now();
-      const gray = await decodeGray(videoFile, { width: 240, workDir: join(workDir, "gray"), runner });
+      const gray = await decodeGray(videoFile, {
+        width: 240,
+        workDir: join(workDir, "gray"),
+        runner,
+      });
       const series = temporalSeries(gray, fps);
-      findings.push(
-        ...lintTemporal(series, { motion, deadAirSeconds: pace?.deadAirSeconds ?? 3 }),
-      );
+      findings.push(...lintTemporal(series, { motion, deadAirSeconds: pace?.deadAirSeconds ?? 3 }));
       lap("temporal", t0);
 
       // 5b. attention maps
@@ -309,18 +338,27 @@ export async function critiqueFilm(
       const cells: AttentionCell[] = [];
       const gw = gray.width;
       const gh = gray.height;
-      const heatRaw: { scene: (typeof motion.scenes)[number]; second: number; heat: Float32Array; mid: number }[] = [];
-      for (const scene of motion.scenes.filter((s) => wanted(s.id))) {
+      const heatRaw: {
+        scene: (typeof motion.scenes)[number];
+        second: number;
+        heat: Float32Array;
+        mid: number;
+      }[] = [];
+      for (const scene of motion.scenes.filter((s) => draw && wanted(s.id))) {
         for (let sec = 0; sec < Math.ceil(scene.duration); sec += 1) {
           const a = Math.max(1, Math.round((scene.start + sec) * fps));
-          const b = Math.min(gray.count - 1, Math.round((scene.start + Math.min(scene.duration, sec + 1)) * fps) - 1);
+          const b = Math.min(
+            gray.count - 1,
+            Math.round((scene.start + Math.min(scene.duration, sec + 1)) * fps) - 1,
+          );
           if (b < a) continue;
           const heat = new Float32Array(gw * gh);
           for (let f = a; f <= b; f += 1) {
             const cur = frameAt(gray, f).data;
             const prev = frameAt(gray, f - 1).data;
             for (let i = 0; i < gw * gh; i += 1) {
-              heat[i] = (heat[i] as number) + Math.abs((cur[i] as number) - (prev[i] as number)) / 255;
+              heat[i] =
+                (heat[i] as number) + Math.abs((cur[i] as number) - (prev[i] as number)) / 255;
             }
           }
           // a small blur so a moving edge becomes a blob the eye would follow
@@ -341,7 +379,12 @@ export async function critiqueFilm(
               blurred[y * gw + x] = s / c;
             }
           }
-          heatRaw.push({ scene, second: sec, heat: blurred, mid: Math.min(maxFrame, Math.round((a + b) / 2)) });
+          heatRaw.push({
+            scene,
+            second: sec,
+            heat: blurred,
+            mid: Math.min(maxFrame, Math.round((a + b) / 2)),
+          });
         }
       }
       const peakAll = Math.max(1e-6, ...heatRaw.map((h) => Math.max(...h.heat)));
@@ -391,7 +434,7 @@ export async function critiqueFilm(
           peak,
         });
       }
-      if (cells.length > 0) {
+      if (draw && cells.length > 0) {
         const page = attentionPage(cells, { width: gw, height: gh });
         const file = join(out, "attention.png");
         await charts.shoot("attention", page.body, page.size, file, page.script);
@@ -407,7 +450,10 @@ export async function critiqueFilm(
         for (const at of stillTimes(scene)) {
           const lo = Math.round(scene.start * fps);
           const hi = Math.max(lo, Math.round((scene.start + scene.duration) * fps) - 1);
-          const frame = Math.min(hi, Math.min(maxFrame, Math.max(lo, Math.round((scene.start + at) * fps))));
+          const frame = Math.min(
+            hi,
+            Math.min(maxFrame, Math.max(lo, Math.round((scene.start + at) * fps))),
+          );
           samples.push({ scene, at, frame });
         }
       }
@@ -440,28 +486,41 @@ export async function critiqueFilm(
       }
       lap("stills", t0);
 
-      // 5d. shimmer: follow the ink of each scene's main text across twelve consecutive frames
+      // 5d. shimmer: follow the ink of each scene's main text across 24 consecutive frames
       t0 = Date.now();
-      const windows: { scene: (typeof motion.scenes)[number]; layer: (typeof motion.scenes)[number]["layers"][number]; at: number; first: number }[] = [];
+      const windows: {
+        scene: (typeof motion.scenes)[number];
+        layer: (typeof motion.scenes)[number]["layers"][number];
+        at: number;
+        first: number;
+      }[] = [];
       for (const scene of motion.scenes) {
         const texts = scene.layers
           .filter((l) => l.text && !l.background && !l.fixed)
           .map((l) => ({ l, w: settledWindow(l) }))
-          .filter(({ w }) => w[1] - w[0] >= 1.2)
+          .filter(({ w }) => w[1] - w[0] >= 2.0)
           .sort((a, b) => (b.l.text?.sizePx ?? 0) - (a.l.text?.sizePx ?? 0));
         const pick = texts[0];
         if (!pick) continue;
         const at = pick.w[0] + 0.2;
-        const first = Math.min(maxFrame - 12, Math.round((scene.start + at) * fps));
+        const first = Math.min(maxFrame - 24, Math.round((scene.start + at) * fps));
         if (first >= 0) windows.push({ scene, layer: pick.l, at, first });
       }
       if (windows.length > 0) {
-        const wanted12 = windows.flatMap((w) => Array.from({ length: 12 }, (_, i) => w.first + i));
-        const stack = await decodeRgbFrames(videoFile, wanted12, { workDir: join(workDir, "shimmer"), runner });
+        const wanted12 = windows.flatMap((w) => Array.from({ length: 24 }, (_, i) => w.first + i));
+        const stack = await decodeRgbFrames(videoFile, wanted12, {
+          workDir: join(workDir, "shimmer"),
+          runner,
+        });
         const where = indexOf(wanted12);
         for (const w of windows) {
-          const idx = Array.from({ length: 12 }, (_, i) => where.get(w.first + i) as number);
-          const region = regionOf(w.layer.ink, frameAt(stack, 0), motion, Math.max(8, motion.canvas.width * 0.02));
+          const idx = Array.from({ length: 24 }, (_, i) => where.get(w.first + i) as number);
+          const region = regionOf(
+            w.layer.ink,
+            frameAt(stack, 0),
+            motion,
+            Math.max(8, motion.canvas.width * 0.02),
+          );
           const { rms, drift } = shimmerResidual(stack, idx, region);
           const f = shimmerFinding(w.scene, w.layer, w.at, motion, rms, drift);
           if (f) findings.push(f);
@@ -472,24 +531,52 @@ export async function critiqueFilm(
       // 5e. onion skin strips
       t0 = Date.now();
       const strips: Record<string, string> = {};
-      for (const scene of motion.scenes.filter((s) => wanted(s.id))) {
+      for (const scene of motion.scenes.filter((s) => draw && wanted(s.id))) {
         const starts = scene.layers
           .filter((l) => !l.background && !l.fixed)
-          .flatMap((l) => l.animations.filter((a) => !a.ambient).flatMap((a) => [Math.min(...a.starts), Math.max(...a.starts) + a.duration]));
+          .flatMap((l) =>
+            l.animations
+              .filter((a) => !a.ambient)
+              .flatMap((a) => [Math.min(...a.starts), Math.max(...a.starts) + a.duration]),
+          );
         const from = Math.max(0, starts.length > 0 ? Math.min(...starts) - 0.05 : 0);
-        const to = Math.min(scene.duration - 1 / fps, starts.length > 0 ? Math.max(...starts) + 0.1 : scene.duration);
+        const to = Math.min(
+          scene.duration - 1 / fps,
+          starts.length > 0 ? Math.max(...starts) + 0.1 : scene.duration,
+        );
         const count = 10;
-        const frames = [...new Set(Array.from({ length: count }, (_, i) =>
-          Math.min(maxFrame, Math.round((scene.start + from + ((to - from) * i) / (count - 1)) * fps)),
-        ))];
-        stripFramesOf.set(scene.id, frames.map((f) => Math.round((f / fps) * motion.masterFps)));
+        const frames = [
+          ...new Set(
+            Array.from({ length: count }, (_, i) =>
+              Math.min(
+                maxFrame,
+                Math.round((scene.start + from + ((to - from) * i) / (count - 1)) * fps),
+              ),
+            ),
+          ),
+        ];
+        stripFramesOf.set(
+          scene.id,
+          frames.map((f) => Math.round((f / fps) * motion.masterFps)),
+        );
         const dir = join(workDir, `strip-${scene.id}`);
         await rm(dir, { recursive: true, force: true });
         await mkdir(dir, { recursive: true });
         const select = frames.map((f) => `eq(n\\,${f})`).join("+");
         const result = await runner(
           "ffmpeg",
-          ["-v", "error", "-y", "-i", videoFile, "-vf", `select='${select}'`, "-fps_mode", "passthrough", join(dir, "f%03d.png")],
+          [
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            videoFile,
+            "-vf",
+            `select='${select}'`,
+            "-fps_mode",
+            "passthrough",
+            join(dir, "f%03d.png"),
+          ],
           { timeoutMs: 120_000 },
         );
         if (result.code !== 0) continue;
@@ -515,22 +602,26 @@ export async function critiqueFilm(
         );
         strips[scene.id] = relative(out, file);
       }
-      images.strips = strips;
-      stages.strips = "done";
+      if (draw) {
+        images.strips = strips;
+        stages.strips = "done";
+      }
       lap("strips", t0);
 
       // 5f. contact sheet
       t0 = Date.now();
-      try {
-        const sheet = await renderSheet(project, services, {
-          aspect,
-          mode: "draft",
-          output: join(out, "sheet.png"),
-        });
-        images.sheet = relative(out, sheet.output);
-        stages.sheet = "done";
-      } catch (error) {
-        stages.sheet = `failed: ${error instanceof Error ? error.message : String(error)}`;
+      if (draw) {
+        try {
+          const sheet = await renderSheet(project, services, {
+            aspect,
+            mode: "draft",
+            output: join(out, "sheet.png"),
+          });
+          images.sheet = relative(out, sheet.output);
+          stages.sheet = "done";
+        } catch (error) {
+          stages.sheet = `failed: ${error instanceof Error ? error.message : String(error)}`;
+        }
       }
       lap("sheet", t0);
     }
@@ -544,11 +635,13 @@ export async function critiqueFilm(
         return [];
       }
     })();
-    const tl = timelineHtml({ motion, readings, sfx: fx, energyTarget, findings });
-    const timelineFile = join(out, "timeline.png");
-    await charts.shoot("timeline", tl.html, { width: tl.width, height: tl.height }, timelineFile);
-    images.timeline = relative(out, timelineFile);
-    stages.timeline = "done";
+    if (draw) {
+      const tl = timelineHtml({ motion, readings, sfx: fx, energyTarget, findings });
+      const timelineFile = join(out, "timeline.png");
+      await charts.shoot("timeline", tl.html, { width: tl.width, height: tl.height }, timelineFile);
+      images.timeline = relative(out, timelineFile);
+      stages.timeline = "done";
+    }
     lap("timeline", t0);
   } finally {
     await charts.close();
@@ -556,7 +649,7 @@ export async function critiqueFilm(
 
   // 7. audio picture
   t0 = Date.now();
-  if (audio.present) {
+  if (audio.present && draw) {
     try {
       const mix = join(root, "audio", "mix.wav");
       await inspectAudio(project, services, mix, join(out, "audio.png"));
@@ -566,11 +659,25 @@ export async function critiqueFilm(
       stages.audioImage = `skipped: ${error instanceof Error ? error.message.split("\n")[0] : String(error)}`;
     }
   } else {
-    stages.audioImage = "skipped (no audio/mix.wav)";
+    stages.audioImage = draw ? "skipped (no audio/mix.wav)" : "skipped (no images)";
   }
   lap("audioImage", t0);
 
-  // 8. numbers and the file
+  // 8. every finding says where it is: a time gets its scene and its frame
+  for (const f of findings) {
+    if (f.timeSec !== undefined && f.scene === undefined) {
+      f.scene = motion.scenes.find(
+        (s) => f.timeSec !== undefined && f.timeSec >= s.start && f.timeSec < s.end,
+      )?.id;
+    }
+    if (f.scene !== undefined && f.frame === undefined) {
+      const at = motion.scenes.find((s) => s.id === f.scene)?.start ?? 0;
+      f.frame = Math.round(at * motion.masterFps);
+      f.timeSec ??= round(at);
+    }
+  }
+
+  // 9. numbers and the file
   const ordered = [...findings].sort((a, b) => {
     const rank = { error: 0, warning: 1, info: 2 } as const;
     return rank[a.severity] - rank[b.severity] || (a.timeSec ?? 0) - (b.timeSec ?? 0);
@@ -578,7 +685,8 @@ export async function critiqueFilm(
   const counts = countBySeverity(ordered);
   const checkCounts = countBySeverity(ordered.filter((f) => f.source === "compile"));
   const lintCounts = countBySeverity(ordered.filter((f) => f.source !== "compile"));
-  const lufsOff = audio.integratedLufs !== undefined ? Math.abs(audio.integratedLufs - audio.targetLufs) : null;
+  const lufsOff =
+    audio.integratedLufs !== undefined ? Math.abs(audio.integratedLufs - audio.targetLufs) : null;
   const evalMetrics: EvalMetrics = {
     checkErrors: checkCounts.error,
     checkWarnings: checkCounts.warning,
@@ -611,7 +719,9 @@ export async function critiqueFilm(
           maScore: before.maScore,
           rubricAverage:
             filled.length === RUBRIC.length
-              ? Math.round((filled.reduce((a, e) => a + (e.score as number), 0) / filled.length) * 100) / 100
+              ? Math.round(
+                  (filled.reduce((a, e) => a + (e.score as number), 0) / filled.length) * 100,
+                ) / 100
               : null,
           scores: before.rubric?.scores ?? template.scores,
         }

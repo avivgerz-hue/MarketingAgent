@@ -1,0 +1,14 @@
+{
+  "id": "focal-conflict",
+  "title": "Two heroes at once",
+  "why": "Two headlines land together, so the eye has no leader.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "focal-conflict",
+      "severity": "warning",
+      "scene": "duel"
+    }
+  ]
+}

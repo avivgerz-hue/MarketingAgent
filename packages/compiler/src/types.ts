@@ -45,7 +45,13 @@ export interface LayerInfo {
   readWords: number;
   /** For text layers: the words, the color they are set in, and their size in pixels. */
   text?:
-    | { value: string; color: string; sizePx: number; role: string; lines: { text: string; width: number }[] }
+    | {
+        value: string;
+        color: string;
+        sizePx: number;
+        role: string;
+        lines: { text: string; width: number }[];
+      }
     | undefined;
   /** How many of each unit the layer has. */
   counts: Partial<Record<Unit, number>>;

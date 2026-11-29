@@ -5,8 +5,8 @@ import {
   TRANSITION_READABLE_SHARE,
 } from "@marketingagent/compiler";
 import { minimumHoldSec } from "@marketingagent/scenes";
-import { activityIntervals, DEFAULT_PACE, energyFit, type PaceStandard } from "./motion-lint.js";
 import type { EnergyTarget } from "./energy.js";
+import { activityIntervals, DEFAULT_PACE, energyFit, type PaceStandard } from "./motion-lint.js";
 import type { Finding } from "./types.js";
 
 export interface Reading {
@@ -31,9 +31,16 @@ export function readingsOf(motion: MotionFilm): Reading[] {
     const transition = motion.transitions.find((t) => t.from === scene.id);
     for (const layer of scene.layers) {
       if (layer.readWords === 0 || layer.fixed || layer.background) continue;
-      const arrive = Math.max(layer.from, ...layer.animations.filter((a) => a.slot === "in").map((a) => a.finish), 0);
+      const arrive = Math.max(
+        layer.from,
+        ...layer.animations.filter((a) => a.slot === "in").map((a) => a.finish),
+        0,
+      );
       const exit = layer.animations.find((a) => a.slot === "out");
-      const leave = exit ? exit.at : scene.duration - (transition ? (transition.end - transition.start) * (1 - TRANSITION_READABLE_SHARE) : 0);
+      const leave = exit
+        ? exit.at
+        : scene.duration -
+          (transition ? (transition.end - transition.start) * (1 - TRANSITION_READABLE_SHARE) : 0);
       const narrated = isNarrated(
         layer.text?.value ?? "",
         motion.markers.words,
@@ -47,7 +54,15 @@ export function readingsOf(motion: MotionFilm): Reading[] {
         layer: layer.id,
         words: layer.readWords,
         from: scene.start + layer.from,
-        to: scene.start + Math.min(layer.to, leave + (transition ? (transition.end - transition.start) * (1 - TRANSITION_READABLE_SHARE) : 0)),
+        to:
+          scene.start +
+          Math.min(
+            layer.to,
+            leave +
+              (transition
+                ? (transition.end - transition.start) * (1 - TRANSITION_READABLE_SHARE)
+                : 0),
+          ),
         arrive: scene.start + arrive,
         need,
         hold: Math.max(0, leave - arrive),
@@ -92,7 +107,10 @@ export function motionMetrics(
       for (const anim of layer.animations) {
         if (anim.ambient) continue;
         moves += 1;
-        if (anim.ease === "drift" && !["drift", "push-in", "track", "race", "type", "count", "draw"].includes(anim.preset)) {
+        if (
+          anim.ease === "drift" &&
+          !["drift", "push-in", "track", "race", "type", "count", "draw"].includes(anim.preset)
+        ) {
           linear += 1;
         }
         if (anim.slot !== "out") {
@@ -102,7 +120,11 @@ export function motionMetrics(
           }
         }
         const from = Math.min(...anim.starts);
-        events.push([scene.start + from, scene.start + Math.max(...anim.starts) + anim.duration, layer.id]);
+        events.push([
+          scene.start + from,
+          scene.start + Math.max(...anim.starts) + anim.duration,
+          layer.id,
+        ]);
       }
     }
   }
@@ -117,9 +139,12 @@ export function motionMetrics(
   for (const [a, b] of active) covered += Math.min(b, motion.duration) - Math.max(0, a);
   const fit = energyFit(motion, energyTarget);
   const margins = readings.map((r) => r.hold / Math.max(0.01, r.need));
-  const beatErrors = motion.cuts.length > 0 && motion.markers.beats.length > 1
-    ? motion.cuts.map((c) => Math.min(...motion.markers.beats.map((b) => Math.abs(b - c.time))) * 1000)
-    : [];
+  const beatErrors =
+    motion.cuts.length > 0 && motion.markers.beats.length > 1
+      ? motion.cuts.map(
+          (c) => Math.min(...motion.markers.beats.map((b) => Math.abs(b - c.time))) * 1000,
+        )
+      : [];
   return {
     linearShare: moves > 0 ? linear / moves : 0,
     maxSimultaneous: Math.max(0, ...byFrame.values()),
@@ -129,10 +154,14 @@ export function motionMetrics(
     readingMargin: margins.length > 0 ? Math.min(...margins) : null,
     energyDistance: fit ? fit.distance : null,
     animations: moves,
-    cutOnBeatMs: beatErrors.length > 0 ? beatErrors.reduce((a, b) => a + b, 0) / beatErrors.length : null,
+    cutOnBeatMs:
+      beatErrors.length > 0 ? beatErrors.reduce((a, b) => a + b, 0) / beatErrors.length : null,
   };
 }
 
-export function worst<T extends Finding>(findings: T[], order: Finding["severity"][] = ["error", "warning", "info"]): T[] {
+export function worst<T extends Finding>(
+  findings: T[],
+  order: Finding["severity"][] = ["error", "warning", "info"],
+): T[] {
   return [...findings].sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity));
 }

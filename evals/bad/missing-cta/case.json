@@ -1,0 +1,14 @@
+{
+  "id": "missing-cta",
+  "title": "No call to action",
+  "why": "A product launch that ends without telling the viewer what to do.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "missing-cta",
+      "severity": "error",
+      "scene": "close"
+    }
+  ]
+}

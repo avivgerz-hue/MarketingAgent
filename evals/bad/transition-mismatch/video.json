@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "transition-mismatch",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "a",
+      "duration": 3.4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "One",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ],
+      "transitionOut": {
+        "type": "push",
+        "direction": "left",
+        "duration": 0.25
+      }
+    },
+    {
+      "id": "b",
+      "duration": 3.4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Two",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ],
+      "transitionOut": {
+        "type": "push",
+        "direction": "left",
+        "duration": 1.2
+      }
+    },
+    {
+      "id": "c",
+      "duration": 3.4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Three",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

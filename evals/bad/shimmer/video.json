@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "shimmer",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "drift",
+      "duration": 6,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Slow drift",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          },
+          "during": [
+            {
+              "preset": "tween",
+              "at": 1,
+              "duration": 4.5,
+              "ease": "drift",
+              "unit": "block",
+              "to": {
+                "x": 0.03,
+                "y": 0.02
+              }
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1,
+            "to": {
+              "zoom": 1
+            },
+            "ease": "drift"
+          }
+        ]
+      }
+    }
+  ]
+}

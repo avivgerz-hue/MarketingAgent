@@ -1,0 +1,14 @@
+{
+  "id": "transition-mismatch",
+  "title": "Transitions at different speeds",
+  "why": "One transition lasts 0.25 s and the next 1.2 s.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "transition-speed-mismatch",
+      "severity": "error",
+      "scene": "c"
+    }
+  ]
+}

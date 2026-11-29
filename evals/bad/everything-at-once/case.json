@@ -1,0 +1,14 @@
+{
+  "id": "everything-at-once",
+  "title": "Everything starts on the same frame",
+  "why": "Nine shapes pop in on frame 15 with no stagger.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "simultaneous-starts",
+      "severity": "error",
+      "scene": "pile"
+    }
+  ]
+}

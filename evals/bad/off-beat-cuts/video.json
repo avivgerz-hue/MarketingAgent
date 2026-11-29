@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "off-beat-cuts",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1,
+    "genre": "product-launch"
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "markers": {
+    "tempo": {
+      "bpm": 120
+    }
+  },
+  "scenes": [
+    {
+      "id": "a",
+      "duration": 3.07,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "One",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "duration": 3.07,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Two",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "duration": 3.07,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Three",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

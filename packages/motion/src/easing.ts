@@ -218,7 +218,8 @@ export function easeFromName(name: string): EaseFn {
   const found = (eases as Record<string, EaseFn | undefined>)[name];
   if (found) return found;
   const [, amount] = name.split(":");
-  if (amount !== undefined && Number.isFinite(Number(amount))) return springByOvershoot(Number(amount)).ease;
+  if (amount !== undefined && Number.isFinite(Number(amount)))
+    return springByOvershoot(Number(amount)).ease;
   return eases.drift;
 }
 

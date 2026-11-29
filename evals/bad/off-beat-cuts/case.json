@@ -1,0 +1,14 @@
+{
+  "id": "off-beat-cuts",
+  "title": "Cuts miss the beat",
+  "why": "At 120 bpm a beat falls every 0.5 s. These cuts land 70 ms late, in a genre that cuts on the beat.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "off-beat-cut",
+      "severity": "warning",
+      "scene": "b"
+    }
+  ]
+}

@@ -136,7 +136,7 @@ export function lintTemporal(series: TemporalSeries, ctx: TemporalContext): Find
       severity: length > 1 ? "error" : "warning",
       ...w,
       message: `The picture is black from ${from.toFixed(2)} s to ${to.toFixed(2)} s (${length.toFixed(1)} s, scene "${w.scene}"). A viewer reads that as a broken video.`,
-      fix: "Put the scene's first element on screen from its first frame (an earlier \"in.at\"), check that no background layer is hidden, and remove empty scenes.",
+      fix: 'Put the scene\'s first element on screen from its first frame (an earlier "in.at"), check that no background layer is hidden, and remove empty scenes.',
     });
   }
 
@@ -174,7 +174,8 @@ export function lintTemporal(series: TemporalSeries, ctx: TemporalContext): Find
         alternations += 1;
       }
     }
-    if (alternations >= L.flickerAlternations) for (let k = i; k < i + win; k += 1) flicker[k] = true;
+    if (alternations >= L.flickerAlternations)
+      for (let k = i; k < i + win; k += 1) flicker[k] = true;
   }
   for (const [a, b] of runsOf(flicker)) {
     const w = where(sec(a));
@@ -294,7 +295,10 @@ export function textContrast(
   const all: number[] = [];
   let glyphs = 0;
   let total = 0;
-  const step = Math.max(1, Math.floor(Math.sqrt(((region.x1 - region.x0) * (region.y1 - region.y0)) / 40000)));
+  const step = Math.max(
+    1,
+    Math.floor(Math.sqrt(((region.x1 - region.x0) * (region.y1 - region.y0)) / 40000)),
+  );
   for (let y = region.y0; y < region.y1; y += step) {
     for (let x = region.x0; x < region.x1; x += step) {
       const [r, g, b] = pixel(image, x, y);
@@ -391,19 +395,26 @@ export function lintStills(
         ink.x + ink.w > motion.canvas.width + 1 ? "right" : "",
         ink.y + ink.h > motion.canvas.height + 1 ? "bottom" : "",
       ].filter(Boolean);
+      // Glyph colored pixels on the very edge of the frame, with more of them just inside: a stroke
+      // that runs out of the picture. Camera moves can carry text there, so the whole border is read.
       let touching = 0;
-      const region = regionOf(ink, image, motion, 2);
-      const edgeBand = Math.max(1, Math.round(2 * s));
-      for (let y = region.y0; y < region.y1; y += 1) {
-        for (let x = region.x0; x < region.x1; x += 1) {
-          const nearEdge =
-            x < edgeBand || y < edgeBand || x >= image.width - edgeBand || y >= image.height - edgeBand;
-          if (!nearEdge) continue;
-          const [r, g, b] = pixel(image, x, y);
-          if (Math.hypot(r - rgb[0], g - rgb[1], b - rgb[2]) < 40) touching += 1;
+      const edge = Math.max(1, Math.round(1.5 * s));
+      const inward = Math.max(4, Math.round(5 * s));
+      const near = (x: number, y: number) => {
+        const [r, g, b] = pixel(image, x, y);
+        return Math.hypot(r - rgb[0], g - rgb[1], b - rgb[2]) < 40;
+      };
+      for (let y = 0; y < image.height; y += 1) {
+        for (const x of [edge - 1, image.width - edge]) {
+          if (near(x, y) && near(x < image.width / 2 ? x + inward : x - inward, y)) touching += 1;
         }
       }
-      if ((beyond.length > 0 || touching >= 6) && once(`clip:${scene.id}:${layer.id}`)) {
+      for (let x = 0; x < image.width; x += 1) {
+        for (const y of [edge - 1, image.height - edge]) {
+          if (near(x, y) && near(x, y < image.height / 2 ? y + inward : y - inward)) touching += 1;
+        }
+      }
+      if ((beyond.length > 0 || touching >= 8) && once(`clip:${scene.id}:${layer.id}`)) {
         const sides = beyond.length > 0 ? beyond.join(" and ") : "the frame edge";
         out.push({
           rule: "clipped-text",
@@ -453,7 +464,12 @@ export function lintStills(
                 const by = l.ink.y * (data.canvas.height / motion.canvas.height);
                 const bw = l.ink.w * (data.canvas.width / motion.canvas.width);
                 const bh = l.ink.h * (data.canvas.height / motion.canvas.height);
-                return bx < zone.x + zone.w && bx + bw > zone.x && by < zone.y + zone.h && by + bh > zone.y;
+                return (
+                  bx < zone.x + zone.w &&
+                  bx + bw > zone.x &&
+                  by < zone.y + zone.h &&
+                  by + bh > zone.y
+                );
               });
             out.push({
               rule: "unsafe-zone",
@@ -579,7 +595,8 @@ export function shimmerResidual(
     const luma = lumaOf(image);
     const values: number[] = [];
     for (let y = region.y0; y < region.y1; y += 1) {
-      for (let x = region.x0; x < region.x1; x += 1) values.push(luma[y * image.width + x] as number);
+      for (let x = region.x0; x < region.x1; x += 1)
+        values.push(luma[y * image.width + x] as number);
     }
     const sorted = [...values].sort((a, b) => a - b);
     const bg = sorted[Math.floor(sorted.length / 2)] ?? 0;
@@ -633,7 +650,8 @@ export function shimmerResidual(
         if (r === c) continue;
         const factor = ((m[r] as number[])[c] as number) / pivot;
         for (let k = c; k < 4; k += 1) {
-          (m[r] as number[])[k] = ((m[r] as number[])[k] as number) - factor * ((m[c] as number[])[k] as number);
+          (m[r] as number[])[k] =
+            ((m[r] as number[])[k] as number) - factor * ((m[c] as number[])[k] as number);
         }
       }
     }

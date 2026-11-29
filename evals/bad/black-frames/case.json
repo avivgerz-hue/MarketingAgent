@@ -1,0 +1,14 @@
+{
+  "id": "black-frames",
+  "title": "A black stretch",
+  "why": "The ground is pure black and the words arrive late, so a second of nothing is on screen.",
+  "stage": "pixels",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "black-frame",
+      "severity": "error",
+      "scene": "dark"
+    }
+  ]
+}

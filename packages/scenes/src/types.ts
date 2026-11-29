@@ -63,7 +63,13 @@ export interface Built {
   readWords: number;
   /** What a text layer says and how it is set, for the contrast and narration checks. */
   text?:
-    | { value: string; color: string; sizePx: number; role: string; lines: { text: string; width: number }[] }
+    | {
+        value: string;
+        color: string;
+        sizePx: number;
+        role: string;
+        lines: { text: string; width: number }[];
+      }
     | undefined;
   diagnostics: Diagnostic[];
 }

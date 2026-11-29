@@ -3,11 +3,11 @@ import {
   checkRubric,
   curveDistance,
   ENERGY_SHAPES,
+  type EvalMetrics,
   maScore,
   RUBRIC,
   rubricTemplate,
   targetCurve,
-  type EvalMetrics,
 } from "../src/index.js";
 
 describe("rubric", () => {
@@ -32,7 +32,9 @@ describe("rubric", () => {
     t.scores.motion = { score: 7, frames: [], notes: "" };
     t.viewed = ["sheet.png"];
     const check = checkRubric(t, ["sheet.png", "timeline.png"]);
-    expect(check.problems.join("\n")).toContain("motion: scored 7, so it must cite the frame numbers");
+    expect(check.problems.join("\n")).toContain(
+      "motion: scored 7, so it must cite the frame numbers",
+    );
     expect(check.problems.join("\n")).toContain("Image not opened: timeline.png");
     t.scores.motion = { score: 7, frames: [42], notes: "the arrive is abrupt at f42" };
     t.viewed = ["sheet.png", "timeline.png"];
@@ -72,7 +74,13 @@ describe("MA Score", () => {
   });
 
   it("parts that do not apply are left out, not punished", () => {
-    const silent = maScore({ ...perfect, lufsOff: null, truePeakDb: null, captionDriftMs: null, cutOnBeatMs: null });
+    const silent = maScore({
+      ...perfect,
+      lufsOff: null,
+      truePeakDb: null,
+      captionDriftMs: null,
+      cutOnBeatMs: null,
+    });
     expect(silent.score).toBeGreaterThan(95);
     expect(silent.lines.filter((l) => l.score === null).length).toBe(3);
   });
@@ -91,11 +99,24 @@ describe("energy", () => {
     expect(target[29]).toBeGreaterThan(target[0] as number);
     expect(curveDistance(target, target)).toBeLessThan(0.05);
     expect(curveDistance(target, targetCurve("peak-early", 30, 30))).toBeGreaterThan(0.4);
-    expect(Object.keys(ENERGY_SHAPES).sort()).toEqual(["arc", "build", "calm", "peak-early", "steady"]);
+    expect(Object.keys(ENERGY_SHAPES).sort()).toEqual([
+      "arc",
+      "build",
+      "calm",
+      "peak-early",
+      "steady",
+    ]);
   });
 
   it("explicit [seconds, level] points are read in seconds", () => {
-    const t = targetCurve([[0, 0], [10, 1]], 10, 10);
+    const t = targetCurve(
+      [
+        [0, 0],
+        [10, 1],
+      ],
+      10,
+      10,
+    );
     expect(t[0]).toBeCloseTo(0.05, 5);
     expect(t[9]).toBeCloseTo(0.95, 5);
   });

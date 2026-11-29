@@ -291,7 +291,9 @@ export const MotionPackSchema = z
           .int()
           .min(2)
           .max(12)
-          .describe("The most layers that may move at the same moment before `critique` says too busy."),
+          .describe(
+            "The most layers that may move at the same moment before `critique` says too busy.",
+          ),
       })
       .strict()
       .default({ maxConcurrent: 4 })

@@ -60,7 +60,8 @@ export const RUBRIC: readonly RubricDimension[] = [
   {
     id: "color",
     name: "Color and contrast",
-    question: "Does the palette have a job for every color, and is everything readable against what is behind it?",
+    question:
+      "Does the palette have a job for every color, and is everything readable against what is behind it?",
     evidence: ["sheet.png", "critique.json metrics.pixel"],
     anchors: {
       4: "Too many colors, or accents everywhere. Some text sits on busy or similar colors.",
@@ -169,17 +170,26 @@ export function checkRubric(filled: RubricTemplate, images: string[]): RubricChe
       continue;
     }
     scores.push(entry.score);
-    if (entry.score < 9 && (!entry.frames || entry.frames.length === 0 || !entry.frames.every(Number.isInteger))) {
-      problems.push(`${d.id}: scored ${entry.score}, so it must cite the frame numbers that justify it.`);
+    if (
+      entry.score < 9 &&
+      (!entry.frames || entry.frames.length === 0 || !entry.frames.every(Number.isInteger))
+    ) {
+      problems.push(
+        `${d.id}: scored ${entry.score}, so it must cite the frame numbers that justify it.`,
+      );
     }
     if (entry.score < 9 && entry.notes.trim() === "") {
-      problems.push(`${d.id}: scored ${entry.score}, so say in "notes" what you saw at those frames.`);
+      problems.push(
+        `${d.id}: scored ${entry.score}, so say in "notes" what you saw at those frames.`,
+      );
     }
   }
   const viewed = new Set(filled.viewed);
   for (const image of images) {
-    if (!viewed.has(image)) problems.push(`Image not opened: ${image}. List it in "viewed" after you look at it.`);
+    if (!viewed.has(image))
+      problems.push(`Image not opened: ${image}. List it in "viewed" after you look at it.`);
   }
-  const average = scores.length === RUBRIC.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+  const average =
+    scores.length === RUBRIC.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
   return { ok: problems.length === 0, average, problems };
 }

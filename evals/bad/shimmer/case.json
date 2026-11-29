@@ -1,0 +1,15 @@
+{
+  "id": "shimmer",
+  "title": "Shimmering text",
+  "why": "A headline drifts a few pixels over several seconds, so its edges crawl.",
+  "stage": "pixels",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "shimmer",
+      "severity": "warning",
+      "scene": "drift",
+      "layer": "h"
+    }
+  ]
+}

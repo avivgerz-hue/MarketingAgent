@@ -1,0 +1,15 @@
+{
+  "id": "orphan-word",
+  "title": "An orphan word",
+  "why": "The last line holds one short word, set apart from the rest.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "orphan-word",
+      "severity": "error",
+      "scene": "orphan",
+      "layer": "h"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "too-many-colors",
+  "title": "Too many colors",
+  "why": "Six different hex colors are written into the layers, none from the palette.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "too-many-colors",
+      "severity": "error",
+      "scene": "rainbow"
+    }
+  ]
+}

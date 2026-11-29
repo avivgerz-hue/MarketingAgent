@@ -1,0 +1,14 @@
+{
+  "id": "energy-mismatch",
+  "title": "Energy against the music",
+  "why": "The music builds, but every move happens in the first two seconds of a twenty second film.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "energy-curve-mismatch",
+      "severity": "warning",
+      "scene": "front"
+    }
+  ]
+}

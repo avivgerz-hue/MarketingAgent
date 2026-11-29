@@ -45,7 +45,13 @@ export interface MotionTrack {
   unit: string;
   index: number;
   property: string;
-  segments: { start: number; end: number; from: number | string; to: number | string; ease: string }[];
+  segments: {
+    start: number;
+    end: number;
+    from: number | string;
+    to: number | string;
+    ease: string;
+  }[];
 }
 
 export interface MotionScene {

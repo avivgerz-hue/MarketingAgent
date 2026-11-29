@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "too-many-colors",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "rainbow",
+      "duration": 5,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "a",
+          "component": "title",
+          "props": {
+            "text": "Color",
+            "fit": "shrink",
+            "color": "#ff0000"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 1,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.25,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "b",
+          "component": "title",
+          "props": {
+            "text": "Color",
+            "fit": "shrink",
+            "color": "#00cc00"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 3,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.5499999999999999,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "c",
+          "component": "title",
+          "props": {
+            "text": "Color",
+            "fit": "shrink",
+            "color": "#0000ff"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 5,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.85,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "d",
+          "component": "title",
+          "props": {
+            "text": "Color",
+            "fit": "shrink",
+            "color": "#ff00ff"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 7,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 1.1500000000000001,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "e",
+          "component": "title",
+          "props": {
+            "text": "Color",
+            "fit": "shrink",
+            "color": "#00ffff"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 9,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 1.45,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "f",
+          "component": "title",
+          "props": {
+            "text": "Color",
+            "fit": "shrink",
+            "color": "#ffcc00"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 11,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 1.75,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

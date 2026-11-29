@@ -1,0 +1,16 @@
+{
+  "id": "silent-gap",
+  "title": "A silent gap",
+  "why": "The mix goes silent for four seconds in the middle of the film.",
+  "stage": "audio",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "silent-gap",
+      "severity": "error",
+      "scene": "a",
+      "layer": "mix"
+    }
+  ],
+  "setupArgs": ["gap"]
+}

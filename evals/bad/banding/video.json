@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "banding",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal",
+    "overrides": {
+      "colors": {
+        "ground": "#0b0c0f",
+        "ink": "#e8e8ea"
+      },
+      "finish": {
+        "grain": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "ramp",
+      "duration": 3.4,
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1,
+            "to": {
+              "zoom": 1
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {
+            "kind": "solid",
+            "color": "#0b0c0f"
+          }
+        },
+        {
+          "id": "photo",
+          "component": "image",
+          "props": {
+            "src": "assets/ramp.png",
+            "fit": "cover"
+          },
+          "layout": {
+            "frame": "full",
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          }
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Smooth?",
+            "fit": "shrink",
+            "color": "#e8e8ea"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 5,
+              "rows": 3
+            },
+            "valign": "center",
+            "overlap": true
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

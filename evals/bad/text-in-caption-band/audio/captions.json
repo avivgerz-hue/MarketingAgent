@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "aspect": "16:9",
+  "maxCharsPerLine": 42,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.5,
+      "end": 3.5,
+      "text": "This is a caption",
+      "lines": [
+        [
+          {
+            "text": "This",
+            "start": 0.5,
+            "end": 1
+          },
+          {
+            "text": "is",
+            "start": 1,
+            "end": 1.5
+          },
+          {
+            "text": "a",
+            "start": 1.5,
+            "end": 2
+          },
+          {
+            "text": "caption",
+            "start": 2,
+            "end": 3.5
+          }
+        ]
+      ]
+    }
+  ]
+}

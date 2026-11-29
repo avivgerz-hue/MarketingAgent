@@ -61,9 +61,7 @@ export function targetCurve(target: EnergyTarget, duration: number, bins: number
       ? ENERGY_SHAPES[target]?.map(([x, y]) => [x * duration, y] as [number, number])
       : (target as [number, number][]);
   if (!points || points.length === 0) return [];
-  return Array.from({ length: bins }, (_, i) =>
-    lerpPoints(points, ((i + 0.5) / bins) * duration),
-  );
+  return Array.from({ length: bins }, (_, i) => lerpPoints(points, ((i + 0.5) / bins) * duration));
 }
 
 /**

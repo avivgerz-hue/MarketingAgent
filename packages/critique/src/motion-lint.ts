@@ -1,11 +1,10 @@
-import type { MotionAnimation, MotionFilm, MotionLayer, MotionScene } from "@marketingagent/compiler";
-import {
-  curveDistance,
-  type EnergyTarget,
-  measuredEnergy,
-  smooth,
-  targetCurve,
-} from "./energy.js";
+import type {
+  MotionAnimation,
+  MotionFilm,
+  MotionLayer,
+  MotionScene,
+} from "@marketingagent/compiler";
+import { curveDistance, type EnergyTarget, measuredEnergy, smooth, targetCurve } from "./energy.js";
 import { type Finding, round } from "./types.js";
 
 /** What a genre playbook says about pace, as far as motion lint is concerned. */
@@ -66,7 +65,14 @@ const SCREEN_MOVES: ReadonlySet<string> = new Set([
   "wipe",
 ]);
 
-const LINEAR_OK: ReadonlySet<string> = new Set(["drift", "push-in", "track", "race", "type", "count"]);
+const LINEAR_OK: ReadonlySet<string> = new Set([
+  "drift",
+  "push-in",
+  "track",
+  "race",
+  "type",
+  "count",
+]);
 
 /** Presets that move many pieces on purpose at once: a chart drawing, a diagram focusing. */
 const UNISON_OK: ReadonlySet<string> = new Set([
@@ -81,7 +87,14 @@ const UNISON_OK: ReadonlySet<string> = new Set([
 ]);
 
 /** Components built of many pieces that are meant to arrive together (a logo forming, a chart drawing). */
-const COMPOSITES: ReadonlySet<string> = new Set(["logo", "chart", "diagram", "device", "code", "math"]);
+const COMPOSITES: ReadonlySet<string> = new Set([
+  "logo",
+  "chart",
+  "diagram",
+  "device",
+  "code",
+  "math",
+]);
 
 const fmt = (t: number) => `${t.toFixed(2)} s`;
 
@@ -264,7 +277,8 @@ function deadAir(ctx: Ctx, pace: PaceStandard): Finding[] {
     const allowed = Math.max(pace.deadAirSeconds, reading) + (isEnd ? 1 : 0);
     const length = to - from;
     if (length <= allowed) continue;
-    const scene = m.scenes.find((s) => mid >= s.start && mid < s.end) ?? m.scenes[m.scenes.length - 1];
+    const scene =
+      m.scenes.find((s) => mid >= s.start && mid < s.end) ?? m.scenes[m.scenes.length - 1];
     out.push({
       rule: "dead-air",
       source: "motion",
@@ -347,7 +361,7 @@ function tooBusy(ctx: Ctx): Finding[] {
         frame: ctx.frame(r.at),
         timeSec: round(r.at),
         message: `${r.peak} things move at once around ${fmt(r.at)} in scene "${scene.id}" (${r.layers.slice(0, 6).join(", ")}${r.layers.length > 6 ? ", ..." : ""}). The ${m.pack} pack carries ${m.maxConcurrent}.`,
-        fix: "Spread the entrances over time (later \"in.at\" for some), drop the least important motion, or let some layers simply appear with no animation.",
+        fix: 'Spread the entrances over time (later "in.at" for some), drop the least important motion, or let some layers simply appear with no animation.',
         details: { peak: r.peak, limit: m.maxConcurrent },
       });
     }
@@ -371,7 +385,12 @@ function missingExit(ctx: Ctx, pace: PaceStandard): Finding[] {
         const arrived =
           Math.max(0, ...old.animations.filter((a) => a.slot === "in").map((a) => a.finish)) || 0;
         const read = (2 * old.readWords) / Math.max(1, pace.wordsPerSecond * 1.4);
-        return !hasExit && old.to >= scene.duration - 1e-3 && arrived + read <= arrives && old.from < arrives;
+        return (
+          !hasExit &&
+          old.to >= scene.duration - 1e-3 &&
+          arrived + read <= arrives &&
+          old.from < arrives
+        );
       });
       const visible = stale.reduce((n, l) => n + l.readWords, 0) + incoming.readWords;
       if (stale.length >= 1 && visible > MOTION_LIMITS.staleWords) {
@@ -480,7 +499,9 @@ function isHero(layer: MotionLayer, canvas: { width: number; height: number }): 
     return headline && layer.text.sizePx >= 0.06 * Math.min(canvas.width, canvas.height);
   }
   const share = (layer.ink.w * layer.ink.h) / (canvas.width * canvas.height);
-  const media = ["device", "image", "chart", "diagram", "code", "logo", "math"].includes(layer.component);
+  const media = ["device", "image", "chart", "diagram", "code", "logo", "math"].includes(
+    layer.component,
+  );
   return media && share >= MOTION_LIMITS.heroAreaShare;
 }
 
@@ -499,7 +520,10 @@ function focalConflict(ctx: Ctx): Finding[] {
       for (const b of heroes) {
         if (a === b || a.layer.id > b.layer.id) continue;
         const overlap = Math.min(a.to, b.to) - Math.max(a.from, b.from);
-        if (Math.abs(a.from - b.from) <= MOTION_LIMITS.heroStartWindow && overlap >= MOTION_LIMITS.heroOverlapSec) {
+        if (
+          Math.abs(a.from - b.from) <= MOTION_LIMITS.heroStartWindow &&
+          overlap >= MOTION_LIMITS.heroOverlapSec
+        ) {
           if (!together.includes(a)) together.push(a);
           if (!together.includes(b)) together.push(b);
         }
@@ -516,7 +540,7 @@ function focalConflict(ctx: Ctx): Finding[] {
         frame: ctx.frame(scene.start + at),
         timeSec: round(scene.start + at),
         message: `${together.length} hero elements animate together at ${fmt(scene.start + at)} in scene "${scene.id}": ${together.map((h) => h.layer.id).join(", ")}. The eye cannot follow two big moves at once.`,
-        fix: "Let one lead: start the second at least 0.4 s after the first has landed, or make it a small quiet move. Mark the lead with \"focus\": true.",
+        fix: 'Let one lead: start the second at least 0.4 s after the first has landed, or make it a small quiet move. Mark the lead with "focus": true.',
         details: { layers: together.map((h) => h.layer.id) },
       });
     }
@@ -531,7 +555,9 @@ function offBeat(ctx: Ctx, pace: PaceStandard, hasMusic: boolean): Finding[] {
   const { m } = ctx;
   if (!pace.cutsOnBeat || !hasMusic || m.markers.beats.length < 2) return out;
   for (const cut of m.cuts) {
-    const beat = m.markers.beats.reduce((a, b) => (Math.abs(b - cut.time) < Math.abs(a - cut.time) ? b : a));
+    const beat = m.markers.beats.reduce((a, b) =>
+      Math.abs(b - cut.time) < Math.abs(a - cut.time) ? b : a,
+    );
     const delta = Math.abs(beat - cut.time);
     if (delta <= MOTION_LIMITS.beatToleranceSec) continue;
     out.push({

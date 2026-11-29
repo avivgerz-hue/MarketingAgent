@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "direction-clash",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "clash",
+      "duration": 4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "a",
+          "component": "title",
+          "props": {
+            "text": "From the right",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 2,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "slide",
+            "direction": "left",
+            "unit": "block",
+            "at": 0.3,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "b",
+          "component": "title",
+          "props": {
+            "text": "From the left",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 7,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "slide",
+            "direction": "right",
+            "unit": "block",
+            "at": 0.9,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

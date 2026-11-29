@@ -32,7 +32,7 @@ export const STRUCTURE_RULES = [
 export const STRUCTURE_LIMITS = {
   /** Words visible at once above which a scene is a wall of text. */
   wallWarn: 22,
-  wallError: 36,
+  wallError: 30,
   /** One text layer above which it is a paragraph. */
   paragraphWords: 20,
   minSceneSec: 1.2,
@@ -122,7 +122,7 @@ export function lintStructure(
       frame: frame(scene.start),
       timeSec: round(scene.start),
       message: `Scene "${scene.id}" lasts ${fmt(scene.duration)}, under the ${L.minSceneSec} s minimum. The viewer has no time to take it in.`,
-      fix: 'Lengthen it to 1.2 s or more, merge it into the scene before, or make a run of at least three short scenes with one consistent rhythm.',
+      fix: "Lengthen it to 1.2 s or more, merge it into the scene before, or make a run of at least three short scenes with one consistent rhythm.",
     });
   });
 
@@ -132,7 +132,8 @@ export function lintStructure(
     s.layers.filter((l) => l.text).map((l) => l.text?.value ?? ""),
   );
   const template = film.video.scenes[film.video.scenes.length - 1]?.template ?? "";
-  const hasCta = /cta|follow|outro|end-card|closing/.test(template) || words.some((w) => CTA_WORDS.test(w));
+  const hasCta =
+    /cta|follow|outro|end-card|closing/.test(template) || words.some((w) => CTA_WORDS.test(w));
   const wantsCta = options.needsCta ?? false;
   if (!hasCta && wantsCta) {
     const last = motion.scenes[motion.scenes.length - 1];
@@ -152,13 +153,16 @@ export function lintStructure(
   const first = motion.scenes[0];
   if (first && !options.hookOptional) {
     const window = options.hookWindowSeconds ?? 2.5;
+    const firstText = first.layers.find((l) => l.readWords > 0 && !l.fixed && !l.background);
     const moves = first.layers
       .filter((l) => !l.background && !l.fixed)
       .flatMap((l) => l.animations.filter((a) => !a.ambient).flatMap((a) => a.starts));
     const firstMove = moves.length > 0 ? Math.min(...moves) : Number.POSITIVE_INFINITY;
     const textLands = first.layers
       .filter((l) => l.readWords > 0 && !l.fixed)
-      .map((l) => Math.max(l.from, ...l.animations.filter((a) => a.slot === "in").map((a) => a.finish)));
+      .map((l) =>
+        Math.max(l.from, ...l.animations.filter((a) => a.slot === "in").map((a) => a.finish)),
+      );
     const hookAt = textLands.length > 0 ? Math.min(...textLands) : Number.POSITIVE_INFINITY;
     if (firstMove > L.hookStartSec + 1e-6) {
       out.push({
@@ -166,6 +170,7 @@ export function lintStructure(
         source: "structure",
         severity: firstMove > 1 ? "error" : "warning",
         scene: first.id,
+        layer: firstText?.id,
         frame: 0,
         timeSec: 0,
         message: `Nothing moves in the opening scene "${first.id}" until ${Number.isFinite(firstMove) ? fmt(firstMove) : "the end"}. Motion has to begin within ${L.hookStartSec} s of the first frame.`,
@@ -177,6 +182,7 @@ export function lintStructure(
         source: "structure",
         severity: hookAt > window * 1.6 ? "error" : "warning",
         scene: first.id,
+        layer: firstText?.id,
         frame: frame(hookAt),
         timeSec: round(hookAt),
         message: `The hook is not complete until ${Number.isFinite(hookAt) ? fmt(hookAt) : "never"} in scene "${first.id}". This genre needs it within ${window} s.`,
@@ -187,10 +193,16 @@ export function lintStructure(
 
   // too-many-fonts --------------------------------------------------------------------------
   const families = new Map<string, string>();
+  let layerOfFont: string | undefined;
   for (const scene of film.scenes) {
     for (const font of scene.fonts) {
       if (/mono|code|katex/i.test(font.family)) continue;
-      if (!families.has(font.family)) families.set(font.family, scene.id);
+      if (!families.has(font.family)) {
+        families.set(font.family, scene.id);
+        if (families.size === L.maxFonts + 1) {
+          layerOfFont = scene.layers.find((l) => l.text && l.text.sizePx > 0)?.id;
+        }
+      }
     }
   }
   if (families.size > L.maxFonts) {
@@ -200,7 +212,9 @@ export function lintStructure(
       source: "structure",
       severity: families.size > 3 ? "error" : "warning",
       scene: [...families.values()][L.maxFonts],
-      message: `The film uses ${families.size} typefaces (${names.join(", ")}). A film has one display and one text face; the rest is weight, size and case.`,
+      layer: layerOfFont,
+      frame: 0,
+      message: `The film uses ${families.size} typefaces (${names.join(", ")}); the ${names[L.maxFonts]} appears first in scene "${[...families.values()][L.maxFonts]}". A film has one display and one text face; the rest is weight, size and case.`,
       fix: 'Remove "font" overrides until two families remain, or switch the pack\'s type with the style "mix".',
       details: { families: names },
     });
@@ -209,11 +223,16 @@ export function lintStructure(
   // too-many-colors -------------------------------------------------------------------------
   const palette = new Set(Object.values(film.style.colors).map((c) => String(c).toLowerCase()));
   const loose = new Map<string, string>();
+  const looseLayer = new Map<string, string>();
+  let currentLayer = "";
   const scan = (value: unknown, where: string, key = "") => {
     if (typeof value === "string") {
       if (/^#[0-9a-f]{6}$/i.test(value) && /color|fill|stroke|emphasis|tone|bg/i.test(key)) {
         const hex = value.toLowerCase();
-        if (!palette.has(hex) && !loose.has(hex)) loose.set(hex, where);
+        if (!palette.has(hex) && !loose.has(hex)) {
+          loose.set(hex, where);
+          looseLayer.set(hex, currentLayer);
+        }
       }
     } else if (Array.isArray(value)) value.forEach((v) => scan(v, where, key));
     else if (typeof value === "object" && value) {
@@ -221,7 +240,10 @@ export function lintStructure(
     }
   };
   for (const scene of film.video.scenes) {
-    for (const layer of scene.layers ?? []) scan(layer.props, scene.id);
+    for (const layer of scene.layers ?? []) {
+      currentLayer = layer.id;
+      scan(layer.props, scene.id);
+    }
   }
   if (loose.size > L.looseColorsWarn) {
     out.push({
@@ -229,7 +251,9 @@ export function lintStructure(
       source: "structure",
       severity: loose.size > L.looseColorsError ? "error" : "warning",
       scene: [...loose.values()][L.looseColorsWarn],
-      message: `${loose.size} hex colors outside the ${film.style.name} palette are written into layers (${[...loose.keys()].slice(0, 6).join(", ")}). A film has a ground, an ink, a muted tone and one accent.`,
+      layer: looseLayer.get([...loose.keys()][L.looseColorsWarn] as string),
+      frame: 0,
+      message: `${loose.size} hex colors outside the ${film.style.name} palette are written into layers (${[...loose.keys()].slice(0, 6).join(", ")}); the ${L.looseColorsWarn + 1}th is in scene "${[...loose.values()][L.looseColorsWarn]}". A film has a ground, an ink, a muted tone and one accent.`,
       fix: 'Use the pack\'s color tokens ("ink", "muted", "accent") instead of hex values, or change the palette once in style.overrides.',
       details: { colors: [...loose.keys()] },
     });
@@ -290,8 +314,12 @@ export function lintStructure(
           const from = Math.max(scene.start + layer.from, cap.from);
           const to = Math.min(scene.start + layer.to, cap.to);
           if (to - from < 0.2) continue;
-          const w = Math.min(layer.ink.x + layer.ink.w, cap.ink.x + cap.ink.w) - Math.max(layer.ink.x, cap.ink.x);
-          const h = Math.min(layer.ink.y + layer.ink.h, cap.ink.y + cap.ink.h) - Math.max(layer.ink.y, cap.ink.y);
+          const w =
+            Math.min(layer.ink.x + layer.ink.w, cap.ink.x + cap.ink.w) -
+            Math.max(layer.ink.x, cap.ink.x);
+          const h =
+            Math.min(layer.ink.y + layer.ink.h, cap.ink.y + cap.ink.h) -
+            Math.max(layer.ink.y, cap.ink.y);
           if (w <= 0 || h <= 0 || w * h < 4 * unit * unit) continue;
           if (reported >= 3) break;
           reported += 1;

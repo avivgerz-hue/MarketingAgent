@@ -67,16 +67,44 @@ export function scoreLines(m: EvalMetrics): ScoreLine[] {
       0.2 * clamp((m.peakConcurrent - m.concurrentLimit) / 4) +
       0.2 * clamp(m.stillShare / 0.35));
   return [
-    line("check", m.checkErrors * 100 + m.checkWarnings, clamp(1 - 0.5 * m.checkErrors - 0.04 * m.checkWarnings)),
-    line("lint", m.lintErrors * 100 + m.lintWarnings, clamp(1 - 0.3 * m.lintErrors - 0.05 * m.lintWarnings)),
-    line("reading", m.readingMargin, m.readingMargin === null ? null : ramp(m.readingMargin, 0.8, 1.3)),
+    line(
+      "check",
+      m.checkErrors * 100 + m.checkWarnings,
+      clamp(1 - 0.5 * m.checkErrors - 0.04 * m.checkWarnings),
+    ),
+    line(
+      "lint",
+      m.lintErrors * 100 + m.lintWarnings,
+      clamp(1 - 0.3 * m.lintErrors - 0.05 * m.lintWarnings),
+    ),
+    line(
+      "reading",
+      m.readingMargin,
+      m.readingMargin === null ? null : ramp(m.readingMargin, 0.8, 1.3),
+    ),
     line("contrast", m.minContrast, m.minContrast === null ? null : ramp(m.minContrast, 3, 7)),
     line("motion", Number(motion.toFixed(3)), clamp(motion)),
-    line("energy", m.energyDistance, m.energyDistance === null ? null : ramp(-m.energyDistance, -0.8, -0.3)),
+    line(
+      "energy",
+      m.energyDistance,
+      m.energyDistance === null ? null : ramp(-m.energyDistance, -0.8, -0.3),
+    ),
     line("loudness", m.lufsOff, lufs === null || peakOk === null ? lufs : lufs * peakOk),
-    line("captions", m.captionDriftMs, m.captionDriftMs === null ? null : ramp(-m.captionDriftMs, -150, -40)),
-    line("cutsOnBeat", m.cutOnBeatMs, m.cutOnBeatMs === null ? null : ramp(-m.cutOnBeatMs, -80, -20)),
-    line("speed", m.renderSecPerFilmSec, m.renderSecPerFilmSec === null ? null : ramp(-m.renderSecPerFilmSec, -8, -1.5)),
+    line(
+      "captions",
+      m.captionDriftMs,
+      m.captionDriftMs === null ? null : ramp(-m.captionDriftMs, -150, -40),
+    ),
+    line(
+      "cutsOnBeat",
+      m.cutOnBeatMs,
+      m.cutOnBeatMs === null ? null : ramp(-m.cutOnBeatMs, -80, -20),
+    ),
+    line(
+      "speed",
+      m.renderSecPerFilmSec,
+      m.renderSecPerFilmSec === null ? null : ramp(-m.renderSecPerFilmSec, -8, -1.5),
+    ),
   ];
 }
 

@@ -1,0 +1,14 @@
+{
+  "id": "flicker",
+  "title": "Flicker",
+  "why": "A full frame shape toggles its opacity every other frame.",
+  "stage": "pixels",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "flicker",
+      "severity": "error",
+      "scene": "strobe"
+    }
+  ]
+}

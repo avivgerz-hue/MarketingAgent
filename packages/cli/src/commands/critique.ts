@@ -25,7 +25,7 @@ export const critiqueCommand: Command = {
   name: "critique",
   summary:
     "Look at the film like a post production house: motion and pixel lint, onion skin strips, motion graphs, attention maps, a timeline, the audio, and a rubric to fill in.",
-  usage: `${PRODUCT.cli} critique [project-dir] [--scene <id>] [--aspect 16:9|9:16|1:1|all] [--out <folder>] [--no-render] [--platform tiktok|reels|shorts|all] [--verify] [--json]`,
+  usage: `${PRODUCT.cli} critique [project-dir] [--scene <id>] [--aspect 16:9|9:16|1:1|all] [--out <folder>] [--no-render] [--no-images] [--platform tiktok|reels|shorts|all] [--verify] [--json]`,
   positionals: [0, 1],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
@@ -42,7 +42,12 @@ export const critiqueCommand: Command = {
     out: {
       type: "string",
       value: "<folder>",
-      description: "Where to write. Default: critique/ in the project (critique/<aspect>/ for several).",
+      description:
+        "Where to write. Default: critique/ in the project (critique/<aspect>/ for several).",
+    },
+    "no-images": {
+      type: "boolean",
+      description: "Measure and lint only: do not draw the pictures (for evals and scripts).",
     },
     "no-render": {
       type: "boolean",
@@ -51,7 +56,8 @@ export const critiqueCommand: Command = {
     platform: {
       type: "string",
       value: "<tiktok|reels|shorts|all>",
-      description: "On 9:16, the platforms whose interface zones to keep clear (default: all three).",
+      description:
+        "On 9:16, the platforms whose interface zones to keep clear (default: all three).",
     },
     verify: {
       type: "boolean",
@@ -61,7 +67,8 @@ export const critiqueCommand: Command = {
     style: {
       type: "string",
       value: "<pack>",
-      description: "Critique with this style pack instead of the one in video.json. Nothing is saved.",
+      description:
+        "Critique with this style pack instead of the one in video.json. Nothing is saved.",
     },
   },
   async run(args, io, deps): Promise<CommandResult> {
@@ -75,9 +82,14 @@ export const critiqueCommand: Command = {
     if (boolOption(args, "verify")) {
       const file = join(critiqueDir, "critique.json");
       if (!existsSync(file)) {
-        throw new ProjectError("usage", `There is no ${file}. Run \`${PRODUCT.cli} critique\` first.`);
+        throw new ProjectError(
+          "usage",
+          `There is no ${file}. Run \`${PRODUCT.cli} critique\` first.`,
+        );
       }
-      const data = JSON.parse(readFileSync(file, "utf8")) as Awaited<ReturnType<typeof critiqueFilm>>;
+      const data = JSON.parse(readFileSync(file, "utf8")) as Awaited<
+        ReturnType<typeof critiqueFilm>
+      >;
       const check = checkRubric(data.rubric, imagesToOpen(data));
       const text = check.ok
         ? `Rubric complete. Average ${check.average?.toFixed(2)} over ${RUBRIC.length} dimensions. MA Score ${data.maScore}. ${data.summary.errors} errors, ${data.summary.warnings} warnings.`
@@ -97,7 +109,9 @@ export const critiqueCommand: Command = {
       : undefined;
     for (const name of platforms ?? []) {
       if (!listPlatforms().includes(name)) {
-        throw new UsageError(`Unknown platform "${name}". Use ${listPlatforms().join(", ")} or all.`);
+        throw new UsageError(
+          `Unknown platform "${name}". Use ${listPlatforms().join(", ")} or all.`,
+        );
       }
     }
     const aspects: Aspect[] = aspectsFrom(args, project);
@@ -112,6 +126,7 @@ export const critiqueCommand: Command = {
             scene: stringOption(args, "scene"),
             outDir: aspects.length > 1 ? join(critiqueDir, aspect.replace(":", "x")) : critiqueDir,
             render: !boolOption(args, "no-render"),
+            images: !boolOption(args, "no-images"),
             platforms,
           },
         ),
@@ -123,10 +138,17 @@ export const critiqueCommand: Command = {
         `${r.aspect}: ${r.pass ? "no errors" : "ERRORS"} (${r.summary.errors} errors, ${r.summary.warnings} warnings, ${r.summary.info} notes). MA Score ${r.maScore}. ${r.outDir}`,
       );
       for (const f of r.findings.slice(0, 40)) lines.push(`  ${formatFinding(f)}`);
-      if (r.findings.length > 40) lines.push(`  ... and ${r.findings.length - 40} more in critique.json`);
-      lines.push("  Open every image below, then fill in the rubric in critique.json and run critique --verify:");
+      if (r.findings.length > 40)
+        lines.push(`  ... and ${r.findings.length - 40} more in critique.json`);
+      lines.push(
+        "  Open every image below, then fill in the rubric in critique.json and run critique --verify:",
+      );
       for (const image of imagesToOpen(r)) lines.push(`    ${join(r.outDir, image)}`);
     }
-    return { ok: results.every((r) => r.pass), text: lines.join("\n"), data: { critiques: results } };
+    return {
+      ok: results.every((r) => r.pass),
+      text: lines.join("\n"),
+      data: { critiques: results },
+    };
   },
 };

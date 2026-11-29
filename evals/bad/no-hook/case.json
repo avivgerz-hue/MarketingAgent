@@ -1,0 +1,15 @@
+{
+  "id": "no-hook",
+  "title": "No hook",
+  "why": "The first words arrive after a second and a half of nothing.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "no-hook",
+      "severity": "error",
+      "scene": "slow",
+      "layer": "h"
+    }
+  ]
+}

@@ -31,7 +31,12 @@ interface Windows {
 export async function measureFile(
   file: string,
   runner: Runner = run,
-): Promise<Pick<AudioMetrics, "integratedLufs" | "truePeakDb" | "loudnessRange" | "clippedSamples" | "silentGaps">> {
+): Promise<
+  Pick<
+    AudioMetrics,
+    "integratedLufs" | "truePeakDb" | "loudnessRange" | "clippedSamples" | "silentGaps"
+  >
+> {
   const loud = await runner(
     "ffmpeg",
     ["-hide_banner", "-nostats", "-i", file, "-af", "ebur128=peak=true", "-f", "null", "-"],
@@ -53,7 +58,17 @@ export async function measureFile(
   const clipped = [...stats.stderr.matchAll(/Number of clipped samples:\s*(\d+)/gi)].pop();
   const silence = await runner(
     "ffmpeg",
-    ["-hide_banner", "-nostats", "-i", file, "-af", "silencedetect=n=-48dB:d=0.8", "-f", "null", "-"],
+    [
+      "-hide_banner",
+      "-nostats",
+      "-i",
+      file,
+      "-af",
+      "silencedetect=n=-48dB:d=0.8",
+      "-f",
+      "null",
+      "-",
+    ],
     { timeoutMs: 120_000 },
   );
   const gaps: { from: number; to: number }[] = [];
@@ -77,12 +92,26 @@ export async function measureFile(
   };
 }
 
-async function rmsDb(file: string, windows: [number, number][], runner: Runner): Promise<number | undefined> {
+async function rmsDb(
+  file: string,
+  windows: [number, number][],
+  runner: Runner,
+): Promise<number | undefined> {
   if (windows.length === 0) return undefined;
   const expr = windows.map(([a, b]) => `between(t,${a.toFixed(3)},${b.toFixed(3)})`).join("+");
   const result = await runner(
     "ffmpeg",
-    ["-hide_banner", "-nostats", "-i", file, "-af", `aselect='${expr}',astats=metadata=0`, "-f", "null", "-"],
+    [
+      "-hide_banner",
+      "-nostats",
+      "-i",
+      file,
+      "-af",
+      `aselect='${expr}',astats=metadata=0`,
+      "-f",
+      "null",
+      "-",
+    ],
     { timeoutMs: 120_000 },
   );
   const m = [...result.stderr.matchAll(/RMS level dB:\s*(-?\d+(?:\.\d+)?|-inf)/g)].pop();
@@ -132,12 +161,20 @@ export async function measureAudio(
   let voiceToMusicDb = report?.balance?.voiceToMusicDb;
   const voice = join(audio, "voice.wav");
   const music = join(audio, "music.wav");
-  if (voiceToMusicDb === undefined && existsSync(voice) && existsSync(music) && options.words?.length) {
+  if (
+    voiceToMusicDb === undefined &&
+    existsSync(voice) &&
+    existsSync(music) &&
+    options.words?.length
+  ) {
     const windows = speechWindows(options.words);
     const v = await rmsDb(voice, windows, runner);
     const m = await rmsDb(music, windows, runner);
     if (v !== undefined && m !== undefined) {
-      voiceToMusicDb = round(v + (report?.gains?.voiceDb ?? 0) - (m + (report?.gains?.musicDb ?? 0)), 1);
+      voiceToMusicDb = round(
+        v + (report?.gains?.voiceDb ?? 0) - (m + (report?.gains?.musicDb ?? 0)),
+        1,
+      );
     }
   }
   return {
@@ -149,7 +186,10 @@ export async function measureAudio(
   };
 }
 
-export function lintAudio(metrics: AudioMetrics, film: { duration: number; fps: number }): Finding[] {
+export function lintAudio(
+  metrics: AudioMetrics,
+  film: { duration: number; fps: number; speechStart?: number | undefined },
+): Finding[] {
   const out: Finding[] = [];
   if (!metrics.present) return out;
   const frame = (t: number) => Math.round(t * film.fps);
@@ -160,6 +200,7 @@ export function lintAudio(metrics: AudioMetrics, film: { duration: number; fps: 
         rule: "loudness-off-target",
         source: "audio",
         severity: off > 3 ? "error" : "warning",
+        layer: "mix",
         message: `The mix measures ${metrics.integratedLufs.toFixed(1)} LUFS integrated, ${off.toFixed(1)} LU from the ${metrics.targetLufs} LUFS target.`,
         fix: "Run `mix` again: it measures and corrects to the target. If you changed audio levels by hand, remove the manual gain.",
       });
@@ -170,6 +211,7 @@ export function lintAudio(metrics: AudioMetrics, film: { duration: number; fps: 
       rule: "true-peak",
       source: "audio",
       severity: "error",
+      layer: "mix",
       message: `The true peak is ${metrics.truePeakDb.toFixed(1)} dBTP, above the -1 dBTP limit. It will clip on some players.`,
       fix: "Run `mix` again with the master limiter on, or lower the overall level by 1 to 2 dB.",
     });
@@ -179,6 +221,7 @@ export function lintAudio(metrics: AudioMetrics, film: { duration: number; fps: 
       rule: "clipping",
       source: "audio",
       severity: "error",
+      layer: "mix",
       message: `${metrics.clippedSamples} samples in the mix are clipped. Clipping is audible as crackle.`,
       fix: "Lower the level of the loudest track (voice, music or effects) and run `mix` again.",
     });
@@ -191,6 +234,7 @@ export function lintAudio(metrics: AudioMetrics, film: { duration: number; fps: 
       rule: "silent-gap",
       source: "audio",
       severity: length > 2 ? "error" : "warning",
+      layer: "mix",
       frame: frame(gap.from),
       timeSec: round(gap.from),
       message: `The mix is silent from ${gap.from.toFixed(1)} s to ${to.toFixed(1)} s (${length.toFixed(1)} s) in the middle of the film. Silence reads as a dropout unless it is a choice.`,
@@ -202,6 +246,9 @@ export function lintAudio(metrics: AudioMetrics, film: { duration: number; fps: 
       rule: "music-drowns-voice",
       source: "audio",
       severity: metrics.voiceToMusicDb < 3 ? "error" : "warning",
+      layer: "music",
+      frame: frame(film.speechStart ?? 0),
+      timeSec: round(film.speechStart ?? 0),
       message: `While the voice speaks it is only ${metrics.voiceToMusicDb.toFixed(1)} dB above the music. It needs at least 8 dB, and 10 or more to be easy to follow.`,
       fix: "Lower `audio.music.level` (or raise the ducking depth with `audio.mix`), then run `mix` again.",
     });
@@ -211,6 +258,9 @@ export function lintAudio(metrics: AudioMetrics, film: { duration: number; fps: 
       rule: "caption-drift",
       source: "audio",
       severity: metrics.captionDriftMs > 150 ? "error" : "warning",
+      layer: "captions",
+      frame: frame(film.speechStart ?? 0),
+      timeSec: round(film.speechStart ?? 0),
       message: `Captions are ${Math.round(metrics.captionDriftMs)} ms off the speech on average (limit 80 ms).`,
       fix: "Run `captions` again after `voice`, so the cues come from the final word times.",
     });

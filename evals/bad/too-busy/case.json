@@ -1,0 +1,14 @@
+{
+  "id": "too-busy",
+  "title": "Too many things moving at once",
+  "why": "Nine different layers move together in a calm pack.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "too-busy",
+      "severity": "warning",
+      "scene": "busy"
+    }
+  ]
+}

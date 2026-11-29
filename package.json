@@ -22,18 +22,25 @@
     "ma": "node packages/cli/bin/marketingagent.mjs",
     "doctor": "node packages/cli/bin/marketingagent.mjs doctor",
     "smoke": "node packages/cli/bin/marketingagent.mjs doctor --smoke-test",
-    "check:determinism": "node scripts/check-determinism.mjs"
+    "check:determinism": "node scripts/check-determinism.mjs",
+    "eval": "node evals/run.mjs",
+    "eval:accept": "node evals/run.mjs --accept",
+    "eval:museum": "vitest run evals/test/museum.test.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@marketingagent/cli": "workspace:*",
+    "@marketingagent/compiler": "workspace:*",
+    "@marketingagent/critique": "workspace:*",
     "@marketingagent/engine": "workspace:*",
     "@marketingagent/lint": "workspace:*",
+    "@marketingagent/motion": "workspace:*",
+    "@marketingagent/project": "workspace:*",
+    "@marketingagent/scenes": "workspace:*",
+    "@marketingagent/schema": "workspace:*",
     "@types/node": "22.20.7",
     "typescript": "7.0.2",
     "vite": "7.3.8",
-    "vitest": "4.1.12",
-    "@marketingagent/scenes": "workspace:*",
-    "@marketingagent/schema": "workspace:*"
+    "vitest": "4.1.12"
   }
 }
