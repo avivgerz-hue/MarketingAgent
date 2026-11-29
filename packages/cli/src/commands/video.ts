@@ -36,7 +36,10 @@ import {
 const ASPECTS = ["16:9", "9:16", "1:1"] as const;
 
 const MODE_OPTIONS: Record<string, OptionSpec> = {
-  animatic: { type: "boolean", description: "270p at 10 fps. The fastest look, for timing and structure." },
+  animatic: {
+    type: "boolean",
+    description: "270p at 10 fps. The fastest look, for timing and structure.",
+  },
   draft: { type: "boolean", description: "540p at 15 fps. Fast, for iterating." },
   master: { type: "boolean", description: "1080p at the film's frame rate. For delivery." },
   "4k": { type: "boolean", description: "2160p master." },

@@ -197,7 +197,7 @@ describe("text component", () => {
   it("shrinks when asked and leaves a warning", () => {
     const layer = text(
       { text: "Everything fits", role: "display", fit: "shrink" },
-      { box: { col: 1, span: 7, row: 1, rows: 9 } },
+      { box: { col: 1, span: 4, row: 1, rows: 9 } },
     );
     const built = buildLayer(layer, ctxFor("16:9", layer));
     expect(built.diagnostics.map((d) => d.code)).toEqual(["text-shrunk"]);

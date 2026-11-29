@@ -340,7 +340,8 @@ function compileScene(
           isNarrated(
             built.text?.value ?? "",
             video.markers?.words,
-            timing.start + arrive,
+            // from when it first appears: the voice often says the words while they arrive
+            timing.start + (animIn ? animIn.at : 0),
             timing.start + leave,
           );
         const plain = minimumHoldSec(built.readWords);

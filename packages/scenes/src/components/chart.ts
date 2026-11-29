@@ -252,7 +252,8 @@ export function buildChart(layer: ChartLayer, ctx: BuildContext): Built {
       maxLines?: number;
     } = {},
   ) => {
-    words += value.split(/\s+/).length;
+    // Axis numbers and years are read at a glance; only labels with letters need reading time.
+    if (/\p{L}/u.test(value)) words += value.split(/\s+/).length;
     return staticText(ctx, value, {
       role: o.role ?? "body",
       scale: o.scale ?? (o.role && o.role !== "body" ? 1 : 0.8),

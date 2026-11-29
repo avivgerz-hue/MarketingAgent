@@ -44,7 +44,7 @@ export function readingsOf(motion: MotionFilm): Reading[] {
       const narrated = isNarrated(
         layer.text?.value ?? "",
         motion.markers.words,
-        scene.start + arrive,
+        scene.start + layer.from,
         scene.start + leave,
       );
       const plain = minimumHoldSec(layer.readWords);

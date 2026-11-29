@@ -253,7 +253,7 @@ export function graphHtml(
   const plotW = width - left - right;
   const panelH = 190;
   const gap = 36;
-  const top = 96;
+  const top = 122;
   const duration = Math.max(0.1, scene.duration);
   const x = (t: number) => left + (t / duration) * plotW;
   const height = top + PANELS.length * (panelH + gap) + 40;

@@ -209,3 +209,23 @@ describe("audio and captions", () => {
     expect(parseVideo(video).ok).toBe(true);
   });
 });
+
+describe("what critique reads from video.json", () => {
+  type Loose = {
+    meta: Record<string, unknown>;
+    scenes: ({ hold?: unknown; layers: { focus?: unknown }[] } & Record<string, unknown>)[];
+  };
+  it("accepts a genre, a deliberate hold and a focal layer", () => {
+    const video = sampleVideo() as unknown as Loose;
+    video.meta.genre = "product-launch";
+    (video.scenes[0] as Loose["scenes"][number]).hold = true;
+    ((video.scenes[0] as Loose["scenes"][number]).layers[1] as { focus?: unknown }).focus = true;
+    expect(parseVideo(video).ok).toBe(true);
+  });
+
+  it("refuses a genre that has no playbook", () => {
+    const video = sampleVideo() as unknown as Loose;
+    video.meta.genre = "telenovela";
+    expect(parseVideo(video).ok).toBe(false);
+  });
+});

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { CompiledFilm } from "@marketingagent/compiler";
 import type { Runner, RunResult } from "@marketingagent/engine";
-import type { Scene, VideoJson } from "@marketingagent/schema";
+import { resolveTiming, type Scene, type VideoJson } from "@marketingagent/schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   AudioToolError,
@@ -434,6 +434,30 @@ describe("snapping cuts to the beat", () => {
     expect(JSON.parse(await readFile(join(work, "video.json"), "utf8")).scenes[0].duration).toBe(
       4.45,
     );
+  });
+
+  it("moves a scene with its own start together with its cut, keeping its end", async () => {
+    const base = video();
+    // Give every scene an explicit start and keep the 0.5 s overlap of the transition.
+    let at = 0;
+    const scenes = base.scenes.map((sc, i) => {
+      const out = { ...sc, start: Number(at.toFixed(3)) } as Scene;
+      at += (sc.duration as number) - (i < base.scenes.length - 1 ? 0.5 : 0);
+      return out;
+    });
+    const project = await projectWith({ ...base, scenes });
+    const before = filmDuration(project);
+    const { project: next, moves } = await snapCuts(project, 0.25, true);
+    expect(moves.some((m) => m.moved)).toBe(true);
+    // the overlap of every transition is still its length, so the film still resolves
+    const timing = resolveTiming(next.video, 30);
+    expect(
+      timing.scenes[0] && timing.scenes[1] ? timing.scenes[0].end - timing.scenes[1].start : 0,
+    ).toBeCloseTo(0.5, 1);
+    expect(
+      timing.scenes[1] && timing.scenes[2] ? timing.scenes[1].end - timing.scenes[2].start : 0,
+    ).toBeCloseTo(0.5, 1);
+    expect(filmDuration(next)).toBeCloseTo(before, 1);
   });
 
   it("needs a beat grid", async () => {

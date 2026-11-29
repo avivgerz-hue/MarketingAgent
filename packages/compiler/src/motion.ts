@@ -77,7 +77,9 @@ export interface MotionScene {
     y?: number | undefined;
   }[];
   /** Where the camera starts, when the scene says (shares of the canvas and a zoom). */
-  cameraStart?: { x?: number | undefined; y?: number | undefined; zoom?: number | undefined } | undefined;
+  cameraStart?:
+    | { x?: number | undefined; y?: number | undefined; zoom?: number | undefined }
+    | undefined;
 }
 
 export interface MotionTransition {
@@ -149,9 +151,11 @@ function summarize(
     stagger: anim.stagger ?? 0,
     direction: anim.direction,
     starts,
+    // A slow tween in the background (a float, a drift) is secondary motion: it does not announce
+    // anything, so it is not counted as something starting or something moving.
     ambient:
       AMBIENT_PRESETS.has(anim.preset) ||
-      (anim.ease === "drift" && slot === "during" && anim.preset === "tween" && anim.duration >= 2),
+      (slot === "during" && anim.preset === "tween" && anim.duration >= 1.5),
   };
 }
 

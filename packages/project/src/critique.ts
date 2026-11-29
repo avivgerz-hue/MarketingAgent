@@ -25,7 +25,6 @@ import {
   focalLayer,
   frameAt,
   graphHtml,
-  parseHex,
   indexOf,
   lintAudio,
   lintLogos,
@@ -139,7 +138,11 @@ function toFinding(d: Diagnostic, motion: MotionFilm): Finding {
   };
 }
 
-function energyTargetOf(project: Project, genre: string | undefined, hasMusic: boolean): EnergyTarget {
+function energyTargetOf(
+  project: Project,
+  genre: string | undefined,
+  hasMusic: boolean,
+): EnergyTarget {
   // The energy curve is the music's. A silent film has no target to follow.
   if (!hasMusic) return undefined;
   const own = (project.video.audio?.music as { energy?: unknown } | undefined)?.energy;
@@ -515,13 +518,31 @@ export async function critiqueFilm(
           })
           .filter(({ w }) => w[1] - w[0] >= 2.0)
           .sort((a, b) => (b.l.text?.sizePx ?? 0) - (a.l.text?.sizePx ?? 0));
-        const pick = texts[0];
+        // The first text whose neighbourhood is quiet for the whole window: nothing else may be
+        // moving over it, or the measurement would follow that instead of the letters.
+        const pick = texts.find(({ l, w }) => {
+          const a = w[0] + 0.2;
+          const b = a + 24 / fps;
+          return !scene.layers.some(
+            (o) =>
+              o.id !== l.id &&
+              !o.background &&
+              o.animations.some(
+                (an) =>
+                  !an.ambient &&
+                  an.starts.some((st) => st < b && st + an.duration > a) &&
+                  o.ink.x < l.ink.x + l.ink.w + 20 &&
+                  o.ink.x + o.ink.w > l.ink.x - 20 &&
+                  o.ink.y < l.ink.y + l.ink.h + 20 &&
+                  o.ink.y + o.ink.h > l.ink.y - 20,
+              ),
+          );
+        });
         if (!pick) continue;
         const at = pick.w[0] + 0.2;
         const first = Math.min(maxFrame - 24, Math.round((scene.start + at) * fps));
         if (first >= 0) windows.push({ scene, layer: pick.l, at, first });
       }
-      // A 270p preview cannot show a tenth of a pixel; shimmer needs a real draft.
       if (windows.length > 0 && gray.width >= 200 && previewMode !== "animatic") {
         const wanted12 = windows.flatMap((w) => Array.from({ length: 24 }, (_, i) => w.first + i));
         const stack = await decodeRgbFrames(videoFile, wanted12, {
@@ -537,12 +558,7 @@ export async function critiqueFilm(
             motion,
             Math.max(8, motion.canvas.width * 0.02),
           );
-          const { rms, drift } = shimmerResidual(
-            stack,
-            idx,
-            region,
-            parseHex(w.layer.text?.color ?? ""),
-          );
+          const { rms, drift } = shimmerResidual(stack, idx, region);
           const f = shimmerFinding(w.scene, w.layer, w.at, motion, rms, drift, stack.width);
           if (f) findings.push(f);
         }
@@ -560,11 +576,20 @@ export async function critiqueFilm(
               .filter((a) => !a.ambient)
               .flatMap((a) => [Math.min(...a.starts), Math.max(...a.starts) + a.duration]),
           );
-        const from = Math.max(0, starts.length > 0 ? Math.min(...starts) - 0.05 : 0);
-        const to = Math.min(
-          scene.duration - 1 / fps,
-          starts.length > 0 ? Math.max(...starts) + 0.1 : scene.duration,
+        // Only frames where this scene is alone on screen: a transition shows the neighbour's text too.
+        const incoming = motion.transitions.find((t) => t.to === scene.id);
+        const outgoing = motion.transitions.find((t) => t.from === scene.id);
+        const firstMove = starts.length > 0 ? Math.min(...starts) - 0.05 : 0;
+        const lastMove = starts.length > 0 ? Math.max(...starts) + 0.1 : scene.duration;
+        let from = Math.max(incoming ? incoming.end - scene.start : 0, firstMove, 0);
+        let to = Math.min(
+          scene.duration - (outgoing ? outgoing.end - outgoing.start : 0) - 1 / fps,
+          lastMove,
         );
+        if (to - from < 0.5) {
+          from = Math.max(0, firstMove);
+          to = Math.min(scene.duration - 1 / fps, lastMove);
+        }
         const count = 10;
         const frames = [
           ...new Set(

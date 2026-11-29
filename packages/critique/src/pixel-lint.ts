@@ -42,8 +42,8 @@ export const PIXEL_LIMITS = {
   flickerWindow: 8,
   contrastWarn: 4.5,
   contrastError: 2.6,
-  zoneDensityWarn: 0.015,
-  zoneDensityError: 0.06,
+  zoneDensityWarn: 0.04,
+  zoneDensityError: 0.1,
   bandingScore: 0.25,
   shimmerPx: 0.15,
   logoShare: 0.09,
@@ -514,6 +514,7 @@ export function lintStills(
     if (motion.aspect === "9:16" && ctx.platforms && ctx.platforms.length > 0) {
       const data = safeZones();
       const luma = lumaOf(image);
+      const hits: { platform: string; zone: string; density: number }[] = [];
       for (const platform of ctx.platforms) {
         for (const zone of data.platforms[platform]?.zones ?? []) {
           const sx = image.width / data.canvas.width;
@@ -535,34 +536,43 @@ export function lintStills(
             }
           }
           const density = n > 0 ? edges / n : 0;
-          if (density > L.zoneDensityWarn && once(`zone:${platform}:${zone.id}:${scene.id}`)) {
-            const culprit = scene.layers
-              .filter((l) => !l.background && !l.fixed)
-              .find((l) => {
-                const bx = l.ink.x * (data.canvas.width / motion.canvas.width);
-                const by = l.ink.y * (data.canvas.height / motion.canvas.height);
-                const bw = l.ink.w * (data.canvas.width / motion.canvas.width);
-                const bh = l.ink.h * (data.canvas.height / motion.canvas.height);
-                return (
-                  bx < zone.x + zone.w &&
-                  bx + bw > zone.x &&
-                  by < zone.y + zone.h &&
-                  by + bh > zone.y
-                );
-              });
-            out.push({
-              rule: "unsafe-zone",
-              source: "pixel",
-              severity: density > L.zoneDensityError ? "error" : "warning",
-              scene: scene.id,
-              layer: culprit?.id,
-              frame,
-              timeSec: round(scene.start + at),
-              message: `Content sits under ${data.platforms[platform]?.name}'s ${zone.label} in scene "${scene.id}" (frame ${frame}, ${Math.round(density * 100)} percent of that area has detail).`,
-              fix: 'Keep text and the focal element inside the social frame: "layout": { "frame": "social" } for 9:16, away from the right edge and the bottom caption area.',
+          if (density > L.zoneDensityWarn) {
+            hits.push({
+              platform: data.platforms[platform]?.name ?? platform,
+              zone: zone.label,
+              density,
             });
           }
         }
+      }
+      if (hits.length > 0 && once(`zone:${scene.id}`)) {
+        const worst = Math.max(...hits.map((h) => h.density));
+        const culprit = scene.layers
+          .filter((l) => !l.background && !l.fixed)
+          .find((l) => {
+            const k = data.canvas.width / motion.canvas.width;
+            return ctx.platforms?.some((p) =>
+              data.platforms[p]?.zones.some(
+                (zn) =>
+                  l.ink.x * k < zn.x + zn.w &&
+                  (l.ink.x + l.ink.w) * k > zn.x &&
+                  l.ink.y * k < zn.y + zn.h &&
+                  (l.ink.y + l.ink.h) * k > zn.y,
+              ),
+            );
+          });
+        const names = [...new Set(hits.map((h) => `${h.platform} ${h.zone}`))];
+        out.push({
+          rule: "unsafe-zone",
+          source: "pixel",
+          severity: worst > L.zoneDensityError ? "error" : "warning",
+          scene: scene.id,
+          layer: culprit?.id,
+          frame,
+          timeSec: round(scene.start + at),
+          message: `Content sits under ${names.slice(0, 3).join("; ")}${names.length > 3 ? ` and ${names.length - 3} more` : ""} in scene "${scene.id}" (frame ${frame}, up to ${Math.round(worst * 100)} percent of an area has detail).`,
+          fix: 'Keep text and the focal element inside the social frame: "layout": { "frame": "social" } for 9:16, away from the right edge and the bottom caption area.',
+        });
       }
     }
 
@@ -779,7 +789,8 @@ export function shimmerFinding(
   return {
     rule: "shimmer",
     source: "pixel",
-    severity: rms > limit * 3 ? "error" : "warning",
+    // A crawl of about a pixel is plain to see; a fraction of one is a note to fix when you can.
+    severity: rms > 1.0 * scale ? "error" : "warning",
     scene: scene.id,
     layer: layer.id,
     frame,

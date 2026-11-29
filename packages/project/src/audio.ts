@@ -483,8 +483,16 @@ export async function snapCuts(
     } else if (!plain(i - 1)) {
       moves.push({ ...entry, reason: "the scene before it is not a plain number of seconds" });
     } else {
+      const shift = Math.round(delta * fps) / fps;
       const before = raw.scenes[i - 1] as { duration: number };
-      before.duration = Number((before.duration + Math.round(delta * fps) / fps).toFixed(4));
+      before.duration = Number((before.duration + shift).toFixed(4));
+      // A scene with its own start moves with the cut and keeps its end, so the overlap stays the
+      // length of the transition and the cuts after it do not move.
+      const here = raw.scenes[i] as { start?: unknown; duration?: unknown };
+      if (typeof here.start === "number" && typeof here.duration === "number") {
+        here.start = Number((here.start + shift).toFixed(4));
+        here.duration = Number((here.duration - shift).toFixed(4));
+      }
       moves.push({ ...entry, after: entry.beat, moved: true });
     }
   }
@@ -500,9 +508,12 @@ export async function snapCuts(
   }
   if (write && changed) {
     const next = await editVideoJson(project, (file) => {
-      (file.scenes as { duration?: unknown }[]).forEach((scene, i) => {
+      (file.scenes as { duration?: unknown; start?: unknown }[]).forEach((scene, i) => {
         const source = raw.scenes[i];
         if (source && typeof source.duration === "number") scene.duration = source.duration;
+        if (source && typeof source.start === "number" && typeof scene.start === "number") {
+          scene.start = source.start;
+        }
       });
     });
     return { project: next, moves };

@@ -221,3 +221,14 @@ describe("layoutText", () => {
     expect(layoutText({ ...base, text: "ok ☃" }).problems.join(" ")).toContain("no glyph");
   });
 });
+
+describe("word gaps in tracked capitals", () => {
+  it("opened tracking opens the gap between words too, so two words stay two words", () => {
+    const gapOf = (trackingEm: number) => {
+      const layout = layoutText({ ...base, text: "ONION SKIN", upper: true, trackingEm });
+      const [a, b] = layout.lines[0]?.words ?? [];
+      return (b?.x ?? 0) - ((a?.x ?? 0) + (a?.width ?? 0));
+    };
+    expect(gapOf(0.18)).toBeGreaterThan(gapOf(0) * 1.4);
+  });
+});

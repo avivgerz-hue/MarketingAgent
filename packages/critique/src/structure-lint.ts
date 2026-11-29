@@ -212,7 +212,8 @@ export function lintStructure(
     out.push({
       rule: "too-many-fonts",
       source: "structure",
-      severity: families.size > 3 ? "error" : "warning",
+      // A pack has three font slots by design (display, text, accent): three is a note, four an error.
+      severity: families.size > 3 ? "error" : "info",
       scene: [...families.values()][L.maxFonts],
       layer: layerOfFont,
       frame: 0,

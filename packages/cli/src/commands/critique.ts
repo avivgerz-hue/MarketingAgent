@@ -64,7 +64,10 @@ export const critiqueCommand: Command = {
       description:
         "Check the rubric you filled in in critique.json: every score, frames for scores under 9, every image opened. Prints the average.",
     },
-    animatic: { type: "boolean", description: "Render the preview at 270p and 10 fps: much faster, less detail." },
+    animatic: {
+      type: "boolean",
+      description: "Render the preview at 270p and 10 fps: much faster, less detail.",
+    },
     style: {
       type: "string",
       value: "<pack>",

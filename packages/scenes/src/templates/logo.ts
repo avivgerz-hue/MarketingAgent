@@ -149,7 +149,11 @@ function revealFor(
           duration: 0.5,
         },
       );
-      return { during, out: anim("fade", after(0.1), { unit: "items", duration: 0.5 }) };
+      // All the particles leave together: the pack's item stagger times 37 pieces runs past the scene.
+      return {
+        during,
+        out: anim("fade", after(0.1), { unit: "items", duration: 0.5, stagger: 0 }),
+      };
   }
 }
 

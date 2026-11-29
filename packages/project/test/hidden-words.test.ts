@@ -49,13 +49,24 @@ const finding = (word: string, timeSec: number) => ({
 
 describe("dropHiddenWords", () => {
   it("ignores a word of a layer that has not arrived, keeps it once it is in", () => {
-    const report = { ok: true, errors: [], warnings: [finding("Later", 1), finding("Later", 4), finding("First", 1)] };
+    const report = {
+      ok: true,
+      errors: [],
+      warnings: [finding("Later", 1), finding("Later", 4), finding("First", 1)],
+    };
     const out = dropHiddenWords(report, film);
-    expect(out.warnings.map((w) => `${w.message.match(/"(.+?)"/)?.[1]}@${w.timeSec}`)).toEqual(["Later@4", "First@1"]);
+    expect(out.warnings.map((w) => `${w.message.match(/"(.+?)"/)?.[1]}@${w.timeSec}`)).toEqual([
+      "Later@4",
+      "First@1",
+    ]);
   });
 
   it("leaves findings of other codes alone", () => {
-    const report = { ok: false, errors: [{ ...finding("Later", 1), code: "text_box_overflow" }], warnings: [] };
+    const report = {
+      ok: false,
+      errors: [{ ...finding("Later", 1), code: "text_box_overflow" }],
+      warnings: [],
+    };
     expect(dropHiddenWords(report, film).errors).toHaveLength(1);
   });
 });

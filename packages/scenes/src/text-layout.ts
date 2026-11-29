@@ -162,9 +162,12 @@ function layoutOnce(
   const space = measureRun(font, " ", size, input.trackingEm);
   // Tight display tracking would close the space between words completely, so a word gap never
   // gets narrower than a fifth of the type size, nor wider than a third (extended faces have wide spaces).
+  // Opened tracking (small capitals set at 0.1 to 0.2 em) spaces the letters as far apart as the
+  // words would be, so the gap between words grows by twice the tracking: "ONION SKIN", not "ONIONSKIN".
+  const open = Math.max(0, input.trackingEm);
   const gap = Math.min(
-    0.34 * size,
-    Math.max((space.advances[0] ?? 0) + input.trackingEm * size, 0.2 * size),
+    (0.34 + 2 * open) * size,
+    Math.max((space.advances[0] ?? 0) + (input.trackingEm + open) * size, 0.2 * size),
   );
   const COUNTER = "{n}";
   const textOf = (token: WordToken): string => {

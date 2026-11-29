@@ -41,7 +41,8 @@ export const MOTION_LIMITS = {
   energyWarn: 0.58,
   energyError: 0.72,
   heroAreaShare: 0.06,
-  heroStartWindow: 0.25,
+  /** Two heroes that start within this many seconds of each other are one lump, not a sequence. */
+  heroStartWindow: 0.1,
   heroOverlapSec: 0.3,
   staleWords: 14,
   clutterWords: 28,
@@ -260,6 +261,8 @@ export function activityIntervals(m: MotionFilm): [number, number][] {
     }
   }
   for (const t of m.transitions) list.push([t.start, t.end]);
+  // Burned in captions light up word by word: new text keeps arriving, so a captioned film is not still.
+  for (const c of m.captions) list.push([c.start, c.end]);
   return mergeIntervals(list);
 }
 
@@ -468,8 +471,13 @@ function directions(ctx: Ctx): Finding[] {
   for (const scene of ctx.m.scenes) {
     const used = new Map<string, { layer: string; at: number }[]>();
     for (const layer of scene.layers) {
-      // Small labels and captions are asides: a headline may drop while its label rises.
-      if (!real(layer) || layer.role === "label" || layer.role === "caption") continue;
+      // Supporting text is an aside: a headline may drop while its subhead and label rise.
+      if (
+        !real(layer) ||
+        (layer.text !== undefined && layer.role !== "display" && layer.role !== "headline")
+      ) {
+        continue;
+      }
       for (const anim of layer.animations) {
         if (anim.slot !== "in" || !anim.direction) continue;
         if (!["slide", "rise", "drop"].includes(anim.preset)) continue;
