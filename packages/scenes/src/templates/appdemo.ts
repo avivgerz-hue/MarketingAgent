@@ -228,7 +228,12 @@ const appShot = defineTemplate({
           // Wide: the action frame, because a demo is about the screen. Tall and square: the title
           // frame, below the headline.
           layout: {
-            box: box(kind === "phone" ? 4 : 1, kind === "phone" ? 6 : 12, hasHead ? 3 : 1, hasHead ? 10 : 12),
+            box: box(
+              kind === "phone" ? 4 : 1,
+              kind === "phone" ? 6 : 12,
+              hasHead ? 3 : 1,
+              hasHead ? 10 : 12,
+            ),
             frame: "action",
             valign: "center",
             ...(hasHead ? { overlap: true } : {}),

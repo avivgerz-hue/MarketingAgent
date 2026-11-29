@@ -139,7 +139,15 @@ function revealFor(
           ease: "outExpo",
         },
         // Once the particles have gathered, the solid mark and wordmark take their place.
-        { preset: "fade", unit: "labels", enter: true, scale: 0, to: { opacity: 1 }, at: after(0.05), duration: 0.5 },
+        {
+          preset: "fade",
+          unit: "labels",
+          enter: true,
+          scale: 0,
+          to: { opacity: 1 },
+          at: after(0.05),
+          duration: 0.5,
+        },
       );
       return { during, out: anim("fade", after(0.1), { unit: "items", duration: 0.5 }) };
   }

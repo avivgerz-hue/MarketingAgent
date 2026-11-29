@@ -207,9 +207,14 @@ const productReveal = defineTemplate({
         emphasis: ink.emphasis,
         fit: "fill",
         maxLines: 4,
-        layout: L(p.subhead ? { ...textBox, rows: 4 } : textBox, box(1, 12, 1, p.subhead ? 4 : 5), undefined, {
-          valign: p.subhead ? "end" : "center",
-        }),
+        layout: L(
+          p.subhead ? { ...textBox, rows: 4 } : textBox,
+          box(1, 12, 1, p.subhead ? 4 : 5),
+          undefined,
+          {
+            valign: p.subhead ? "end" : "center",
+          },
+        ),
         in: enter(0.5),
       }),
     ];
@@ -769,7 +774,7 @@ const ctaEndCard = defineTemplate({
       background(p.tone),
       title("headline", p.headline, {
         role: "display",
-        scale: 1.35,
+        scale: 1.7,
         color: ink.color,
         emphasis: ink.emphasis,
         align: "center",

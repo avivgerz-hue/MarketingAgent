@@ -5,28 +5,15 @@
   "summary": "Show the real interface doing one valuable job from start to finish: real screenshots, a cursor that moves like a person, zooms that guide the eye. The viewer should leave knowing exactly how it works.",
   "durations": {
     "default": 45,
-    "allowed": [
-      20,
-      30,
-      45,
-      60,
-      90
-    ],
+    "allowed": [20, 30, 45, 60, 90],
     "note": "A demo needs room: allow about 2.5 seconds per interaction and never show more than five."
   },
   "pacing": {
-    "averageShotSeconds": [
-      4,
-      7
-    ],
+    "averageShotSeconds": [4, 7],
     "minHoldSeconds": 1.8,
     "maxSceneSeconds": 9,
     "wordsPerSecond": 2.3,
-    "transitions": [
-      "push",
-      "dissolve",
-      "mask-wipe"
-    ],
+    "transitions": ["push", "dissolve", "mask-wipe"],
     "notes": "Zoom in before the click, ring what changed after it. Cut away as soon as the point lands."
   },
   "beats": [
@@ -34,112 +21,59 @@
       "id": "hook",
       "name": "Hook",
       "purpose": "State the job to be done, as the user would say it.",
-      "templates": [
-        "hero-title",
-        "problem-statement"
-      ],
-      "share": [
-        0.06,
-        0.12
-      ],
-      "seconds": [
-        2.5,
-        4
-      ],
+      "templates": ["hero-title", "problem-statement"],
+      "share": [0.06, 0.12],
+      "seconds": [2.5, 4],
       "copy": "'Schedule a team meeting in ten seconds.'"
     },
     {
       "id": "first-look",
       "name": "First look",
       "purpose": "The whole interface, so the viewer knows where they are before anything moves.",
-      "templates": [
-        "app-shot",
-        "product-reveal"
-      ],
-      "share": [
-        0.1,
-        0.18
-      ],
-      "seconds": [
-        3.5,
-        5.5
-      ]
+      "templates": ["app-shot", "product-reveal"],
+      "share": [0.1, 0.18],
+      "seconds": [3.5, 5.5]
     },
     {
       "id": "flow",
       "name": "The flow",
       "purpose": "The real steps, in order, each on its own screen with a cursor, a zoom and a ring.",
-      "templates": [
-        "app-shot"
-      ],
-      "share": [
-        0.4,
-        0.6
-      ],
-      "seconds": [
-        4,
-        8
-      ],
+      "templates": ["app-shot"],
+      "share": [0.4, 0.6],
+      "seconds": [4, 8],
       "copy": "Name each step as a verb: Pick a time. Invite the team. Done."
     },
     {
       "id": "payoff",
       "name": "Payoff",
       "purpose": "What the user gets at the end: the result screen, a number, the time saved.",
-      "templates": [
-        "stat-proof",
-        "feature-callout",
-        "big-number"
-      ],
-      "share": [
-        0.08,
-        0.16
-      ],
-      "seconds": [
-        3,
-        5
-      ]
+      "templates": ["stat-proof", "feature-callout", "big-number"],
+      "share": [0.08, 0.16],
+      "seconds": [3, 5]
     },
     {
       "id": "cta",
       "name": "Call to action",
       "purpose": "Where to try it.",
-      "templates": [
-        "cta-end-card"
-      ],
-      "share": [
-        0.08,
-        0.14
-      ],
-      "seconds": [
-        3,
-        4.5
-      ]
+      "templates": ["cta-end-card"],
+      "share": [0.08, 0.14],
+      "seconds": [3, 4.5]
     }
   ],
   "shotTypes": [
     {
       "id": "overview",
-      "templates": [
-        "app-shot",
-        "product-reveal"
-      ],
+      "templates": ["app-shot", "product-reveal"],
       "when": "Before the flow starts. No cursor, no zoom."
     },
     {
       "id": "interaction",
-      "templates": [
-        "app-shot"
-      ],
+      "templates": ["app-shot"],
       "when": "Each step: cursor to the target, click, zoom, ring."
     },
     {
       "id": "result",
-      "templates": [
-        "stat-proof",
-        "big-number",
-        "feature-callout"
-      ],
+      "templates": ["stat-proof", "big-number", "feature-callout"],
       "when": "After the flow, to say what it was worth."
     }
   ],
@@ -167,10 +101,7 @@
   "music": {
     "mood": "minimal-tech",
     "energy": "steady",
-    "bpm": [
-      100,
-      120
-    ],
+    "bpm": [100, 120],
     "level": -16
   },
   "sfx": "sparse",
@@ -180,35 +111,20 @@
     "position": "lower-third"
   },
   "styles": {
-    "recommended": [
-      "soft-gradient-saas",
-      "swiss-minimal",
-      "terminal-code",
-      "cinematic-dark"
-    ],
-    "avoid": [
-      "playful-cartoon",
-      "retro-synthwave"
-    ],
+    "recommended": ["soft-gradient-saas", "swiss-minimal", "terminal-code", "cinematic-dark"],
+    "avoid": ["playful-cartoon", "retro-synthwave"],
     "why": "The interface is the star; the style frames it quietly. Match the product's own tone."
   },
   "aspects": {
     "primary": "16:9",
-    "also": [
-      "1:1",
-      "9:16"
-    ]
+    "also": ["1:1", "9:16"]
   },
   "assets": {
     "required": [
       "A URL or local dev server to capture, or screenshots",
       "The steps to show, in order"
     ],
-    "optional": [
-      "Logo (SVG)",
-      "Login or demo data",
-      "Brand color"
-    ]
+    "optional": ["Logo (SVG)", "Login or demo data", "Brand color"]
   },
   "script": {
     "formula": "Goal, steps, result",
@@ -219,10 +135,7 @@
       "Show the result",
       "Say where to start"
     ],
-    "wordsPerScene": [
-      8,
-      24
-    ]
+    "wordsPerScene": [8, 24]
   },
   "mistakes": [
     "Capturing at low resolution so text is soft after the zoom",

@@ -176,7 +176,10 @@ const iconGrid = defineTemplate({
       const tc = i % tallCols;
       const iconRows = Math.ceil(cellRows * 0.55);
       const cell = box(startCol + c * span, span, topRow + r * cellRows, cellRows);
-      const tallBox = box(1 + tc * 6, 6, tallTop + tr * tallCell, tallCell);
+      const single = n <= 3 && !p.items.some((it) => it.caption);
+      const tallBox = single
+        ? box(2, 10, 4 + i * 3, 2)
+        : box(1 + tc * 6, 6, tallTop + tr * tallCell, tallCell);
       const tallIcon = captioned ? 2 : tallCell >= 3 ? 2 : 1;
       layers.push(
         layer(
@@ -195,11 +198,16 @@ const iconGrid = defineTemplate({
           "icon",
           { name: item.icon, color: i % 2 === 0 ? "accent" : "accent2", strokeWidth: 1.8 },
           {
-            layout: L({ ...cell, rows: iconRows }, { ...tallBox, rows: tallIcon }, undefined, {
-              align: "center",
-              valign: "center",
-              overlap: true,
-            }),
+            layout: L(
+              { ...cell, rows: iconRows },
+              single ? box(3, 2, tallBox.row, 2) : { ...tallBox, rows: tallIcon },
+              undefined,
+              {
+                align: "center",
+                valign: "center",
+                overlap: true,
+              },
+            ),
             in: anim("pop", typeof at === "number" ? at + 0.1 : at, { duration: 0.5 }),
           },
         ),
@@ -216,7 +224,9 @@ const iconGrid = defineTemplate({
               row: cell.row + iconRows,
               rows: item.caption ? 1 : Math.floor(cellRows * 0.45),
             },
-            { ...tallBox, row: tallBox.row + tallIcon, rows: tallCell - tallIcon > 0 ? 1 : 1 },
+            single
+              ? { ...box(5, 7, tallBox.row, 2) }
+              : { ...tallBox, row: tallBox.row + tallIcon, rows: tallCell - tallIcon > 0 ? 1 : 1 },
             undefined,
             { valign: item.caption ? "end" : "center", overlap: true },
           ),

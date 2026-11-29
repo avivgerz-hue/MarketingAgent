@@ -5,30 +5,15 @@
   "summary": "Words as the whole picture: type that lands on the beat of the voice or the music. Few words, huge size, precise timing, one accent color. Works as a manifesto, a lyric, a quote or a title sequence.",
   "durations": {
     "default": 20,
-    "allowed": [
-      10,
-      15,
-      20,
-      30,
-      45
-    ],
+    "allowed": [10, 15, 20, 30, 45],
     "note": "Kinetic type tires the eye. Keep it short or break it with a calmer scene every 20 seconds."
   },
   "pacing": {
-    "averageShotSeconds": [
-      1.5,
-      3.5
-    ],
+    "averageShotSeconds": [1.5, 3.5],
     "minHoldSeconds": 0.9,
     "maxSceneSeconds": 6,
     "wordsPerSecond": 3.0,
-    "transitions": [
-      "whip-pan",
-      "push",
-      "flash",
-      "glitch",
-      "mask-wipe"
-    ],
+    "transitions": ["whip-pan", "push", "flash", "glitch", "mask-wipe"],
     "notes": "Cut on the beat. A word may live for under a second if it is a single big word, but it must land cleanly and be readable at its peak."
   },
   "beats": [
@@ -36,120 +21,64 @@
       "id": "setup",
       "name": "Setup",
       "purpose": "The first line, set quietly, to establish the voice and the grid.",
-      "templates": [
-        "statement-reveal",
-        "kinetic-stack"
-      ],
-      "share": [
-        0.12,
-        0.25
-      ],
-      "seconds": [
-        2.5,
-        4.5
-      ]
+      "templates": ["statement-reveal", "kinetic-stack"],
+      "share": [0.12, 0.25],
+      "seconds": [2.5, 4.5]
     },
     {
       "id": "build",
       "name": "Build",
       "purpose": "Lines and words accelerating: stacked lines, one word per beat, swaps.",
-      "templates": [
-        "kinetic-stack",
-        "scale-punch",
-        "word-swap"
-      ],
-      "share": [
-        0.3,
-        0.5
-      ],
-      "seconds": [
-        2.5,
-        5
-      ]
+      "templates": ["kinetic-stack", "scale-punch", "word-swap"],
+      "share": [0.3, 0.5],
+      "seconds": [2.5, 5]
     },
     {
       "id": "turn",
       "name": "The turn",
       "purpose": "A contrast or a curve: the idea flips or opens up.",
-      "templates": [
-        "split-screen",
-        "along-path"
-      ],
-      "share": [
-        0.1,
-        0.25
-      ],
-      "seconds": [
-        2.5,
-        4.5
-      ],
+      "templates": ["split-screen", "along-path"],
+      "share": [0.1, 0.25],
+      "seconds": [2.5, 4.5],
       "optional": true
     },
     {
       "id": "payoff",
       "name": "Payoff",
       "purpose": "The line the film exists for, as big as it can be.",
-      "templates": [
-        "scale-punch",
-        "kinetic-stack"
-      ],
-      "share": [
-        0.12,
-        0.25
-      ],
-      "seconds": [
-        2.5,
-        4.5
-      ]
+      "templates": ["scale-punch", "kinetic-stack"],
+      "share": [0.12, 0.25],
+      "seconds": [2.5, 4.5]
     },
     {
       "id": "signoff",
       "name": "Sign off",
       "purpose": "A name, a date or a mark. Quiet.",
-      "templates": [
-        "hero-title",
-        "logo-outro"
-      ],
-      "share": [
-        0.05,
-        0.12
-      ],
-      "seconds": [
-        2,
-        3.5
-      ],
+      "templates": ["hero-title", "logo-outro"],
+      "share": [0.05, 0.12],
+      "seconds": [2, 3.5],
       "optional": true
     }
   ],
   "shotTypes": [
     {
       "id": "stack",
-      "templates": [
-        "kinetic-stack"
-      ],
+      "templates": ["kinetic-stack"],
       "when": "Two to six short lines that fill the width."
     },
     {
       "id": "punch",
-      "templates": [
-        "scale-punch",
-        "word-swap"
-      ],
+      "templates": ["scale-punch", "word-swap"],
       "when": "Rhythm: one word per beat."
     },
     {
       "id": "contrast",
-      "templates": [
-        "split-screen"
-      ],
+      "templates": ["split-screen"],
       "when": "Two ideas in tension."
     },
     {
       "id": "flourish",
-      "templates": [
-        "along-path",
-        "statement-reveal"
-      ],
+      "templates": ["along-path", "statement-reveal"],
       "when": "A moment of grace between hits."
     }
   ],
@@ -177,10 +106,7 @@
   "music": {
     "mood": "cinematic-tension",
     "energy": "build",
-    "bpm": [
-      100,
-      130
-    ],
+    "bpm": [100, 130],
     "level": -12
   },
   "sfx": "rich",
@@ -190,33 +116,17 @@
     "position": "center"
   },
   "styles": {
-    "recommended": [
-      "neo-brutalist",
-      "swiss-minimal",
-      "cinematic-dark",
-      "y2k-chrome"
-    ],
-    "avoid": [
-      "whiteboard-sketch"
-    ],
+    "recommended": ["neo-brutalist", "swiss-minimal", "cinematic-dark", "y2k-chrome"],
+    "avoid": ["whiteboard-sketch"],
     "why": "Strong, heavy type with a limited palette. The pack's display face is the performer."
   },
   "aspects": {
     "primary": "16:9",
-    "also": [
-      "9:16",
-      "1:1"
-    ]
+    "also": ["9:16", "1:1"]
   },
   "assets": {
-    "required": [
-      "The text to perform (under 60 words)"
-    ],
-    "optional": [
-      "A voiceover or music track",
-      "Brand color",
-      "Logo for the sign off"
-    ]
+    "required": ["The text to perform (under 60 words)"],
+    "optional": ["A voiceover or music track", "Brand color", "Logo for the sign off"]
   },
   "script": {
     "formula": "Rhythm, build, hit",
@@ -227,10 +137,7 @@
       "Let the last line be the biggest",
       "Cut every word that is not pulling its weight"
     ],
-    "wordsPerScene": [
-      1,
-      8
-    ]
+    "wordsPerScene": [1, 8]
   },
   "mistakes": [
     "Too many words per scene",

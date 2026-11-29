@@ -5,29 +5,15 @@
   "summary": "A 15 to 45 second film for TikTok, Reels and Shorts: a hook in the first second and a half, one point per beat, bold animated captions inside the platform safe zones, and an ending that loops.",
   "durations": {
     "default": 30,
-    "allowed": [
-      15,
-      20,
-      30,
-      45,
-      60
-    ],
+    "allowed": [15, 20, 30, 45, 60],
     "note": "Retention drops fast: shorter is better until the idea needs more time."
   },
   "pacing": {
-    "averageShotSeconds": [
-      1.8,
-      3.2
-    ],
+    "averageShotSeconds": [1.8, 3.2],
     "minHoldSeconds": 1.2,
     "maxSceneSeconds": 5,
     "wordsPerSecond": 3.0,
-    "transitions": [
-      "whip-pan",
-      "push",
-      "flash",
-      "glitch"
-    ],
+    "transitions": ["whip-pan", "push", "flash", "glitch"],
     "notes": "A visual change every two to three seconds. Captions on every second of speech. The progress bar earns watch time on longer shorts."
   },
   "beats": [
@@ -35,110 +21,60 @@
       "id": "hook",
       "name": "Hook",
       "purpose": "Win the first 1.5 seconds with a claim, a question or a POV, already on screen at frame one.",
-      "templates": [
-        "hook-card"
-      ],
-      "share": [
-        0.06,
-        0.12
-      ],
-      "seconds": [
-        1.5,
-        3
-      ],
+      "templates": ["hook-card"],
+      "share": [0.06, 0.12],
+      "seconds": [1.5, 3],
       "copy": "Eight words or fewer. A reason to keep watching, not an introduction."
     },
     {
       "id": "points",
       "name": "Points",
       "purpose": "One point per card, two to three seconds each.",
-      "templates": [
-        "beat-card"
-      ],
-      "share": [
-        0.5,
-        0.7
-      ],
-      "seconds": [
-        2,
-        3.5
-      ],
+      "templates": ["beat-card"],
+      "share": [0.5, 0.7],
+      "seconds": [2, 3.5],
       "copy": "A short headline and one line of support."
     },
     {
       "id": "proof",
       "name": "Proof",
       "purpose": "A number or a visual that makes the points real.",
-      "templates": [
-        "big-number",
-        "stat-proof"
-      ],
-      "share": [
-        0.08,
-        0.18
-      ],
-      "seconds": [
-        2,
-        3.5
-      ],
+      "templates": ["big-number", "stat-proof"],
+      "share": [0.08, 0.18],
+      "seconds": [2, 3.5],
       "optional": true
     },
     {
       "id": "payoff",
       "name": "Payoff",
       "purpose": "The answer the hook promised.",
-      "templates": [
-        "beat-card",
-        "big-number"
-      ],
-      "share": [
-        0.1,
-        0.2
-      ],
-      "seconds": [
-        2.5,
-        4
-      ]
+      "templates": ["beat-card", "big-number"],
+      "share": [0.1, 0.2],
+      "seconds": [2.5, 4]
     },
     {
       "id": "loop",
       "name": "Loop or follow",
       "purpose": "End so the replay flows into the hook, or ask for the follow.",
-      "templates": [
-        "loop-card",
-        "follow-card"
-      ],
-      "share": [
-        0.06,
-        0.12
-      ],
-      "seconds": [
-        1.8,
-        3
-      ]
+      "templates": ["loop-card", "follow-card"],
+      "share": [0.06, 0.12],
+      "seconds": [1.8, 3]
     }
   ],
   "shotTypes": [
     {
       "id": "hook",
-      "templates": [
-        "hook-card"
-      ],
+      "templates": ["hook-card"],
       "when": "Scene one. Always."
     },
     {
       "id": "beat",
-      "templates": [
-        "beat-card"
-      ],
+      "templates": ["beat-card"],
       "when": "Every point."
     },
     {
       "id": "end",
-      "templates": [
-        "loop-card",
-        "follow-card"
-      ],
+      "templates": ["loop-card", "follow-card"],
       "when": "Last scene."
     }
   ],
@@ -178,10 +114,7 @@
   "music": {
     "mood": "playful",
     "energy": "steady",
-    "bpm": [
-      110,
-      130
-    ],
+    "bpm": [110, 130],
     "level": -17
   },
   "sfx": "rich",
@@ -191,32 +124,17 @@
     "position": "center"
   },
   "styles": {
-    "recommended": [
-      "neo-brutalist",
-      "playful-cartoon",
-      "y2k-chrome",
-      "retro-synthwave"
-    ],
-    "avoid": [
-      "editorial-serif"
-    ],
+    "recommended": ["neo-brutalist", "playful-cartoon", "y2k-chrome", "retro-synthwave"],
+    "avoid": ["editorial-serif"],
     "why": "High contrast, bold type and loud color. Captions must be readable on a phone in sunlight."
   },
   "aspects": {
     "primary": "9:16",
-    "also": [
-      "1:1"
-    ]
+    "also": ["1:1"]
   },
   "assets": {
-    "required": [
-      "The point of the short in one sentence"
-    ],
-    "optional": [
-      "Handle for the follow card",
-      "Brand color",
-      "A phone screenshot as B-roll"
-    ]
+    "required": ["The point of the short in one sentence"],
+    "optional": ["Handle for the follow card", "Brand color", "A phone screenshot as B-roll"]
   },
   "script": {
     "formula": "Hook, three points, payoff, loop",
@@ -227,10 +145,7 @@
       "Pay off the hook",
       "End so the replay starts mid thought"
     ],
-    "wordsPerScene": [
-      4,
-      12
-    ]
+    "wordsPerScene": [4, 12]
   },
   "mistakes": [
     "An intro or a logo before the hook",

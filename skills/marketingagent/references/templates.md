@@ -60,7 +60,7 @@ Example params: `{"headline":"The **cost** of a loop","tex":"T(n) = \\sum_{i=1}^
 
 A terminal where commands are typed with a human rhythm and their output arrives line by line.
 
-**Use:** Install steps, a build, a test run. Up to three commands. Output lines should be short; keep the one that matters (the result) last.
+**Use:** Install steps, a build, a test run. Up to three commands. Output lines should be short; keep the one that matters (the result) last. `size` (0.5 to 1.8) scales the text: use 1.4 or more when there are only a few short lines, so the window fills the frame.
 
 Example params: `{"title":"zsh","headline":"Three commands, one **film**","commands":[{"cmd":"npx marketingagent init launch","output":["Created launch/video.json"]},{"cmd":"npx marketingagent render","output":["Rendering 16:9","Done: launch/out/launch.mp4"]}]}`
 

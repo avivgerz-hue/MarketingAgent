@@ -56,7 +56,7 @@ export function buildDiagram(layer: DiagramLayer, ctx: BuildContext): Built {
     }
     const label = staticText(ctx, node.label, {
       role: opts.compact ? "body" : "subhead",
-      scale: opts.compact ? 1 : 0.85,
+      scale: opts.compact ? 0.85 : 0.85,
       x: textX,
       y: 0,
       maxWidth: textW,
@@ -110,9 +110,9 @@ export function buildDiagram(layer: DiagramLayer, ctx: BuildContext): Built {
   }
 
   if (props.kind === "flow") {
-    const gap = (portrait ? area.h : area.w) * 0.09;
+    const gap = (portrait ? area.h : area.w) * 0.065;
     const along = ((portrait ? area.h : area.w) - gap * (n - 1)) / n;
-    const across = portrait ? Math.min(area.w, along * 1.8) : Math.min(area.h, along * 1.15);
+    const across = portrait ? Math.min(area.w, along * 1.8) : Math.min(area.h, along * 1.3);
     props.nodes.forEach((node, i) => {
       const box: Rect = portrait
         ? { x: area.x + (area.w - across) / 2, y: area.y + i * (along + gap), w: across, h: along }
@@ -128,10 +128,13 @@ export function buildDiagram(layer: DiagramLayer, ctx: BuildContext): Built {
   } else if (props.kind === "cycle") {
     const cx = rect.w / 2;
     const cy = rect.h / 2;
-    const nodeW = Math.min(rect.w * (n > 4 ? 0.22 : 0.26), Math.min(rect.w, rect.h) * (n > 4 ? 0.5 : 0.62));
-    const nodeH = nodeW * (portrait ? 0.95 : 0.74);
+    const wide = rect.w > rect.h * 1.15;
+    const nodeW = wide
+      ? Math.min(rect.w * (n > 4 ? 0.17 : 0.2), rect.h * 0.5)
+      : Math.min(rect.w * (n > 4 ? 0.22 : 0.26), Math.min(rect.w, rect.h) * (n > 4 ? 0.5 : 0.62));
+    const nodeH = nodeW * (portrait ? 0.95 : wide ? 0.82 : 0.78);
     const r = Math.max(10, rect.h / 2 - nodeH / 2 - 8 * u);
-    const rxAll = Math.max(10, Math.min(rect.w / 2 - nodeW / 2 - 8 * u, r * 1.9));
+    const rxAll = Math.max(10, Math.min(rect.w / 2 - nodeW / 2 - 8 * u, r * (wide ? 2.3 : 1.9)));
     props.nodes.forEach((node, i) => {
       const ang = -Math.PI / 2 + (i / n) * Math.PI * 2;
       const box: Rect = {

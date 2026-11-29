@@ -54,8 +54,23 @@ const kineticStack = defineTemplate({
   expand(p) {
     const ink = inkOn(p.tone);
     const n = p.lines.length;
-    const each = Math.max(1, Math.floor(12 / n));
-    const first = 1 + Math.floor((12 - each * n) / 2);
+    // Rows go to the lines in proportion to their length, so a long word and a short one both
+    // come out as wide as the frame allows. Every line gets at least two rows.
+    const weights = p.lines.map((l) => Math.max(3, l.text.replace(/\*\*/g, "").length));
+    const total = weights.reduce((a, b) => a + b, 0);
+    const spare = 12 - 2 * n;
+    const raw = weights.map((w) => (w / total) * Math.max(0, spare));
+    const rowsOf = raw.map((r) => 2 + Math.floor(r));
+    let left = 12 - rowsOf.reduce((a, b) => a + b, 0);
+    [...raw.keys()]
+      .sort((a, b) => ((raw[b] ?? 0) % 1) - ((raw[a] ?? 0) % 1))
+      .forEach((i) => {
+        if (left > 0) {
+          rowsOf[i] = (rowsOf[i] ?? 0) + 1;
+          left -= 1;
+        }
+      });
+    const starts = rowsOf.map((_, i) => 1 + rowsOf.slice(0, i).reduce((a, b) => a + b, 0));
     const align = p.align ?? "left";
     const layers = [background(p.tone)];
     p.lines.forEach((line, i) => {
@@ -69,8 +84,8 @@ const kineticStack = defineTemplate({
           maxLines: 1,
           ...(line.weight ? { weight: line.weight } : {}),
           layout: L(
-            box(1, 12, first + i * each, each),
-            box(1, 12, first + i * each, each),
+            box(1, 12, starts[i] ?? 1, rowsOf[i] ?? 2),
+            box(1, 12, starts[i] ?? 1, rowsOf[i] ?? 2),
             undefined,
             { valign: "center", overlap: true },
           ),
@@ -298,7 +313,7 @@ const splitScreen = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 3,
-        layout: L(box(1, 5, 3, 8), box(1, 12, 2, 4), undefined, {
+        layout: L(box(1, 4, 3, 8), box(1, 12, 2, 4), undefined, {
           frame: "title",
           valign: "center",
           overlap: true,
@@ -313,7 +328,7 @@ const splitScreen = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 3,
-        layout: L(box(8, 5, 3, 8), box(1, 12, 8, 4), undefined, {
+        layout: L(box(9, 4, 3, 8), box(1, 12, 8, 4), undefined, {
           frame: "title",
           valign: "center",
           overlap: true,
@@ -445,7 +460,7 @@ const statementReveal = defineTemplate({
         background(p.tone),
         title("statement", p.text, {
           role: "display",
-          scale: 1.1,
+          scale: 3.2,
           color: ink.color,
           emphasis: ink.emphasis,
           align,

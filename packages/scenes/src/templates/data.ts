@@ -216,7 +216,7 @@ const chart = defineTemplate({
     layers.push(
       layer("chart", "chart", props, {
         layout: L(
-          box(1, 12, 4, hasSource ? 7 : 8),
+          box(1, 12, 4, hasSource ? 8 : 9),
           box(1, 12, 5, hasSource ? 7 : 8),
           box(1, 12, 5, hasSource ? 7 : 8),
           { valign: "center" },

@@ -260,7 +260,8 @@ describe("diagnostics", () => {
 
   it("finds a problem that only happens in one aspect, and says which", () => {
     const narrow = film();
-    (narrow.scenes[0]?.layers as Layer[])[1] = {
+    const narrowLayers = narrow.scenes[0]?.layers as Layer[];
+    narrowLayers[1] = {
       id: "headline",
       component: "title",
       props: { text: "Wonderfully" },

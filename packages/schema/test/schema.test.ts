@@ -84,7 +84,8 @@ describe("parseVideo", () => {
     a.scenes[0]?.layers?.push({ id: "x", component: "sparkle", props: {} });
     expect(parseVideo(a).ok).toBe(false);
     const b = sampleVideo();
-    (b.scenes[1]?.layers?.[1] as { props: { color?: string } }).props.color = "red";
+    const bLayer = b.scenes[1]?.layers?.[1] as { props: { color?: string } };
+    bLayer.props.color = "red";
     expect(parseVideo(b).ok).toBe(false);
     const c = sampleVideo();
     c.scenes[0]!.id = "Hook Scene";

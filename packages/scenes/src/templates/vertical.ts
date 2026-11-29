@@ -335,7 +335,7 @@ const followCard = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 1,
-        layout: L(box(1, 12, 8, 1), box(1, 12, 5, 1), undefined, {
+        layout: L(box(1, 12, 8, 1), box(1, 12, 6, 1), undefined, {
           social: true,
           valign: "center",
         }),
@@ -349,7 +349,7 @@ const followCard = defineTemplate({
           "shape",
           { kind: "rect", fill: solid ? "ground" : "accent", radius: 0.5 },
           {
-            layout: L(box(4, 6, 10, 2), box(2, 10, 6, 1), undefined, {
+            layout: L(box(4, 6, 10, 2), box(2, 10, 7, 1), undefined, {
               social: true,
               align: "center",
               valign: "center",
@@ -371,7 +371,7 @@ const followCard = defineTemplate({
           align: "center",
           fit: "fill",
           maxLines: 1,
-          layout: L(box(4, 6, 10, 2), box(2, 10, 6, 1), undefined, {
+          layout: L(box(4, 6, 10, 2), box(2, 10, 7, 1), undefined, {
             social: true,
             align: "center",
             valign: "center",

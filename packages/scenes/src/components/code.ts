@@ -314,7 +314,7 @@ export function buildCode(layer: CodeLayer, ctx: BuildContext): Built {
   const numbers = props.numbers ?? kind === "editor";
   const leading = 1.5;
   const body = roleType(style, "body", canvas, {});
-  const cap = body.sizePx * 2.3 * (props.size ?? 1);
+  const cap = body.sizePx * 3 * (props.size ?? 1);
   let fs = cap;
   const padRatio = 0.9;
   const barRatio = kind === "terminal" ? 2.3 : 2.5;

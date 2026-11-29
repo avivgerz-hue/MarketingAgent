@@ -5,28 +5,15 @@
   "summary": "Teach a piece of code or a command line workflow: highlighted code, line by line focus, typed commands, diffs, diagrams of how files fit together. Calm, precise, readable at a glance.",
   "durations": {
     "default": 60,
-    "allowed": [
-      30,
-      45,
-      60,
-      90,
-      120
-    ],
+    "allowed": [30, 45, 60, 90, 120],
     "note": "One snippet, one idea. If it does not fit in 14 lines, split it."
   },
   "pacing": {
-    "averageShotSeconds": [
-      5,
-      9
-    ],
+    "averageShotSeconds": [5, 9],
     "minHoldSeconds": 2.5,
     "maxSceneSeconds": 14,
     "wordsPerSecond": 2.2,
-    "transitions": [
-      "dissolve",
-      "push",
-      "dip"
-    ],
+    "transitions": ["dissolve", "push", "dip"],
     "notes": "Code needs time to be read: show it, then focus on lines as the narration reaches them."
   },
   "beats": [
@@ -34,136 +21,72 @@
       "id": "problem",
       "name": "The problem",
       "purpose": "What the code is for, or what went wrong.",
-      "templates": [
-        "hero-title",
-        "problem-statement"
-      ],
-      "share": [
-        0.08,
-        0.15
-      ],
-      "seconds": [
-        3,
-        5
-      ]
+      "templates": ["hero-title", "problem-statement"],
+      "share": [0.08, 0.15],
+      "seconds": [3, 5]
     },
     {
       "id": "context",
       "name": "Where it lives",
       "purpose": "The files and folders involved, so the viewer is oriented.",
-      "templates": [
-        "file-tree"
-      ],
-      "share": [
-        0.06,
-        0.14
-      ],
-      "seconds": [
-        3,
-        6
-      ],
+      "templates": ["file-tree"],
+      "share": [0.06, 0.14],
+      "seconds": [3, 6],
       "optional": true
     },
     {
       "id": "walkthrough",
       "name": "Walkthrough",
       "purpose": "The code, typed or shown, with focus stepping line by line in time with the narration.",
-      "templates": [
-        "code-block",
-        "terminal-run"
-      ],
-      "share": [
-        0.3,
-        0.5
-      ],
-      "seconds": [
-        7,
-        14
-      ]
+      "templates": ["code-block", "terminal-run"],
+      "share": [0.3, 0.5],
+      "seconds": [7, 14]
     },
     {
       "id": "change",
       "name": "The change",
       "purpose": "The fix or the refactor as a diff, or two versions side by side.",
-      "templates": [
-        "code-diff",
-        "code-compare"
-      ],
-      "share": [
-        0.12,
-        0.25
-      ],
-      "seconds": [
-        5,
-        9
-      ],
+      "templates": ["code-diff", "code-compare"],
+      "share": [0.12, 0.25],
+      "seconds": [5, 9],
       "optional": true
     },
     {
       "id": "result",
       "name": "The result",
       "purpose": "Run it: terminal output or the number that improved.",
-      "templates": [
-        "terminal-run",
-        "big-number"
-      ],
-      "share": [
-        0.08,
-        0.16
-      ],
-      "seconds": [
-        4,
-        7
-      ]
+      "templates": ["terminal-run", "big-number"],
+      "share": [0.08, 0.16],
+      "seconds": [4, 7]
     },
     {
       "id": "recap",
       "name": "Recap",
       "purpose": "The rule to remember.",
-      "templates": [
-        "recap",
-        "cta-end-card"
-      ],
-      "share": [
-        0.06,
-        0.12
-      ],
-      "seconds": [
-        3,
-        5
-      ]
+      "templates": ["recap", "cta-end-card"],
+      "share": [0.06, 0.12],
+      "seconds": [3, 5]
     }
   ],
   "shotTypes": [
     {
       "id": "code",
-      "templates": [
-        "code-block"
-      ],
+      "templates": ["code-block"],
       "when": "Showing or explaining code. At most 14 lines of 50 characters."
     },
     {
       "id": "terminal",
-      "templates": [
-        "terminal-run"
-      ],
+      "templates": ["terminal-run"],
       "when": "Commands and their output."
     },
     {
       "id": "diff",
-      "templates": [
-        "code-diff",
-        "code-compare"
-      ],
+      "templates": ["code-diff", "code-compare"],
       "when": "Before and after."
     },
     {
       "id": "structure",
-      "templates": [
-        "file-tree",
-        "diagram",
-        "math-formula"
-      ],
+      "templates": ["file-tree", "diagram", "math-formula"],
       "when": "How the pieces fit, or the math behind them."
     }
   ],
@@ -191,10 +114,7 @@
   "music": {
     "mood": "lo-fi",
     "energy": "calm",
-    "bpm": [
-      70,
-      90
-    ],
+    "bpm": [70, 90],
     "level": -20
   },
   "sfx": "sparse",
@@ -204,33 +124,17 @@
     "position": "lower-third"
   },
   "styles": {
-    "recommended": [
-      "terminal-code",
-      "cinematic-dark",
-      "swiss-minimal",
-      "soft-gradient-saas"
-    ],
-    "avoid": [
-      "playful-cartoon"
-    ],
+    "recommended": ["terminal-code", "cinematic-dark", "swiss-minimal", "soft-gradient-saas"],
+    "avoid": ["playful-cartoon"],
     "why": "Quiet grounds and a restrained palette keep the syntax colors meaningful."
   },
   "aspects": {
     "primary": "16:9",
-    "also": [
-      "1:1"
-    ]
+    "also": ["1:1"]
   },
   "assets": {
-    "required": [
-      "The code (inline or a file)",
-      "What it does and why it matters"
-    ],
-    "optional": [
-      "The project's file list",
-      "The command and its output",
-      "Brand color"
-    ]
+    "required": ["The code (inline or a file)", "What it does and why it matters"],
+    "optional": ["The project's file list", "The command and its output", "Brand color"]
   },
   "script": {
     "formula": "Problem, code, change, result",
@@ -241,10 +145,7 @@
       "Show the change as a diff",
       "Run it and show the result"
     ],
-    "wordsPerScene": [
-      12,
-      32
-    ]
+    "wordsPerScene": [12, 32]
   },
   "mistakes": [
     "More than 14 lines on screen",

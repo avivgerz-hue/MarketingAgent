@@ -5,29 +5,15 @@
   "summary": "A 30 to 60 second film that makes one product desirable: name the problem, reveal the product, prove it works, say what to do next. Warm, confident, never a feature list.",
   "durations": {
     "default": 30,
-    "allowed": [
-      15,
-      30,
-      45,
-      60,
-      90
-    ],
+    "allowed": [15, 30, 45, 60, 90],
     "note": "30 seconds is the sweet spot for social and landing pages. 60 seconds only when there are three real features."
   },
   "pacing": {
-    "averageShotSeconds": [
-      3,
-      5
-    ],
+    "averageShotSeconds": [3, 5],
     "minHoldSeconds": 1.5,
     "maxSceneSeconds": 7,
     "wordsPerSecond": 2.4,
-    "transitions": [
-      "push",
-      "dissolve",
-      "mask-wipe",
-      "light-sweep"
-    ],
+    "transitions": ["push", "dissolve", "mask-wipe", "light-sweep"],
     "notes": "Cut on the beat of the music. Let the product reveal breathe for four seconds; everything else moves briskly."
   },
   "beats": [
@@ -35,90 +21,45 @@
       "id": "hook",
       "name": "Hook",
       "purpose": "Stop the viewer in the first three seconds with the product's promise or the problem it ends.",
-      "templates": [
-        "hero-title",
-        "problem-statement"
-      ],
-      "share": [
-        0.08,
-        0.15
-      ],
-      "seconds": [
-        2.5,
-        4
-      ],
+      "templates": ["hero-title", "problem-statement"],
+      "share": [0.08, 0.15],
+      "seconds": [2.5, 4],
       "copy": "Six words or fewer. A promise ('Plan your week in one click') or a sting ('Your week is a puzzle')."
     },
     {
       "id": "problem",
       "name": "Problem",
       "purpose": "Make the viewer nod. Name the pain in their words and show what it costs.",
-      "templates": [
-        "problem-statement"
-      ],
-      "share": [
-        0.1,
-        0.2
-      ],
-      "seconds": [
-        3,
-        5
-      ],
+      "templates": ["problem-statement"],
+      "share": [0.1, 0.2],
+      "seconds": [3, 5],
       "copy": "One sentence plus up to three fragments. No jargon."
     },
     {
       "id": "reveal",
       "name": "Reveal",
       "purpose": "The first look at the product, and the single idea that defines it.",
-      "templates": [
-        "product-reveal",
-        "hero-title"
-      ],
-      "share": [
-        0.12,
-        0.2
-      ],
-      "seconds": [
-        3.5,
-        5.5
-      ],
+      "templates": ["product-reveal", "hero-title"],
+      "share": [0.12, 0.2],
+      "seconds": [3.5, 5.5],
       "copy": "Name the product once, then say what it does in a clause."
     },
     {
       "id": "features",
       "name": "Features",
       "purpose": "Two or three benefits, each with proof of how it works. Benefits first, mechanism second.",
-      "templates": [
-        "feature-callout",
-        "benefit-list"
-      ],
-      "share": [
-        0.25,
-        0.4
-      ],
-      "seconds": [
-        3.5,
-        6
-      ],
+      "templates": ["feature-callout", "benefit-list"],
+      "share": [0.25, 0.4],
+      "seconds": [3.5, 6],
       "copy": "Title is the benefit (what you get), body is how (one short sentence)."
     },
     {
       "id": "proof",
       "name": "Proof",
       "purpose": "A number, a customer or a comparison that makes the claim believable.",
-      "templates": [
-        "stat-proof",
-        "logo-wall",
-        "comparison"
-      ],
-      "share": [
-        0.08,
-        0.18
-      ],
-      "seconds": [
-        3,
-        5
-      ],
+      "templates": ["stat-proof", "logo-wall", "comparison"],
+      "share": [0.08, 0.18],
+      "seconds": [3, 5],
       "optional": true,
       "copy": "One number. Cite the source."
     },
@@ -126,52 +67,31 @@
       "id": "cta",
       "name": "Call to action",
       "purpose": "One thing to do, and where. The last frame is the one people remember.",
-      "templates": [
-        "cta-end-card",
-        "logo-outro"
-      ],
-      "share": [
-        0.1,
-        0.18
-      ],
-      "seconds": [
-        3,
-        5
-      ],
+      "templates": ["cta-end-card", "logo-outro"],
+      "share": [0.1, 0.18],
+      "seconds": [3, 5],
       "copy": "A verb and a destination. Hold at least three seconds."
     }
   ],
   "shotTypes": [
     {
       "id": "title",
-      "templates": [
-        "hero-title",
-        "problem-statement"
-      ],
+      "templates": ["hero-title", "problem-statement"],
       "when": "Opening and turning points, where the words are the picture."
     },
     {
       "id": "device",
-      "templates": [
-        "product-reveal",
-        "feature-callout"
-      ],
+      "templates": ["product-reveal", "feature-callout"],
       "when": "Whenever the product has a screen. Use real screenshots when you have them."
     },
     {
       "id": "data",
-      "templates": [
-        "stat-proof",
-        "comparison"
-      ],
+      "templates": ["stat-proof", "comparison"],
       "when": "To make a claim believable."
     },
     {
       "id": "end-card",
-      "templates": [
-        "cta-end-card",
-        "logo-outro"
-      ],
+      "templates": ["cta-end-card", "logo-outro"],
       "when": "The last scene, always."
     }
   ],
@@ -205,10 +125,7 @@
   "music": {
     "mood": "corporate-uplifting",
     "energy": "arc",
-    "bpm": [
-      96,
-      118
-    ],
+    "bpm": [96, 118],
     "level": -14
   },
   "sfx": "normal",
@@ -218,29 +135,16 @@
     "position": "lower-third"
   },
   "styles": {
-    "recommended": [
-      "soft-gradient-saas",
-      "swiss-minimal",
-      "editorial-serif",
-      "cinematic-dark"
-    ],
-    "avoid": [
-      "whiteboard-sketch"
-    ],
+    "recommended": ["soft-gradient-saas", "swiss-minimal", "editorial-serif", "cinematic-dark"],
+    "avoid": ["whiteboard-sketch"],
     "why": "Clean, confident looks that let a product screenshot be the hero. Cinematic dark suits premium hardware and developer tools."
   },
   "aspects": {
     "primary": "16:9",
-    "also": [
-      "9:16",
-      "1:1"
-    ]
+    "also": ["9:16", "1:1"]
   },
   "assets": {
-    "required": [
-      "Product name",
-      "One line of what it does"
-    ],
+    "required": ["Product name", "One line of what it does"],
     "optional": [
       "Product screenshots",
       "Logo (SVG)",
@@ -258,10 +162,7 @@
       "Prove it with one number or one customer",
       "Say what to do next"
     ],
-    "wordsPerScene": [
-      6,
-      22
-    ]
+    "wordsPerScene": [6, 22]
   },
   "mistakes": [
     "Opening with the company name or logo instead of a reason to watch",

@@ -169,7 +169,7 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
       kf(track, "", `width:0;height:0`) +
       `<div style="position:absolute;left:${px(-rw / 2)};top:${px(-rh / 2)};width:${px(rw)};height:${px(rh)};border-radius:${px(Math.min(rw, rh) * 0.22 + 6)};border:${px(Math.max(3, w * 0.0035))} solid ${accent};box-shadow:0 0 0 ${px(w * 0.004)} ${mix(accent, "#ffffff", 0.7)}33"></div>` +
       (ring.label
-        ? `<div style="position:absolute;left:${px(-rw / 2)};top:${px(rh / 2 + w * 0.012)};padding:${px(w * 0.006)} ${px(w * 0.012)};border-radius:${px(w * 0.012)};background:${accent};color:${style.colors.ground};font:700 ${px(w * 0.019)} '${style.fonts.text.family}',sans-serif;white-space:nowrap">${escapeHtml(ring.label)}</div>`
+        ? `<div style="position:absolute;${cx > sw * 0.6 ? `right:${px(-rw / 2)}` : `left:${px(-rw / 2)}`};top:${px(rh / 2 + w * 0.012)};padding:${px(w * 0.006)} ${px(w * 0.012)};border-radius:${px(w * 0.012)};background:${accent};color:${style.colors.ground};font:700 ${px(w * 0.019)} '${style.fonts.text.family}',sans-serif;white-space:nowrap">${escapeHtml(ring.label)}</div>`
         : "") +
       "</div>";
   }
