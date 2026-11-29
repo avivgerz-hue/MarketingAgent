@@ -216,7 +216,7 @@ Known gaps:
 - Platform safe zones are approximate and will drift as the apps change.
 - Map data uses English country names; unmatched names are reported as `map-unmatched`.
 - Master renders are slow on a busy machine: about 10 minutes per aspect per 30 seconds on 3 workers.
-- The compiler version moved to 5 at the end of the session (larger code and terminal text, bigger flow nodes and CTA headline, taller charts). The launch, code walkthrough and data story masters were rendered after it; the other flagship masters were rendered just before it, so re-render them (`render --master --aspect all`) to see the final templates. Their specs are current.
+- The compiler version moved to 5 at the end of the session (larger code and terminal text, bigger flow nodes and CTA headline, taller charts). Only the launch film and the data story (taller charts) were rendered after it. The code walkthrough, product launch, explainer, app demo and the rest were rendered just before it, so re-render them (`render --master --aspect all`) to see the final templates; the code walkthrough gains the most (larger centered code). The data story spec also drops one callout that overlapped an end label. Specs are current, masters are not.
 - The GitHub pre-release `m5-preview` could not be created: release creation is not permitted from the build session. Attach the masters from `examples/*/renders/` to a pre-release by hand (`gh release create m5-preview --prerelease`).
 - Watch for next session: run the full test suite and `pnpm check:determinism` first; a phone viewport capture for the app demo (9:16 is a small strip); an illustrated explainer (M8).
 

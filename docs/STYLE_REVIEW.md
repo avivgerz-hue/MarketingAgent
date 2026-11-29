@@ -156,10 +156,10 @@ of cuts against the beat grid, not from hearing it.
 | Vertical short (3 mistakes) | Playful Cartoon | 25 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
 | Data story (remote work) | Editorial Serif | 42 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
 | Logo sting (Orbit) | Cinematic Dark | 29 s | 8 | 8 | 8 | 8 | 9 | 8.2 |
-| Code walkthrough (debounce) | Terminal / Code | 40 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
+| Code walkthrough (debounce) | Terminal / Code | 40 s | 8 | 7 | 8 | 8 | 8 | 7.8 |
 | MarketingAgent launch | Cinematic Dark | 33 s | 8 | 8 | 8 | 8 | 8 | 8.0 |
 
-Every flagship is at 8 or above and none has a column below 8. Eight is a film a client would
+Every flagship is at 8 or above except the code walkthrough, whose delivered master is 7.8 (see below). Eight is a film a client would
 accept without a revision round, not one that wins an award. The honest weaknesses, per genre:
 
 ## Product launch
@@ -203,7 +203,8 @@ before the captions arrive; the safe zone data is approximate and will drift.
 Good: a headline that states the finding, a line chart with a callout on the peak, a bar chart
 that grows in rank order, a donut with a legend and a closing quote. Numbers are formatted for
 people and the source is always on screen. Fixed in review: the chart now uses the full height
-under the headline. Weak: the charts are tidy and quiet; there is no moment of surprise (a
+under the headline, and a "Now: 27%" callout that sat on top of the end label was removed from the
+film spec (the delivered master still shows it; render again to drop it). Weak: the charts are tidy and quiet; there is no moment of surprise (a
 bar race or a map would give one, and both exist in the library but suit other data).
 
 ## Logo sting
@@ -216,7 +217,9 @@ reveals have little shape to work with; the CSS 3D turn is an extrusion, not a l
 
 Good: a file tree that sets the scene, code typed with a human rhythm, one line lit at a time with
 a note under it, a diff and a terminal run. Fixed in review: code was drawn small and flush
-left; it is now set large and centered. Weak: the
+left; the template now sets it large and centered. I checked that on stills of the new layout, but the
+code walkthrough master in `examples/` was rendered before the fix, so its layout score is 7 until it is
+rendered again (`cd examples/code-walkthrough-flagship && marketingagent render --master --aspect all`). Weak: the
 syntax colors come from the pack and are conservative; there is no cursor or selection animation
 inside the editor.
 
