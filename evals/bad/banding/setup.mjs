@@ -1,7 +1,6 @@
 // Makes this film's audio files with FFmpeg: synthetic tones, nothing downloaded.
-
-import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
 const dir = process.argv[2];

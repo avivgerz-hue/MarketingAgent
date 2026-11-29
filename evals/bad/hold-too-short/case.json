@@ -1,0 +1,15 @@
+{
+  "id": "hold-too-short",
+  "title": "Words gone before they can be read",
+  "why": "Ten words hold still for only 1.4 s, but they need about 6 s to be read twice.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "hold-too-short",
+      "severity": "warning",
+      "scene": "flash",
+      "layer": "h"
+    }
+  ]
+}

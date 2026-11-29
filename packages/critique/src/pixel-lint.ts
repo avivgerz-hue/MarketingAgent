@@ -477,9 +477,14 @@ export function lintStills(
       // A stroke ends within a few dozen pixels; a panel or a ground of the same color does not.
       const stroke = Math.round(60 * s);
       const ends = (x: number, y: number, dx: number, dy: number) => {
-        const x2 = x + dx * stroke;
-        const y2 = y + dy * stroke;
-        return x2 >= 0 && y2 >= 0 && x2 < image.width && y2 < image.height && !near(x2, y2);
+        // Background shows somewhere along the stroke length (the next letter may start soon after).
+        for (let d = inward * 2; d <= stroke; d += 4) {
+          const x2 = x + dx * d;
+          const y2 = y + dy * d;
+          if (x2 < 0 || y2 < 0 || x2 >= image.width || y2 >= image.height) return false;
+          if (!near(x2, y2)) return true;
+        }
+        return false;
       };
       for (let y = 0; separable && y < image.height; y += 1) {
         for (const x of [edge - 1, image.width - edge]) {
@@ -494,7 +499,7 @@ export function lintStills(
         }
       }
       if ((beyond.length > 0 || touching >= 8) && once(`clip:${scene.id}:${layer.id}`)) {
-        const sides = beyond.length > 0 ? beyond.join(" and ") : "the frame edge";
+        const sides = beyond.length > 0 ? beyond.join(" and ") : "frame edge";
         out.push({
           rule: "clipped-text",
           source: "pixel",

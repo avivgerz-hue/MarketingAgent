@@ -214,3 +214,6 @@ Learned by reading its docs and source and by experiment. Keep this list current
   perceptual hashes (`evals/hashes.json`) move with `node scripts/hash-examples.mjs --update` after a
   change that is meant.
 - Compiler version is 6: `will-change: transform` on worlds and text blocks (shimmer).
+- The museum has no shimmer film: `will-change: transform` (compiler 6) made slow drifts and pushes smooth in
+  the draft. The shimmer rule is covered by unit tests on synthetic frames and still fires on the odd
+  shipped film. Do not loosen it to get a museum case back.

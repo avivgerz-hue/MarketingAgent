@@ -259,8 +259,14 @@ add("focal-conflict", {
   expect: [{ rule: "focal-conflict", severity: "warning", scene: "duel" }],
   video: film("focal-conflict", [
     scene("duel", 4, [
-      title("one", "Big idea one", { box: [2, 10, 1, 4], at: 0.3 }),
-      title("two", "Big idea two", { box: [2, 10, 7, 4], at: 0.35 }),
+      title("one", "Big idea one", {
+        box: [2, 10, 1, 4],
+        extra: { in: { preset: "pop", at: 0.3, duration: 0.6 } },
+      }),
+      title("two", "Big idea two", {
+        box: [2, 10, 7, 4],
+        extra: { in: { preset: "pop", at: 0.35, duration: 0.6 } },
+      }),
     ]),
   ]),
 });
@@ -639,30 +645,19 @@ add("banding", {
   ),
 });
 
-add("shimmer", {
-  title: "Shimmering text",
-  why: "A headline scales up by four percent over four and a half seconds, so its edges crawl.",
-  stage: "pixels",
-  expect: [{ rule: "shimmer", severity: "warning", scene: "drift", layer: "h" }],
-  video: film("shimmer", [
+add("hold-too-short", {
+  title: "Words gone before they can be read",
+  why: "Ten words hold still for only 1.4 s, but they need about 6 s to be read twice.",
+  stage: "plan",
+  expect: [{ rule: "hold-too-short", severity: "warning", scene: "flash", layer: "h" }],
+  video: film("hold-too-short", [
     scene(
-      "drift",
-      6,
+      "flash",
+      2.2,
       [
-        title("h", "Slow drift", {
+        title("h", "Nine words that nobody will manage to read in time", {
           at: 0.1,
-          extra: {
-            during: [
-              {
-                preset: "tween",
-                at: 1,
-                duration: 4.5,
-                ease: "drift",
-                unit: "block",
-                to: { x: 0.03, y: 0.02 },
-              },
-            ],
-          },
+          box: [1, 12, 3, 5],
         }),
       ],
       { camera: STATIC },
