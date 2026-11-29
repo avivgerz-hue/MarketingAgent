@@ -12,7 +12,5 @@
       "layer": "mix"
     }
   ],
-  "setupArgs": [
-    "gap"
-  ]
+  "setupArgs": ["gap"]
 }

@@ -25,7 +25,7 @@ A case folder holds `video.json`, `case.json` (what must be reported), and somet
 | `energy-mismatch` | `energy-curve-mismatch` | plan | The music builds, but every move happens in the first two seconds of a twenty second film. |
 | `no-hook` | `no-hook` | plan | The first words arrive after a second and a half of nothing. |
 | `missing-cta` | `missing-cta` | plan | A product launch that ends without telling the viewer what to do. |
-| `too-many-fonts` | `too-many-fonts` | plan | All three font slots are used, with weights and sizes that make each one loud. |
+| `too-many-fonts` | `too-many-fonts` | plan | All three font slots of the pack are used on one screen. A pack cannot offer a fourth, so this is a note rather than a failure. |
 | `too-many-colors` | `too-many-colors` | plan | Six different hex colors are written into the layers, none from the palette. |
 | `orphan-word` | `orphan-word` | plan | The last line holds one short word, set apart from the rest. |
 | `transition-mismatch` | `transition-speed-mismatch` | plan | One transition lasts 0.25 s and the next 1.2 s. |

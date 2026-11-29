@@ -12,7 +12,5 @@
       "layer": "music"
     }
   ],
-  "setupArgs": [
-    "drowns"
-  ]
+  "setupArgs": ["drowns"]
 }

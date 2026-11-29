@@ -1,13 +1,13 @@
 {
   "id": "too-many-fonts",
   "title": "Too many typefaces",
-  "why": "All three font slots are used, with weights and sizes that make each one loud.",
+  "why": "All three font slots of the pack are used on one screen. A pack cannot offer a fourth, so this is a note rather than a failure.",
   "stage": "plan",
   "aspect": "16:9",
   "expect": [
     {
       "rule": "too-many-fonts",
-      "severity": "warning",
+      "severity": "info",
       "scene": "type"
     }
   ]

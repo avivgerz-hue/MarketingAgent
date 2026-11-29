@@ -340,9 +340,9 @@ const fontLine = (id, row, font) =>
   title(id, `Font ${font}`, { box: [2, 10, row, 3], props: { font } });
 add("too-many-fonts", {
   title: "Too many typefaces",
-  why: "All three font slots are used, with weights and sizes that make each one loud.",
+  why: "All three font slots of the pack are used on one screen. A pack cannot offer a fourth, so this is a note rather than a failure.",
   stage: "plan",
-  expect: [{ rule: "too-many-fonts", severity: "warning", scene: "type" }],
+  expect: [{ rule: "too-many-fonts", severity: "info", scene: "type" }],
   video: film(
     "too-many-fonts",
     [
