@@ -4,9 +4,7 @@
     "id": "the-eye",
     "title": "The Eye",
     "fps": 30,
-    "aspects": [
-      "16:9"
-    ],
+    "aspects": ["16:9"],
     "seed": 61,
     "genre": "product-launch"
   },
@@ -16,43 +14,48 @@
   "audio": {
     "voice": {
       "voice": "am_michael",
-      "speed": 1.0,
+      "speed": 1,
       "leadIn": 0.35,
       "gap": 0.3,
       "lines": [
         {
           "id": "hook",
           "text": "Your agent can't see motion.",
-          "pauseAfter": 0.4
+          "pauseAfter": 0.45
         },
         {
           "id": "problem",
           "text": "A contact sheet is one still from a movie.",
-          "pauseAfter": 0.4
+          "pauseAfter": 0.45
         },
         {
           "id": "eyes",
           "text": "So we gave it eyes.",
-          "pauseAfter": 0.45
+          "pauseAfter": 0.8
         },
         {
           "id": "graphs",
           "text": "Every move, drawn as a curve. Every sound, measured.",
-          "pauseAfter": 0.45
+          "pauseAfter": 0.55
         },
         {
           "id": "checks",
-          "text": "Motion. Pixels. Sound. Thirty ways a film goes wrong, caught before you see it.",
-          "pauseAfter": 0.45
+          "text": "Motion. Pixels. Sound.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "ways",
+          "text": "Thirty ways a film goes wrong, caught before you see it.",
+          "pauseAfter": 0.5
         },
         {
           "id": "proof",
           "text": "Thirty broken films, every one rejected.",
-          "pauseAfter": 0.4
+          "pauseAfter": 0.5
         },
         {
           "id": "cta",
-          "text": "MarketingAgent. Now it can see."
+          "text": "Now it can see. MarketingAgent."
         }
       ]
     },
@@ -72,7 +75,8 @@
   "scenes": [
     {
       "id": "hook",
-      "duration": 3.6,
+      "start": 0,
+      "duration": 2.7633,
       "layers": [
         {
           "id": "bg",
@@ -84,21 +88,25 @@
           "component": "title",
           "props": {
             "text": "Your agent can't **see** motion.",
-            "fit": "shrink",
-            "align": "left"
+            "fit": "fill",
+            "scale": 1,
+            "align": "left",
+            "maxLines": 2
           },
           "layout": {
             "box": {
               "col": 1,
-              "span": 9,
-              "row": 3,
-              "rows": 4
+              "span": 11,
+              "row": 2,
+              "rows": 6
             },
             "valign": "center"
           },
           "in": {
-            "preset": "auto",
-            "at": 0.15
+            "preset": "reveal",
+            "unit": "lines",
+            "at": 0.05,
+            "duration": 0.5
           }
         },
         {
@@ -121,7 +129,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.1,
+            "at": 1,
             "duration": 0.35
           }
         },
@@ -145,7 +153,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.21,
+            "at": 1.11,
             "duration": 0.35
           }
         },
@@ -169,7 +177,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.32,
+            "at": 1.22,
             "duration": 0.35
           }
         },
@@ -193,7 +201,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.43,
+            "at": 1.33,
             "duration": 0.35
           }
         },
@@ -217,7 +225,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.54,
+            "at": 1.44,
             "duration": 0.35
           }
         },
@@ -227,7 +235,7 @@
           "props": {
             "kind": "ellipse",
             "fill": "accent",
-            "opacity": 1.0,
+            "opacity": 1,
             "depth": "flat"
           },
           "layout": {
@@ -241,23 +249,45 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.65,
+            "at": 1.55,
             "duration": 0.35
           }
         }
-      ]
+      ],
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
+      }
     },
     {
       "id": "problem",
-      "duration": 4.1,
+      "start": 2.2633,
+      "duration": 4.6967,
       "template": "problem-statement",
       "params": {
-        "statement": "A contact sheet is **one still** from a movie."
+        "statement": "A contact sheet is **one still**."
+      },
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 4.6967,
+            "to": {
+              "zoom": 1.012
+            },
+            "ease": "drift"
+          }
+        ]
       }
     },
     {
       "id": "eyes",
-      "duration": 4.4,
+      "start": 6.46,
+      "duration": 3.0333,
       "layers": [
         {
           "id": "bg",
@@ -282,30 +312,35 @@
             "valign": "center"
           },
           "in": {
-            "preset": "auto",
-            "at": 0.2
+            "preset": "reveal",
+            "unit": "lines",
+            "at": 0.05,
+            "duration": 0.5
           }
         },
         {
           "id": "headline",
           "component": "title",
           "props": {
-            "text": "So we built it **eyes**.",
+            "text": "So we gave it **eyes**.",
             "fit": "shrink",
-            "align": "left"
+            "align": "left",
+            "scale": 0.6
           },
           "layout": {
             "box": {
               "col": 1,
-              "span": 8,
+              "span": 9,
               "row": 3,
               "rows": 3
             },
             "valign": "center"
           },
           "in": {
-            "preset": "auto",
-            "at": 0.35
+            "preset": "reveal",
+            "unit": "lines",
+            "at": 0.15,
+            "duration": 0.65
           }
         },
         {
@@ -328,7 +363,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.3,
+            "at": 0.9,
             "duration": 0.35
           }
         },
@@ -352,7 +387,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.42,
+            "at": 1.02,
             "duration": 0.35
           }
         },
@@ -376,7 +411,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.54,
+            "at": 1.14,
             "duration": 0.35
           }
         },
@@ -400,7 +435,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.66,
+            "at": 1.26,
             "duration": 0.35
           }
         },
@@ -424,7 +459,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.78,
+            "at": 1.38,
             "duration": 0.35
           }
         },
@@ -448,7 +483,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 1.9,
+            "at": 1.5,
             "duration": 0.35
           }
         },
@@ -472,7 +507,7 @@
           },
           "in": {
             "preset": "pop",
-            "at": 2.02,
+            "at": 1.62,
             "duration": 0.35
           }
         },
@@ -482,7 +517,7 @@
           "props": {
             "kind": "ellipse",
             "fill": "accent",
-            "opacity": 1.0,
+            "opacity": 1,
             "depth": "flat"
           },
           "layout": {
@@ -496,20 +531,36 @@
           },
           "in": {
             "preset": "pop",
-            "at": 2.14,
+            "at": 1.74,
             "duration": 0.35
           }
         }
-      ]
+      ],
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 3.0333,
+            "to": {
+              "zoom": 1.012
+            },
+            "ease": "drift"
+          }
+        ]
+      }
     },
     {
       "id": "graphs",
-      "duration": 5,
+      "start": 8.9933,
+      "duration": 5.5167,
       "template": "chart",
       "params": {
         "kind": "line",
         "insight": "Every move, drawn as a **curve**",
-        "title": "Position over time, percent",
         "data": [
           {
             "t": "0",
@@ -539,12 +590,12 @@
           {
             "t": "5",
             "linear": 50,
-            "eased": 87
+            "eased": 88
           },
           {
             "t": "6",
             "linear": 60,
-            "eased": 93
+            "eased": 94
           },
           {
             "t": "7",
@@ -568,17 +619,31 @@
           }
         ],
         "label": "t",
-        "value": [
-          "linear",
-          "eased"
-        ],
+        "value": ["linear", "eased"],
         "format": "number",
         "unit": "%"
+      },
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 5.5167,
+            "to": {
+              "zoom": 1.012
+            },
+            "ease": "drift"
+          }
+        ]
       }
     },
     {
       "id": "checks",
-      "duration": 5.2,
+      "start": 14.01,
+      "duration": 4.7367,
       "template": "icon-grid",
       "params": {
         "title": "What it **catches**",
@@ -586,40 +651,448 @@
           {
             "icon": "zap",
             "label": "Motion",
-            "caption": "Easing, stagger"
+            "at": 0.4
           },
           {
             "icon": "globe",
             "label": "Pixels",
-            "caption": "Contrast, clipping"
+            "at": 1.3
           },
           {
             "icon": "cloud",
             "label": "Sound",
-            "caption": "Loudness, gaps"
+            "at": 2.45
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 4.7367,
+            "to": {
+              "zoom": 1.012
+            },
+            "ease": "drift"
           }
         ]
       }
     },
     {
+      "id": "ways",
+      "start": 18.2467,
+      "duration": 4.7,
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 4.7,
+            "to": {
+              "zoom": 1.012
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "number",
+          "component": "title",
+          "props": {
+            "text": "{n}",
+            "color": "accent",
+            "fit": "fill",
+            "maxLines": 1,
+            "align": "left"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 5,
+              "row": 2,
+              "rows": 7
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "count",
+            "at": 0.1,
+            "duration": 1.4,
+            "ease": "outExpo",
+            "count": {
+              "from": 0,
+              "to": 30
+            }
+          }
+        },
+        {
+          "id": "label",
+          "component": "title",
+          "props": {
+            "text": "ways a film **goes wrong**",
+            "role": "headline",
+            "fit": "fill",
+            "scale": 1,
+            "maxLines": 3,
+            "align": "left"
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 6,
+              "row": 4,
+              "rows": 4
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "reveal",
+            "unit": "lines",
+            "at": 0.55,
+            "duration": 0.6
+          }
+        }
+      ]
+    },
+    {
       "id": "proof",
-      "duration": 4.0,
-      "template": "big-number",
+      "start": 22.4467,
+      "duration": 3.8366,
+      "template": "insight-callout",
       "params": {
-        "value": 30,
-        "label": "broken films, all rejected"
+        "statement": "Thirty **broken films**, rejected.",
+        "icon": "shield-check"
+      },
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 3.8366,
+            "to": {
+              "zoom": 1.012
+            },
+            "ease": "drift"
+          }
+        ]
       }
     },
     {
       "id": "cta",
-      "duration": 4.4,
+      "start": 25.7833,
+      "duration": 4.45,
       "template": "cta-end-card",
       "params": {
         "headline": "Now it can **see**.",
         "action": "Try MarketingAgent",
-        "url": "github.com/avivgerz-hue/MarketingAgent",
+        "url": "avivgerz-hue/MarketingAgent",
         "tone": "accent"
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 4.45,
+            "to": {
+              "zoom": 1.012
+            },
+            "ease": "drift"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "markers": {
+    "words": [
+      {
+        "text": "Your",
+        "start": 0.43,
+        "end": 0.58
+      },
+      {
+        "text": "agent",
+        "start": 0.655,
+        "end": 0.955
+      },
+      {
+        "text": "can't",
+        "start": 1.005,
+        "end": 1.255
+      },
+      {
+        "text": "see",
+        "start": 1.305,
+        "end": 1.455
+      },
+      {
+        "text": "motion.",
+        "start": 1.505,
+        "end": 2.28
+      },
+      {
+        "text": "A",
+        "start": 2.975,
+        "end": 3.1
+      },
+      {
+        "text": "contact",
+        "start": 3.15,
+        "end": 3.675
+      },
+      {
+        "text": "sheet",
+        "start": 3.75,
+        "end": 4.2
+      },
+      {
+        "text": "is",
+        "start": 4.3,
+        "end": 4.4
+      },
+      {
+        "text": "one",
+        "start": 4.45,
+        "end": 4.625
+      },
+      {
+        "text": "still",
+        "start": 4.675,
+        "end": 4.925
+      },
+      {
+        "text": "from",
+        "start": 4.975,
+        "end": 5.075
+      },
+      {
+        "text": "a",
+        "start": 5.125,
+        "end": 5.175
+      },
+      {
+        "text": "movie.",
+        "start": 5.225,
+        "end": 5.975
+      },
+      {
+        "text": "So",
+        "start": 6.715,
+        "end": 6.815
+      },
+      {
+        "text": "we",
+        "start": 6.865,
+        "end": 6.965
+      },
+      {
+        "text": "gave",
+        "start": 7.015,
+        "end": 7.215
+      },
+      {
+        "text": "it",
+        "start": 7.24,
+        "end": 7.29
+      },
+      {
+        "text": "eyes.",
+        "start": 7.365,
+        "end": 8.065
+      },
+      {
+        "text": "Every",
+        "start": 9.11,
+        "end": 9.385
+      },
+      {
+        "text": "move,",
+        "start": 9.435,
+        "end": 9.785
+      },
+      {
+        "text": "drawn",
+        "start": 9.885,
+        "end": 10.16
+      },
+      {
+        "text": "as",
+        "start": 10.185,
+        "end": 10.26
+      },
+      {
+        "text": "a",
+        "start": 10.31,
+        "end": 10.36
+      },
+      {
+        "text": "curve.",
+        "start": 10.435,
+        "end": 11.185
+      },
+      {
+        "text": "Every",
+        "start": 11.675,
+        "end": 11.95
+      },
+      {
+        "text": "sound,",
+        "start": 12.025,
+        "end": 12.45
+      },
+      {
+        "text": "measured.",
+        "start": 12.525,
+        "end": 13.3
+      },
+      {
+        "text": "Motion.",
+        "start": 14.165,
+        "end": 14.965
+      },
+      {
+        "text": "Pixels.",
+        "start": 15.445,
+        "end": 16.295
+      },
+      {
+        "text": "Sound.",
+        "start": 16.895,
+        "end": 17.545
+      },
+      {
+        "text": "Thirty",
+        "start": 18.2301,
+        "end": 18.5301
+      },
+      {
+        "text": "ways",
+        "start": 18.5801,
+        "end": 18.9301
+      },
+      {
+        "text": "a",
+        "start": 18.9551,
+        "end": 18.9801
+      },
+      {
+        "text": "film",
+        "start": 19.0551,
+        "end": 19.2801
+      },
+      {
+        "text": "goes",
+        "start": 19.3301,
+        "end": 19.5301
+      },
+      {
+        "text": "wrong,",
+        "start": 19.6051,
+        "end": 20.1551
+      },
+      {
+        "text": "caught",
+        "start": 20.3301,
+        "end": 20.5551
+      },
+      {
+        "text": "before",
+        "start": 20.6051,
+        "end": 20.9051
+      },
+      {
+        "text": "you",
+        "start": 20.9551,
+        "end": 21.0551
+      },
+      {
+        "text": "see",
+        "start": 21.1551,
+        "end": 21.3301
+      },
+      {
+        "text": "it.",
+        "start": 21.3801,
+        "end": 21.8301
+      },
+      {
+        "text": "Thirty",
+        "start": 22.6251,
+        "end": 22.9251
+      },
+      {
+        "text": "broken",
+        "start": 22.9751,
+        "end": 23.3501
+      },
+      {
+        "text": "films,",
+        "start": 23.4251,
+        "end": 24.0501
+      },
+      {
+        "text": "every",
+        "start": 24.2251,
+        "end": 24.5001
+      },
+      {
+        "text": "one",
+        "start": 24.5501,
+        "end": 24.7001
+      },
+      {
+        "text": "rejected.",
+        "start": 24.7501,
+        "end": 25.6001
+      },
+      {
+        "text": "Now",
+        "start": 26.4051,
+        "end": 26.5801
+      },
+      {
+        "text": "it",
+        "start": 26.6051,
+        "end": 26.6551
+      },
+      {
+        "text": "can",
+        "start": 26.7051,
+        "end": 26.8551
+      },
+      {
+        "text": "see.",
+        "start": 26.9551,
+        "end": 27.5051
+      },
+      {
+        "text": "MarketingAgent.",
+        "start": 28.0651,
+        "end": 29.3401
+      }
+    ],
+    "tempo": {
+      "bpm": 71.4443,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  },
+  "captions": {
+    "enabled": false
+  }
 }

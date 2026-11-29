@@ -20,8 +20,8 @@
         "tag": "Stop scrolling",
         "tone": "accent"
       },
-      "start": 0.0,
-      "duration": 2.52,
+      "start": 0,
+      "duration": 2.3533,
       "transitionOut": {
         "type": "iris",
         "duration": 0.3
@@ -35,7 +35,7 @@
         "headline": "**3 mistakes** killing your reach",
         "tone": "ink"
       },
-      "start": 2.22,
+      "start": 2.0533,
       "duration": 2.52,
       "transitionOut": {
         "type": "flip",
@@ -49,7 +49,7 @@
         "number": 1,
         "headline": "Skip the **intro**"
       },
-      "start": 4.44,
+      "start": 4.2733,
       "duration": 5.185,
       "transitionOut": {
         "type": "shape-morph",
@@ -63,7 +63,7 @@
         "number": 2,
         "headline": "**Big** captions"
       },
-      "start": 9.325,
+      "start": 9.1583,
       "duration": 4.74,
       "transitionOut": {
         "type": "whip-pan",
@@ -77,7 +77,7 @@
         "number": 3,
         "headline": "Cut every **2 seconds**"
       },
-      "start": 13.765,
+      "start": 13.5983,
       "duration": 5.185,
       "transitionOut": {
         "type": "zoom-through",
@@ -92,8 +92,8 @@
         "headline": "Fix them. Watch views **climb**.",
         "tone": "accent2"
       },
-      "start": 18.65,
-      "duration": 2.964,
+      "start": 18.4833,
+      "duration": 2.9974,
       "transitionOut": {
         "type": "blinds",
         "duration": 0.3
@@ -107,8 +107,8 @@
         "hook": "Your videos are **too slow**",
         "tone": "accent"
       },
-      "start": 21.314,
-      "duration": 3.576
+      "start": 21.1807,
+      "duration": 3.7093
     }
   ],
   "audio": {

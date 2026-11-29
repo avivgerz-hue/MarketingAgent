@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "aspect": "16:9",
+  "maxCharsPerLine": 42,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.43,
+      "end": 2.63,
+      "text": "Your agent can't see motion.",
+      "lines": [
+        [
+          {
+            "text": "Your",
+            "start": 0.43,
+            "end": 0.58
+          },
+          {
+            "text": "agent",
+            "start": 0.655,
+            "end": 0.955
+          },
+          {
+            "text": "can't",
+            "start": 1.005,
+            "end": 1.255
+          },
+          {
+            "text": "see",
+            "start": 1.305,
+            "end": 1.455
+          },
+          {
+            "text": "motion.",
+            "start": 1.505,
+            "end": 2.28
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 2.975,
+      "end": 6.325,
+      "text": "A contact sheet is one still from a movie.",
+      "lines": [
+        [
+          {
+            "text": "A",
+            "start": 2.975,
+            "end": 3.1
+          },
+          {
+            "text": "contact",
+            "start": 3.15,
+            "end": 3.675
+          },
+          {
+            "text": "sheet",
+            "start": 3.75,
+            "end": 4.2
+          },
+          {
+            "text": "is",
+            "start": 4.3,
+            "end": 4.4
+          },
+          {
+            "text": "one",
+            "start": 4.45,
+            "end": 4.625
+          },
+          {
+            "text": "still",
+            "start": 4.675,
+            "end": 4.925
+          },
+          {
+            "text": "from",
+            "start": 4.975,
+            "end": 5.075
+          },
+          {
+            "text": "a",
+            "start": 5.125,
+            "end": 5.175
+          },
+          {
+            "text": "movie.",
+            "start": 5.225,
+            "end": 5.975
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 6.715,
+      "end": 8.415,
+      "text": "So we gave it eyes.",
+      "lines": [
+        [
+          {
+            "text": "So",
+            "start": 6.715,
+            "end": 6.815
+          },
+          {
+            "text": "we",
+            "start": 6.865,
+            "end": 6.965
+          },
+          {
+            "text": "gave",
+            "start": 7.015,
+            "end": 7.215
+          },
+          {
+            "text": "it",
+            "start": 7.24,
+            "end": 7.29
+          },
+          {
+            "text": "eyes.",
+            "start": 7.365,
+            "end": 8.065
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 9.11,
+      "end": 11.535,
+      "text": "Every move, drawn as a curve.",
+      "lines": [
+        [
+          {
+            "text": "Every",
+            "start": 9.11,
+            "end": 9.385
+          },
+          {
+            "text": "move,",
+            "start": 9.435,
+            "end": 9.785
+          },
+          {
+            "text": "drawn",
+            "start": 9.885,
+            "end": 10.16
+          },
+          {
+            "text": "as",
+            "start": 10.185,
+            "end": 10.26
+          },
+          {
+            "text": "a",
+            "start": 10.31,
+            "end": 10.36
+          },
+          {
+            "text": "curve.",
+            "start": 10.435,
+            "end": 11.185
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 11.675,
+      "end": 13.65,
+      "text": "Every sound, measured.",
+      "lines": [
+        [
+          {
+            "text": "Every",
+            "start": 11.675,
+            "end": 11.95
+          },
+          {
+            "text": "sound,",
+            "start": 12.025,
+            "end": 12.45
+          },
+          {
+            "text": "measured.",
+            "start": 12.525,
+            "end": 13.3
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 14.165,
+      "end": 15.315,
+      "text": "Motion.",
+      "lines": [
+        [
+          {
+            "text": "Motion.",
+            "start": 14.165,
+            "end": 14.965
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c7",
+      "start": 15.445,
+      "end": 16.645,
+      "text": "Pixels.",
+      "lines": [
+        [
+          {
+            "text": "Pixels.",
+            "start": 15.445,
+            "end": 16.295
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c8",
+      "start": 16.895,
+      "end": 17.895,
+      "text": "Sound.",
+      "lines": [
+        [
+          {
+            "text": "Sound.",
+            "start": 16.895,
+            "end": 17.545
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c9",
+      "start": 18.23,
+      "end": 22.18,
+      "text": "Thirty ways a film goes wrong,\ncaught before you see it.",
+      "lines": [
+        [
+          {
+            "text": "Thirty",
+            "start": 18.23,
+            "end": 18.53
+          },
+          {
+            "text": "ways",
+            "start": 18.58,
+            "end": 18.93
+          },
+          {
+            "text": "a",
+            "start": 18.955,
+            "end": 18.98
+          },
+          {
+            "text": "film",
+            "start": 19.055,
+            "end": 19.28
+          },
+          {
+            "text": "goes",
+            "start": 19.33,
+            "end": 19.53
+          },
+          {
+            "text": "wrong,",
+            "start": 19.605,
+            "end": 20.155
+          }
+        ],
+        [
+          {
+            "text": "caught",
+            "start": 20.33,
+            "end": 20.555
+          },
+          {
+            "text": "before",
+            "start": 20.605,
+            "end": 20.905
+          },
+          {
+            "text": "you",
+            "start": 20.955,
+            "end": 21.055
+          },
+          {
+            "text": "see",
+            "start": 21.155,
+            "end": 21.33
+          },
+          {
+            "text": "it.",
+            "start": 21.38,
+            "end": 21.83
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c10",
+      "start": 22.625,
+      "end": 25.95,
+      "text": "Thirty broken films, every one rejected.",
+      "lines": [
+        [
+          {
+            "text": "Thirty",
+            "start": 22.625,
+            "end": 22.925
+          },
+          {
+            "text": "broken",
+            "start": 22.975,
+            "end": 23.35
+          },
+          {
+            "text": "films,",
+            "start": 23.425,
+            "end": 24.05
+          },
+          {
+            "text": "every",
+            "start": 24.225,
+            "end": 24.5
+          },
+          {
+            "text": "one",
+            "start": 24.55,
+            "end": 24.7
+          },
+          {
+            "text": "rejected.",
+            "start": 24.75,
+            "end": 25.6
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c11",
+      "start": 26.395,
+      "end": 28.02,
+      "text": "MarketingAgent.",
+      "lines": [
+        [
+          {
+            "text": "MarketingAgent.",
+            "start": 26.395,
+            "end": 27.67
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c12",
+      "start": 28.215,
+      "end": 29.665,
+      "text": "Now it can see.",
+      "lines": [
+        [
+          {
+            "text": "Now",
+            "start": 28.215,
+            "end": 28.39
+          },
+          {
+            "text": "it",
+            "start": 28.415,
+            "end": 28.465
+          },
+          {
+            "text": "can",
+            "start": 28.515,
+            "end": 28.665
+          },
+          {
+            "text": "see.",
+            "start": 28.765,
+            "end": 29.315
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": []
+}

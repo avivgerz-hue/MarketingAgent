@@ -1354,7 +1354,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.1575
+              "offset": 0.06
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1394,7 +1394,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.11249999999999999
+              "offset": 0.305
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1434,7 +1434,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0675
+              "offset": 0.55
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1474,7 +1474,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0675
+              "offset": 0.165
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1514,7 +1514,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.11249999999999999
+              "offset": 0.41
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1554,7 +1554,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.1575
+              "offset": 0.655
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1594,7 +1594,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.11249999999999999
+              "offset": 0.27
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1634,7 +1634,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0675
+              "offset": 0.515
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1674,7 +1674,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0225
+              "offset": 0.13
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1714,7 +1714,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0225
+              "offset": 0.375
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1754,7 +1754,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0675
+              "offset": 0.62
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1794,7 +1794,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.11249999999999999
+              "offset": 0.235
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1834,7 +1834,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.1575
+              "offset": 0.48
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1874,7 +1874,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.11249999999999999
+              "offset": 0.095
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1914,7 +1914,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0675
+              "offset": 0.34
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1954,7 +1954,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.0675
+              "offset": 0.585
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -1994,7 +1994,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.11249999999999999
+              "offset": 0.2
             },
             "duration": 0.45,
             "overshoot": 0.1
@@ -2034,7 +2034,7 @@
             "preset": "pop",
             "at": {
               "word": 23,
-              "offset": 0.1575
+              "offset": 0.445
             },
             "duration": 0.45,
             "overshoot": 0.1

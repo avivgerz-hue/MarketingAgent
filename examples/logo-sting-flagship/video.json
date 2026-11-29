@@ -15,7 +15,7 @@
     {
       "id": "stroke",
       "start": 0,
-      "duration": 4.5,
+      "duration": 4.3333,
       "template": "logo-reveal",
       "params": {
         "style": "stroke",
@@ -32,8 +32,8 @@
     },
     {
       "id": "assemble",
-      "start": 4,
-      "duration": 4.5,
+      "start": 3.8333,
+      "duration": 4.5667,
       "template": "logo-reveal",
       "params": {
         "style": "assemble",
@@ -50,8 +50,8 @@
     },
     {
       "id": "mask",
-      "start": 8,
-      "duration": 4.5,
+      "start": 7.9,
+      "duration": 4.6,
       "template": "logo-reveal",
       "params": {
         "style": "mask",
@@ -87,7 +87,7 @@
     {
       "id": "turn",
       "start": 16,
-      "duration": 4.5,
+      "duration": 4.6,
       "template": "logo-reveal",
       "params": {
         "style": "turn",
@@ -104,8 +104,8 @@
     },
     {
       "id": "particles",
-      "start": 20,
-      "duration": 4.5,
+      "start": 20.1,
+      "duration": 4.5667,
       "template": "logo-reveal",
       "params": {
         "style": "particles",
@@ -121,8 +121,8 @@
     },
     {
       "id": "outro",
-      "start": 24,
-      "duration": 4.5,
+      "start": 24.1667,
+      "duration": 4.3333,
       "template": "logo-outro",
       "params": {
         "style": "stroke",

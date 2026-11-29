@@ -20,7 +20,7 @@
         "tone": "ink"
       },
       "start": 0,
-      "duration": 4.131,
+      "duration": 4.331,
       "transitionOut": {
         "type": "mask-wipe",
         "duration": 0.6
@@ -32,7 +32,7 @@
       "params": {
         "statement": "Ten emails to **book one call**."
       },
-      "start": 3.531,
+      "start": 3.731,
       "duration": 5.14,
       "transitionOut": {
         "type": "zoom-through",
@@ -48,7 +48,7 @@
         "screen": "dashboard",
         "tone": "lift"
       },
-      "start": 8.072,
+      "start": 8.272,
       "duration": 4.131,
       "transitionOut": {
         "type": "light-sweep",
@@ -64,7 +64,7 @@
         "device": "phone",
         "screen": "chat"
       },
-      "start": 11.603,
+      "start": 11.803,
       "duration": 3.122,
       "transitionOut": {
         "type": "dissolve",
@@ -80,7 +80,7 @@
         "device": "tablet",
         "screen": "list"
       },
-      "start": 14.126,
+      "start": 14.326,
       "duration": 3.627,
       "transitionOut": {
         "type": "luma-dissolve",
@@ -97,7 +97,7 @@
         "label": "faster scheduling",
         "tone": "ground"
       },
-      "start": 17.153,
+      "start": 17.353,
       "duration": 3.627,
       "transitionOut": {
         "type": "mask-wipe",
@@ -113,8 +113,8 @@
         "url": "orbit.app",
         "tone": "accent"
       },
-      "start": 20.179,
-      "duration": 6.051
+      "start": 20.379,
+      "duration": 5.851
     }
   ],
   "audio": {
