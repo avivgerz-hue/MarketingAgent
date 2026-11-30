@@ -302,6 +302,10 @@ function compileScene(
         !overlay &&
         IDLES.has(layer.component) &&
         layer.camera !== false &&
+        // A layer that sits under or over another (a badge behind its number) or travels in a magic
+        // move must not drift: its neighbours would no longer line up with it.
+        !layer.layout?.overlap &&
+        !layer.key &&
         !during.some((a) => a.preset === "idle")
       ) {
         const from = animIn ? finishTime(animIn, 1) : 0;

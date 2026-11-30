@@ -471,7 +471,10 @@ function exitsSlower(ctx: Ctx): Finding[] {
       const enter = layer.animations.find((a) => a.slot === "in");
       const leave = layer.animations.find((a) => a.slot === "out");
       if (!enter || !leave || ambientOnly(enter)) continue;
-      if (leave.duration <= enter.duration * 1.05) continue;
+      // A hit that arrives at once (a flash, a cut in) naturally decays over a longer time.
+      // A logo outro is the reveal played backwards on purpose, so it takes as long as the reveal did.
+      if (layer.component === "logo") continue;
+      if (enter.duration < 0.12 || leave.duration <= enter.duration * 1.05) continue;
       out.push({
         rule: "exit-slower-than-entrance",
         source: "motion",
