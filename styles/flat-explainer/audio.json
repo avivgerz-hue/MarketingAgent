@@ -2,11 +2,12 @@
   "schema": 1,
   "voice": "am_eric",
   "voiceSpeed": 1.0,
-  "mood": "corporate-uplifting",
+  "mood": "playful",
   "bpm": 120,
   "energy": "arc",
   "sfx": {
     "density": "normal",
-    "set": "clean"
+    "set": "clean",
+    "material": "wood"
   }
 }

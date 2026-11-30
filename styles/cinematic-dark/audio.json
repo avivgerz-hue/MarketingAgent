@@ -2,11 +2,12 @@
   "schema": 1,
   "voice": "am_onyx",
   "voiceSpeed": 0.92,
-  "mood": "cinematic-tension",
+  "mood": "cinematic-hybrid",
   "bpm": 72,
   "energy": "build",
   "sfx": {
     "density": "sparse",
-    "set": "soft"
+    "set": "soft",
+    "material": "synth"
   }
 }

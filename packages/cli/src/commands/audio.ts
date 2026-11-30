@@ -213,6 +213,13 @@ export const musicCommand: Command = {
         (h) =>
           `  hit "${h.name}" moved ${Math.round(h.delta * 1000)} ms to the beat at ${f(h.snapped)} s`,
       ),
+      ...(result.cues ?? []).map(
+        (c) =>
+          `  cue ${c.kind} "${c.name}" ${c.t === c.requested ? "at" : `moved ${Math.round((c.t - c.requested) * 1000)} ms to`} ${f(c.t)} s${c.end ? ` until ${f(c.end)} s` : ""}${c.auto ? " (from dense speech)" : ""}`,
+      ),
+      ...(result.stems && result.stems.length > 0
+        ? [`  stems: ${result.stems.join(", ")} (the mix ducks each by role under the voice)`]
+        : []),
       `markers.tempo and ${result.beats} beats are in video.json. Anchor scenes with {"beat": n} or {"bar": n}, then run \`${PRODUCT.cli} snap\`.`,
     ];
     if (result.fallbackReason) lines.push(`Note: ${result.fallbackReason}`);
@@ -264,9 +271,20 @@ export const sfxCommand: Command = {
     list: { type: "boolean", description: "List the sounds the synthesizer can make." },
     density: { type: "string", value: "<level>", description: "How many events get a sound." },
     seed: { type: "string", value: "<n>", description: "Another seed gives other variations." },
+    auto: {
+      type: "boolean",
+      description:
+        "Spot sounds from the motion data: velocity, size, distance and position choose the sound, the pack's material colors it, every peak lands on its visual event. The default.",
+    },
+    classic: {
+      type: "boolean",
+      description: "The older placement by event kind only, without the motion data.",
+    },
   },
   async run(args, io, deps): Promise<CommandResult> {
     const svc = services(deps, io, boolOption(args, "json"));
+    if (boolOption(args, "auto") && boolOption(args, "classic"))
+      throw new UsageError("Choose --auto or --classic, not both.");
     if (boolOption(args, "list")) {
       const data = await callAudio<{ sounds: string[] }>(
         { paths: { work: resolve(io.cwd, ".marketingagent/work") } },
@@ -284,11 +302,18 @@ export const sfxCommand: Command = {
       ...(numberOption(args, "seed") !== undefined
         ? { seed: numberOption(args, "seed") as number }
         : {}),
+      ...(boolOption(args, "classic") ? { mode: "classic" as const } : {}),
+      ...(boolOption(args, "auto") ? { mode: "auto" as const } : {}),
     });
     if (!result)
       return { ok: true, data: { skipped: true }, text: "Sound effects are off (density: off)." };
     const lines = [
       `${result.placed} sounds from ${result.events} events (${f(result.soundsPerSecond)} per second), ${result.dropped} dropped -> ${result.wav}`,
+      ...(result.mode === "auto"
+        ? [
+            `  auto spotting, ${result.material} material, worst peak to picture offset ${f(result.worstSyncMs ?? 0, 3)} ms (plan: ${result.plan})`,
+          ]
+        : ["  classic placement"]),
       ...result.sounds.map(
         (s) => `  ${f(s.t).padStart(6)} s  ${s.sound.padEnd(11)} ${s.gainDb} dB  ${s.ref}`,
       ),

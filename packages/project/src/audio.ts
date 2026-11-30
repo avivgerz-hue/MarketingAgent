@@ -2,7 +2,14 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compileFilm, sfxEvents } from "@marketingagent/compiler";
+import {
+  buildMotion,
+  type CompiledFilm,
+  compileFilm,
+  type SpotEvent,
+  sfxEvents,
+  spotEvents,
+} from "@marketingagent/compiler";
 import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
 import { resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
@@ -294,7 +301,18 @@ interface MusicResult {
   bars: number;
   sections: { label: string; start: number; end: number; energy: number }[];
   hits: { name: string; requested: number; snapped: number; delta: number }[];
+  cues?: MusicCue[];
+  stems?: Record<string, string>;
   seconds: number;
+}
+
+export interface MusicCue {
+  name: string;
+  kind: "drop" | "sting" | "breakdown" | "hit";
+  requested: number;
+  t: number;
+  end?: number;
+  auto?: boolean;
 }
 
 export interface MusicStepResult {
@@ -309,6 +327,72 @@ export interface MusicStepResult {
   fallbackReason: string | null;
   beats: number;
   detected?: boolean;
+  cues?: MusicCue[];
+  stems?: string[];
+}
+
+/** The film as it will play at its own frame rate, for reading times from it. */
+function filmOf(project: Project): CompiledFilm {
+  const aspect = project.video.meta.aspects[0] as Aspect;
+  return compileFilm({
+    video: project.video,
+    aspect,
+    shortSide: modeSettings("draft", project.video).shortSide,
+    fps: project.video.meta.fps,
+    readAsset: project.readAsset,
+  });
+}
+
+const REVEAL_ID = /(^|[-_ ])(reveal|unveil|meet|introducing|product)([-_ ]|$)/i;
+const DROP_HITS = new Set(["reveal", "drop", "payoff"]);
+
+/**
+ * What the music has to know about the film: where the key cuts are (the tempo is chosen so they land
+ * on beats), where the reveal is (the music builds, hollows out one beat, then drops) and where a logo
+ * lands (a sting). A hit named reveal, drop or payoff is a drop; one named logo, a sting. A scene made
+ * from the product-reveal template, or named for a reveal, is a drop at its cut.
+ */
+export function musicCues(
+  project: Project,
+  film: CompiledFilm,
+  events: SpotEvent[],
+): { cues: { name: string; t: number; kind: string; end?: number }[]; cuts: number[] } {
+  const cues: { name: string; t: number; kind: string; end?: number }[] = [];
+  const cutOf = new Map<string, number>();
+  for (const t of film.timing.transitions)
+    cutOf.set(t.toId, t.startFrame / film.fps + t.seconds / 2);
+  const cuts: number[] = [];
+  film.scenes.forEach((scene, i) => {
+    if (i > 0) cuts.push(cutOf.get(scene.id) ?? scene.timing.start);
+  });
+  for (const [name, at] of Object.entries(project.video.markers?.hits ?? {})) {
+    if (DROP_HITS.has(name)) cues.push({ name, t: at, kind: "drop" });
+    else if (name === "logo") cues.push({ name, t: at, kind: "sting" });
+  }
+  const hasDrop = () => cues.some((c) => c.kind === "drop");
+  if (!hasDrop()) {
+    const src = project.video.scenes;
+    const idx = src.findIndex(
+      (s, i) => i > 0 && (s.template === "product-reveal" || REVEAL_ID.test(s.id)),
+    );
+    const scene = film.scenes[idx];
+    if (idx > 0 && scene) {
+      cues.push({ name: scene.id, t: cutOf.get(scene.id) ?? scene.timing.start, kind: "drop" });
+    }
+  }
+  if (!cues.some((c) => c.kind === "sting")) {
+    const logo = events.find((e) => e.kind === "logo" && e.component !== "hit");
+    if (logo) cues.push({ name: logo.ref, t: logo.t, kind: "sting" });
+  }
+  for (const c of project.video.audio?.music?.cues ?? []) {
+    cues.push({
+      name: c.name ?? c.kind,
+      t: c.t,
+      kind: c.kind,
+      ...(c.end !== undefined ? { end: c.end } : {}),
+    });
+  }
+  return { cues, cuts };
 }
 
 export async function buildMusic(
@@ -355,6 +439,12 @@ export async function buildMusic(
   }
   const packAudio = packOf(project).audio;
   const mood = overrides.mood ?? music.mood ?? packAudio.mood;
+  const film = filmOf(project);
+  const { cues, cuts } = musicCues(
+    project,
+    film,
+    spotEvents(film, buildMotion(film), project.readAsset),
+  );
   const request = {
     mood,
     duration,
@@ -363,7 +453,16 @@ export async function buildMusic(
     energy: music.energy ?? packAudio.energy,
     seed: overrides.seed ?? music.seed ?? project.video.meta.seed,
     provider: overrides.provider ?? music.provider ?? "auto",
-    hits: project.video.markers?.hits ?? {},
+    hits: Object.fromEntries(
+      Object.entries(project.video.markers?.hits ?? {}).filter(
+        ([n]) => !DROP_HITS.has(n) && n !== "logo",
+      ),
+    ),
+    cues,
+    cuts,
+    speechWords: (project.video.markers?.words ?? []).map((w) => w.start),
+    arrange: music.arrange !== false,
+    stems: true,
     out: abs(project, "audio/music.wav"),
   };
   const result = await callAudio<MusicResult>(project, "music", request, services);
@@ -396,6 +495,8 @@ export async function buildMusic(
       hits: result.hits,
       fallbackReason: result.fallbackReason,
       beats: grid.beats.length,
+      cues: result.cues ?? [],
+      stems: Object.keys(result.stems ?? {}),
     },
   };
 }
@@ -525,10 +626,13 @@ export async function snapCuts(
 
 interface SfxResult {
   wav: string;
+  plan?: string;
   placed: { t: number; sound: string; gainDb: number; ref: string }[];
   dropped: { ref: string; t: number; kind: string; reason: string }[];
   events: number;
   soundsPerSecond: number;
+  worstSyncMs?: number;
+  material?: string;
 }
 
 export interface SfxStepResult {
@@ -539,6 +643,10 @@ export interface SfxStepResult {
   soundsPerSecond: number;
   sounds: SfxResult["placed"];
   droppedEvents: SfxResult["dropped"];
+  mode: "auto" | "classic";
+  material?: string | undefined;
+  plan?: string | undefined;
+  worstSyncMs?: number | undefined;
 }
 
 export function speechWindows(words: { start: number; end: number }[]): [number, number][] {
@@ -554,37 +662,39 @@ export function speechWindows(words: { start: number; end: number }[]): [number,
 export async function buildSfx(
   project: Project,
   services: Services,
-  overrides: { density?: string; seed?: number } = {},
+  overrides: { density?: string; seed?: number; mode?: "auto" | "classic" } = {},
 ): Promise<SfxStepResult | null> {
   const packSfx = packOf(project).audio.sfx;
-  const density =
-    overrides.density ?? project.video.audio?.sfx?.density ?? packSfx.density ?? "normal";
+  const sfx = project.video.audio?.sfx;
+  const density = overrides.density ?? sfx?.density ?? packSfx.density ?? "normal";
   if (density === "off") return null;
-  const aspect = project.video.meta.aspects[0] as Aspect;
-  // the frame rate of the real film, so event times fall on the frames that will be rendered
-  const film = compileFilm({
-    video: project.video,
-    aspect,
-    shortSide: modeSettings("draft", project.video).shortSide,
-    fps: project.video.meta.fps,
-    readAsset: project.readAsset,
-  });
-  const events = sfxEvents(film);
+  const mode = overrides.mode ?? sfx?.mode ?? "auto";
+  const film = filmOf(project);
   const words = project.video.markers?.words ?? [];
-  const result = await callAudio<SfxResult>(
-    project,
-    "sfx",
-    {
-      duration: film.timing.duration,
-      events,
-      voiceWindows: speechWindows(words),
-      density,
-      palette: packSfx.set,
-      seed: overrides.seed ?? project.video.audio?.sfx?.seed ?? project.video.meta.seed,
-      out: abs(project, "audio/sfx.wav"),
-    },
-    services,
-  );
+  const common = {
+    duration: film.timing.duration,
+    voiceWindows: speechWindows(words),
+    density,
+    seed: overrides.seed ?? sfx?.seed ?? project.video.meta.seed,
+    out: abs(project, "audio/sfx.wav"),
+  };
+  let request: Record<string, unknown>;
+  if (mode === "classic") {
+    request = { ...common, events: sfxEvents(film), palette: packSfx.set };
+  } else {
+    const motion = buildMotion(film);
+    const grid = await readJsonFile<{ key?: string }>(abs(project, "audio/music.grid.json"));
+    request = {
+      ...common,
+      mode: "auto",
+      events: spotEvents(film, motion, project.readAsset),
+      material: sfx?.material ?? packSfx.material,
+      key: grid?.key ?? "C major",
+      overrides: sfx?.overrides ?? [],
+      extra: sfx?.extra ?? [],
+    };
+  }
+  const result = await callAudio<SfxResult>(project, "sfx", request, services);
   return {
     wav: rel(project, result.wav),
     events: result.events,
@@ -593,7 +703,19 @@ export async function buildSfx(
     soundsPerSecond: result.soundsPerSecond,
     sounds: result.placed,
     droppedEvents: result.dropped,
+    mode,
+    material: result.material,
+    plan: result.plan ? rel(project, result.plan) : undefined,
+    worstSyncMs: result.worstSyncMs,
   };
+}
+
+async function readJsonFile<T>(file: string): Promise<T | undefined> {
+  try {
+    return JSON.parse(await readFile(file, "utf8")) as T;
+  } catch {
+    return undefined;
+  }
 }
 
 // ---- mix -------------------------------------------------------------------------------------
@@ -631,6 +753,18 @@ export async function buildMix(
   // The voice step's own file knows which line each word belongs to, which the aligner uses.
   const wordsFile = abs(project, "audio/voice.words.json");
   const words = existsSync(wordsFile) ? wordsFile : project.video.markers?.words;
+  // stems (drums, bass, harmony, lead, fx) make the ducking follow the speech by role
+  const stemNames = ["drums", "bass", "harmony", "lead", "fx"];
+  const stems = Object.fromEntries(
+    stemNames
+      .map((n) => [n, abs(project, `audio/music.${n}.wav`)] as const)
+      .filter(([, f]) => existsSync(f)),
+  );
+  const useStems = !audio.music?.src && Object.keys(stems).length === stemNames.length;
+  const grid = await readJsonFile<{ cues?: MusicCue[] }>(abs(project, "audio/music.grid.json"));
+  const keepLoud = (grid?.cues ?? [])
+    .filter((c) => c.kind === "drop" || c.kind === "sting")
+    .map((c) => c.t);
   const report = await callAudio<Record<string, unknown>>(
     project,
     "mix",
@@ -646,6 +780,7 @@ export async function buildMix(
       duckDb: master.duckDb ?? 10,
       musicLevelDb: audio.music?.level ?? -3,
       voiceWords: words,
+      ...(useStems ? { musicStems: stems, keepLoud } : {}),
     },
     services,
   );

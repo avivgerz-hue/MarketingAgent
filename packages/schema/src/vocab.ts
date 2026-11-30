@@ -230,6 +230,10 @@ export const MUSIC_MOODS = [
   "playful",
   "minimal-tech",
   "emotional-piano",
+  "cinematic-hybrid",
+  "minimal-techno",
+  "chiptune",
+  "playful-pizzicato",
 ] as const;
 export type MusicMood = (typeof MUSIC_MOODS)[number];
 export const MUSIC_PROVIDERS = ["auto", "procedural", "acestep"] as const;
@@ -238,6 +242,9 @@ export const LOUDNESS_TARGET_NAMES = ["social", "streaming", "broadcast", "podca
 export const SFX_DENSITIES = ["off", "sparse", "normal", "rich"] as const;
 /** The character of the sound effects. A style pack picks one, and `sfx` honors it. */
 export const SFX_SETS = ["clean", "soft", "punchy", "paper", "digital", "glitch", "pen"] as const;
+/** What a pack's sound effects are made of. Every effect is colored by it. */
+export const SFX_MATERIALS = ["glass", "paper", "synth", "wood", "digital"] as const;
+export type SfxMaterial = (typeof SFX_MATERIALS)[number];
 export const CAPTION_STYLES = ["word-highlight", "static"] as const;
 export const CAPTION_POSITIONS = ["lower-third", "center", "upper"] as const;
 

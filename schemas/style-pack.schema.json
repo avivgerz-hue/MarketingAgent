@@ -2759,7 +2759,11 @@
             "synthwave",
             "playful",
             "minimal-tech",
-            "emotional-piano"
+            "emotional-piano",
+            "cinematic-hybrid",
+            "minimal-techno",
+            "chiptune",
+            "playful-pizzicato"
           ]
         },
         "bpm": {
@@ -2801,11 +2805,23 @@
                 "pen"
               ],
               "description": "The character of the sound effects."
+            },
+            "material": {
+              "type": "string",
+              "enum": [
+                "glass",
+                "paper",
+                "synth",
+                "wood",
+                "digital"
+              ],
+              "description": "What the effects are made of: glass, paper, synth, wood or digital."
             }
           },
           "required": [
             "density",
-            "set"
+            "set",
+            "material"
           ],
           "additionalProperties": false
         }

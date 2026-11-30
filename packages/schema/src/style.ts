@@ -6,6 +6,7 @@ import {
   ENERGY_PRESETS,
   MUSIC_MOODS,
   SFX_DENSITIES,
+  SFX_MATERIALS,
   SFX_SETS,
 } from "./vocab.js";
 
@@ -340,6 +341,9 @@ export const AudioPackSchema = z
       .object({
         density: z.enum(SFX_DENSITIES),
         set: z.enum(SFX_SETS).describe("The character of the sound effects."),
+        material: z
+          .enum(SFX_MATERIALS)
+          .describe("What the effects are made of: glass, paper, synth, wood or digital."),
       })
       .strict(),
   })

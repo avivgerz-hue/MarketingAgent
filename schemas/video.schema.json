@@ -1215,7 +1215,11 @@
                 "synthwave",
                 "playful",
                 "minimal-tech",
-                "emotional-piano"
+                "emotional-piano",
+                "cinematic-hybrid",
+                "minimal-techno",
+                "chiptune",
+                "playful-pizzicato"
               ]
             },
             "provider": {
@@ -1276,6 +1280,45 @@
               "minimum": -9007199254740991,
               "maximum": 9007199254740991
             },
+            "arrange": {
+              "description": "Arrange to the film: build into the reveal, drop on it, breakdown under dense voice. Default true.",
+              "type": "boolean"
+            },
+            "cues": {
+              "description": "Arrangement cues of your own; the film's reveal and logo scenes add theirs.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "t": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Film seconds."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "drop",
+                      "sting",
+                      "breakdown"
+                    ]
+                  },
+                  "end": {
+                    "description": "For a breakdown: where it ends.",
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "t",
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            },
             "src": {
               "description": "Use your own music file instead of generating.",
               "type": "string"
@@ -1305,6 +1348,97 @@
               "type": "integer",
               "minimum": -9007199254740991,
               "maximum": 9007199254740991
+            },
+            "mode": {
+              "description": "auto: sounds chosen from motion (velocity, size, distance, position). Default auto.",
+              "type": "string",
+              "enum": [
+                "auto",
+                "classic"
+              ]
+            },
+            "material": {
+              "description": "Default: the style pack's material.",
+              "type": "string",
+              "enum": [
+                "glass",
+                "paper",
+                "synth",
+                "wood",
+                "digital"
+              ]
+            },
+            "overrides": {
+              "description": "Change or silence any hit `sfx` placed.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ref": {
+                    "type": "string",
+                    "description": "A hit as `sfx` lists it: \"scene/layer\", \"from>to\", \"hit:name\", or \"scene/\" for all."
+                  },
+                  "sound": {
+                    "description": "Another sound from `sfx --list`.",
+                    "type": "string"
+                  },
+                  "gainDb": {
+                    "type": "number",
+                    "minimum": -30,
+                    "maximum": 20
+                  },
+                  "pan": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  },
+                  "shift": {
+                    "description": "Seconds earlier (negative) or later.",
+                    "type": "number",
+                    "minimum": -0.5,
+                    "maximum": 0.5
+                  },
+                  "mute": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "ref"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "extra": {
+              "description": "Sounds of your own, placed exactly.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "t": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Film seconds where the sound's peak lands."
+                  },
+                  "sound": {
+                    "type": "string"
+                  },
+                  "gainDb": {
+                    "type": "number",
+                    "minimum": -40,
+                    "maximum": 10
+                  },
+                  "pan": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "t",
+                  "sound"
+                ],
+                "additionalProperties": false
+              }
             }
           },
           "additionalProperties": false

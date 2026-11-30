@@ -114,7 +114,8 @@ function eventFrom(
   const dur = Math.max(0.05, anim.duration);
   const area = clamp((layer.ink.w * layer.ink.h) / (canvas.width * canvas.height), 0, 1);
   const travel = anim.travel ?? 0;
-  const velocity = travel > 0 ? (travel / short / dur) * 1.6 : (anim.preset === "pop" ? 0.9 : 0.35) / dur;
+  const velocity =
+    travel > 0 ? (travel / short / dur) * 1.6 : (anim.preset === "pop" ? 0.9 : 0.35) / dur;
   return {
     t: r3(sceneStart + first + accent * dur),
     kind,
@@ -150,7 +151,11 @@ export function spotEvents(
     for (const layer of scene.layers) {
       if (layer.background) continue;
       const weight = COMPONENT_WEIGHT[layer.component] ?? 0.4;
-      const sizeBoost = clamp(Math.sqrt((layer.ink.w * layer.ink.h) / (motion.canvas.width * motion.canvas.height)), 0, 1);
+      const sizeBoost = clamp(
+        Math.sqrt((layer.ink.w * layer.ink.h) / (motion.canvas.width * motion.canvas.height)),
+        0,
+        1,
+      );
       for (const anim of layer.animations) {
         if (anim.ambient || anim.slot === "during") continue;
         if (anim.slot === "out") {

@@ -20,6 +20,7 @@ import {
   PERSON_POSES,
   ROLES,
   SFX_DENSITIES,
+  SFX_MATERIALS,
   TEXT_ANIMATOR_IDS,
   TEXT_UNITS,
   TRANSITION_TYPES,
@@ -168,6 +169,25 @@ export const MusicSchema = z
       .optional()
       .describe("A preset name, or [seconds, 0 to 1] points: how busy and loud the music is."),
     seed: z.number().int().optional(),
+    arrange: z
+      .boolean()
+      .optional()
+      .describe(
+        "Arrange to the film: build into the reveal, drop on it, breakdown under dense voice. Default true.",
+      ),
+    cues: z
+      .array(
+        z
+          .object({
+            name: z.string().optional(),
+            t: nonNegative.describe("Film seconds."),
+            kind: z.enum(["drop", "sting", "breakdown"]),
+            end: nonNegative.optional().describe("For a breakdown: where it ends."),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Arrangement cues of your own; the film's reveal and logo scenes add theirs."),
     src: z.string().optional().describe("Use your own music file instead of generating."),
     level: z.number().min(-30).max(10).optional().describe("Music level in dB under the voice."),
   })
@@ -177,6 +197,50 @@ export const SfxSchema = z
   .object({
     density: z.enum(SFX_DENSITIES).optional(),
     seed: z.number().int().optional(),
+    mode: z
+      .enum(["auto", "classic"])
+      .optional()
+      .describe(
+        "auto: sounds chosen from motion (velocity, size, distance, position). Default auto.",
+      ),
+    material: z.enum(SFX_MATERIALS).optional().describe("Default: the style pack's material."),
+    overrides: z
+      .array(
+        z
+          .object({
+            ref: z
+              .string()
+              .describe(
+                'A hit as `sfx` lists it: "scene/layer", "from>to", "hit:name", or "scene/" for all.',
+              ),
+            sound: z.string().optional().describe("Another sound from `sfx --list`."),
+            gainDb: z.number().min(-30).max(20).optional(),
+            pan: z.number().min(-1).max(1).optional(),
+            shift: z
+              .number()
+              .min(-0.5)
+              .max(0.5)
+              .optional()
+              .describe("Seconds earlier (negative) or later."),
+            mute: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Change or silence any hit `sfx` placed."),
+    extra: z
+      .array(
+        z
+          .object({
+            t: nonNegative.describe("Film seconds where the sound's peak lands."),
+            sound: z.string(),
+            gainDb: z.number().min(-40).max(10).optional(),
+            pan: z.number().min(-1).max(1).optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Sounds of your own, placed exactly."),
   })
   .strict();
 
