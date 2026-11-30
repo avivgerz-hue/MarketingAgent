@@ -7,5 +7,6 @@ export * from "./motion.js";
 export * from "./narration.js";
 export * from "./segments.js";
 export { type SfxEvent, sfxEvents } from "./sfx-events.js";
+export { type SpotEvent, spotEvents } from "./spot.js";
 export * from "./stitch.js";
 export * from "./types.js";

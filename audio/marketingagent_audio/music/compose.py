@@ -69,6 +69,13 @@ class MusicRequest:
     beats_per_bar: int = 4
     stems: bool = False
     progression: int | None = None
+    #: arrangement cues: {"name", "t", "kind": drop|sting|breakdown|hit, "end"?}
+    cues: list[dict] = field(default_factory=list)
+    #: scene cuts that should land on beats (seconds), used to choose the tempo
+    cuts: list[float] = field(default_factory=list)
+    #: start time of each spoken word, to find stretches of dense speech
+    speech_words: list[float] = field(default_factory=list)
+    arrange: bool = True
 
 
 @dataclass
@@ -119,6 +126,38 @@ def choose_tempo(
                 bars, bpm = candidate, b
                 break
     return bpm, bars, adjusted
+
+
+def choose_tempo_for_cuts(
+    mood: Mood, duration: float, cuts: list[float], bpb: int, requested: float | None = None
+) -> tuple[float, int, bool]:
+    """The tempo (whole bars filling the film) that puts the most cuts closest to a beat.
+
+    Candidates are every bar count whose tempo stays inside the mood's range (a little beyond it,
+    at a small penalty); the score is the mean distance of the cuts to the nearest beat, plus a
+    pull toward the mood's own tempo so the music keeps its character.
+    """
+    lo, default, hi = mood.bpm
+    base = requested if requested else float(default)
+    if not cuts:
+        return choose_tempo(mood, duration, requested, bpb)
+    best: tuple[float, float, int] | None = None
+    center = round(duration * base / (60.0 * bpb))
+    for bars in range(max(2, center - 6), center + 7):
+        bpm = bars * bpb * 60.0 / duration
+        if requested is None and not (lo * 0.9 <= bpm <= hi * 1.1):
+            continue
+        beat = 60.0 / bpm
+        err = float(np.mean([min(c % beat, beat - (c % beat)) for c in cuts]))
+        span = hi - lo
+        pull = abs(bpm - base) / max(10.0, span) * 0.012
+        score = err + pull
+        if best is None or score < best[0]:
+            best = (score, bpm, bars)
+    if best is None:
+        return choose_tempo(mood, duration, requested, bpb)
+    _, bpm, bars = best
+    return bpm, bars, abs(bpm - base) / base > 0.001
 
 
 def _tier(spec: LayerSpec, energy: float) -> int:
@@ -201,15 +240,25 @@ class Composer:
         self.mood = MOODS[request.mood]
         self.rng = np.random.default_rng(request.seed)
         bpb = request.beats_per_bar
-        self.bpm, self.bars, self.adjusted = choose_tempo(
-            self.mood, request.duration, request.bpm, bpb
-        )
+        key_cuts = list(request.cuts) + [
+            float(c["t"]) for c in request.cues if c.get("kind") in ("drop", "sting")
+        ]
+        if request.arrange and key_cuts:
+            self.bpm, self.bars, self.adjusted = choose_tempo_for_cuts(
+                self.mood, request.duration, key_cuts, bpb, request.bpm
+            )
+        else:
+            self.bpm, self.bars, self.adjusted = choose_tempo(
+                self.mood, request.duration, request.bpm, bpb
+            )
         self.beat = 60.0 / self.bpm
         self.bar_len = self.beat * bpb
         self.step = self.beat / 4.0
         key_text = request.key or str(self.rng.choice(list(self.mood.keys)))
         self.key = parse_key(key_text)
-        self.energy_fn = energy_function(request.energy, request.duration)
+        self.base_energy_fn = energy_function(request.energy, request.duration)
+        self.cues = self._plan_cues() if request.arrange else []
+        self.energy_fn = self._shaped_energy
         pool = self.mood.progressions
         idx = (
             request.progression
@@ -220,6 +269,86 @@ class Composer:
         alt = pool[(idx + 1) % len(pool)]
         self.payoff_progression = alt
         self.n = round(request.duration * SR)
+
+    # ---- cues and arrangement ----------------------------------------------------------------
+
+    def _snap_downbeat(self, t: float) -> float:
+        """The nearest bar start when one is within a beat and a half, else the nearest beat."""
+        bar = round(t / self.bar_len) * self.bar_len
+        if abs(bar - t) <= self.beat * 1.5:
+            return min(max(0.0, bar), self.req.duration)
+        return min(max(0.0, round(t / self.beat) * self.beat), self.req.duration)
+
+    def _plan_cues(self) -> list[dict]:
+        """Drops, stings and breakdowns, on the grid. Dense speech makes breakdowns by itself."""
+        cues: list[dict] = []
+        for c in sorted(self.req.cues, key=lambda c: c["t"]):
+            kind = c.get("kind", "hit")
+            t = float(c["t"])
+            snapped = self._snap_downbeat(t) if kind in ("drop", "sting") else t
+            cue = {
+                "name": c.get("name", kind),
+                "kind": kind,
+                "requested": round(t, 4),
+                "t": round(snapped, 4),
+            }
+            if kind == "breakdown":
+                cue["end"] = float(c.get("end", t + self.bar_len * 2))
+            cues.append(cue)
+        words = sorted(self.req.speech_words)
+        if len(words) >= 8:
+            # the densest stretch: words per second over a three second window
+            rates = []
+            for w in words:
+                n = sum(1 for x in words if w <= x < w + 3.0)
+                rates.append((n / 3.0, w))
+            threshold = 3.1
+            run_start: float | None = None
+            last_end = 0.0
+            for rate, w in rates:
+                if rate >= threshold and run_start is None and w >= last_end:
+                    run_start = w
+                if run_start is not None and (rate < threshold or w >= self.req.duration - 3.0):
+                    end = w + 1.0
+                    if end - run_start >= 3.0:
+                        near_drop = any(
+                            c["kind"] == "drop" and run_start - 1.0 <= c["t"] <= end + 2.0
+                            for c in cues
+                        )
+                        if not near_drop:
+                            cues.append(
+                                {
+                                    "name": "dense-voice",
+                                    "kind": "breakdown",
+                                    "requested": round(run_start, 4),
+                                    "t": round(run_start, 4),
+                                    "end": round(end, 4),
+                                    "auto": True,
+                                }
+                            )
+                    last_end = end
+                    run_start = None
+        return sorted(cues, key=lambda c: c["t"])
+
+    def _shaped_energy(self, t: float) -> float:
+        e = self.base_energy_fn(t)
+        for c in self.cues:
+            if c["kind"] == "drop":
+                d = c["t"]
+                if d - 2 * self.bar_len <= t < d:
+                    ramp = 1 - (d - t) / (2 * self.bar_len)
+                    e = max(e, 0.5 + 0.3 * ramp)
+                elif d <= t < d + 4 * self.bar_len:
+                    e = max(e, 0.9)
+            elif c["kind"] == "breakdown" and c["t"] <= t < c["end"]:
+                e = min(e, 0.3)
+        return float(np.clip(e, 0.0, 1.0))
+
+    def _in_pre_drop_gap(self, t: float) -> bool:
+        """The last beat before a drop is hollowed out so the drop hits."""
+        return any(
+            c["kind"] == "drop" and c["t"] - self.beat * 0.9 <= t < c["t"] - 0.01 for c in self.cues
+        )
 
     # ---- structure -------------------------------------------------------------------------
 
@@ -477,26 +606,67 @@ class Composer:
                 elif spec.role == "arp":
                     layers_notes[spec.name] += self._comp_notes(spec, bar, pat, arp=True)
                 elif spec.role == "bass":
-                    layers_notes[spec.name] += self._bass_notes(spec, bar, pat, next_chord)
+                    layers_notes[spec.name] += [
+                        n
+                        for n in self._bass_notes(spec, bar, pat, next_chord)
+                        if not self._in_pre_drop_gap(n.t)
+                    ]
                 elif spec.role in ("drum", "perc"):
-                    notes = self._drum_notes(spec, bar, pat)
+                    notes = [
+                        n
+                        for n in self._drum_notes(spec, bar, pat)
+                        if not self._in_pre_drop_gap(n.t)
+                    ]
                     layers_notes[spec.name] += notes
                     if spec.piece == "kick":
                         kick_times += [n.t for n in notes]
                 elif spec.role == "lead":
                     layers_notes[spec.name] += self._lead_notes(spec, bar, templates[spec.name])
+        # a sting is the tonic chord struck on the cue, held for two beats
+        for c in self.cues:
+            if c["kind"] != "sting":
+                continue
+            bar = bars[min(last, max(0, int(c["t"] / self.bar_len + 1e-6)))]
+            for spec in self.mood.layers:
+                if spec.inst == self.mood.ending and spec.role in ("pad", "comp"):
+                    for k, m in enumerate(_layer_voicing(spec, bar)):
+                        layers_notes[spec.name].append(
+                            Note(
+                                c["t"] + k * (spec.strum or 0.02),
+                                m,
+                                0.85,
+                                self.beat * 2.5,
+                                spec.pan,
+                            )
+                        )
+                    break
         # ending bar: the tonic rings out
         end_bar = bars[last]
         self._ending(end_bar, layers_notes)
         # energy jumps and named hits
         for bar in bars[1:]:
             jump = bar.energy - bars[bar.index - 1].energy
+            if any(
+                c["kind"] == "drop" and abs(c["t"] - bar.start) < self.bar_len * 0.6
+                for c in self.cues
+            ):
+                continue
             if jump >= 0.18:
                 specials["crash"].append((bar.start, min(1.0, 0.6 + jump)))
                 specials["riser"].append(
                     (bar.start, self.bar_len * (2 if jump >= 0.3 and bar.index >= 2 else 1))
                 )
                 specials["fill"].append(bar.start - self.beat)
+        for c in self.cues:
+            if c["kind"] == "drop":
+                specials["crash"].append((c["t"], 1.0))
+                specials["impact"].append(c["t"])
+                specials["riser"].append((c["t"], min(c["t"], self.bar_len * 2)))
+                specials["fill"].append(c["t"] - self.beat)
+            elif c["kind"] == "sting":
+                specials["crash"].append((c["t"], 0.8))
+                specials["impact"].append(c["t"])
+                specials["sting"] = [*specials.get("sting", []), c["t"]]
         hits = self._snap_hits()
         for h in hits:
             specials["impact"].append(h["snapped"])
@@ -552,6 +722,7 @@ class Composer:
             k: np.zeros((n, 2), np.float32) for k in ("drums", "bass", "harmony", "melody", "fx")
         }
         duck_curve = self._duck_curve(kick_times, n)
+        wet_by_group: dict[str, dict[str, float]] = {}
         for i, spec in enumerate(self.mood.layers):
             notes = layers_notes[spec.name]
             if not notes:
@@ -594,19 +765,25 @@ class Composer:
                 else "harmony"
             )
             groups[group] += audio
+            if spec.send > 0:
+                bucket = wet_by_group.setdefault(spec.room, {})
+                bucket[group] = bucket.get(group, 0.0) + spec.send * float(np.mean(audio**2))
         fx = self._fx(specials, n)
         groups["fx"] += fx
+        grouped = {k: v.copy() for k, v in groups.items()}
+        for room_name, room_sig in wet.items():
+            share = wet_by_group[room_name]
+            total_share = sum(share.values()) or 1.0
+            for g, w in share.items():
+                grouped[g] += room_sig * np.float32(w / total_share)
         mix = np.zeros((n, 2), np.float32)
-        for g in groups.values():
+        for g in grouped.values():
             mix += g
-        for room_sig in wet.values():
-            mix += room_sig
-            groups["harmony"] += room_sig * 0.0
         mix = self._bus(mix)
         grid = self._grid(bars, sections, hits)
         stems = layers = None
         if self.req.stems:
-            stems = {k: v.copy() for k, v in groups.items()}
+            stems = _split_stems(mix, grouped)
             layers = dry
         return MusicResult(mix, grid, stems, layers)
 
@@ -689,7 +866,7 @@ class Composer:
         loud = dsp.integrated_lufs(x, SR)
         x = x * np.float32(dsp.db_to_lin(MUSIC_TARGET_LUFS - loud))
         x = dsp.limit_peak(x, -1.5, SR)
-        return dsp.fade(x, SR, 0.02, 0.6)
+        return _land(x, self.bar_len)
 
     def _grid(self, bars, sections, hits) -> dict:
         bpb = self.req.beats_per_bar
@@ -722,8 +899,55 @@ class Composer:
             ],
             "sections": sections,
             "hits": hits,
+            "cues": self.cues,
+            "lastChordAt": round((self.bars - 1) * self.bar_len, 4),
             "progression": list(self.progression),
         }
+
+
+def _land(x: np.ndarray, bar_len: float) -> np.ndarray:
+    """The last chord rings and dies exactly at the last sample: a quiet start, a cosine tail."""
+    n = x.shape[0]
+    tail = int(min(1.6, max(0.7, bar_len * 0.75)) * SR)
+    tail = min(tail, n // 2)
+    out = x.copy()
+    head = int(0.02 * SR)
+    out[:head] *= np.linspace(0.0, 1.0, head, dtype=np.float32)[:, None]
+    curve = (0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, tail))) ** 1.4
+    out[n - tail :] *= curve.astype(np.float32)[:, None]
+    out[-1] = 0.0
+    return out
+
+
+def _split_stems(mix: np.ndarray, groups: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Splits the finished music into stems that add back to it exactly.
+
+    Each group's share at every moment is its short term energy over the sum of all groups',
+    smoothed so there are no zipper artifacts. The shares sum to one, so the stems sum to the mix.
+    """
+    frame = 512
+    n = mix.shape[0]
+    count = n // frame + 1
+    energies = {}
+    for name, g in groups.items():
+        pad = np.zeros((count * frame, 2), np.float32)
+        pad[:n] = g
+        energies[name] = (pad.reshape(count, frame, 2) ** 2).mean(axis=(1, 2)) + 1e-12
+    total = sum(energies.values())
+    kernel = np.hanning(9)
+    kernel /= kernel.sum()
+    shares = {}
+    for name, e in energies.items():
+        share = np.convolve(e / total, kernel, mode="same")
+        shares[name] = share
+    norm = sum(shares.values())
+    stems = {}
+    for name, share in shares.items():
+        curve = np.interp(np.arange(n), (np.arange(count) + 0.5) * frame, share / norm)
+        stems[name] = (mix * curve[:, None].astype(np.float32)).astype(np.float32)
+    # the lead is called lead outside the composer
+    stems["lead"] = stems.pop("melody")
+    return stems
 
 
 LAYER_REFERENCE_DB = -20.0

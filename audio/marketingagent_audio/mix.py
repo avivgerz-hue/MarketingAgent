@@ -42,6 +42,10 @@ class MixRequest:
     duck_ratio: float | None = None
     sfx_level_db: float = 0.0
     voice_words: list[dict] | None = None
+    #: the music as stems (drums, bass, harmony, lead, fx): ducked by role under the speech
+    music_stems: dict[str, Path] | None = None
+    #: moments the music must not be ducked at (drops, stings)
+    keep_loud: list[float] = field(default_factory=list)
 
 
 def run_ffmpeg(args: list[str], capture_stderr: bool = True) -> str:
@@ -196,6 +200,20 @@ def mix(req: MixRequest) -> dict:
         if p:
             lengths.append(load_audio(p, SAMPLE_RATE).shape[0] / SAMPLE_RATE)
     duration = req.duration or max(lengths)
+    stem_report: dict = {}
+    if req.music_stems and req.voice_words and req.voice:
+        # speech aware ducking by role replaces most of the fixed sidechain
+        from .duck import duck_stems
+
+        loaded = {k: load_audio(p, SAMPLE_RATE) for k, p in req.music_stems.items()}
+        ducked, stem_report = duck_stems(loaded, req.voice_words, req.keep_loud)
+        ducked_path = req.out.with_suffix(".music-ducked.wav")
+        from .wavio import write_wav
+
+        write_wav(ducked_path, ducked, SAMPLE_RATE, 24)
+        req.music = ducked_path
+        req.duck_db = min(req.duck_db, 2.5)
+        req.duck_ratio = 1.6
 
     voice_gain = _gain_for(req.voice, VOICE_TARGET_LUFS) if req.voice else 0.0
     music_gain = 0.0
@@ -292,6 +310,9 @@ def mix(req: MixRequest) -> dict:
     }
     report["balance"] = _balance(req, duration, voice_gain, music_gain, sfx_gain)
     report["ducking"] = ducking
+    if stem_report:
+        report["stemDucking"] = stem_report
+        req.out.with_suffix(".music-ducked.wav").unlink(missing_ok=True)
     return report
 
 

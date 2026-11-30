@@ -15,6 +15,7 @@ from .music import samples as sample_tools
 from .music.compose import MusicRequest
 from .music.moods import MOODS
 from .music.provider import ProceduralProvider, get_provider
+from .sfx import auto as sfx_auto
 from .sfx import place as sfx_place
 from .sfx import synth as sfx_synth
 from .voice.base import VoiceProvider
@@ -154,6 +155,10 @@ def run_music(req: dict) -> dict:
         seed=int(req.get("seed", 1)),
         beats_per_bar=int(req.get("beatsPerBar", 4)),
         stems=bool(req.get("stems", False)),
+        cues=list(req.get("cues") or []),
+        cuts=[float(c) for c in req.get("cuts") or []],
+        speech_words=[float(w) for w in req.get("speechWords") or []],
+        arrange=bool(req.get("arrange", True)),
     )
     name = req.get("provider", "auto")
     provider = get_provider(name)
@@ -184,6 +189,7 @@ def run_music(req: dict) -> dict:
         "bars": len(result.grid.get("bars", [])),
         "sections": result.grid.get("sections", []),
         "hits": result.grid.get("hits", []),
+        "cues": result.grid.get("cues", []),
         "stems": stems,
         "seconds": round(result.audio.shape[0] / SAMPLE_RATE, 3),
     }
@@ -206,8 +212,11 @@ def run_sfx(req: dict) -> dict:
         write_wav(out, audio, SAMPLE_RATE, 24)
         return {"wav": str(out), "seconds": round(audio.shape[0] / SAMPLE_RATE, 3)}
     duration = float(_need(req, "duration"))
-    events = sfx_place.parse_events(_need(req, "events"))
     windows = [(float(a), float(b)) for a, b in req.get("voiceWindows", [])]
+    out = Path(req.get("out", "audio/sfx.wav"))
+    if req.get("mode") == "auto":
+        return _run_sfx_auto(req, duration, windows, out)
+    events = sfx_place.parse_events(_need(req, "events"))
     placements, dropped = sfx_place.plan_placements(
         events,
         duration,
@@ -217,7 +226,6 @@ def run_sfx(req: dict) -> dict:
         req.get("palette", "clean"),
     )
     audio = sfx_place.render_placements(placements, duration)
-    out = Path(req.get("out", "audio/sfx.wav"))
     write_wav(out, audio, SAMPLE_RATE, 24)
     return {
         "wav": str(out),
@@ -228,6 +236,71 @@ def run_sfx(req: dict) -> dict:
         "dropped": dropped,
         "events": len(events),
         "soundsPerSecond": round(len(placements) / duration, 3),
+    }
+
+
+def _run_sfx_auto(
+    req: dict, duration: float, windows: list[tuple[float, float]], out: Path
+) -> dict:
+    spots = sfx_auto.parse_spots(_need(req, "events"))
+    material = str(req.get("material", "glass"))
+    placements, dropped = sfx_auto.plan_auto(
+        spots,
+        duration,
+        windows,
+        req.get("density", "normal"),
+        int(req.get("seed", 1)),
+        material,
+        req.get("overrides"),
+        req.get("extra"),
+    )
+    dry, wet = sfx_auto.render(
+        placements,
+        duration,
+        str(req.get("key", "C major")),
+        room=req.get("room"),
+        room_send=req.get("roomSend"),
+    )
+    audio = dry + wet
+    write_wav(out, audio, SAMPLE_RATE, 24)
+    plan = {
+        "version": 1,
+        "material": material,
+        "duration": duration,
+        "placed": [
+            {
+                "ref": p.ref,
+                "kind": p.kind,
+                "sound": p.sound,
+                "role": p.role,
+                "eventT": round(p.event_t, 4),
+                "t": round(p.t, 4),
+                "peakT": round(p.peak_t, 4),
+                "syncMs": p.sync_ms,
+                "gainDb": p.gain_db,
+                "pan": p.pan,
+                "send": p.send,
+                "clipSeconds": round(p.clip_seconds, 3),
+            }
+            for p in sorted(placements, key=lambda q: q.event_t)
+        ],
+        "dropped": dropped,
+    }
+    plan_path = out.with_suffix(".plan.json")
+    plan_path.write_text(json.dumps(plan, indent=1) + "\n", "utf8")
+    worst = max((abs(p.sync_ms) for p in placements), default=0.0)
+    return {
+        "wav": str(out),
+        "plan": str(plan_path),
+        "placed": [
+            {"t": round(p.event_t, 3), "sound": p.sound, "gainDb": p.gain_db, "ref": p.ref}
+            for p in sorted(placements, key=lambda q: q.event_t)
+        ],
+        "dropped": dropped,
+        "events": len(spots),
+        "soundsPerSecond": round(len(placements) / duration, 3),
+        "worstSyncMs": round(worst, 3),
+        "material": material,
     }
 
 
@@ -248,6 +321,8 @@ def run_mix(req: dict) -> dict:
         duck_db=float(req.get("duckDb", 10.0)),
         sfx_level_db=float(req.get("sfxLevelDb", 0.0)),
         voice_words=words,
+        music_stems={k: Path(v) for k, v in (req.get("musicStems") or {}).items()} or None,
+        keep_loud=[float(t) for t in req.get("keepLoud", [])],
     )
     return mix_mod.mix(mix_req)
 
