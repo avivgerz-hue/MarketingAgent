@@ -369,3 +369,88 @@ describe("shader backgrounds", () => {
     expect(width("low")).toBe(240);
   });
 });
+
+describe("charts: stacked bars, progress ring and readability", () => {
+  const rows = [
+    { q: "Q1", rent: 900, food: 400, fun: 200 },
+    { q: "Q2", rent: 900, food: 450, fun: 260 },
+    { q: "Q3", rent: 920, food: 380, fun: 300 },
+  ];
+  const chart = (props: object, box = { col: 2, span: 10, row: 3, rows: 8 }) =>
+    place("c", "chart", props, { layout: { box, overlap: true } });
+  const codes = (video: VideoJson, aspect: (typeof ASPECTS)[number] = "16:9") =>
+    compile(video, aspect).diagnostics.map((d) => d.code);
+
+  it("stacked bars and a ring compile in every aspect with their pieces counted", () => {
+    for (const aspect of ASPECTS) {
+      const stacked = compile(
+        filmOf([
+          chart({ kind: "stacked", data: rows, label: "q", value: ["rent", "food", "fun"] }),
+        ]),
+        aspect,
+      );
+      expect(hasErrors(stacked.diagnostics), `stacked ${aspect}`).toBe(false);
+      const ring = compile(
+        filmOf([
+          chart({
+            kind: "ring",
+            data: [{ goal: "Lisbon trip", pct: 72 }],
+            label: "goal",
+            value: "pct",
+            format: "percent",
+          }),
+        ]),
+        aspect,
+      );
+      expect(hasErrors(ring.diagnostics), `ring ${aspect}`).toBe(false);
+    }
+    const motion = buildMotion(
+      compile(
+        filmOf([
+          chart({ kind: "stacked", data: rows, label: "q", value: ["rent", "food", "fun"] }),
+        ]),
+        "16:9",
+      ),
+    );
+    expect(motion.scenes[0]?.layers.find((l) => l.id === "c")?.counts.items).toBe(9);
+  });
+
+  it("a ring draws on", () => {
+    const layer = chart({
+      kind: "ring",
+      data: [{ goal: "Trip", pct: 40 }],
+      label: "goal",
+      value: "pct",
+    });
+    (layer as { in: object }).in = { preset: "draw", at: 0.2, duration: 1 };
+    const motion = buildMotion(compile(filmOf([layer]), "16:9"));
+    expect(motion.scenes[0]?.failures).toEqual([]);
+  });
+
+  it("more than seven colors is reported", () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({ name: `Part ${i}`, value: 10 + i }));
+    expect(
+      codes(filmOf([chart({ kind: "donut", data: many, label: "name", value: "value" })])),
+    ).toContain("chart-colors");
+    expect(
+      codes(
+        filmOf([chart({ kind: "donut", data: many.slice(0, 5), label: "name", value: "value" })]),
+      ),
+    ).not.toContain("chart-colors");
+  });
+
+  it("category labels that collide are reported", () => {
+    const long = Array.from({ length: 8 }, (_, i) => ({
+      name: `A long category name ${i}`,
+      v: 5 + i,
+    }));
+    const found = compile(
+      filmOf([chart({ kind: "bar", data: long, label: "name", value: "v" })]),
+      "9:16",
+    ).diagnostics.find((d) => d.code === "chart-label-collision");
+    expect(found?.fix).toMatch(/hbar|fewer/);
+    expect(
+      codes(filmOf([chart({ kind: "bar", data: rows, label: "q", value: "rent" })])),
+    ).not.toContain("chart-label-collision");
+  });
+});

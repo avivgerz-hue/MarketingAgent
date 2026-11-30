@@ -670,7 +670,12 @@ const DeviceProps = z
 
 const ChartProps = z
   .object({
-    kind: z.enum(["bar", "hbar", "line", "area", "donut", "race", "map"]),
+    kind: z.enum(["bar", "hbar", "line", "area", "donut", "race", "map", "stacked", "ring"]),
+    max: z
+      .number()
+      .positive()
+      .optional()
+      .describe("For ring: the value that fills the whole ring. Default 100."),
     data: z
       .array(z.record(z.string(), z.union([z.string(), z.number()])))
       .optional()

@@ -49,6 +49,196 @@
     }
    ]
   },
+  "budget-launch-cartoon": {
+   "aspect": "9:16",
+   "frames": [
+    {
+     "label": "hook",
+     "frame": 28,
+     "dhash": "000084e830603000",
+     "color": "aefbefbefbef9ceabd9bcadfbef9ae9bebefaefadfadfaef"
+    },
+    {
+     "label": "problem",
+     "frame": 92,
+     "dhash": "000050a850606000",
+     "color": "aefbefbefbefadf9bd9bdbefbef9bcacebefaef79b9acaef"
+    },
+    {
+     "label": "meet",
+     "frame": 180,
+     "dhash": "0000606080c00000",
+     "color": "aefbefbefaefbefc59b59befadfadebdfbefaefbefbefaef"
+    },
+    {
+     "label": "budgets",
+     "frame": 257,
+     "dhash": "0080004343431200",
+     "color": "adfadebefbefcefdefdffcefcdfdbdfffcefbefcefcefbef"
+    },
+    {
+     "label": "goals",
+     "frame": 396,
+     "dhash": "008090c0d0c40c00",
+     "color": "adfadfbefaef9ce9bdbdebef9ae77c77d9bfaefbefaceadf"
+    },
+    {
+     "label": "proof",
+     "frame": 489,
+     "dhash": "000001d404d41400",
+     "color": "aefbefbefaefadfbdeadebdfbdfbdfbdfbefadfbefbefaef"
+    },
+    {
+     "label": "price",
+     "frame": 587,
+     "dhash": "002030e0f0ccc060",
+     "color": "aefadeadebefbdf97aa9cbefbadc38c26abdaceb6ab6aace"
+    },
+    {
+     "label": "cta",
+     "frame": 672,
+     "dhash": "0000006060000000",
+     "color": "aefbefbefaefbefaceacebefbefbbdbcebefaefbefbefaef"
+    },
+    {
+     "label": "hook>problem",
+     "frame": 60,
+     "dhash": "000000e000001000",
+     "color": "befbefbefbefadfaceacebdfbefbefbefbefaefbefbefaef"
+    },
+    {
+     "label": "problem>meet",
+     "frame": 147,
+     "dhash": "0000000000000000",
+     "color": "000000000000000000000000000000000000000000000000"
+    },
+    {
+     "label": "meet>budgets",
+     "frame": 231,
+     "dhash": "000080c2c2c21000",
+     "color": "aefbefbefaefbdedcdddebdfcdeecceccbdeadfbefbdfaef"
+    },
+    {
+     "label": "budgets>goals",
+     "frame": 353,
+     "dhash": "00800002c0c00000",
+     "color": "adfadebefaefbefbefbefbef9bf88e88e9beadfbefbefaef"
+    },
+    {
+     "label": "goals>proof",
+     "frame": 436,
+     "dhash": "0101010103061d01",
+     "color": "9cdadeade9ceacebefbefadeacebefbeface9ceade9bd9bd"
+    },
+    {
+     "label": "proof>price",
+     "frame": 523,
+     "dhash": "006830e804141400",
+     "color": "aefadeacebefbdf9bd9bcbefbefbdfbefbefadfbefbefaef"
+    },
+    {
+     "label": "price>cta",
+     "frame": 628,
+     "dhash": "002800700000cce0",
+     "color": "befbdfbefbefbefaceacebefbefbefbefbefabeb8bb8bace"
+    }
+   ]
+  },
+  "budget-launch-saas": {
+   "aspect": "16:9",
+   "frames": [
+    {
+     "label": "hook",
+     "frame": 25,
+     "dhash": "c0809484ece0f0f0",
+     "color": "da9da9dbacdca879766879baba9a87998bbbcbbca9c99dcb"
+    },
+    {
+     "label": "problem",
+     "frame": 92,
+     "dhash": "8080c4c4ccc0e0e0",
+     "color": "ea9da9cbabcbc98976a87a99ba9987a87b99dcbba9ca9dba"
+    },
+    {
+     "label": "meet",
+     "frame": 184,
+     "dhash": "8484c2d0c0e0e0e0",
+     "color": "ea9da9cbabbbd98c76a98aa9da9b98ba9ca9dbbba9ca9dba"
+    },
+    {
+     "label": "budgets",
+     "frame": 261,
+     "dhash": "8081cbc9c9cde1e0",
+     "color": "da9da9dcccccc98ca9edddddcbacaaeededdccbca9dbadbb"
+    },
+    {
+     "label": "goals",
+     "frame": 398,
+     "dhash": "8ccce0c4c4c0f0f0",
+     "color": "ebada9cbabbada9a87a98a98ca9687688aa9ebaca9ba9cba"
+    },
+    {
+     "label": "proof",
+     "frame": 489,
+     "dhash": "bc9ebed4bcd4b8b8",
+     "color": "ebaebaca9ba9da9d98a98a98ebada9b98ba9ebadbaba9cba"
+    },
+    {
+     "label": "price",
+     "frame": 587,
+     "dhash": "fcb8b8b8f8f8b0bc",
+     "color": "fcbea9c98aa9ea9e87c54a98ebad76c64aa9fbbea9c98baa"
+    },
+    {
+     "label": "cta",
+     "frame": 672,
+     "dhash": "8c8cc8f0f0f0f0f0",
+     "color": "ebaebacbabbaea9b87a88aa9ebac98b98ca9ebaca9ba9dba"
+    },
+    {
+     "label": "hook>problem",
+     "frame": 60,
+     "dhash": "8d8c8cac8cccc8cc",
+     "color": "ca9ca9ca9a99b98a88587898a88a87998a99c99b98ba9baa"
+    },
+    {
+     "label": "problem>meet",
+     "frame": 147,
+     "dhash": "8484c0c0c0c0c0c0",
+     "color": "ca9ca9dbadcbc87c76caacbbc98b87cbadccda9b99cbaddc"
+    },
+    {
+     "label": "meet>budgets",
+     "frame": 231,
+     "dhash": "8484c68684c4c0c0",
+     "color": "ca9ca9dbadcba98ca9fccdbbb98daafcbedcc99b98cbaeed"
+    },
+    {
+     "label": "budgets>goals",
+     "frame": 353,
+     "dhash": "8484c080c0c0c0c0",
+     "color": "ba9ba9dbadcba98a98ba9cbbb986996a9bcbc99b98cbaeed"
+    },
+    {
+     "label": "goals>proof",
+     "frame": 436,
+     "dhash": "c4c0c0c0c8c89091",
+     "color": "da9d98dbadbbb98b87ba9cbab98998899ddcda9da9cbadcc"
+    },
+    {
+     "label": "proof>price",
+     "frame": 523,
+     "dhash": "8d8484c4c4c4c6cc",
+     "color": "ca9ca9bbaabab98b98a989a9b98b98ba99a9c99b98ba9aa9"
+    },
+    {
+     "label": "price>cta",
+     "frame": 628,
+     "dhash": "c4e4e0a4e0e8e8c0",
+     "color": "da9ca9dbadbbc98c87b98cbaca9c76c98dcbdcbb98ca9ecb"
+    }
+   ]
+  },
   "code-walkthrough-flagship": {
    "aspect": "16:9",
    "frames": [
@@ -434,7 +624,7 @@
      "label": "stroke",
      "frame": 39,
      "dhash": "00002e0e260c0000",
-     "color": "001011011001111666555011011223222011001011011001"
+     "color": "001011011001111666556011011222222011001011011001"
     },
     {
      "label": "assemble",
@@ -446,7 +636,7 @@
      "label": "mask",
      "frame": 160,
      "dhash": "00002e0e260c0000",
-     "color": "001011011001111555555011011222222011001011011001"
+     "color": "001011011001111555555011011223222011001011011001"
     },
     {
      "label": "glitch",
@@ -457,14 +647,14 @@
     {
      "label": "turn",
      "frame": 281,
-     "dhash": "00002e0e260c0000",
-     "color": "001011011001111666555011011223222011001011011001"
+     "dhash": "00002e06260c0000",
+     "color": "001011011001011666555011011223222011001011011001"
     },
     {
      "label": "particles",
      "frame": 343,
      "dhash": "0703415151010303",
-     "color": "eedeeeeeeeedeeebbabbaeeeeeecccdcceeeeddeeeeeeedd"
+     "color": "eedeeeeeeeedeeebaabbaeeeeeecccdcceeeeddeeeeeeedd"
     },
     {
      "label": "outro",
@@ -481,14 +671,14 @@
     {
      "label": "assemble>mask",
      "frame": 123,
-     "dhash": "0000260626000000",
+     "dhash": "00002e0626000000",
      "color": "001011011001011222222011001111111001000001001000"
     },
     {
      "label": "mask>glitch",
      "frame": 184,
-     "dhash": "0202209828000200",
-     "color": "777887887777888777877887887888888877777777777777"
+     "dhash": "0202209028000200",
+     "color": "777887887777888777887887887888888877777777777777"
     },
     {
      "label": "glitch>turn",
@@ -500,7 +690,7 @@
      "label": "turn>particles",
      "frame": 306,
      "dhash": "0202260626000202",
-     "color": "aa9aaaaaaaa9aaaccbccbaaaaaabbabaaaaaaa9aaaaaaaa9"
+     "color": "aa9aaaaaaaa9aaacbbccbaaaaaabbabaaaaaaa9aaaaaaaa9"
     },
     {
      "label": "particles>outro",
@@ -516,7 +706,7 @@
     {
      "label": "hook",
      "frame": 31,
-     "dhash": "0000383876660000",
+     "dhash": "0000383866660000",
      "color": "001011011001444555111011444544532011001011011001"
     },
     {
@@ -534,8 +724,8 @@
     {
      "label": "one",
      "frame": 208,
-     "dhash": "0036164141410000",
-     "color": "111212111001322222112111632111111421001011011001"
+     "dhash": "0036164145410000",
+     "color": "111222111001322222111211632111111421001011011001"
     },
     {
      "label": "free",
@@ -547,19 +737,19 @@
      "label": "count",
      "frame": 426,
      "dhash": "03c3c1d1d1e9a903",
-     "color": "c63c63f73e73c63b53f73f73d63b53d63f73c63c63c63e73"
+     "color": "c63c63f73e73c63b53f73f73d63b53d63f73d63c63c63e73"
     },
     {
      "label": "cta",
      "frame": 458,
-     "dhash": "000c0c1406160000",
-     "color": "001111111001011332322011111643633011001011011001"
+     "dhash": "00040c1406160000",
+     "color": "001111111001011432322011111643533011001011011001"
     },
     {
      "label": "hook>slideshow",
      "frame": 49,
      "dhash": "0000565360400000",
-     "color": "001001001001333444334111111111111001001001001001"
+     "color": "001001001001333444344111111111111001001001001001"
     },
     {
      "label": "slideshow>meet",
@@ -582,7 +772,7 @@
     {
      "label": "free>count",
      "frame": 355,
-     "dhash": "00040c2923090000",
+     "dhash": "00040c292b010000",
      "color": "a52a53a53a52a53b53b53a53a53a53a53a53a52a52a52a52"
     },
     {
@@ -647,8 +837,8 @@
     {
      "label": "pain>meet",
      "frame": 129,
-     "dhash": "00103232263a3010",
-     "color": "feefeeeedeeefeeeedeededdfeeeedeeedddffefeedcceed"
+     "dhash": "00103232363a3010",
+     "color": "feefeefeefeefeeedddddeddfeefedfeeeddffefeedccedd"
     },
     {
      "label": "meet>best",
@@ -660,13 +850,13 @@
      "label": "best>focus",
      "frame": 220,
      "dhash": "84868aaaa8a8e0f0",
-     "color": "fdcfddeeededdbbeccedddddddceddfedfeefeefddfddfee"
+     "color": "fdcfddeeededdcbecceddddddcceddfedfeefeeeddfddfee"
     },
     {
      "label": "focus>proof",
      "frame": 265,
-     "dhash": "848686ca0880e0f0",
-     "color": "fdcfddeeededfccfcbeeddddfeefeefedeeeffefedfedfee"
+     "dhash": "848686ce8c80e0f0",
+     "color": "fdcfddeeededfcbfcbeeddedfeefeefeefeeffefedfedfee"
     },
     {
      "label": "proof>cta",
@@ -682,26 +872,26 @@
     {
      "label": "hook",
      "frame": 18,
-     "dhash": "c0c6561898808080",
-     "color": "333112112001544777333011211122111011111011011001"
+     "dhash": "c0d6561898808080",
+     "color": "333112112001544777333011211112111011111011011001"
     },
     {
      "label": "problem",
      "frame": 63,
      "dhash": "c0c033372c048080",
-     "color": "222011011001444555555111332422211011111011011001"
+     "color": "222011011001444555555111333422211011111011011001"
     },
     {
      "label": "eyes",
      "frame": 112,
-     "dhash": "c0c03c9480808080",
+     "dhash": "c0c01c9480808080",
      "color": "222011011001333333221011111111111011111011011001"
     },
     {
      "label": "graphs",
      "frame": 164,
-     "dhash": "002f050305300100",
-     "color": "122223323111111112112111111111111011001011011001"
+     "dhash": "002d050305300100",
+     "color": "112233323211111112112111111111111011001011011001"
     },
     {
      "label": "checks",
@@ -724,14 +914,14 @@
     {
      "label": "cta",
      "frame": 418,
-     "dhash": "0303c3c261610301",
+     "dhash": "0303c3d261610301",
      "color": "f73f73f73f73e73c63d74f84f73a52a52f73e73f73f73e73"
     },
     {
      "label": "hook>problem",
      "frame": 38,
      "dhash": "0343432307070707",
-     "color": "122233999776554888bba555211444baa444111444aaa333"
+     "color": "222333999776554888bba555211444baa444111444aaa333"
     },
     {
      "label": "problem>eyes",
@@ -749,13 +939,13 @@
      "label": "graphs>checks",
      "frame": 214,
      "dhash": "3c3d3d3b7d797978",
-     "color": "777aaa444211888888222111999666112111aa9555111111"
+     "color": "777aaa444211888888222111999766112111aa9555111111"
     },
     {
      "label": "checks>ways",
      "frame": 278,
      "dhash": "0303032307070707",
-     "color": "111223998776222444bba665122444bba444111444aaa333"
+     "color": "111222998776222444bba665122444bba444111444aaa333"
     },
     {
      "label": "ways>proof",
@@ -837,14 +1027,14 @@
     {
      "label": "m2>m3",
      "frame": 206,
-     "dhash": "00080c0060800000",
-     "color": "befbefbcebefadebefadfbefbefadfbdfbefbefaefaefbef"
+     "dhash": "00180c0060800000",
+     "color": "befbefbdfbefadebefadfbefbefadfbdfbefbefaefaefbef"
     },
     {
      "label": "m3>fix",
      "frame": 280,
      "dhash": "8060588080808080",
-     "color": "65d53d53d64d64d63d53c63d53d53c53c53d64d53d53d64d"
+     "color": "64d53d53d64d64d63d53c63d53d53c53c53d64d53d53d64d"
     },
     {
      "label": "fix>loop",

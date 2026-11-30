@@ -316,6 +316,12 @@ export function buildChart(layer: ChartLayer, ctx: BuildContext): Built {
     case "donut":
       chart = donutChart();
       break;
+    case "stacked":
+      chart = stackedChart();
+      break;
+    case "ring":
+      chart = ringChart();
+      break;
     case "race":
       chart = raceChart();
       break;
@@ -324,6 +330,51 @@ export function buildChart(layer: ChartLayer, ctx: BuildContext): Built {
       break;
     default:
       chart = barChart();
+  }
+
+  // Readability: at most 7 colors, labels big enough to read, and category labels that do not collide.
+  const categories = props.kind === "donut" || props.kind === "stacked" ? rows.length : 0;
+  const colorsUsed =
+    props.kind === "donut" ? rows.length : props.kind === "stacked" ? valueKeys.length : 0;
+  if (colorsUsed > 7) {
+    diagnostics.push(
+      diagnostic(
+        ctx,
+        "warning",
+        "chart-colors",
+        `The chart uses ${colorsUsed} colors. More than 7 cannot be told apart.`,
+        "Group the small parts into one `Other`, or show the top 7 with `top`.",
+      ),
+    );
+  }
+  void categories;
+  const smallest = measure("Ag", { role: "body", scale: 0.8 }).layout.sizePx;
+  if (smallest < 16 * u * (canvas.aspect === "9:16" ? 1 : 0.9)) {
+    diagnostics.push(
+      diagnostic(
+        ctx,
+        "warning",
+        "chart-label-small",
+        `The chart's labels are ${Math.round(smallest)} px tall at this size, too small to read on a phone.`,
+        "Give the chart more room (a bigger layout box) or fewer categories.",
+      ),
+    );
+  }
+  if (["bar", "stacked", "line", "area"].includes(props.kind) && props.axis !== false) {
+    const names = rows.map((r) => String(r[labelKey]));
+    const widest = Math.max(...names.map((n) => measure(n).width));
+    const slot = rt.w / Math.max(1, names.length);
+    if (widest > slot * 1.05) {
+      diagnostics.push(
+        diagnostic(
+          ctx,
+          "warning",
+          "chart-label-collision",
+          `The category labels are up to ${Math.round(widest)} px wide but each has ${Math.round(slot)} px, so neighbours collide.`,
+          'Use fewer categories, shorter names, or the horizontal bar chart ("hbar").',
+        ),
+      );
+    }
   }
 
   const html = `<div id="${id}" class="sh" data-chart style="left:${px(rect.x)};top:${px(rect.y)};width:${px(rect.w)};height:${px(rect.h)}"${chart.extra ?? ""}>${titleHtml}${chart.html}</div>`;
@@ -408,6 +459,137 @@ export function buildChart(layer: ChartLayer, ctx: BuildContext): Built {
   function leftGutter(ticks: number[]): number {
     if (props.axis === false) return 0;
     return Math.max(...ticks.map((v) => measure(fmt.tick(v)).width)) + 28 * u;
+  }
+
+  // ---- stacked bars ----------------------------------------------------------------------
+
+  function stackedChart(): Chart {
+    const list = sortedRows("none");
+    const totals = list.map((r) =>
+      valueKeys.reduce((sum, k) => sum + Math.max(0, (r[k] as number) ?? 0), 0),
+    );
+    const probe = scaleLinear()
+      .domain([0, dmax(totals) ?? 1])
+      .nice(5);
+    const ticks = probe.ticks(5);
+    const gutter = leftGutter(ticks);
+    const legendBox = legend(gutter, top, rt.w - gutter);
+    const labelH = measure("Ag").height * 1.15 + 12 * u;
+    const valueRoom = measure("0", { role: "body", scale: 0.8 }).height * 1.4;
+    const plot: Rect = {
+      x: gutter,
+      y: top + legendBox.height + valueRoom,
+      w: rt.w - gutter,
+      h: rt.h - top - legendBox.height - valueRoom - labelH * 1.6,
+    };
+    const y = scaleLinear()
+      .domain(probe.domain())
+      .range([plot.y + plot.h, plot.y]);
+    const band = scaleBand<string>()
+      .domain(list.map((r) => String(r[labelKey])))
+      .range([plot.x, plot.x + plot.w])
+      .paddingInner(0.3)
+      .paddingOuter(0.15);
+    let out = props.axis === false ? "" : axisY(plot, y, ticks);
+    out += legendBox.html;
+    let items = 0;
+    list.forEach((row, ri) => {
+      const name = String(row[labelKey]);
+      const x0 = band(name) ?? 0;
+      let acc = 0;
+      valueKeys.forEach((k, i) => {
+        const v = Math.max(0, (row[k] as number) ?? 0);
+        if (v <= 0) return;
+        const yTop = y(acc + v);
+        const yBottom = y(acc);
+        const last = valueKeys.slice(i + 1).every((kk) => ((row[kk] as number) ?? 0) <= 0);
+        const radius = last ? Math.min(band.bandwidth() * 0.18, style.shape.radius * 12 * u) : 0;
+        out += `<div data-i style="position:absolute;left:${px(x0)};top:${px(yTop)};width:${px(band.bandwidth())};height:${px(Math.max(1, yBottom - yTop - Math.max(1, u)))};background:${isHot(name) ? series[i % series.length] : mutedBar};border-radius:${px(radius)} ${px(radius)} 0 0"></div>`;
+        items += 1;
+        acc += v;
+      });
+      const totalLabel = text(
+        fmt(totals[ri] ?? 0),
+        x0 - 20 * u,
+        y(totals[ri] ?? 0) - measure("0", { role: "body", scale: 0.8 }).height * 1.25,
+        band.bandwidth() + 40 * u,
+        {
+          align: "center",
+          color: c.ink,
+          role: "body",
+          scale: 0.8,
+          weight: 700,
+          attr: "data-lb",
+        },
+      );
+      out += totalLabel.html;
+      out += text(
+        name,
+        x0 - band.bandwidth() * 0.05,
+        plot.y + plot.h + 14 * u,
+        band.bandwidth() * 1.1,
+        {
+          align: "center",
+          color: c.muted,
+          attr: "data-lb",
+        },
+      ).html;
+    });
+    return { html: out, items, paths: 0, notes: 0, words: 0 };
+  }
+
+  // ---- progress ring ---------------------------------------------------------------------
+
+  function ringChart(): Chart {
+    const row = rows[0] as Row;
+    const key = valueKeys[0] as string;
+    const value = typeof row[key] === "number" ? (row[key] as number) : 0;
+    const max = props.max ?? 100;
+    const share = Math.max(0, Math.min(1, value / max));
+    const labelText = String(row[labelKey] ?? "");
+    const labelBox =
+      labelText && labelText !== String(value)
+        ? measure(labelText, { role: "label" }).height * 2
+        : 0;
+    const size = Math.max(40, Math.min(rt.w, rt.h - top - labelBox) * 0.94);
+    const cx = rt.w / 2;
+    const cy = top + (rt.h - top - labelBox) / 2;
+    const stroke = size * 0.11;
+    const r = (size - stroke) / 2;
+    const a = share * Math.PI * 2 - Math.PI / 2;
+    const ex = cx + Math.cos(a) * r;
+    const ey = cy + Math.sin(a) * r;
+    const arc =
+      share >= 0.999
+        ? `M ${round(cx)} ${round(cy - r)} A ${round(r)} ${round(r)} 0 1 1 ${round(cx - 0.01)} ${round(cy - r)}`
+        : `M ${round(cx)} ${round(cy - r)} A ${round(r)} ${round(r)} 0 ${share > 0.5 ? 1 : 0} 1 ${round(ex)} ${round(ey)}`;
+    const color = series[0] as string;
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${round(rt.w)}" height="${round(rt.h)}" viewBox="0 0 ${round(rt.w)} ${round(rt.h)}" style="position:absolute;left:0;top:0;overflow:visible">` +
+      `<circle cx="${round(cx)}" cy="${round(cy)}" r="${round(r)}" fill="none" stroke="${c.line}" stroke-width="${round(stroke)}"/>` +
+      `<path d="${arc}" fill="none" stroke="${color}" stroke-width="${round(stroke)}" stroke-linecap="round" pathLength="1" data-p/></svg>`;
+    const big = text(
+      fmt(value),
+      cx - r,
+      cy - measure("0", { role: "display", scale: 0.6 }).height / 2,
+      r * 2,
+      {
+        align: "center",
+        color: c.ink,
+        role: "display",
+        scale: 0.6,
+        attr: "data-lb",
+      },
+    );
+    const caption = labelBox
+      ? text(labelText, 0, cy + size / 2 + 8 * u, rt.w, {
+          align: "center",
+          color: c.muted,
+          role: "label",
+          attr: "data-lb",
+        }).html
+      : "";
+    return { html: svg + big.html + caption, items: 0, paths: 1, notes: 0, words: 0 };
   }
 
   // ---- vertical bars ---------------------------------------------------------------------

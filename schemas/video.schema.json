@@ -19964,8 +19964,15 @@
                             "area",
                             "donut",
                             "race",
-                            "map"
+                            "map",
+                            "stacked",
+                            "ring"
                           ]
+                        },
+                        "max": {
+                          "description": "For ring: the value that fills the whole ring. Default 100.",
+                          "type": "number",
+                          "exclusiveMinimum": 0
                         },
                         "data": {
                           "description": "Rows of data. Or use `src`.",
