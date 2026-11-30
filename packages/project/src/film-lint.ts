@@ -5,6 +5,7 @@ import {
   type EnergyTarget,
   type Finding,
   lintPacing,
+  lintStructure,
   plain,
 } from "@marketingagent/critique";
 import { loadGenre } from "@marketingagent/scenes";
@@ -98,4 +99,16 @@ export function lintFilmWords(
   }
   const pacing = lintPacing(motion, pacingTarget(project), loudnessDb);
   return { aspect, copy, pacing, firstTextAt };
+}
+
+/**
+ * Burned in captions land on whatever sits in their band. `check` reports it as an error as soon as
+ * captions exist, so it is found before a render, not by `critique` after one.
+ */
+export function captionCollisions(project: Project, aspect: Aspect) {
+  const settings = { ...modeSettings("draft", project.video), fps: project.video.meta.fps };
+  const film = compileProjectLoose(project, aspect, settings, false);
+  if (!film.captions) return [];
+  const motion = buildMotion(film, {});
+  return lintStructure(film, motion, {}).filter((f) => f.rule === "caption-collision");
 }

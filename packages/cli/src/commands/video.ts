@@ -16,6 +16,7 @@ import {
 import {
   type Aspect,
   auditFilm,
+  captionCollisions,
   compileProject,
   type ExportFormat,
   exportFilm,
@@ -457,6 +458,24 @@ export const checkCommand: Command = {
           diagnostics = error.details as typeof diagnostics;
           compileError = error.message;
         } else throw error;
+      }
+      if (!compileError) {
+        try {
+          for (const f of captionCollisions(project, aspect)) {
+            diagnostics = [
+              ...diagnostics,
+              {
+                severity: "error",
+                code: f.rule,
+                ...(f.scene ? { scene: f.scene } : {}),
+                message: f.message,
+                fix: f.fix,
+              } as (typeof diagnostics)[number],
+            ];
+          }
+        } catch {
+          /* a film that does not compile has nothing to collide */
+        }
       }
       const errors = diagnostics.filter((d) => d.severity === "error").length;
       let browser: Awaited<ReturnType<typeof auditFilm>> | undefined;

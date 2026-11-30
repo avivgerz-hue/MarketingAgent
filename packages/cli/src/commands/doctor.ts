@@ -81,6 +81,9 @@ export const doctorCommand: Command = {
         ...(data.installed ? data.installed.map((i) => `${MARK.ok} ${i.name}: ${i.action}`) : []),
       ].join("\n");
     }
+    if (!audioText) {
+      audioText = `\n\n${MARK.info} Sound (voice, music, effects) is checked separately: run \`${PRODUCT.cli} doctor --audio\` to see whether the voice model is installed.`;
+    }
     if (!boolOption(args, "smoke-test")) {
       return {
         ok: report.ok,

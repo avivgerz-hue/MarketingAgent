@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 import { COMMANDS } from "@marketingagent/cli";
 import {
   AUDIO_RULES,
+  COPY_RULES,
   MOTION_RULES,
+  PACING_RULES,
   PIXEL_RULES,
   RUBRIC,
   STRUCTURE_RULES,
@@ -27,6 +29,10 @@ import { describe, expect, it } from "vitest";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const skillDir = join(root, PRODUCT.skillDir);
 const skill = readFileSync(join(skillDir, "SKILL.md"), "utf8");
+// progressive disclosure: the top file has the short list, the references have the rest
+const commandsDoc = readFileSync(join(skillDir, "references/commands.md"), "utf8");
+const statusDoc = readFileSync(join(skillDir, "references/status.md"), "utf8");
+const everyCommand = `${skill}\n${commandsDoc}`;
 
 describe("SKILL.md", () => {
   it("has valid frontmatter with a name and a useful description", () => {
@@ -47,12 +53,12 @@ describe("SKILL.md", () => {
 
   it("documents every CLI command", () => {
     for (const command of COMMANDS) {
-      expect(skill.includes(`${PRODUCT.cli} ${command.name}`), command.name).toBe(true);
+      expect(everyCommand.includes(`${PRODUCT.cli} ${command.name}`), command.name).toBe(true);
     }
   });
 
   it("only shows flags that the commands really have", () => {
-    const blocks = [...skill.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) => m[1] as string);
+    const blocks = [...everyCommand.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) => m[1] as string);
     for (const block of blocks) {
       for (const invocation of block.replace(/\\\n/g, " ").split("\n")) {
         const parts = invocation.trim().split(/\s+/);
@@ -68,16 +74,23 @@ describe("SKILL.md", () => {
   });
 
   it("states what is not built, and does not claim M4 to M8 features work", () => {
-    expect(skill).toContain("**not built**");
+    expect(`${skill}\n${statusDoc}`).toContain("**not built**");
     expect(skill).toContain("**not tested on real hardware**");
+    expect(skill).toContain("Not built yet");
     expect(skill).not.toContain("All films are silent");
   });
 
   it("teaches the audio steps in the order that works", () => {
-    for (const c of ["voice", "music", "snap", "sfx", "captions", "mix", "inspect"])
-      expect(skill.includes(`${PRODUCT.cli} ${c}`), c).toBe(true);
+    for (const c of ["voice", "retime", "music", "snap", "sfx", "captions", "mix", "inspect"])
+      expect(everyCommand.includes(`${PRODUCT.cli} ${c}`), c).toBe(true);
+    // the top file also keeps them in order
+    const order = ["voice", "retime", "music", "snap", "sfx", "captions", "mix"].map((c) =>
+      skill.indexOf(`${PRODUCT.cli} ${c}`),
+    );
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect(order).toEqual([...order].sort((x, y) => x - y));
     const audio = readFileSync(join(skillDir, "references/audio.md"), "utf8");
-    const steps = ["voice", "music", "snap", "sfx", "captions", "mix", "render"];
+    const steps = ["voice", "retime", "music", "snap", "sfx", "captions", "mix", "render"];
     const positions = steps.map((c) => audio.indexOf(`${PRODUCT.cli} ${c} `));
     expect(positions.every((i) => i >= 0)).toBe(true);
     expect(positions).toEqual([...positions].sort((x, y) => x - y));
@@ -87,6 +100,11 @@ describe("SKILL.md", () => {
     expect(RULES.map((r) => r.id)).toContain("no-linear-easing");
     const motion = readFileSync(join(skillDir, "references/motion.md"), "utf8");
     expect(motion).toContain("There is no `linear`");
+  });
+
+  it("stays short enough to read first: under 250 lines, with a decision tree", () => {
+    expect(skill.split("\n").length).toBeLessThan(250);
+    expect(skill).toContain("The first five minutes");
   });
 
   it("contains no em dashes", () => {
@@ -134,7 +152,14 @@ describe("skill references", () => {
 
   it("critique.md documents every critique rule and every rubric dimension", () => {
     const doc = read("critique.md");
-    for (const rule of [...MOTION_RULES, ...STRUCTURE_RULES, ...PIXEL_RULES, ...AUDIO_RULES]) {
+    for (const rule of [
+      ...MOTION_RULES,
+      ...STRUCTURE_RULES,
+      ...PIXEL_RULES,
+      ...AUDIO_RULES,
+      ...COPY_RULES,
+      ...PACING_RULES,
+    ]) {
       expect(doc.includes(`\`${rule}\``), rule).toBe(true);
     }
     for (const d of RUBRIC)

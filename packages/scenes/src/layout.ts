@@ -18,7 +18,8 @@ const SOCIAL_PAD = 0.012;
 export const SHORT_SIDE = { draft: 540, master: 1080, "master-4k": 2160 } as const;
 
 export function canvasFor(aspect: Aspect, shortSide: number): Canvas {
-  const long = Math.round((shortSide * 16) / 9);
+  // an even number of pixels: H.264 cannot encode an odd width or height
+  const long = Math.round((shortSide * 16) / 9 / 2) * 2;
   const [width, height] =
     aspect === "16:9"
       ? [long, shortSide]

@@ -8,7 +8,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import type { CompiledFilm } from "@marketingagent/compiler";
+import { type CompiledFilm, compileFilm } from "@marketingagent/compiler";
 import {
   COPY_LIMITS,
   copyOfParams,
@@ -196,9 +196,8 @@ export function analyzeBrief(brief: string): BriefAnalysis {
     brief: text,
     subject: { name, category },
     genre,
-    duration: playbook.durations.allowed.reduce((best, d) =>
-      Math.abs(d - duration) < Math.abs(best - duration) ? d : best,
-    ),
+    // the length the brief asked for, as asked; the playbook's own length only when it said none
+    duration: Math.max(5, Math.min(300, duration)),
     platform,
     aspects,
     tone,
@@ -252,6 +251,8 @@ export interface ConceptScene {
   /** What the voice says in this scene. Empty means a silent scene. */
   line: string;
   params: Record<string, unknown>;
+  /** What to replace in `params` and how to find the valid values. Written by the scaffold. */
+  write?: { keys: string[]; help: string };
 }
 
 export interface Concept {
@@ -334,6 +335,7 @@ const ANGLES: Angle[] = [
         const t = template("comparison");
         problem.template = "comparison";
         problem.params = structuredClone(t.example) as Record<string, unknown>;
+        problem.write = writeHint("comparison");
       }
       return scenes;
     },
@@ -376,6 +378,22 @@ const ANGLES: Angle[] = [
     packOffset: 3,
   },
 ];
+
+/** The params that carry words, so an agent replaces every one of them and not only the headline. */
+function writeHint(id: string): { keys: string[]; help: string } {
+  const copy = copyOfParams(template(id).example);
+  const keys = Object.keys(template(id).example as Record<string, unknown>).filter((k) => {
+    const v = (template(id).example as Record<string, unknown>)[k];
+    return typeof v === "string"
+      ? /[A-Za-z]{3}/.test(v) && k !== "tone"
+      : Array.isArray(v) || (typeof v === "object" && v !== null);
+  });
+  void copy;
+  return {
+    keys,
+    help: `Replace every one of these with this film's own words. \`marketingagent templates show ${id}\` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8.`,
+  };
+}
 
 const FILL_ORDER = ["hook", "reveal", "cta"];
 
@@ -440,6 +458,7 @@ export function scaffoldConcepts(brief: string, n = 3): ConceptsDoc {
         seconds: p.seconds,
         line: "",
         params: structuredClone(template(tpl).example) as Record<string, unknown>,
+        write: writeHint(tpl),
       };
     });
     if (angle.transform) scenes = angle.transform(scenes, analysis.genre);
@@ -684,6 +703,51 @@ export function checkConcepts(doc: ConceptsDoc): ConceptProblem[] {
           "Two concepts share one visual metaphor.",
           "A different metaphor is the cheapest way to a different film.",
         );
+    }
+  }
+  return out;
+}
+
+/**
+ * Builds every concept as a film and reports what the compiler refuses: text that does not fit,
+ * a made up icon, a layer that overlaps. Better to hear it from `concepts --check` than from the
+ * storyboard.
+ */
+export function checkConceptsCompile(doc: ConceptsDoc): ConceptProblem[] {
+  const out: ConceptProblem[] = [];
+  for (const concept of doc.concepts) {
+    try {
+      const video = conceptToVideo(doc, concept, `check-${concept.id}`);
+      const aspect = video.meta.aspects[0] ?? "16:9";
+      const film = compileFilm({
+        video,
+        aspect,
+        shortSide: 540,
+        fps: video.meta.fps,
+        readAsset: (path: string) => {
+          throw new Error(`no such file: ${path}`);
+        },
+      });
+      for (const d of film.diagnostics.filter((x) => x.severity === "error")) {
+        out.push({
+          concept: concept.id,
+          severity: "error",
+          rule: `concept-compile`,
+          message: `${d.scene ? `Scene "${d.scene}": ` : ""}${d.message}`,
+          fix: d.fix ?? "Shorten the copy or fix the param the message names.",
+        });
+      }
+    } catch (error) {
+      out.push({
+        concept: concept.id,
+        severity: "error",
+        rule: "concept-compile",
+        message:
+          error instanceof Error
+            ? (error.message.split("\n")[0] ?? "does not compile")
+            : "does not compile",
+        fix: "Run `templates show <id>` for the scene's params, and keep titles short.",
+      });
     }
   }
   return out;

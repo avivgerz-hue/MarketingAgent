@@ -17,6 +17,7 @@ import {
   applyVariant,
   type Concept,
   checkConcepts,
+  checkConceptsCompile,
   conceptToVideo,
   findConcept,
   initProject,
@@ -102,7 +103,11 @@ export const conceptsCommand: Command = {
       const file = resolve(io.cwd, args.positionals[0] ?? "concepts.json");
       const doc = await readConcepts(file);
       if (!pick) {
-        const problems = checkConcepts(doc);
+        const base = checkConcepts(doc);
+        // only build them once the words are in: an empty scaffold has plenty to say already
+        const problems = base.some((p) => p.severity === "error" && p.rule !== "concept-compile")
+          ? base
+          : [...base, ...checkConceptsCompile(doc)];
         const errors = problems.filter((p) => p.severity === "error");
         const text = problems.length
           ? problems
@@ -151,7 +156,7 @@ export const conceptsCommand: Command = {
       return {
         ok: true,
         data: { dir, video: videoFile, concept: concept.id, scenes: video.scenes.length },
-        text: `${videoFile}\n  concept "${concept.id}" (${concept.title}), ${video.scenes.length} scenes, pack ${concept.pack}.\n  Next: voice, retime, music, snap, sfx, captions, mix, check, render --draft.`,
+        text: `${videoFile}\n  concept "${concept.id}" (${concept.title}), ${video.scenes.length} scenes, pack ${concept.pack}.\n  Next: cd ${dir}, then voice, retime, music, snap, sfx, captions, mix, check, render --draft (every later command runs inside the project).`,
       };
     }
     const brief = args.positionals[0];
@@ -231,7 +236,7 @@ export const retimeCommand: Command = {
   name: "retime",
   summary:
     "After `voice`: set every scene to start just before its spoken line and end where the next begins, so the picture follows the script.",
-  usage: `${PRODUCT.cli} retime [project-dir] [--lead 0.3] [--hold 2.6] [--dry-run] [--json]`,
+  usage: `${PRODUCT.cli} retime [project-dir] [--lead 0.3] [--hold 2.6] [--to 30] [--dry-run] [--json]`,
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
@@ -239,6 +244,11 @@ export const retimeCommand: Command = {
       type: "string",
       value: "<seconds>",
       description: "How long before its line a scene starts. Default 0.3.",
+    },
+    to: {
+      type: "string",
+      value: "<seconds>",
+      description: "Make the film this long by setting the last scene's hold (at least 2.6 s).",
     },
     hold: {
       type: "string",
@@ -260,7 +270,12 @@ export const retimeCommand: Command = {
       lines: { id: string; start: number; end: number }[];
     };
     const lead = numberOption(args, "lead");
-    const hold = numberOption(args, "hold");
+    let hold = numberOption(args, "hold");
+    const to = numberOption(args, "to");
+    if (to !== undefined) {
+      const lastEnd = Math.max(...lines.map((l) => l.end));
+      hold = Math.max(2.6, to - lastEnd);
+    }
     const { scenes, moves } = retimeToVoice(project.video, lines, {
       ...(lead !== undefined ? { lead } : {}),
       ...(hold !== undefined ? { hold } : {}),
@@ -288,6 +303,16 @@ export const retimeCommand: Command = {
             `${m.scene.padEnd(14)} ${m.before.start.toFixed(2)} + ${m.before.duration.toFixed(2)}  ->  ${m.after.start.toFixed(2)} + ${m.after.duration.toFixed(2)}`,
         ),
         `film length ${total.toFixed(2)} s${boolOption(args, "dry-run") ? " (dry run, nothing written)" : ""}`,
+        ...(to !== undefined && Math.abs(total - to) > 0.5
+          ? [
+              `The film is ${total.toFixed(1)} s, not the ${to} s you asked for: the voice and the shortest hold fill ${(total).toFixed(1)} s. Add words, lengthen \`pauseAfter\` on the lines, or ask for ${total.toFixed(0)} s.`,
+            ]
+          : []),
+        ...(hold !== undefined && hold > 4.6
+          ? [
+              `The end card holds ${hold.toFixed(1)} s, which is long: give the lines more \`pauseAfter\` and run \`voice\` and \`retime\` again.`,
+            ]
+          : []),
       ].join("\n"),
     };
   },

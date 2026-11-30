@@ -4,7 +4,7 @@
  * and the numbers agree or object. The scene is never changed until a variant is applied.
  */
 
-import { readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildMotion } from "@marketingagent/compiler";
@@ -291,7 +291,8 @@ export async function renderVariants(
     let tileW = 300;
     for (const { spec, score } of scored) {
       const variant = withScene(project, spec.scene);
-      const settings = { ...modeSettings("draft", variant.video), fps: variant.video.meta.fps };
+      // draft settings as they are: frame numbers below are at the draft frame rate
+      const settings = modeSettings("draft", variant.video);
       const aspect = variant.video.meta.aspects[0] as VideoJson["meta"]["aspects"][number];
       const film = compileProjectLoose(variant, aspect, settings, false);
       const scene = film.scenes.find((s) => s.id === options.scene);
@@ -314,13 +315,23 @@ export async function renderVariants(
         mode: "draft",
         frames: moments,
       });
-      cleanups.push(frames.cleanup);
+      // every variant renders into the same work folder, so keep this one's frames before the next
+      const keep = join(options.workDir, "variant-frames", spec.id);
+      await mkdir(keep, { recursive: true });
+      const kept = new Map<number, string>();
+      for (const [frame, file] of frames.files) {
+        const copy = join(keep, `${frame}.png`);
+        await copyFile(file, copy);
+        kept.set(frame, copy);
+      }
+      await frames.cleanup();
+      cleanups.push(() => rm(keep, { recursive: true, force: true }));
       tileW = aspect === "9:16" ? 150 : 300;
       const tileH = Math.round((tileW * frames.size.height) / frames.size.width);
       const tiles = moments
         .map(
           (f) =>
-            `<figure><img src="file://${frames.files.get(f)}" width="${tileW}" height="${tileH}"><figcaption>${(f / frames.fps - scene.timing.start).toFixed(2)} s</figcaption></figure>`,
+            `<figure><img src="file://${kept.get(f)}" width="${tileW}" height="${tileH}"><figcaption>${(f / frames.fps - scene.timing.start).toFixed(2)} s</figcaption></figure>`,
         )
         .join("");
       result.push({ ...spec, score, frames: moments });

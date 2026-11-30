@@ -17,6 +17,12 @@ export const AUDIO_RULES = [
   "silent-gap",
   "music-drowns-voice",
   "caption-drift",
+  "voice-masked",
+  "hit-out-of-sync",
+  "sfx-too-dense",
+  "music-ends-early",
+  "music-cut-off",
+  "loudness-range",
 ] as const;
 
 export interface AudioMetrics {

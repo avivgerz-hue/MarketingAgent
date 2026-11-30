@@ -153,7 +153,9 @@ draft render, not an animatic.
 
 | Rule | Where | Meaning and fix |
 | --- | --- | --- |
-| `copy-*` (filler, passive, jargon, empty-adjective, repeated-word, line-break, hook-long, hook-intro, hook-slow, cta-missing, cta-weak, word-budget, one-idea, long-sentence, no-number) | `check`, `copy` | Each finding carries a rewrite rule. `references/director.md` has the table with good and bad lines |
+| `copy-filler`, `copy-jargon`, `copy-passive`, `copy-empty-adjective`, `copy-abstract-noun`, `copy-long-sentence`, `copy-one-idea`, `copy-word-budget`, `copy-line-break`, `copy-repeated-word` | `check`, `copy` | The words themselves. Each finding carries a rewrite rule; `references/director.md` has the table with good and bad lines |
+| `copy-hook-long`, `copy-hook-intro`, `copy-hook-slow` | `check`, `copy` | The opening: at most 7 words, not an introduction, on screen within 1.5 s |
+| `copy-cta-missing`, `copy-cta-weak`, `copy-cta-no-place`, `copy-no-number` | `check`, `copy` | The close and the proof: a verb, a reward and a place; one real number in the film |
 | `pacing-flat` | `check`, `copy` | The film never changes gear. Give it a quiet stretch and a loud one |
 | `pacing-peak-misplaced` | `check`, `copy` | The busiest moment is not where the genre puts its peak. Move the reveal or quiet the wrong stretch |
 | `voice-masked` | `critique` | The music is within 6 dB of the voice in 1 to 4 kHz in over a quarter of phrases. Lower `music.level`, or let a breakdown cover the dense lines |

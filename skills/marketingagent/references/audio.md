@@ -181,8 +181,9 @@ position) and designs a sound track the way a sound editor would:
   move, mute or re-pan one, and `audio.sfx.extra` to add your own. `sfx --classic` is the older
   placement by event kind only.
 
-`marketingagent sfx --list` shows the 15 base sounds plus `sonic-logo`; all are synthesized from a seed,
-so they are original and CC0.
+`marketingagent sfx --list` shows the base sounds: whoosh, swish, pop, click, tick, typing, riser,
+downlifter, impact, sub-boom, glitch, chime, sparkle, paper and pen-scratch, plus `sonic-logo`. All are
+synthesized from a seed, so they are original and CC0.
 
 ### The sonic logo
 

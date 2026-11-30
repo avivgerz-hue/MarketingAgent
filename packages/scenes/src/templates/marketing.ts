@@ -56,8 +56,8 @@ const heroTitle = defineTemplate({
     const endRow = p.subtitle ? 7 : 10;
     const rows = endRow - startRow + 1;
     // on a tall frame the block lives in rows 2 to 8 of the social frame: the captions own 9 to 12
-    const tallStart = p.eyebrow ? 4 : p.subtitle ? 3 : 2;
-    const tallEnd = p.subtitle ? 7 : 8;
+    const tallStart = p.eyebrow ? 3 : 2;
+    const tallEnd = p.subtitle ? 6 : 8;
     const span = center ? 10 : 11;
     const col = center ? 2 : 1;
     const layers = [background(p.tone)];
@@ -68,7 +68,7 @@ const heroTitle = defineTemplate({
           scale: 1.15,
           color: p.tone === "accent" || p.tone === "accent2" ? "ground" : "accent",
           align,
-          layout: L(box(col, span, 4, 1), box(1, 12, 3, 1), box(1, 12, 4, 1), {
+          layout: L(box(col, span, 4, 1), box(1, 12, 2, 1), box(1, 12, 4, 1), {
             valign: "end",
             social: true,
           }),
@@ -101,7 +101,7 @@ const heroTitle = defineTemplate({
           color: ink.muted,
           align,
           maxLines: 3,
-          layout: L(box(col, center ? 8 : 8, 9, 2), box(1, 12, 8, 1), box(1, 12, 9, 2), {
+          layout: L(box(col, center ? 8 : 8, 9, 2), box(1, 12, 7, 2), box(1, 12, 9, 2), {
             valign: "start",
             social: true,
           }),

@@ -300,7 +300,12 @@ describe("voice, captions, music and the markers", () => {
     expect(next.video.markers?.hits?.logo).toBe(5);
     expect(result.bpm).toBe(96);
     expect(calls[0]?.request?.duration).toBeCloseTo(filmDuration(project), 3);
-    expect(calls[0]?.request?.hits).toEqual({ logo: 5.03 });
+    // a logo hit is a sting cue for the music (and is snapped back into the markers)
+    expect(calls[0]?.request?.hits).toEqual({});
+    expect(calls[0]?.request?.cues).toEqual(
+      expect.arrayContaining([expect.objectContaining({ name: "logo", kind: "sting", t: 5.03 })]),
+    );
+    expect(calls[0]?.request?.stems).toBe(true);
 
     const own = await projectWith(video({ audio: { music: { src: "audio/mine.mp3" } } }));
     const detected = await buildMusic(
@@ -348,8 +353,10 @@ describe("voice, captions, music and the markers", () => {
       duration: number;
     };
     expect(request.density).toBe("sparse");
-    // The sound set is the style pack's own (swiss-minimal: clean).
-    expect((request as { palette?: string }).palette).toBe("clean");
+    // Spotted from the motion data, in the style pack's own material (swiss-minimal: digital).
+    expect((request as { mode?: string }).mode).toBe("auto");
+    expect((request as { material?: string }).material).toBe("digital");
+    expect(request.events.every((e) => "velocity" in e && "size" in e && "x" in e)).toBe(true);
     expect(request.events.some((e) => e.kind === "transition")).toBe(true);
     expect(request.duration).toBeCloseTo(filmDuration(project), 3);
     const off = await projectWith(video({ audio: { sfx: { density: "off" } } }));
@@ -673,6 +680,6 @@ describe("a style pack's audio defaults", () => {
         ),
       ),
     );
-    expect(sfxCalls[0]?.request).toMatchObject({ density: "normal", palette: "digital" });
+    expect(sfxCalls[0]?.request).toMatchObject({ density: "normal", material: "synth" });
   });
 });

@@ -66,6 +66,8 @@ introduction. **A strong metaphor** is one image the film is built around, somet
 | bad | "Growth" | an idea, not an image |
 | bad | "A person using a phone happily" | a stock photo, not a concept |
 
+**Fill in every param**, not only the headline: the scaffold's `write.keys` lists them, and `templates show <id>` gives limits and valid icon names. Keep a hook title to about 4 words and a feature body to about 8. `concepts --check` builds each concept and reports what does not fit before the storyboard does.
+
 **Three concepts, not one concept three times.** Change the story, the first image and the pack, not
 the adjectives. If your logline for B could replace A's without anyone noticing, B is not a concept.
 

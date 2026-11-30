@@ -485,9 +485,19 @@ export async function buildMusic(
   const next = await editVideoJson(project, (raw) => {
     const markers = (raw.markers as Record<string, unknown> | undefined) ?? {};
     markers.tempo = { bpm: grid.bpm, offset: grid.offset, beatsPerBar: grid.beatsPerBar };
-    if (result.hits.length > 0) {
+    // named hits the music moved onto the grid: the effects and the cue must agree on the moment
+    const moved = [
+      ...result.hits.map((h) => ({ name: h.name, t: h.snapped })),
+      ...(result.cues ?? [])
+        .filter((c) => c.kind === "drop" || c.kind === "sting")
+        .map((c) => ({ name: c.name, t: c.t })),
+    ].filter(
+      (m) =>
+        m.name in (project.video.markers?.hits ?? {}) || result.hits.some((h) => h.name === m.name),
+    );
+    if (moved.length > 0) {
       const hits = (markers.hits as Record<string, number> | undefined) ?? {};
-      for (const hit of result.hits) hits[hit.name] = hit.snapped;
+      for (const m of moved) hits[m.name] = m.t;
       markers.hits = hits;
     }
     raw.markers = markers;
@@ -829,7 +839,7 @@ export async function loudnessPerSecond(
   const runner = services.runner ?? run;
   const result = await runner(
     "ffmpeg",
-    ["-hide_banner", "-nostats", "-i", file, "-af", "ebur128=framelog=verbose", "-f", "null", "-"],
+    ["-hide_banner", "-nostats", "-i", file, "-af", "ebur128=framelog=info", "-f", "null", "-"],
     { timeoutMs: 120_000 },
   );
   const buckets = new Map<number, number[]>();
