@@ -86,7 +86,7 @@ def duck_stems(
         gain = np.power(10.0, -(depth_db * env) / 20.0).astype(np.float32)
         y = x * gain[:, None]
         if carve_db > 0:
-            carved = signal.sosfilt(dsp.biquad("peaking", 2900.0, SR, 0.9, -carve_db), y, axis=0)
+            carved = signal.sosfilt(dsp.biquad("peak", 2900.0, SR, 0.9, -carve_db), y, axis=0)
             y = y + (carved - y) * env[:, None]
         out += y.astype(np.float32)
         depths[name] = depth_db

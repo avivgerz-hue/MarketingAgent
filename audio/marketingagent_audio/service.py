@@ -6,8 +6,8 @@ import json
 import os
 from pathlib import Path
 
+from . import analysis, inspect_audio, models, verify
 from . import captions as captions_mod
-from . import inspect_audio, models, verify
 from . import mix as mix_mod
 from .constants import SAMPLE_RATE
 from .music import beats as beat_tools
@@ -334,6 +334,10 @@ def run_verify(req: dict) -> dict:
     return verify.verify_sync(_need(req, "mix"), words, req.get("stem"), req.get("lexicon"))
 
 
+def run_analyze(req: dict) -> dict:
+    return analysis.analyze(req)
+
+
 def run_inspect(req: dict) -> dict:
     file = _need(req, "file")
     out = Path(req.get("out", Path(file).with_suffix(".inspect.png")))
@@ -389,5 +393,6 @@ COMMANDS = {
     "mix": run_mix,
     "verify": run_verify,
     "inspect": run_inspect,
+    "analyze": run_analyze,
     "doctor": run_doctor,
 }

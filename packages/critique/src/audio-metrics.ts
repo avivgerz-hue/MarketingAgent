@@ -276,3 +276,118 @@ export function lintAudio(
   }
   return out;
 }
+
+/** What `analyze` measures from the files a mix was made of. */
+export interface AudioDeep {
+  masking?: {
+    phrases: number;
+    masked: number;
+    maskedShare: number;
+    worstDb: number | null;
+    details: { start: number; end: number; musicOverVoiceDb: number }[];
+  };
+  sfxSync?: {
+    hits: number;
+    measured: number;
+    worstMs: number;
+    outside: { ref: string; ms: number }[];
+    toleranceMs: number;
+  };
+  sfxDensity?: { sounds: number; perSecond: number; busiestSecond: number };
+  musicEnding?: { lastAudibleAt: number; endsBeforeEndMs: number; lastFrameLevelDb: number };
+}
+
+export const AUDIO_LIMITS = {
+  syncMs: 20,
+  maskedShareWarn: 0.25,
+  maskedShareError: 0.5,
+  perSecondWarn: 1.2,
+  busiestWarn: 5,
+  endEarlyMs: 250,
+  cutOffDb: -30,
+  loudnessRangeWarn: 12,
+} as const;
+
+/** Masking, hit sync, effect density, how the music ends and how wide the loudness is. */
+export function lintAudioDeep(
+  deep: AudioDeep,
+  metrics: Pick<AudioMetrics, "loudnessRange">,
+  film: { duration: number; fps: number },
+): Finding[] {
+  const out: Finding[] = [];
+  const frame = (t: number) => Math.round(t * film.fps);
+  const m = deep.masking;
+  if (m && m.phrases > 0 && m.maskedShare > AUDIO_LIMITS.maskedShareWarn) {
+    const worst = [...m.details].sort((a, b) => b.musicOverVoiceDb - a.musicOverVoiceDb)[0];
+    out.push({
+      rule: "voice-masked",
+      source: "audio",
+      severity: m.maskedShare > AUDIO_LIMITS.maskedShareError ? "error" : "warning",
+      layer: "music",
+      ...(worst ? { timeSec: round(worst.start), frame: frame(worst.start) } : {}),
+      message: `The music sits within 6 dB of the voice in the speech band (1 to 4 kHz) during ${m.masked} of ${m.phrases} phrases${worst ? `, worst at ${worst.start.toFixed(1)} s (${worst.musicOverVoiceDb.toFixed(1)} dB over the voice)` : ""}. Words get lost even when the overall levels look fine.`,
+      fix: "Lower `audio.music.level` by 2 to 3 dB, use a thinner mood or a lower `energy` under the voice, or run `music` again so a breakdown covers the dense lines.",
+      details: { maskedShare: m.maskedShare },
+    });
+  }
+  const s = deep.sfxSync;
+  if (s && s.outside.length > 0) {
+    out.push({
+      rule: "hit-out-of-sync",
+      source: "audio",
+      severity: "warning",
+      layer: "sfx",
+      message: `${s.outside.length} sound effect${s.outside.length === 1 ? "" : "s"} peak more than ${s.toleranceMs} ms from the picture they belong to (worst: ${s.outside[0]?.ref}, ${s.outside[0]?.ms} ms).`,
+      fix: "Run `sfx` again after the last edit to the scenes: sounds are placed from the animation plan and go stale when the timing changes.",
+      details: { outside: s.outside },
+    });
+  }
+  const d = deep.sfxDensity;
+  if (d && (d.perSecond > AUDIO_LIMITS.perSecondWarn || d.busiestSecond > AUDIO_LIMITS.busiestWarn)) {
+    out.push({
+      rule: "sfx-too-dense",
+      source: "audio",
+      severity: "warning",
+      layer: "sfx",
+      message: `${d.sounds} effects in ${film.duration.toFixed(0)} s (${d.perSecond.toFixed(2)} per second, ${d.busiestSecond} in the busiest second). That is a sound for everything, which is the same as no design.`,
+      fix: "Set `audio.sfx.density` to `sparse`, or mute the minor hits with `audio.sfx.overrides` ({\"ref\": \"scene/\", \"mute\": true}).",
+    });
+  }
+  const e = deep.musicEnding;
+  if (e) {
+    if (e.endsBeforeEndMs > AUDIO_LIMITS.endEarlyMs) {
+      out.push({
+        rule: "music-ends-early",
+        source: "audio",
+        severity: "warning",
+        layer: "music",
+        timeSec: round(e.lastAudibleAt),
+        frame: frame(e.lastAudibleAt),
+        message: `The music is last audible at ${e.lastAudibleAt.toFixed(2)} s, ${Math.round(e.endsBeforeEndMs)} ms before the film ends. A song that ends early leaves dead air; one that is cut leaves a click.`,
+        fix: "Run `music` again for the film's final length (it resolves on the last downbeat and ends on the last frame). Do not trim the film after making the music.",
+      });
+    } else if (e.lastFrameLevelDb > AUDIO_LIMITS.cutOffDb) {
+      out.push({
+        rule: "music-cut-off",
+        source: "audio",
+        severity: "warning",
+        layer: "music",
+        timeSec: round(film.duration),
+        frame: frame(film.duration),
+        message: `The music is still ${e.lastFrameLevelDb.toFixed(0)} dB below its peak on the last frame: it is cut off, not resolved.`,
+        fix: "Run `music` again so the last chord rings out and falls silent on the final frame.",
+      });
+    }
+  }
+  if (metrics.loudnessRange !== undefined && metrics.loudnessRange > AUDIO_LIMITS.loudnessRangeWarn) {
+    out.push({
+      rule: "loudness-range",
+      source: "audio",
+      severity: "warning",
+      layer: "mix",
+      message: `The loudness range is ${metrics.loudnessRange.toFixed(1)} LU. Over ${AUDIO_LIMITS.loudnessRangeWarn} LU, phone speakers lose the quiet parts and headphones get the loud ones in the face.`,
+      fix: "Raise the quiet sections' `energy` in `audio.music.energy`, lower the biggest hit with `audio.sfx.overrides`, or lower `master.duckDb`.",
+    });
+  }
+  return out;
+}

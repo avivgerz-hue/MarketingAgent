@@ -10,6 +10,7 @@ import {
   sfxEvents,
   spotEvents,
 } from "@marketingagent/compiler";
+import type { AudioDeep } from "@marketingagent/critique";
 import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
 import { resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
@@ -807,6 +808,33 @@ export async function buildMix(
     sync,
     passed: (report as { pass?: boolean }).pass === true && syncPass,
   };
+}
+
+/** Masking, hit sync, density and how the music ends, measured from the files the mix was made of. */
+export async function measureAudioDeep(
+  project: Project,
+  services: Services,
+  duration: number,
+): Promise<AudioDeep | undefined> {
+  const mix = abs(project, project.video.audio?.mix ?? "audio/mix.wav");
+  if (!existsSync(mix)) return undefined;
+  const heard = abs(project, "audio/mix.music-ducked.wav");
+  const music = abs(project, project.video.audio?.music?.src ?? "audio/music.wav");
+  const wordsFile = abs(project, "audio/voice.words.json");
+  const request = {
+    duration,
+    voice: existsSync(abs(project, "audio/voice.wav"))
+      ? abs(project, "audio/voice.wav")
+      : undefined,
+    musicHeard: existsSync(heard) ? heard : existsSync(music) ? music : undefined,
+    music: existsSync(music) ? music : undefined,
+    sfx: existsSync(abs(project, "audio/sfx.wav")) ? abs(project, "audio/sfx.wav") : undefined,
+    sfxPlan: existsSync(abs(project, "audio/sfx.plan.json"))
+      ? abs(project, "audio/sfx.plan.json")
+      : undefined,
+    words: existsSync(wordsFile) ? wordsFile : (project.video.markers?.words ?? []),
+  };
+  return callAudio<AudioDeep>(project, "analyze", request, services);
 }
 
 export async function inspectAudio(

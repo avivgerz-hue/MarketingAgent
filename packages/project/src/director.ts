@@ -579,6 +579,20 @@ export function checkConcepts(doc: ConceptsDoc): ConceptProblem[] {
     }
     let spokenWords = 0;
     for (const s of c.scenes) {
+      const parsed = template(s.template).params.safeParse(s.params);
+      if (!parsed.success) {
+        const why = parsed.error.issues
+          .slice(0, 3)
+          .map((i) => `${i.path.join(".") || "params"}: ${i.message}`)
+          .join("; ");
+        add(
+          c.id,
+          "error",
+          "concept-params",
+          `The params of scene "${s.id}" (${s.template}) are not valid: ${why}.`,
+          `Run \`templates show ${s.template}\` for the params; leave optional text out instead of empty.`,
+        );
+      }
       const example = copyOfParams(template(s.template).example);
       const mine = copyOfParams(s.params);
       const left = [...mine.headline, ...mine.support, ...mine.cta].filter((t) =>

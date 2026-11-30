@@ -779,7 +779,7 @@ class Composer:
         mix = np.zeros((n, 2), np.float32)
         for g in grouped.values():
             mix += g
-        mix = self._bus(mix)
+        mix = self._bus(mix, self._macro_gain(bars, n))
         grid = self._grid(bars, sections, hits)
         stems = layers = None
         if self.req.stems:
@@ -835,7 +835,17 @@ class Composer:
                 out += fill * np.float32(dsp.db_to_lin(snare_spec.gain_db))
         return out
 
-    def _bus(self, mix: np.ndarray) -> np.ndarray:
+    def _macro_gain(self, bars, n: int) -> np.ndarray:
+        """Loud where the arrangement is big, quiet where it is small: a build is felt."""
+        centers = np.array([b.start + b.length / 2 for b in bars])
+        db = -3.5 + 5.5 * np.array([b.energy for b in bars])
+        t = np.arange(n) / SR
+        curve = np.interp(t, centers, db)
+        k = int(0.4 * SR)
+        smooth = np.convolve(curve, np.ones(k) / k, mode="same")
+        return np.power(10.0, smooth / 20.0).astype(np.float32)
+
+    def _bus(self, mix: np.ndarray, macro: np.ndarray | None = None) -> np.ndarray:
         bus = self.mood.bus
         x = signal.sosfilt(dsp.biquad("highpass", 30.0, SR, 0.7), mix, axis=0).astype(np.float32)
         tilt = float(bus.get("tilt", 0.0))
@@ -859,6 +869,8 @@ class Composer:
             makeup_db=2.0,
         )
         x = soft_saturate(x, float(bus.get("sat", 1.0)) * 1.0)
+        if macro is not None:
+            x = x * macro[: x.shape[0], None]
         if bus.get("vinyl"):
             x = x + inst_mod.vinyl_noise(
                 x.shape[0], np.random.default_rng(self.req.seed + 9), float(bus["vinyl"])

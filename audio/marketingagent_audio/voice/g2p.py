@@ -23,6 +23,22 @@ from . import lts, numbers
 
 VOICELESS = set("ptkfθsʃʧ")
 SIBILANT = set("szʃʒʧʤ")
+SUFFIXES = (
+    ("ness", "nəs"),
+    ("less", "ləs"),
+    ("ment", "mənt"),
+    ("hood", "hʊd"),
+    ("ship", "ʃɪp"),
+    ("able", "əbᵊl"),
+    ("ify", "ɪfI"),
+    ("ize", "Iz"),
+    ("ful", "fəl"),
+    ("ers", "ɚz"),
+    ("est", "ɪst"),
+    ("ish", "ɪʃ"),
+    ("er", "ɚ"),
+    ("ly", "li"),
+)
 PUNCT_AFTER = set(",.;:!?…\u2014")
 PUNCT_BEFORE = set('"“(')
 LETTER_NAMES = {
@@ -157,6 +173,50 @@ class Lexicon:
                     return base + "ɪŋ"
         return None
 
+    def morph(self, word: str) -> tuple[str, str] | None:
+        """A guess for a word the dictionary lacks, built from words it has.
+
+        A known word plus a common ending (Streakly is streak + ly, Trackify is track + ify), or two
+        known words joined (Pingboard is ping + board). Far closer to how a brand name is said than
+        letter to sound rules. Returns the phonemes and a note on how they were built.
+        """
+        low = word.lower().replace("’", "'")
+        if len(low) < 5 or not low.isalpha():
+            return None
+        for suffix, sound in SUFFIXES:
+            if not low.endswith(suffix) or len(low) - len(suffix) < 3:
+                continue
+            stem = low[: -len(suffix)]
+            doubled = stem[:-1] if len(stem) > 2 and stem[-1] == stem[-2] else None
+            respelled = stem[:-1] + "y" if stem.endswith("i") else None
+            for candidate in (stem, stem + "e", doubled, respelled):
+                base = self._base(candidate) if candidate else None
+                if base:
+                    return base + sound, f"{candidate} + {suffix}"
+        best: tuple[int, str, str, str, str] | None = None
+        for i in range(3, len(low) - 2):
+            left, right = low[:i], low[i:]
+            a, b = self._base(left), self._base(right)
+            if a and b:
+                score = min(len(left), len(right))
+                if best is None or score > best[0]:
+                    best = (score, left, right, a, b)
+        if best:
+            _, left, right, a, b = best
+            return a + b.replace("ˈ", "ˌ"), f"{left} + {right}"
+        return None
+
+
+def emphasise(phonemes: str) -> str:
+    """Full stress on the first stressed syllable (or first vowel), and a rising pitch into it."""
+    text = phonemes.replace("ˌ", "ˈ", 1) if "ˈ" not in phonemes else phonemes
+    if "ˈ" not in text:
+        for i, ch in enumerate(text):
+            if ch in "aeiouɑæɛɪɔʊʌəɚAIOWYuiɐ":
+                text = text[:i] + "ˈ" + text[i:]
+                break
+    return "↗" + text
+
 
 def _last_sound(phonemes: str) -> str:
     stripped = phonemes.rstrip("ˈˌ ")
@@ -259,10 +319,20 @@ class Phonemizer:
         if hit:
             return hit
         unknown.append(word)
+        guess = self.lexicon.morph(letters)
+        if guess:
+            return guess[0]
         return lts.to_phonemes(letters)
 
     def run(self, text: str) -> Phonemized:
-        raw_words = text.split()
+        """Phonemes for a script. A word written *like this* gets stress and a rising pitch."""
+        emphasised: set[int] = set()
+        raw_words = []
+        for i, w in enumerate(text.split()):
+            if "*" in w:
+                emphasised.add(i)
+                w = w.replace("*", "")
+            raw_words.append(w)
         result = Phonemized(words=raw_words)
         vocab = vocabulary()
         prev = ""
@@ -285,6 +355,8 @@ class Phonemizer:
                 for part in parts:
                     pieces.append(self._part(part, prev, result.unknown))
             phon = " ".join(p for p in pieces if p)
+            if index in emphasised and phon:
+                phon = emphasise(phon)
             if index > 0 and result.tokens:
                 result.tokens.append((" ", -1))
             for ch in lead:

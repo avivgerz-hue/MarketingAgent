@@ -11,6 +11,7 @@ import {
 } from "@marketingagent/compiler";
 import {
   type AttentionCell,
+  type AudioDeep,
   type AudioMetrics,
   attentionPage,
   ChartRenderer,
@@ -27,6 +28,7 @@ import {
   graphHtml,
   indexOf,
   lintAudio,
+  lintAudioDeep,
   lintLogos,
   lintMotion,
   lintStills,
@@ -55,7 +57,7 @@ import {
 import { run } from "@marketingagent/engine";
 import { type Diagnostic, loadGenre } from "@marketingagent/scenes";
 import type { Aspect } from "@marketingagent/schema";
-import { inspectAudio } from "./audio.js";
+import { inspectAudio, measureAudioDeep } from "./audio.js";
 import { modeSettings } from "./modes.js";
 import { renderFrameFiles, renderSheet } from "./probe.js";
 import { type Project, ProjectError } from "./project.js";
@@ -250,6 +252,7 @@ export async function critiqueFilm(
   // 3. the sound
   t0 = Date.now();
   let audio: AudioMetrics = { present: false, targetLufs: -14, silentGaps: [] };
+  let deep: AudioDeep | undefined;
   try {
     audio = await measureAudio(root, { words: project.video.markers?.words, runner });
     findings.push(
@@ -259,6 +262,13 @@ export async function critiqueFilm(
         speechStart: project.video.markers?.words?.[0]?.start,
       }),
     );
+    if (audio.present) {
+      deep = await measureAudioDeep(project, services, motion.duration).catch(() => undefined);
+      if (deep)
+        findings.push(
+          ...lintAudioDeep(deep, audio, { duration: motion.duration, fps: motion.masterFps }),
+        );
+    }
     stages.audio = audio.present ? "done" : "skipped (no audio/mix.wav)";
   } catch (error) {
     stages.audio = `failed: ${error instanceof Error ? error.message : String(error)}`;

@@ -87,7 +87,10 @@ def _voice_chain() -> str:
         "acompressor=threshold=0.1:ratio=2.6:attack=12:release=140:makeup=1.6:knee=4,"
         "deesser=i=0.35:m=0.5:f=0.5:s=o,"
         "equalizer=f=3400:t=q:w=1.1:g=2.2,"
-        "equalizer=f=9500:t=q:w=0.8:g=1.0"
+        "equalizer=f=9500:t=q:w=0.8:g=1.0,"
+        # a subtle room: two early reflections, a few percent of the level, so the voice is
+        # in a space and not in a vacuum
+        "aecho=0.9:0.93:17|29:0.12|0.07"
     )
 
 
@@ -312,7 +315,7 @@ def mix(req: MixRequest) -> dict:
     report["ducking"] = ducking
     if stem_report:
         report["stemDucking"] = stem_report
-        req.out.with_suffix(".music-ducked.wav").unlink(missing_ok=True)
+        # kept: the critique measures masking on the music as the mix heard it
     return report
 
 
