@@ -89,6 +89,9 @@ export const TRANSITION_TYPES = [
   "flip",
   "dip",
   "flash",
+  "magic-move",
+  "zoom-into",
+  "carry",
 ] as const;
 export type TransitionType = (typeof TRANSITION_TYPES)[number];
 
@@ -120,6 +123,9 @@ export const DEFAULT_TRANSITION_SEC: Record<TransitionType, number> = {
   flip: 0.75,
   dip: 0.7,
   flash: 0.4,
+  "magic-move": 0.8,
+  "zoom-into": 0.8,
+  carry: 0.7,
 };
 
 export const DIRECTIONS = ["left", "right", "up", "down"] as const;
@@ -150,6 +156,7 @@ export const ENTRANCE_PRESETS = [
   "turn",
   "race",
   "track",
+  "animate",
 ] as const;
 export const AMBIENT_PRESETS = [
   "drift",
@@ -159,6 +166,8 @@ export const AMBIENT_PRESETS = [
   "highlight",
   "axis",
   "fade",
+  "idle",
+  "morph",
 ] as const;
 export const ANIMATION_PRESETS = [...ENTRANCE_PRESETS, ...AMBIENT_PRESETS] as const;
 export type AnimationPreset = (typeof ANIMATION_PRESETS)[number];
@@ -225,3 +234,55 @@ export const SFX_DENSITIES = ["off", "sparse", "normal", "rich"] as const;
 export const SFX_SETS = ["clean", "soft", "punchy", "paper", "digital", "glitch", "pen"] as const;
 export const CAPTION_STYLES = ["word-highlight", "static"] as const;
 export const CAPTION_POSITIONS = ["lower-third", "center", "upper"] as const;
+
+/**
+ * The kinetic typography animators, for `{ "preset": "animate", "animator": "<id>" }`. The motion
+ * package implements and describes each one (`TEXT_ANIMATORS`); a test keeps the two lists equal.
+ */
+export const TEXT_ANIMATOR_IDS = [
+  "cascade",
+  "typewriter",
+  "scramble",
+  "split-flap",
+  "mask-rise",
+  "blur-in",
+  "tracking-expand",
+  "tracking-contract",
+  "weight-morph",
+  "baseline-wave",
+  "highlight-sweep",
+  "underline-draw",
+  "strike-through",
+  "word-carousel",
+  "counter-roll",
+  "scale-punch",
+  "outline-to-fill",
+  "stacked-repeat",
+  "letter-drop",
+  "pop-in",
+  "flip-in",
+  "spin-in",
+  "zoom-settle",
+  "fade-up",
+  "slide-in",
+  "elastic",
+  "wobble",
+  "jitter",
+  "rgb-split",
+  "neon-flicker",
+  "shimmer",
+  "color-wave",
+  "curtain",
+  "rotate-3d",
+  "unfold",
+  "word-drop",
+  "skew-slide",
+  "gravity-fall",
+  "dissolve-out",
+  "random-fade",
+  "wave-reveal",
+  "ripple-scale",
+  "orbit-in",
+  "type-on-path",
+] as const;
+export type TextAnimatorId = (typeof TEXT_ANIMATOR_IDS)[number];

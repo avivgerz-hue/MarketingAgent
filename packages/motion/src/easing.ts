@@ -211,12 +211,36 @@ export function easeNameOf(fn: EaseFn): string | undefined {
 }
 
 /**
- * The ease a name stands for, including springs made by overshoot ("spring:0.18"). Unknown names
+ * Wraps an ease so the element first pulls back against its direction of travel, then goes. The
+ * dip is `amount` of the travel (0.2 is a fifth of the way back) and takes the first `lead` share
+ * of the time. Still starts at 0 and ends at exactly 1.
+ */
+export function withAnticipation(ease: EaseFn, amount: number, lead = 0.22, name?: string): EaseFn {
+  const a = clamp01(amount);
+  const fn: EaseFn = (progress) => {
+    const p = clamp01(progress);
+    if (p === 0 || p === 1) return p;
+    if (p < lead) {
+      const u = p / lead;
+      return -a * u * u * (3 - 2 * u);
+    }
+    return -a + (1 + a) * ease((p - lead) / (1 - lead));
+  };
+  return nameEase(fn, name ?? `anticipate:${a}`);
+}
+
+/**
+ * The ease a name stands for, including springs made by overshoot ("spring:0.18") and anticipation
+ * ("anticipate:0.2:out", an amount and the ease it wraps). Unknown names
  * are constant speed. This is for drawing graphs; the runtime resolves eases itself.
  */
 export function easeFromName(name: string): EaseFn {
   const found = (eases as Record<string, EaseFn | undefined>)[name];
   if (found) return found;
+  if (name.startsWith("anticipate:")) {
+    const [, amount, base] = name.split(":");
+    return withAnticipation(easeFromName(base ?? "out"), Number(amount ?? 0.2), 0.22, name);
+  }
   const [, amount] = name.split(":");
   if (amount !== undefined && Number.isFinite(Number(amount)))
     return springByOvershoot(Number(amount)).ease;

@@ -9,6 +9,7 @@ import type {
   VideoJson,
 } from "@marketingagent/schema";
 import type { CaptionCue, CaptionFile } from "./captions.js";
+import type { ChoreoSummary } from "./choreography.js";
 
 export type { Diagnostic };
 
@@ -90,6 +91,8 @@ export interface CompiledScene {
   diagnostics: Diagnostic[];
   /** Moments worth looking at in a contact sheet, in seconds into the scene. */
   highlights: { settled: number };
+  /** What the choreographer decided for this scene, when it had anything to decide. */
+  choreography?: ChoreoSummary | undefined;
 }
 
 export interface CompiledFilm {

@@ -860,6 +860,50 @@
           "type": "number",
           "const": 1
         },
+        "vector": {
+          "type": "object",
+          "properties": {
+            "energy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How fast and decisive. High: short durations and stiff springs."
+            },
+            "bounce": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much things overshoot and settle. 0 is dead on."
+            },
+            "precision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How exact. High: straight lines and still holds. Low: arcs and a living hold."
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How heavy. High: long follow through and a slow camera."
+            },
+            "rhythm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How spaced out cascades are. Low: nearly together."
+            }
+          },
+          "required": [
+            "energy",
+            "bounce",
+            "precision",
+            "weight",
+            "rhythm"
+          ],
+          "additionalProperties": false,
+          "description": "The pack's motion personality. Every durational and physical default derives from it."
+        },
         "duration": {
           "type": "object",
           "properties": {
@@ -2661,6 +2705,7 @@
       },
       "required": [
         "schema",
+        "vector",
         "duration",
         "ease",
         "stagger",

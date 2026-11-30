@@ -255,9 +255,27 @@ const moves = () =>
     )
     .strict();
 
+const Unit01 = z.number().min(0).max(1);
+export const MotionVectorSchema = z
+  .object({
+    energy: Unit01.describe("How fast and decisive. High: short durations and stiff springs."),
+    bounce: Unit01.describe("How much things overshoot and settle. 0 is dead on."),
+    precision: Unit01.describe(
+      "How exact. High: straight lines and still holds. Low: arcs and a living hold.",
+    ),
+    weight: Unit01.describe("How heavy. High: long follow through and a slow camera."),
+    rhythm: Unit01.describe("How spaced out cascades are. Low: nearly together."),
+  })
+  .strict()
+  .describe(
+    "The pack's motion personality. Every durational and physical default derives from it.",
+  );
+export type MotionVectorTokens = z.infer<typeof MotionVectorSchema>;
+
 export const MotionPackSchema = z
   .object({
     schema: z.literal(1),
+    vector: MotionVectorSchema,
     ...MotionTokensSchema.shape,
     entrance: moves().describe("What the preset auto does for each role and component."),
     exit: moves().describe("What an auto exit does."),

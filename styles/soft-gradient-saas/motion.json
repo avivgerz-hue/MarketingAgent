@@ -1,5 +1,12 @@
 {
   "schema": 1,
+  "vector": {
+    "energy": 0.5,
+    "bounce": 0.27,
+    "precision": 0.7,
+    "weight": 0.35,
+    "rhythm": 0.4
+  },
   "duration": {
     "fast": 0.4,
     "base": 0.9,

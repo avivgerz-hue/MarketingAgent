@@ -8,6 +8,7 @@ export * from "./easing.js";
 export * from "./format.js";
 export * from "./interpolate.js";
 export * from "./presets.js";
+export * from "./principles.js";
 export * from "./random.js";
 export * from "./stagger.js";
 export * from "./text.js";

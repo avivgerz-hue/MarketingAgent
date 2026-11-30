@@ -39,11 +39,21 @@ import {
   shortHash,
   type VideoJson,
 } from "@marketingagent/schema";
-import { finishTime, type LayerKind, moveKeyFor, resolveAnimation, type Slot } from "./defaults.js";
+import { type ChoreoHint, type ChoreoSummary, choreograph } from "./choreography.js";
+import {
+  finishTime,
+  type LayerKind,
+  moveKeyFor,
+  principlesOf,
+  resolveAnimation,
+  type Slot,
+  seedOf,
+} from "./defaults.js";
+import { flowOfTransition } from "./flow.js";
 import type { CompiledFilm, CompiledScene, CompileOptions, LayerInfo, Mount } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 6;
+export const COMPILER_VERSION = 7;
 
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
@@ -60,6 +70,12 @@ const KEEPS_UNIT: ReadonlySet<string> = new Set(["highlight", "track", "race"]);
 
 /** Components that expose strokes to draw. */
 const DRAWABLE: ReadonlySet<string> = new Set(["shape", "icon", "chart", "diagram", "logo"]);
+
+/** Transitions built around an object in the scenes, not around the style: any pack may use them. */
+export const MOTIVATED: ReadonlySet<string> = new Set(["magic-move", "zoom-into", "carry"]);
+
+/** Held objects that drift when the pack allows secondary motion. Text never does: it must stay sharp. */
+const IDLES: ReadonlySet<string> = new Set(["shape", "icon", "image", "device", "logo"]);
 
 const TEXT_UNITS: ReadonlySet<Unit> = new Set(["lines", "words", "chars"]);
 
@@ -128,7 +144,11 @@ function compileScene(
   };
 
   /** Builds every layer for one namespace. Pure: the same inputs give the same output. */
-  const assemble = (ns: string, mount: { offsetSec: number; durationSec: number }): Assembled => {
+  const assemble = (
+    ns: string,
+    mount: { offsetSec: number; durationSec: number },
+    hints?: ReadonlyMap<string, ChoreoHint>,
+  ): Assembled => {
     const diagnostics: Diagnostic[] = [];
     const fonts: FontFile[] = [];
     const css: string[] = [];
@@ -180,8 +200,30 @@ function compileScene(
           return undefined;
         }
       };
-      const animIn = layer.in ? resolve("in", layer.in, [...base, "in"]) : undefined;
-      const animOut = layer.out ? resolve("out", layer.out, [...base, "out"]) : undefined;
+      const hint = hints?.get(layer.id);
+      const authoredIn = layer.in
+        ? {
+            ...layer.in,
+            ...(layer.in.at === undefined && hint?.inAt !== undefined ? { at: hint.inAt } : {}),
+            ...(layer.in.direction === undefined && hint?.inDirection
+              ? { direction: hint.inDirection }
+              : {}),
+          }
+        : undefined;
+      const authoredOut = layer.out
+        ? {
+            ...layer.out,
+            ...(layer.out.at === undefined && hint?.outAt !== undefined ? { at: hint.outAt } : {}),
+            ...(layer.out.duration === undefined && hint?.outDuration !== undefined
+              ? { duration: hint.outDuration }
+              : {}),
+            ...(layer.out.direction === undefined && hint?.outDirection
+              ? { direction: hint.outDirection }
+              : {}),
+          }
+        : undefined;
+      const animIn = authoredIn ? resolve("in", authoredIn, [...base, "in"]) : undefined;
+      const animOut = authoredOut ? resolve("out", authoredOut, [...base, "out"]) : undefined;
       const during = (layer.during ?? []).flatMap((a, k) => {
         const resolved = resolve("during", a, [...base, "during", k]);
         if (!resolved) return [];
@@ -192,6 +234,29 @@ function compileScene(
             : { ...resolved, unit: "block" as Unit },
         ];
       });
+      // Secondary motion: a held object drifts a little, in the packs whose vector wants it.
+      const secondary = principlesOf(style).secondary;
+      if (
+        secondary > 0 &&
+        !overlay &&
+        IDLES.has(layer.component) &&
+        layer.camera !== false &&
+        !during.some((a) => a.preset === "idle")
+      ) {
+        const from = animIn ? finishTime(animIn, 1) : 0;
+        const to = animOut ? animOut.at : timing.duration;
+        if (to - from >= 1) {
+          during.push({
+            preset: "idle",
+            at: from,
+            duration: to - from,
+            ease: "drift",
+            unit: "block",
+            amplitude: secondary * canvas.unit,
+            seed: seedOf([...base, "idle"]),
+          });
+        }
+      }
       const slots = [animIn, animOut].filter((a): a is PlanAnimation => a !== undefined);
 
       // What each animation can move depends on the component.
@@ -561,8 +626,41 @@ function compileScene(
     };
   };
 
+  // The first build reads what the layers would do on their own. The choreographer then fills in
+  // what the author left open, and the scene is built again with those decisions.
+  const draft = assemble("s", { offsetSec: 0, durationSec: timing.duration });
+  const incoming = film.timing.transitions.find((t) => t.toId === scene.id);
+  const choreo = overlay
+    ? { hints: new Map<string, ChoreoHint>() }
+    : choreograph({
+        scene,
+        authored: (scene.layers ?? []) as Layer[],
+        infos: draft.layers,
+        plans: draft.plan.layers,
+        duration: timing.duration,
+        start: timing.start,
+        style,
+        genre: video.meta.genre,
+        sceneIndex: index,
+        sceneCount: video.scenes.length,
+        markers: video.markers,
+        flowIn: scene.choreography?.flow ?? flowOfTransition(incoming),
+        flowOut: scene.choreography?.flow ?? flowOfTransition(outgoing),
+        transitionIn: incoming?.seconds ?? 0,
+        transitionOut: outgoing?.seconds ?? 0,
+        boxes: new Map(
+          (scene.layers ?? []).map((l) => [l.id, resolveLayout(l.layout, canvas, style).box]),
+        ),
+        countOf: (layerId, anim) =>
+          anim.unit === "block"
+            ? 1
+            : (draft.layers.find((l) => l.id === layerId)?.counts[anim.unit] ?? 1),
+      });
+  const hints = choreo.hints;
+  const choreography: ChoreoSummary | undefined = choreo.summary;
   // The canonical build: its diagnostics, fonts and hash describe the scene itself.
-  const canonical = assemble("s", { offsetSec: 0, durationSec: timing.duration });
+  const canonical =
+    hints.size > 0 ? assemble("s", { offsetSec: 0, durationSec: timing.duration }, hints) : draft;
   if (overlay) {
     // Captions follow the voice, not a reading-time budget: the cue timing is already set.
     canonical.diagnostics = canonical.diagnostics.filter(
@@ -585,7 +683,7 @@ function compileScene(
   for (const [path, bytes] of canonical.files) film.assets.set(path, bytes);
 
   const composition = (mount: Mount): string => {
-    const built = assemble(mount.id, mount);
+    const built = assemble(mount.id, mount, hints);
     const faces = built.fonts.map(fontFaceRule).join("\n    ");
     const json = JSON.stringify(built.plan).replace(/</g, "\\u003c");
     return `<template>
@@ -618,11 +716,12 @@ function compileScene(
     hash,
     fonts: canonical.fonts,
     composition,
-    plan: (mount) => assemble(mount.id, mount).plan,
+    plan: (mount) => assemble(mount.id, mount, hints).plan,
     moving: canonical.moving,
     layers: canonical.layers,
     diagnostics: canonical.diagnostics,
     highlights: { settled: canonical.settled > 0 ? canonical.settled : timing.duration * 0.6 },
+    ...(choreography ? { choreography } : {}),
   };
 }
 
@@ -713,7 +812,7 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   const scenes = video.scenes.map((scene, i) => compileScene(context, scene, i));
   const diagnostics = [...expanded.diagnostics, ...scenes.flatMap((scene) => scene.diagnostics)];
   for (const t of timing.transitions) {
-    if (!style.motion.transitions.includes(t.type)) {
+    if (!style.motion.transitions.includes(t.type) && !MOTIVATED.has(t.type)) {
       diagnostics.push({
         severity: "warning",
         code: "transition-off-style",

@@ -25,7 +25,10 @@ export type TransitionKind =
   | "blinds"
   | "flip"
   | "dip"
-  | "flash";
+  | "flash"
+  | "magic-move"
+  | "zoom-into"
+  | "carry";
 
 export interface TransitionPlan {
   type: TransitionKind;
@@ -43,6 +46,13 @@ export interface TransitionPlan {
   overlay?: string | undefined;
   /** Seed for the transitions with irregular edges. Same seed, same frames. */
   seed?: number | undefined;
+  /** For zoom-into: the point of the frame the camera dives into, in pixels. */
+  focus?: { x: number; y: number } | undefined;
+  /**
+   * For carry: how far along the direction of travel the moving shape's centre is at the start and
+   * at the end, in pixels. The incoming scene is revealed up to that centre.
+   */
+  edge?: { from: number; to: number } | undefined;
 }
 
 const SIGN: Record<Direction, 1 | -1> = { left: -1, up: -1, right: 1, down: 1 };
@@ -107,6 +117,57 @@ export function applyTransition(tl: Timeline, plan: TransitionPlan): void {
   const maskSize = (value: string) => ({ maskSize: value, WebkitMaskSize: value });
 
   switch (plan.type) {
+    case "magic-move": {
+      // The moving object travels on its own layer above both scenes (see the compiler). Under it
+      // the old scene gives way to the new one, so nothing else competes with the move.
+      tl.fromTo(
+        from,
+        { opacity: 1 },
+        { opacity: 0 },
+        { at, duration: duration * 0.7, ease: resolveEase("inOut") },
+      );
+      tl.fromTo(
+        to,
+        { opacity: 0 },
+        { opacity: 1 },
+        { at: at + duration * 0.2, duration: duration * 0.8, ease: resolveEase("out") },
+      );
+      break;
+    }
+    case "zoom-into": {
+      // Dive into an object: the old scene scales up around it until it fills the frame, and the
+      // new scene settles out of the same point.
+      const f = plan.focus ?? { x: plan.size.width / 2, y: plan.size.height / 2 };
+      tl.set([from, to], { transformOrigin: `${f.x}px ${f.y}px` }, 0);
+      tl.fromTo(
+        from,
+        { scale: 1, opacity: 1 },
+        { scale: 3.4, opacity: 0 },
+        { at, duration, ease: resolveEase("inExpo") },
+      );
+      tl.fromTo(
+        to,
+        { scale: 0.58, opacity: 0 },
+        { scale: 1, opacity: 1 },
+        { at: at + duration * 0.35, duration: duration * 0.65, ease: resolveEase("out") },
+      );
+      break;
+    }
+    case "carry": {
+      // A wipe that a moving shape carries: the edge of the new scene is the shape's centre.
+      const edge = plan.edge ?? { from: 0, to: span };
+      const clip = horiz
+        ? SIGN[dir] > 0
+          ? "inset(0px calc(100% - var(--e)) 0px 0px)"
+          : "inset(0px 0px 0px calc(100% - var(--e)))"
+        : SIGN[dir] > 0
+          ? "inset(0px 0px calc(100% - var(--e)) 0px)"
+          : "inset(calc(100% - var(--e)) 0px 0px 0px)";
+      tl.set(to, { clipPath: clip }, 0);
+      tl.fromTo(to, { "--e": `${edge.from}px` }, { "--e": `${edge.to}px` }, opts);
+      tl.fromTo(from, { scale: 1 }, { scale: 0.97 }, opts);
+      break;
+    }
     case "push":
       tl.fromTo(from, { [axis]: 0 }, { [axis]: travel }, opts);
       tl.fromTo(to, { [axis]: -travel }, { [axis]: 0 }, opts);

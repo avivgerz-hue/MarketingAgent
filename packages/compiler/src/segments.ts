@@ -1,6 +1,7 @@
 import type { TransitionKind } from "@marketingagent/motion";
 import { hashOf } from "@marketingagent/schema";
 import { COMPILER_VERSION } from "./compile.js";
+import { DEFAULT_DIRECTION } from "./flow.js";
 import type { CompiledFilm, CompiledScene } from "./types.js";
 
 /**
@@ -53,30 +54,6 @@ export interface TransitionRef {
   frames: number;
   filmStart: number;
 }
-
-const DEFAULT_DIRECTION: Record<TransitionKind, TransitionRef["direction"]> = {
-  push: "left",
-  cover: "left",
-  reveal: "left",
-  wipe: "right",
-  dissolve: "left",
-  "match-cut": "left",
-  "mask-wipe": "right",
-  "zoom-through": "left",
-  "shape-morph": "left",
-  "whip-pan": "left",
-  "ink-reveal": "right",
-  "paper-reveal": "right",
-  "light-sweep": "right",
-  glitch: "right",
-  iris: "right",
-  "split-open": "right",
-  "luma-dissolve": "right",
-  blinds: "right",
-  flip: "right",
-  dip: "left",
-  flash: "left",
-};
 
 export function transitionRefs(film: CompiledFilm): TransitionRef[] {
   return film.timing.transitions.map((t, index) => {

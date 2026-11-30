@@ -66,6 +66,11 @@ export class Camera {
       zoom?: number | undefined;
       rotate?: number | undefined;
     } = {},
+    extras?: {
+      /** Handheld shake added on top of the camera's own state, scaled by the layer's depth factor. */
+      noise: (time: number) => { x: number; y: number; rotate: number };
+      factor: number;
+    },
   ) {
     this.state = {
       x: start.x ?? 0,
@@ -76,8 +81,18 @@ export class Camera {
       fy: 0.5,
     };
     world.style.setProperty("transform-origin", "0 0");
-    timeline.addApplier(() => {
-      world.style.setProperty("transform", cameraTransform(this.state, size.width, size.height));
+    timeline.addApplier((time) => {
+      const shake = extras?.noise(time);
+      const factor = extras?.factor ?? 1;
+      const state = shake
+        ? {
+            ...this.state,
+            x: this.state.x + shake.x * factor,
+            y: this.state.y + shake.y * factor,
+            rotate: this.state.rotate + shake.rotate,
+          }
+        : this.state;
+      world.style.setProperty("transform", cameraTransform(state, size.width, size.height));
     });
   }
 

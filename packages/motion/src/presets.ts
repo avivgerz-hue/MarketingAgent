@@ -1,8 +1,18 @@
 import { Camera, type CameraMove } from "./camera.js";
-import { type EaseFn, eases, nameEase, resolveEase, springByOvershoot } from "./easing.js";
+import { formatColor, mixColors, parseColor } from "./color.js";
+import {
+  type EaseFn,
+  eases,
+  nameEase,
+  resolveEase,
+  springByOvershoot,
+  withAnticipation,
+} from "./easing.js";
 import { formatNumber, type NumberFormat } from "./format.js";
 import type { Value } from "./interpolate.js";
+import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
 import { createRandom } from "./random.js";
+import { staggerDelays } from "./stagger.js";
 import { Timeline } from "./timeline.js";
 
 /**
@@ -41,7 +51,10 @@ export interface PlanAnimation {
     | "turn"
     | "race"
     | "track"
-    | "fade";
+    | "fade"
+    | "idle"
+    | "morph"
+    | "animate";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -78,6 +91,37 @@ export interface PlanAnimation {
   seed?: number | undefined;
   /** For axis: font-variation-settings values to animate between. Same tags in the same order. */
   axes?: { from: string; to: string } | undefined;
+  /** Seconds a spring takes to settle. With `overshoot` this sets the spring's stiffness and damping. */
+  settle?: number | undefined;
+  /** Anticipation: how far the unit pulls back first, as a share of its travel. */
+  anticipate?: number | undefined;
+  /** Arc: the move swings out sideways by this share of its length instead of a straight line. */
+  arc?: number | undefined;
+  /** Squash and stretch along the direction of travel, as a share. */
+  squash?: number | undefined;
+  /** Degrees the unit leans back against its sideways speed. */
+  drag?: number | undefined;
+  /** For idle: drift amplitude in canvas pixels. */
+  amplitude?: number | undefined;
+  /** The overlapping action this animation was given: seconds it lags its parent. For the critic. */
+  lag?: number | undefined;
+  /** For animate: the kinetic typography animator (see TEXT_ANIMATORS). */
+  animator?: string | undefined;
+  /**
+   * For morph: where a layer starts and ends on screen. `origin` is the point of the layer the
+   * scale pivots on (its ink centre, in the layer's own pixels), `from` and `to` are the
+   * translation of that point and the scale about it. Colors, fill and corner radius blend too.
+   */
+  morph?:
+    | {
+        origin: { x: number; y: number };
+        from: { cx: number; cy: number; sx: number; sy: number };
+        to: { cx: number; cy: number; sx: number; sy: number };
+        fill?: [string, string] | undefined;
+        color?: [string, string] | undefined;
+        radius?: [number, number] | undefined;
+      }
+    | undefined;
 }
 
 export interface PlanLayer {
@@ -103,7 +147,19 @@ export interface ScenePlan {
     | {
         world: string;
         /** More worlds at other depths, each with the share of the camera's move it follows. */
-        layers?: { world: string; factor: number }[] | undefined;
+        layers?: { world: string; factor: number; depth?: number | undefined }[] | undefined;
+        /** Seeded handheld shake: share of the frame width, and the seed. */
+        handheld?: { amount: number; seed: number } | undefined;
+        /** Rack focus: layers away from the focus depth blur. Moves change the focus depth. */
+        focus?:
+          | {
+              maxBlur: number;
+              start: number;
+              moves: { at: number; duration: number; depth: number; ease?: string | undefined }[];
+            }
+          | undefined;
+        /** Directional blur while the camera moves fast (a whip pan), in canvas pixels at full speed. */
+        whip?: number | undefined;
         size: { width: number; height: number };
         start?:
           | {
@@ -127,16 +183,26 @@ export interface RunOptions {
 const SIGN: Record<Direction, 1 | -1> = { up: 1, left: 1, down: -1, right: -1 };
 const horizontal = (d: Direction) => d === "left" || d === "right";
 
-function easeFor(name: string, overshoot: number | undefined): EaseFn {
+function easeFor(name: string, overshoot: number | undefined, settle?: number): EaseFn {
   if (
     overshoot !== undefined &&
     overshoot > 0 &&
     (name === "spring" || name === "springSoft" || name === "springBouncy")
   ) {
-    return nameEase(springByOvershoot(overshoot).ease, `${name}:${overshoot}`);
+    return nameEase(
+      springByOvershoot(overshoot, settle).ease,
+      settle === undefined ? `${name}:${overshoot}` : `${name}:${overshoot}`,
+    );
   }
   return resolveEase(name as keyof typeof eases);
 }
+
+/** Presets whose entrance can pull back first. */
+const ANTICIPATES: ReadonlySet<string> = new Set(["rise", "slide", "pop", "drop", "grow"]);
+/** Presets that travel in a line, so an arc and a drag mean something. */
+const TRAVELS: ReadonlySet<string> = new Set(["slide", "tween"]);
+/** Presets whose motion stretches along its path. */
+const STRETCHES: ReadonlySet<string> = new Set(["slide", "tween", "pop", "drop", "bump"]);
 
 /**
  * How far a unit has to travel through its mask to be completely hidden. The mask is padded so
@@ -204,14 +270,23 @@ function apply(
       `The ${anim.preset} animation on layer "${layer.id}" found no ${unit} to move.`,
     );
   }
+  const entering = slot === "in" || anim.enter === true;
+  let baseEase = easeFor(anim.ease, anim.overshoot, anim.settle);
+  if (entering && anim.anticipate && anim.anticipate > 0 && ANTICIPATES.has(anim.preset)) {
+    baseEase = withAnticipation(
+      baseEase,
+      anim.anticipate,
+      0.22,
+      `anticipate:${anim.anticipate}:${anim.ease}`,
+    );
+  }
   const opts = {
     at: anim.at,
     duration: anim.duration,
-    ease: easeFor(anim.ease, anim.overshoot),
+    ease: baseEase,
     stagger: anim.stagger ? { each: anim.stagger, from: anim.from ?? "start" } : undefined,
   } as const;
   const dir: Direction = anim.direction ?? "up";
-  const entering = slot === "in" || anim.enter === true;
 
   switch (anim.preset) {
     case "rise":
@@ -347,7 +422,7 @@ function apply(
         {
           at: anim.at + up,
           duration: anim.duration - up,
-          ease: easeFor(anim.ease, anim.overshoot ?? 0.2),
+          ease: easeFor(anim.ease, anim.overshoot ?? 0.2, anim.settle),
         },
       );
       break;
@@ -697,6 +772,99 @@ function apply(
       tl.to(targets, end, opts);
       break;
     }
+    case "morph": {
+      // A magic move: one element becomes another across a cut, in position, size, color and radius.
+      const morph = anim.morph;
+      if (!morph) throw new Error(`The morph animation on layer "${layer.id}" needs "morph".`);
+      tl.set(targets, { transformOrigin: `${morph.origin.x}px ${morph.origin.y}px` }, 0);
+      const state = { p: 0 };
+      tl.fromTo(state as unknown as object, { p: 0 }, { p: 1 }, opts);
+      const blend = (pair: [string, string] | undefined, p: number): string | undefined => {
+        if (!pair) return undefined;
+        const a = parseColor(pair[0]);
+        const b = parseColor(pair[1]);
+        return a && b ? formatColor(mixColors(a, b, Math.min(1, Math.max(0, p)))) : pair[1];
+      };
+      tl.addApplier(() => {
+        const p = state.p;
+        const lerp = (a: number, b: number) => a + (b - a) * p;
+        const sx = lerp(morph.from.sx, morph.to.sx);
+        const sy = lerp(morph.from.sy, morph.to.sy);
+        const transform = `translate(${lerp(morph.from.cx, morph.to.cx).toFixed(2)}px, ${lerp(morph.from.cy, morph.to.cy).toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        for (const target of targets) {
+          const el = target as {
+            style: { setProperty(n: string, v: string): void };
+            querySelectorAll?: (s: string) => ArrayLike<{
+              style: { setProperty(n: string, v: string): void };
+              setAttribute(n: string, v: string): void;
+            }>;
+          };
+          el.style.setProperty("transform", transform);
+          const color = blend(morph.color, p);
+          const fill = blend(morph.fill, p);
+          if (color) {
+            el.style.setProperty("color", color);
+            for (const node of Array.from(el.querySelectorAll?.("*") ?? [])) {
+              node.style.setProperty("color", color);
+            }
+          }
+          for (const node of Array.from(el.querySelectorAll?.("[data-p]") ?? [])) {
+            if (fill) node.setAttribute("fill", fill);
+            if (morph.radius) {
+              // The radius is what the viewer sees after the scale, so it is divided by it.
+              const r = lerp(morph.radius[0], morph.radius[1]);
+              node.setAttribute("rx", (r / Math.max(0.01, sx)).toFixed(3));
+              node.setAttribute("ry", (r / Math.max(0.01, sy)).toFixed(3));
+            }
+          }
+        }
+      });
+      break;
+    }
+    case "idle": {
+      // Secondary motion: a small seeded drift that keeps a held element alive.
+      addIdle(tl, targets, {
+        seed: anim.seed ?? 0,
+        amplitude: anim.amplitude ?? 6,
+        from: anim.at,
+        to: anim.at + anim.duration,
+      });
+      break;
+    }
+  }
+
+  // Principles that ride on top of the move without being tweens of their own.
+  const starts = staggerDelays(
+    targets.length,
+    anim.stagger ? { each: anim.stagger, from: anim.from ?? "start" } : undefined,
+  ).map((d) => anim.at + d);
+  if (anim.arc && anim.arc > 0 && TRAVELS.has(anim.preset)) {
+    let vx = 0;
+    let vy = 0;
+    if (anim.preset === "slide") {
+      const span = horizontal(dir) ? layer.size.width : layer.size.height;
+      const length = (anim.distance ?? 0.12) * span;
+      // Perpendicular to the way it moves: sideways for a vertical move and the reverse.
+      if (horizontal(dir)) vy = length * anim.arc;
+      else vx = length * anim.arc;
+    } else {
+      const dx = (anim.to?.x ?? 0) * layer.size.width;
+      const dy = (anim.to?.y ?? 0) * layer.size.height;
+      const length = Math.hypot(dx, dy);
+      if (length > 0) {
+        vx = (-dy / length) * length * anim.arc;
+        vy = (dx / length) * length * anim.arc;
+      }
+    }
+    if (vx !== 0 || vy !== 0) {
+      addArc(tl, targets, { starts, duration: anim.duration, peak: { x: vx, y: vy } });
+    }
+  }
+  if (anim.squash && anim.squash > 0 && STRETCHES.has(anim.preset)) {
+    addSquashStretch(tl, targets, { amount: anim.squash, size: layer.size });
+  }
+  if (anim.drag && anim.drag > 0 && TRAVELS.has(anim.preset)) {
+    addDrag(tl, targets, { degrees: anim.drag, size: layer.size });
   }
 }
 
@@ -715,12 +883,21 @@ export function runScene(plan: ScenePlan, options: RunOptions = {}): Timeline {
   }
   if (plan.camera) {
     const camera = plan.camera;
-    const worlds = [{ world: camera.world, factor: 1 }, ...(camera.layers ?? [])];
+    const worlds = [
+      { world: camera.world, factor: 1, depth: 0 as number | undefined },
+      ...(camera.layers ?? []),
+    ];
+    const noise = camera.handheld
+      ? handheldNoise(camera.handheld.seed, camera.handheld.amount)
+      : undefined;
+    const elements: { style: { setProperty(n: string, v: string): void } }[] = [];
+    let primary: Camera | undefined;
     for (const { world, factor } of worlds) {
       const [element] = tl.targets(world) as {
         style: { setProperty(n: string, v: string): void };
       }[];
       if (!element) throw new Error("The camera found no element to move.");
+      elements.push(element);
       // A layer nearer than the focus plane follows more of the move, one farther follows less.
       const part = (v: number | undefined, neutral: number) =>
         v === undefined ? undefined : neutral + (v - neutral) * factor;
@@ -732,7 +909,14 @@ export function runScene(plan: ScenePlan, options: RunOptions = {}): Timeline {
             rotate: camera.start.rotate,
           }
         : undefined;
-      const cam = new Camera(tl, element, camera.size, start);
+      const cam = new Camera(
+        tl,
+        element,
+        camera.size,
+        start,
+        noise ? { noise, factor } : undefined,
+      );
+      primary ??= cam;
       for (const move of camera.moves) {
         cam.move({
           ...move,
@@ -745,6 +929,82 @@ export function runScene(plan: ScenePlan, options: RunOptions = {}): Timeline {
         });
       }
     }
+    if (camera.focus) {
+      // Rack focus: how far a layer's depth is from the focus depth is how soft it is.
+      const focus = camera.focus;
+      const state = { depth: focus.start };
+      for (const move of focus.moves) {
+        tl.to(
+          state as unknown as object,
+          { depth: move.depth },
+          {
+            at: move.at,
+            duration: move.duration,
+            ease: move.ease as Parameters<typeof resolveEase>[0],
+          },
+        );
+      }
+      tl.addApplier(() => {
+        worlds.forEach(({ depth }, i) => {
+          const blur = Math.abs((depth ?? 0) - state.depth) * focus.maxBlur;
+          elements[i]?.style.setProperty(
+            "filter",
+            blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none",
+          );
+        });
+      });
+    }
+    if (camera.whip && primary) addWhipBlur(tl, primary, elements, camera.whip, camera.size);
   }
   return tl;
+}
+
+let whipCounter = 0;
+
+/**
+ * Directional motion blur for a fast camera move: an SVG Gaussian blur with different deviations
+ * along x and y, so a whip pan smears sideways and stays sharp up and down. The blur follows the
+ * camera's speed, which is read from its tweens, so it is a pure function of time.
+ */
+function addWhipBlur(
+  tl: Timeline,
+  camera: Camera,
+  worlds: { style: { setProperty(n: string, v: string): void } }[],
+  maxBlur: number,
+  size: { width: number; height: number },
+): void {
+  if (typeof document === "undefined") return;
+  whipCounter += 1;
+  const id = `ma-whip-${whipCounter}`;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", "0");
+  svg.setAttribute("height", "0");
+  svg.setAttribute("style", "position:absolute");
+  const filter = document.createElementNS("http://www.w3.org/2000/svg", "filter");
+  filter.setAttribute("id", id);
+  filter.setAttribute("x", "-10%");
+  filter.setAttribute("y", "-10%");
+  filter.setAttribute("width", "120%");
+  filter.setAttribute("height", "120%");
+  const blur = document.createElementNS("http://www.w3.org/2000/svg", "feGaussianBlur");
+  blur.setAttribute("stdDeviation", "0 0");
+  filter.appendChild(blur);
+  svg.appendChild(filter);
+  (document.body ?? document.documentElement).appendChild(svg);
+  const dt = 1 / 60;
+  tl.addApplier((time) => {
+    const read = (key: "x" | "y", t: number) => {
+      const v = tl.sample(camera.state, key, t);
+      return typeof v === "number" ? v : camera.state[key];
+    };
+    const vx = Math.abs(read("x", time + dt) - read("x", time - dt)) / (2 * dt);
+    const vy = Math.abs(read("y", time + dt) - read("y", time - dt)) / (2 * dt);
+    // Speeds are shares of the frame per second; a whole frame in half a second is full blur.
+    const sx = Math.min(maxBlur, vx * 2 * maxBlur);
+    const sy = Math.min(maxBlur, vy * 2 * maxBlur);
+    const on = sx > 0.5 || sy > 0.5;
+    blur.setAttribute("stdDeviation", `${sx.toFixed(2)} ${sy.toFixed(2)}`);
+    for (const world of worlds) world.style.setProperty("filter", on ? `url(#${id})` : "none");
+  });
+  void size;
 }

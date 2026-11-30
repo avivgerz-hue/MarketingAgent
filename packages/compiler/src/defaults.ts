@@ -1,4 +1,9 @@
-import type { PlanAnimation, Unit } from "@marketingagent/motion";
+import {
+  type MotionPrinciples,
+  type PlanAnimation,
+  principlesFromVector,
+  type Unit,
+} from "@marketingagent/motion";
 import type {
   Animation,
   MoveSpec,
@@ -10,6 +15,22 @@ import type {
 import { resolveLocalTime } from "@marketingagent/schema";
 
 export type Slot = "in" | "out" | "during";
+
+const principlesCache = new WeakMap<object, MotionPrinciples>();
+
+/** What the pack's motion vector means in numbers. One answer per pack, shared by the compiler and the critic. */
+export function principlesOf(style: StylePack): MotionPrinciples {
+  let found = principlesCache.get(style.motion);
+  if (!found) {
+    found = principlesFromVector(style.motion.vector);
+    principlesCache.set(style.motion, found);
+  }
+  return found;
+}
+
+/** Entrances that can pull back first (a text line rising through its mask cannot, it looks like a glitch). */
+const PULLS_BACK: ReadonlySet<string> = new Set(["slide", "pop", "drop"]);
+const STRETCHES: ReadonlySet<string> = new Set(["slide", "pop", "drop", "bump"]);
 
 /** Presets that clip their movement to a line by default when they move text. */
 const MASKED_BY_DEFAULT = new Set(["rise", "drop", "count", "swap"]);
@@ -149,12 +170,33 @@ export function resolveAnimation(
     blur: preset === "blur" ? (anim.blur ?? 24) * kind.canvasUnit : undefined,
     axes: anim.axes ? axisStrings(anim.axes) : undefined,
     count: anim.count ? { ...anim.count, from: anim.count.from ?? 0 } : undefined,
+    animator: anim.animator,
+    amplitude: anim.amplitude !== undefined ? anim.amplitude * kind.canvasUnit : undefined,
+    morph: anim.morph,
   };
+  // The pack's motion vector fills in the principles the author did not set.
+  const principles = principlesOf(style);
+  if (principles.overshoot > 0 && (preset === "pop" || preset === "drop" || preset === "punch")) {
+    out.settle = principles.settleSec;
+  }
+  if (slot === "in" && PULLS_BACK.has(preset) && principles.anticipation >= 0.08) {
+    out.anticipate = anim.anticipate ?? principles.anticipation;
+  } else if (anim.anticipate !== undefined) out.anticipate = anim.anticipate;
+  if (preset === "slide" || preset === "tween") {
+    const arc = anim.arc ?? (slot === "in" && preset === "slide" ? principles.arc : 0);
+    if (Math.abs(arc) >= 0.04) out.arc = arc;
+    const drag = anim.drag ?? (slot === "in" && preset === "slide" ? principles.drag : 0);
+    if (drag >= 1) out.drag = drag;
+  }
+  if (STRETCHES.has(preset)) {
+    const squash = anim.squash ?? (slot === "in" ? principles.squash : 0);
+    if (squash > 0) out.squash = squash;
+  }
   return out;
 }
 
 /** A number from where an animation sits in the file, so seeded effects repeat exactly. */
-function seedOf(path: (string | number)[]): number {
+export function seedOf(path: (string | number)[]): number {
   let h = 2166136261;
   for (const ch of path.join("/")) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return h >>> 0;

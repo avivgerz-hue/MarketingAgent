@@ -6,7 +6,8 @@ import {
   type Unit,
   type UnitCounts,
 } from "@marketingagent/motion";
-import { finishTime } from "./defaults.js";
+import type { ChoreoSummary } from "./choreography.js";
+import { finishTime, principlesOf } from "./defaults.js";
 import type { CompiledFilm, CompiledScene, LayerInfo } from "./types.js";
 
 /**
@@ -15,7 +16,7 @@ import type { CompiledFilm, CompiledScene, LayerInfo } from "./types.js";
  * seconds; `at` and `finish` are into the scene, `start` and `end` are on the film clock.
  */
 
-export const MOTION_VERSION = 1;
+export const MOTION_VERSION = 2;
 
 export interface MotionAnimation {
   layer: string;
@@ -34,6 +35,16 @@ export interface MotionAnimation {
   starts: number[];
   /** Slow continuous motion that holds the eye without announcing anything (a push in, a drift). */
   ambient: boolean;
+  /** The principles this animation carries, so the critic can say what it saw. */
+  overshoot?: number | undefined;
+  anticipate?: number | undefined;
+  arc?: number | undefined;
+  squash?: number | undefined;
+  drag?: number | undefined;
+  /** For animate: which kinetic typography animator. */
+  animator?: string | undefined;
+  /** The longest straight run of a move, in canvas pixels (slides and tweens). For the arc rule. */
+  travel?: number | undefined;
 }
 
 export interface MotionLayer extends LayerInfo {
@@ -76,6 +87,8 @@ export interface MotionScene {
     x?: number | undefined;
     y?: number | undefined;
   }[];
+  /** What the choreographer decided: order, rhythm, directions, exits, and why. */
+  choreography?: ChoreoSummary | undefined;
   /** Where the camera starts, when the scene says (shares of the canvas and a zoom). */
   cameraStart?:
     | { x?: number | undefined; y?: number | undefined; zoom?: number | undefined }
@@ -104,6 +117,13 @@ export interface MotionFilm {
   canvas: { width: number; height: number; unit: number };
   pack: string;
   genre?: string | undefined;
+  /** The pack's motion vector and what it means in numbers, so every rule reads one source. */
+  personality?:
+    | {
+        vector: Record<string, number>;
+        principles: ReturnType<typeof principlesOf>;
+      }
+    | undefined;
   scenes: MotionScene[];
   transitions: MotionTransition[];
   markers: {
@@ -118,15 +138,28 @@ export interface MotionFilm {
 }
 
 /** Presets that hold the eye with slow continuous movement and say nothing new. */
-const AMBIENT_PRESETS: ReadonlySet<string> = new Set(["drift", "push-in"]);
+const AMBIENT_PRESETS: ReadonlySet<string> = new Set(["drift", "push-in", "idle"]);
 
 const unitCount = (layer: LayerInfo, unit: Unit): number =>
   unit === "block" ? 1 : (layer.counts[unit] ?? 1);
+
+/** How far a slide or tween carries a piece in a straight line, in canvas pixels. */
+function travelOf(anim: PlanAnimation, size: { width: number; height: number }): number {
+  if (anim.preset === "slide") {
+    const horizontal = anim.direction === "left" || anim.direction === "right";
+    return (anim.distance ?? 0.12) * (horizontal ? size.width : size.height);
+  }
+  if (anim.preset === "tween" && anim.to) {
+    return Math.hypot((anim.to.x ?? 0) * size.width, (anim.to.y ?? 0) * size.height);
+  }
+  return 0;
+}
 
 function summarize(
   layer: LayerInfo,
   slot: MotionAnimation["slot"],
   anim: PlanAnimation,
+  size: { width: number; height: number },
 ): MotionAnimation {
   const count = unitCount(layer, anim.unit);
   const only = anim.only ? anim.only.filter((i) => i < count).length : count;
@@ -151,6 +184,13 @@ function summarize(
     stagger: anim.stagger ?? 0,
     direction: anim.direction,
     starts,
+    ...(anim.overshoot ? { overshoot: anim.overshoot } : {}),
+    ...(anim.anticipate ? { anticipate: anim.anticipate } : {}),
+    ...(anim.arc ? { arc: anim.arc } : {}),
+    ...(anim.squash ? { squash: anim.squash } : {}),
+    ...(anim.drag ? { drag: anim.drag } : {}),
+    ...(anim.animator ? { animator: anim.animator } : {}),
+    ...(travelOf(anim, size) > 0 ? { travel: Math.round(travelOf(anim, size)) } : {}),
     // A slow tween in the background (a float, a drift) is secondary motion: it does not announce
     // anything, so it is not counted as something starting or something moving.
     ambient:
@@ -191,7 +231,11 @@ function representative(tracks: DescribedTrack[]): MotionTrack[] {
   return out;
 }
 
-function sceneMotion(scene: CompiledScene, hold: boolean): MotionScene {
+function sceneMotion(
+  scene: CompiledScene,
+  hold: boolean,
+  canvas: { width: number; height: number },
+): MotionScene {
   const plan = scene.plan({ id: "m", offsetSec: 0, durationSec: scene.timing.duration });
   const counts: UnitCounts = {};
   for (const layer of scene.layers) counts[layer.id] = layer.counts;
@@ -199,9 +243,9 @@ function sceneMotion(scene: CompiledScene, hold: boolean): MotionScene {
   const layers: MotionLayer[] = scene.layers.map((info) => {
     const planned = plan.layers.find((l) => l.id === info.id);
     const animations: MotionAnimation[] = [];
-    if (planned?.in) animations.push(summarize(info, "in", planned.in));
-    if (planned?.out) animations.push(summarize(info, "out", planned.out));
-    for (const a of planned?.during ?? []) animations.push(summarize(info, "during", a));
+    if (planned?.in) animations.push(summarize(info, "in", planned.in, canvas));
+    if (planned?.out) animations.push(summarize(info, "out", planned.out, canvas));
+    for (const a of planned?.during ?? []) animations.push(summarize(info, "during", a, canvas));
     return { ...info, animations };
   });
   return {
@@ -224,6 +268,7 @@ function sceneMotion(scene: CompiledScene, hold: boolean): MotionScene {
       y: m.to.y,
     })),
     ...(plan.camera?.start ? { cameraStart: plan.camera.start } : {}),
+    ...(scene.choreography ? { choreography: scene.choreography } : {}),
   };
 }
 
@@ -267,7 +312,10 @@ export function buildMotion(
     canvas: { width: film.canvas.width, height: film.canvas.height, unit: film.canvas.unit },
     pack: film.style.id,
     genre: film.video.meta.genre,
-    scenes: film.scenes.map((scene) => sceneMotion(scene, holds.get(scene.id) === true)),
+    personality: { vector: { ...film.style.motion.vector }, principles: principlesOf(film.style) },
+    scenes: film.scenes.map((scene) =>
+      sceneMotion(scene, holds.get(scene.id) === true, film.canvas),
+    ),
     transitions: film.timing.transitions.map((t) => ({
       from: t.fromId,
       to: t.toId,

@@ -65,6 +65,17 @@ interface Styled {
   style: StyleLike;
 }
 
+/**
+ * A transform an effect adds to an element on top of its tweens. `pre` goes before the tweened
+ * transform (so it moves the element in canvas space, like an arc or an idle drift) and `post`
+ * after it (so it deforms the element in its own space, like squash and stretch).
+ */
+export interface TransformPart {
+  pre?: string | undefined;
+  post?: string | undefined;
+}
+export type TransformEffect = (time: number) => TransformPart | undefined;
+
 /** Transform shorthands collected per element and written as one transform. */
 const TRANSFORM_DEFAULTS: Record<string, number> = {
   x: 0,
@@ -143,7 +154,9 @@ export class Timeline {
   private nextTargetId = 1;
   private current = 0;
   private readonly offsetSec: number;
-  private readonly appliers: (() => void)[] = [];
+  private readonly appliers: ((time: number) => void)[] = [];
+  private readonly effects = new Map<Styled, TransformEffect[]>();
+  private readonly effectOrder: Styled[] = [];
   private readonly resolveSelector: (selector: string) => unknown[];
   private readonly readInitial: (target: unknown, property: string) => Value | undefined;
 
@@ -204,9 +217,34 @@ export class Timeline {
    * Registers a function that runs after every seek, once all tweens have been applied. It must
    * be a pure function of the animated state it reads, never of anything else.
    */
-  addApplier(apply: () => void): this {
+  addApplier(apply: (time: number) => void): this {
     this.appliers.push(apply);
     return this;
+  }
+
+  /**
+   * Adds a pure function of time that contributes to an element's transform. This is how motion
+   * that is derived from other motion (an arc, a squash, an idle drift) is added without being a
+   * tween of its own, so it never conflicts with the tweens on the same element.
+   */
+  addEffect(targets: unknown, effect: TransformEffect): this {
+    for (const target of this.resolveTargets(targets)) {
+      if (!isStyled(target)) continue;
+      let list = this.effects.get(target);
+      if (!list) {
+        list = [];
+        this.effects.set(target, list);
+        this.effectOrder.push(target);
+      }
+      list.push(effect);
+    }
+    return this;
+  }
+
+  /** The value a property holds at a time on the timeline's own clock, or undefined if it is not animated. */
+  sample(target: unknown, property: string, time: number): Value | undefined {
+    const track = this.findTrack(target, property);
+    return track ? this.valueAt(track, time) : undefined;
   }
 
   private tween(targets: unknown, from: Props | undefined, to: Props, options: TweenOptions): this {
@@ -371,10 +409,23 @@ export class Timeline {
       }
     }
 
+    for (const target of this.effectOrder) if (!transforms.has(target)) transforms.set(target, {});
     for (const [target, values] of transforms) {
-      target.style.setProperty("transform", composeTransform(values));
+      let base = composeTransform(values);
+      const effects = this.effects.get(target);
+      if (effects) {
+        let pre = "";
+        let post = "";
+        for (const effect of effects) {
+          const part = effect(time);
+          if (part?.pre) pre += `${part.pre} `;
+          if (part?.post) post += ` ${part.post}`;
+        }
+        if (pre || post) base = `${pre}${base === "none" ? "" : base}${post}`.trim() || "none";
+      }
+      target.style.setProperty("transform", base);
     }
-    for (const apply of this.appliers) apply();
+    for (const apply of this.appliers) apply(time);
   }
 
   /** Every animated property of every target, with its keyframe segments. Does not move the clock. */

@@ -19,6 +19,7 @@ import {
   MUSIC_PROVIDERS,
   ROLES,
   SFX_DENSITIES,
+  TEXT_ANIMATOR_IDS,
   TEXT_UNITS,
   TRANSITION_TYPES,
   VOICE_PROVIDERS,
@@ -360,6 +361,51 @@ export const AnimationSchema = z
       .max(200)
       .optional()
       .describe("For blur: starting blur radius in pixels at a 1080 pixel short side."),
+    animator: z
+      .enum(TEXT_ANIMATOR_IDS)
+      .optional()
+      .describe(
+        'For preset "animate": which kinetic typography animator. `marketingagent animators list` shows them all.',
+      ),
+    anticipate: z
+      .number()
+      .min(0)
+      .max(0.6)
+      .optional()
+      .describe("Pull back against the direction of travel first, as a share of the travel."),
+    arc: z
+      .number()
+      .min(-0.5)
+      .max(0.5)
+      .optional()
+      .describe("Swing sideways by this share of the move's length instead of a straight line."),
+    squash: z
+      .number()
+      .min(0)
+      .max(0.6)
+      .optional()
+      .describe("Stretch along the direction of travel."),
+    drag: z.number().min(0).max(30).optional().describe("Degrees to lean back against the speed."),
+    amplitude: z
+      .number()
+      .min(0)
+      .max(80)
+      .optional()
+      .describe(
+        "For idle and wave animators: size of the motion in pixels at a 1080 pixel short side.",
+      ),
+    morph: z
+      .object({
+        origin: z.object({ x: z.number(), y: z.number() }).strict(),
+        from: z.object({ cx: z.number(), cy: z.number(), sx: z.number(), sy: z.number() }).strict(),
+        to: z.object({ cx: z.number(), cy: z.number(), sx: z.number(), sy: z.number() }).strict(),
+        fill: z.tuple([z.string(), z.string()]).optional(),
+        color: z.tuple([z.string(), z.string()]).optional(),
+        radius: z.tuple([z.number(), z.number()]).optional(),
+      })
+      .strict()
+      .optional()
+      .describe("Set by the compiler for a magic move. Do not write it by hand."),
     axes: z
       .object({
         from: z.record(z.string().regex(/^[A-Za-z]{4}$/), z.number()),
@@ -685,6 +731,18 @@ const LogoProps = z
 
 const layerBase = {
   id,
+  key: z
+    .string()
+    .regex(/^[a-z][a-z0-9-]*$/)
+    .optional()
+    .describe(
+      "Names this layer for a magic move: a layer with the same key in the next scene, across a `magic-move` transition, is the same object. It morphs position, size, color and corner radius.",
+    ),
+  parent: id
+    .optional()
+    .describe(
+      "The layer this one belongs to. The choreographer enters children after their parent and leaves them before it.",
+    ),
   layout: LayoutSchema.optional(),
   in: AnimationSchema.optional().describe("Entrance. Plays hidden to shown."),
   out: AnimationSchema.optional().describe(
@@ -747,6 +805,12 @@ export const TransitionSchema = z
       .optional()
       .describe("Optional: it normally equals the overlap of the two scenes."),
     ease: Ease.optional(),
+    key: z
+      .string()
+      .optional()
+      .describe(
+        "For zoom-into: the layer key to zoom into. For carry: the key of the shape that carries the wipe. For magic-move: limits the morph to one key.",
+      ),
   })
   .strict();
 export type Transition = z.infer<typeof TransitionSchema>;
@@ -817,6 +881,30 @@ export const SceneSchema = z
       .optional()
       .describe(
         "A deliberate held beat: `critique` does not report dead air inside this scene. Use it for a breath on purpose.",
+      ),
+    choreography: z
+      .object({
+        order: z
+          .enum(["auto", "hero-first", "build-up", "off"])
+          .optional()
+          .describe(
+            "hero-first enters the focal layer, then its support. build-up enters support first and the hero last. off leaves every start time as written. Default: from the genre beat.",
+          ),
+        flow: z
+          .enum(DIRECTIONS)
+          .optional()
+          .describe(
+            "The way things travel across this scene's cuts. Default: from the transition.",
+          ),
+        exit: z
+          .enum(["reverse", "together", "off"])
+          .optional()
+          .describe("reverse (default) leaves in reverse hierarchy order."),
+      })
+      .strict()
+      .optional()
+      .describe(
+        "How this scene's layers are ordered and timed when their `in` and `out` do not say.",
       ),
     transitionIn: TransitionSchema.optional(),
     transitionOut: TransitionSchema.optional(),
