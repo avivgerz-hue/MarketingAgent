@@ -130,9 +130,19 @@ export function lintStructure(
   const lastTwo = motion.scenes.filter(
     (sc, i, all) => i >= all.length - 2 || sc.end > motion.duration * 0.75,
   );
-  const words = lastTwo.flatMap((s) =>
-    s.layers.filter((l) => l.text).map((l) => l.text?.value ?? ""),
+  const cardWords = lastTwo.flatMap((s) =>
+    (film.video.scenes.find((v) => v.id === s.id)?.layers ?? []).flatMap((l) =>
+      l.component === "card"
+        ? [l.props.headline, l.props.button, l.props.url, l.props.text].filter(
+            (w): w is string => typeof w === "string",
+          )
+        : [],
+    ),
   );
+  const words = [
+    ...lastTwo.flatMap((s) => s.layers.filter((l) => l.text).map((l) => l.text?.value ?? "")),
+    ...cardWords,
+  ];
   const template = film.video.scenes[film.video.scenes.length - 1]?.template ?? "";
   const hasCta =
     /cta|follow|outro|end-card|closing/.test(template) || words.some((w) => CTA_WORDS.test(w));

@@ -222,4 +222,13 @@ describe("presets with principles", () => {
     one.time(2);
     expect(el.css.get("transform")).toBe(first);
   });
+
+  it("a pop never anticipates: scale would go negative and mirror the element", () => {
+    const tl = runScene(base({ preset: "pop", anticipate: 0.4, overshoot: 0.2 }), { resolve });
+    for (let t = 0; t <= 1.5; t += 0.02) {
+      tl.time(t);
+      const scale = Number(/scale\(([-\d.]+)\)/.exec(el.css.get("transform") ?? "")?.[1] ?? 1);
+      expect(scale).toBeGreaterThanOrEqual(0);
+    }
+  });
 });

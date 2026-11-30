@@ -290,7 +290,8 @@ export function buildCard(layer: CardLayer, ctx: BuildContext): Built {
       surface = false;
       need("headline", Boolean(props.headline), "a headline");
       const head = text(props.headline ?? "", {
-        role: "headline",
+        role: "display",
+        scale: 0.62,
         x: 0,
         y: 0,
         maxWidth: rect.w,
@@ -301,7 +302,7 @@ export function buildCard(layer: CardLayer, ctx: BuildContext): Built {
       });
       const label = text(props.button ?? "Get started", {
         role: "label",
-        scale: 1.15,
+        scale: 1.6,
         x: 0,
         y: 0,
         maxWidth: rect.w,

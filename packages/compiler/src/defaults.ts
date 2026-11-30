@@ -31,7 +31,7 @@ export function principlesOf(style: StylePack): MotionPrinciples {
 }
 
 /** Entrances that can pull back first (a text line rising through its mask cannot, it looks like a glitch). */
-const PULLS_BACK: ReadonlySet<string> = new Set(["slide", "pop", "drop"]);
+const PULLS_BACK: ReadonlySet<string> = new Set(["slide", "drop"]);
 const STRETCHES: ReadonlySet<string> = new Set(["slide", "pop", "drop", "bump"]);
 
 /** Presets that clip their movement to a line by default when they move text. */

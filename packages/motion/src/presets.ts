@@ -209,7 +209,7 @@ function easeFor(name: string, overshoot: number | undefined, settle?: number): 
 }
 
 /** Presets whose entrance can pull back first. */
-const ANTICIPATES: ReadonlySet<string> = new Set(["rise", "slide", "pop", "drop", "grow"]);
+const ANTICIPATES: ReadonlySet<string> = new Set(["slide", "drop"]);
 /** Presets that travel in a line, so an arc and a drag mean something. */
 const TRAVELS: ReadonlySet<string> = new Set(["slide", "tween"]);
 /** Presets whose motion stretches along its path. */
