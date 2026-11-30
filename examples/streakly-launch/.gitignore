@@ -3,3 +3,6 @@ exports/
 .marketingagent/
 audio/*.wav
 audio/.cache/
+review/
+critique/
+concepts-board.png
