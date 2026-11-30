@@ -4,6 +4,7 @@ export {
   buildLayer,
   COMPONENT_CSS,
   iconNames,
+  iconPathData,
   makeFormatter,
   parseCsv,
   readSvgMark,

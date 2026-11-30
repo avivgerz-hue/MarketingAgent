@@ -20,7 +20,7 @@ import { buildText } from "./text.js";
 
 export { makeFormatter, parseCsv } from "./chart.js";
 export { tokenize as tokenizeCode } from "./code.js";
-export { iconNames } from "./icon.js";
+export { iconNames, iconPathData } from "./icon.js";
 export { readSvgMark } from "./logo.js";
 
 /** Builds one layer into markup and geometry. */

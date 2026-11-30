@@ -10,6 +10,45 @@ export function iconNames(): string[] {
   return Object.keys(ICONS).sort();
 }
 
+/** One path in the icon's 24 by 24 box for the whole icon, so it can morph into another icon. */
+export function iconPathData(name: string): string | undefined {
+  const nodes = ICONS[name];
+  if (!nodes) return undefined;
+  const n = (v: string | undefined) => Number(v ?? 0);
+  return nodes
+    .map(([tag, a]) => {
+      switch (tag) {
+        case "path":
+          return a.d ?? "";
+        case "circle": {
+          const [cx, cy, r] = [n(a.cx), n(a.cy), n(a.r)];
+          return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+        }
+        case "ellipse": {
+          const [cx, cy, rx, ry] = [n(a.cx), n(a.cy), n(a.rx), n(a.ry)];
+          return `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0z`;
+        }
+        case "rect":
+          return `M${n(a.x)} ${n(a.y)}h${n(a.width)}v${n(a.height)}h${-n(a.width)}z`;
+        case "line":
+          return `M${n(a.x1)} ${n(a.y1)}L${n(a.x2)} ${n(a.y2)}`;
+        case "polyline":
+        case "polygon": {
+          const pts = (a.points ?? "")
+            .trim()
+            .split(/[\s,]+/)
+            .map(Number);
+          const pairs: string[] = [];
+          for (let i = 0; i + 1 < pts.length; i += 2) pairs.push(`${pts[i]} ${pts[i + 1]}`);
+          return pairs.length ? `M${pairs.join("L")}${tag === "polygon" ? "z" : ""}` : "";
+        }
+        default:
+          return "";
+      }
+    })
+    .join("");
+}
+
 /** A Lucide icon, square, fitted and anchored inside its grid box. */
 export function buildIcon(layer: IconLayer, ctx: BuildContext): Built {
   const { style, layout } = ctx;
@@ -32,7 +71,8 @@ export function buildIcon(layer: IconLayer, ctx: BuildContext): Built {
   const size = Math.min(rect.w, rect.h);
   const placed = anchorIn(rect, size, size, layout.align, layout.valign);
   const color = resolveColor(props.color, style, "ink");
-  const children = (nodes ?? [])
+  const single = props.morphable ? iconPathData(props.name) : undefined;
+  const children = (single ? [["path", { d: single }] as const] : (nodes ?? []))
     .map(([tag, attributes]) => {
       const attrs = Object.entries(attributes)
         .map(([key, value]) => `${key}="${escapeHtml(value)}"`)

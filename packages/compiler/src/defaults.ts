@@ -6,6 +6,7 @@ import {
   TEXT_ANIMATORS,
   type Unit,
 } from "@marketingagent/motion";
+import { iconPathData } from "@marketingagent/scenes";
 import type {
   Animation,
   MoveSpec,
@@ -234,6 +235,10 @@ export function resolveAnimation(
       : undefined,
     count: anim.count ? { ...anim.count, from: anim.count.from ?? 0 } : undefined,
     ...(animator ? { animator: animator.meta.id } : {}),
+    ...(preset === "reshape"
+      ? { path: anim.path ?? (anim.icon ? iconPathData(anim.icon) : undefined) }
+      : {}),
+    shape: anim.shape,
     amplitude: anim.amplitude !== undefined ? anim.amplitude * kind.canvasUnit : undefined,
     morph: anim.morph,
   };

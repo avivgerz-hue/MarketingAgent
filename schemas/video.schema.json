@@ -2355,6 +2355,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -2926,6 +2930,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -3500,6 +3508,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -4403,6 +4415,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -4974,6 +4990,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -5548,6 +5568,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -6451,6 +6475,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -7022,6 +7050,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -7596,6 +7628,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -8466,6 +8502,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -9037,6 +9077,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -9611,6 +9655,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -10490,6 +10538,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -11061,6 +11113,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -11636,6 +11692,10 @@
                               "type-on-path"
                             ]
                           },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
+                          },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                             "type": "string"
@@ -11922,6 +11982,10 @@
                           "type": "number",
                           "minimum": 0.5,
                           "maximum": 4
+                        },
+                        "morphable": {
+                          "description": "Draw the whole icon as one path, so a `reshape` animation can turn it into another icon.",
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -12443,6 +12507,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -13014,6 +13082,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -13588,6 +13660,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -14386,6 +14462,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -14957,6 +15037,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -15531,6 +15615,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -16411,6 +16499,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -16982,6 +17074,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -17556,6 +17652,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -18553,6 +18653,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -19124,6 +19228,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -19698,6 +19806,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -20645,6 +20757,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -21216,6 +21332,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -21790,6 +21910,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -22631,6 +22755,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -23202,6 +23330,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -23776,6 +23908,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -24594,6 +24730,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -25165,6 +25305,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -25739,6 +25883,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -26571,6 +26719,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -27142,6 +27294,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -27716,6 +27872,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -28565,6 +28725,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -29136,6 +29300,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -29710,6 +29878,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -30647,6 +30819,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -31218,6 +31394,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -31792,6 +31972,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -32774,6 +32958,10 @@
                             "type-on-path"
                           ]
                         },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
                           "type": "string"
@@ -33345,6 +33533,10 @@
                             "orbit-in",
                             "type-on-path"
                           ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
                         },
                         "path": {
                           "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
@@ -33919,6 +34111,10 @@
                               "orbit-in",
                               "type-on-path"
                             ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
                           },
                           "path": {
                             "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",

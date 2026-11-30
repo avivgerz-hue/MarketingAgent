@@ -454,3 +454,47 @@ describe("charts: stacked bars, progress ring and readability", () => {
     ).not.toContain("chart-label-collision");
   });
 });
+
+describe("shapes and icons that morph", () => {
+  const planOf = (layer: Layer) =>
+    compile(filmOf([layer]), "16:9")
+      .scenes[0]?.plan({ id: "m", offsetSec: 0, durationSec: 4 })
+      .layers.find((l) => l.id === "m");
+
+  it("an icon morphs into another icon: one path each, the target resolved by name", () => {
+    const layer = place(
+      "m",
+      "icon",
+      { name: "check", morphable: true },
+      {
+        layout: { box: { col: 5, span: 3, row: 4, rows: 4 } },
+        during: [{ preset: "reshape", icon: "x", at: 1, duration: 1 }],
+      },
+    );
+    const result = compile(filmOf([layer]), "16:9");
+    expect(hasErrors(result.diagnostics)).toBe(false);
+    const anim = planOf(layer)?.during?.[0];
+    expect(anim?.path).toMatch(/^M/);
+    const html = result.scenes[0]?.composition({ id: "m", offsetSec: 0, durationSec: 4 }) ?? "";
+    expect(html.match(/<path /g)?.length).toBe(1);
+  });
+
+  it("a shape reshapes into a path and a layer reveals through a star", () => {
+    const shape = place(
+      "m",
+      "shape",
+      { kind: "path", d: "M10 10 L90 10 L90 90 L10 90 Z", fill: "accent" },
+      {
+        during: [{ preset: "reshape", path: "M50 5 L95 95 L5 95 Z", at: 1, duration: 1 }],
+      },
+    );
+    expect(planOf(shape)?.during?.[0]?.path).toBe("M50 5 L95 95 L5 95 Z");
+    const reveal = place(
+      "m",
+      "shape",
+      { kind: "ellipse", fill: "accent" },
+      { in: { preset: "shape-reveal", shape: "star", at: 0.2, duration: 1 } },
+    );
+    expect(planOf(reveal)?.in?.shape).toBe("star");
+  });
+});

@@ -368,6 +368,10 @@ export const AnimationSchema = z
       .describe(
         'For preset "animate": which kinetic typography animator. `marketingagent animators list` shows them all.',
       ),
+    icon: z
+      .string()
+      .optional()
+      .describe("For reshape on an icon with `morphable`: the name of the icon it turns into."),
     path: z
       .string()
       .optional()
@@ -544,6 +548,12 @@ const IconProps = z
     name: z.string().min(1).describe("A Lucide icon name from the bundled set."),
     color: ColorRefSchema.optional(),
     strokeWidth: z.number().min(0.5).max(4).optional(),
+    morphable: z
+      .boolean()
+      .optional()
+      .describe(
+        "Draw the whole icon as one path, so a `reshape` animation can turn it into another icon.",
+      ),
   })
   .strict();
 const ImageProps = z
