@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "long-straight-move",
+    "fps": 30,
+    "aspects": [
+      "16:9"
+    ],
+    "seed": 1
+  },
+  "style": {
+    "pack": "playful-cartoon"
+  },
+  "scenes": [
+    {
+      "id": "slide",
+      "duration": 3,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "block",
+          "component": "shape",
+          "props": {
+            "kind": "rect",
+            "fill": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 5,
+              "row": 4,
+              "rows": 4
+            }
+          },
+          "in": {
+            "preset": "slide",
+            "direction": "left",
+            "distance": 0.6,
+            "arc": 0,
+            "at": 0.3,
+            "duration": 0.8
+          }
+        }
+      ]
+    }
+  ]
+}

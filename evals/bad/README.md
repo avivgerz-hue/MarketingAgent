@@ -1,6 +1,6 @@
 # The bad film museum
 
-30 deliberately broken films. Each one is wrong in one specific way, and `marketingagent critique` must say so with the scene, the element, the frame and the fix. A test (`evals/test/museum.test.ts`) enforces that.
+32 deliberately broken films. Each one is wrong in one specific way, and `marketingagent critique` must say so with the scene, the element, the frame and the fix. A test (`evals/test/museum.test.ts`) enforces that.
 
 ```bash
 node evals/bad/make.mjs                  # rewrite these folders from the source
@@ -19,6 +19,8 @@ A case folder holds `video.json`, `case.json` (what must be reported), and somet
 | `too-busy` | `too-busy` | plan | Nine different layers move together in a calm pack. |
 | `missing-exit` | `missing-exit` | plan | Three five-word lines pile up on screen and none of them exits. |
 | `overlapping-tweens` | `overlapping-tweens` | plan | A pop and a bump both scale the same circle at 0.5 s. The render would fail; check says so first. |
+| `long-straight-move` | `long-straight-move` | plan | Playful Cartoon moves on arcs, but this block slides 60 percent of the frame width in a straight line. |
+| `slow-exit` | `exit-slower-than-entrance` | plan | A line arrives in 0.4 s and leaves in 1.4 s, so the scene drags as it ends. |
 | `direction-clash` | `direction-inconsistency` | plan | One line slides left while another slides right in the same scene. |
 | `focal-conflict` | `focal-conflict` | plan | Two headlines land together, so the eye has no leader. |
 | `off-beat-cuts` | `off-beat-cut` | plan | At 120 bpm a beat falls every 0.5 s. These cuts land 70 ms late, in a genre that cuts on the beat. |

@@ -3,7 +3,9 @@
   "meta": {
     "id": "logo-too-small",
     "fps": 30,
-    "aspects": ["16:9"],
+    "aspects": [
+      "16:9"
+    ],
     "seed": 1
   },
   "style": {

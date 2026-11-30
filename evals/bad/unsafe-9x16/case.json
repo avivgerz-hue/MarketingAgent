@@ -4,7 +4,9 @@
   "why": "On a 9:16 short, a statement hugs the right edge where TikTok's buttons sit.",
   "stage": "plan",
   "aspect": "9:16",
-  "platforms": ["tiktok"],
+  "platforms": [
+    "tiktok"
+  ],
   "expect": [
     {
       "rule": "platform-ui",

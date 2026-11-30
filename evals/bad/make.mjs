@@ -229,6 +229,45 @@ add("overlapping-tweens", {
   ]),
 });
 
+add("long-straight-move", {
+  title: "A long straight slide in a pack that moves on arcs",
+  why: "Playful Cartoon moves on arcs, but this block slides 60 percent of the frame width in a straight line.",
+  stage: "plan",
+  expect: [{ rule: "long-straight-move", severity: "warning", scene: "slide", layer: "block" }],
+  video: film(
+    "long-straight-move",
+    [
+      scene("slide", 3, [
+        {
+          id: "block",
+          component: "shape",
+          props: { kind: "rect", fill: "accent" },
+          layout: { box: { col: 4, span: 5, row: 4, rows: 4 } },
+          in: { preset: "slide", direction: "left", distance: 0.6, arc: 0, at: 0.3, duration: 0.8 },
+        },
+      ]),
+    ],
+    { pack: "playful-cartoon" },
+  ),
+});
+
+add("slow-exit", {
+  title: "An exit slower than its entrance",
+  why: "A line arrives in 0.4 s and leaves in 1.4 s, so the scene drags as it ends.",
+  stage: "plan",
+  expect: [{ rule: "exit-slower-than-entrance", severity: "warning", scene: "drag", layer: "line" }],
+  video: film("slow-exit", [
+    scene("drag", 5, [
+      title("line", "Quick in, slow out", {
+        extra: {
+          in: { preset: "rise", unit: "lines", at: 0.2, duration: 0.4 },
+          out: { preset: "rise", unit: "lines", at: 2.8, duration: 1.4 },
+        },
+      }),
+    ]),
+  ]),
+});
+
 add("direction-clash", {
   title: "Entrances fight each other",
   why: "One line slides left while another slides right in the same scene.",

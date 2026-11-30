@@ -3,7 +3,9 @@
   "meta": {
     "id": "too-many-fonts",
     "fps": 30,
-    "aspects": ["16:9"],
+    "aspects": [
+      "16:9"
+    ],
     "seed": 1
   },
   "style": {

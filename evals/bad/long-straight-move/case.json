@@ -1,0 +1,15 @@
+{
+  "id": "long-straight-move",
+  "title": "A long straight slide in a pack that moves on arcs",
+  "why": "Playful Cartoon moves on arcs, but this block slides 60 percent of the frame width in a straight line.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "long-straight-move",
+      "severity": "warning",
+      "scene": "slide",
+      "layer": "block"
+    }
+  ]
+}
