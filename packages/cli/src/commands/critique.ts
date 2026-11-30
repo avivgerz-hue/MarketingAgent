@@ -66,7 +66,7 @@ export const critiqueCommand: Command = {
     },
     animatic: {
       type: "boolean",
-      description: "Render the preview at 270p and 10 fps: much faster, less detail.",
+      description: "Render the preview at 480p and 12 fps: faster, less detail.",
     },
     style: {
       type: "string",

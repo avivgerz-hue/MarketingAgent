@@ -21,7 +21,10 @@ import {
   exportFilm,
   formatDiagnostics,
   initProject,
+  lintFilmWords,
   loadProject,
+  loudnessPerSecond,
+  mixPath,
   modeSettings,
   type Project,
   ProjectError,
@@ -38,7 +41,8 @@ const ASPECTS = ["16:9", "9:16", "1:1"] as const;
 const MODE_OPTIONS: Record<string, OptionSpec> = {
   animatic: {
     type: "boolean",
-    description: "270p at 10 fps. The fastest look, for timing and structure.",
+    description:
+      "480p at 12 fps with the beats (a square, red on the downbeat), hit points and scene names burned in. The fastest look, for timing and structure.",
   },
   draft: { type: "boolean", description: "540p at 15 fps. Fast, for iterating." },
   master: { type: "boolean", description: "1080p at the film's frame rate. For delivery." },
@@ -473,6 +477,20 @@ export const checkCommand: Command = {
         ...(browser ? { browser } : {}),
       });
     }
+    // the words and the pace: copy lint, and the film's energy against its genre's target
+    let words: ReturnType<typeof lintFilmWords> | undefined;
+    if (aspects[0]) {
+      try {
+        const mix = mixPath(project);
+        const loud = mix ? await loudnessPerSecond(mix, services(deps, io, true)) : [];
+        words = lintFilmWords(project, aspects[0], loud);
+      } catch {
+        words = undefined;
+      }
+    }
+    const wordFindings = words ? [...words.copy, ...words.pacing] : [];
+    const wordErrors = wordFindings.filter((f) => f.severity === "error");
+    ok &&= wordErrors.length === 0;
     const lines = results.flatMap((r) => [
       `${r.aspect}: ${r.ok ? "ok" : "problems"} (${r.errors} errors, ${r.warnings} warnings${r.browser ? `; browser: ${r.browser.errors.length} errors, ${r.browser.warnings.length} warnings` : ""})`,
       ...(r.diagnostics.length ? [formatDiagnostics(r.diagnostics)] : []),
@@ -483,9 +501,18 @@ export const checkCommand: Command = {
           )
         : []),
     ]);
+    if (wordFindings.length > 0) {
+      lines.push(
+        `words and pace: ${wordErrors.length} errors, ${wordFindings.length - wordErrors.length} warnings or notes`,
+        ...wordFindings.map(
+          (f) =>
+            `  ${f.severity} ${f.rule}${f.scene ? ` in ${f.scene}` : ""}: ${f.message}\n    fix: ${f.fix}`,
+        ),
+      );
+    }
     return {
       ok,
-      data: { results },
+      data: { results, copy: words?.copy ?? [], pacing: words?.pacing ?? [] },
       text: lines.join("\n"),
       ...(ok
         ? {}

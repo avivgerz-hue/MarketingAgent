@@ -114,6 +114,48 @@ def run_voice(req: dict) -> dict:
     }
 
 
+def run_lexicon(req: dict) -> dict:
+    """List, add or check pronunciations. `check` explains every word of the script lines."""
+    path = Path(req.get("lexicon", "audio/lexicon.json"))
+    entries: dict = json.loads(path.read_text("utf8")) if path.exists() else {}
+    action = req.get("action", "list")
+    if action == "add":
+        word = str(_need(req, "word"))
+        if req.get("ipa"):
+            entries[word] = {"ipa": str(req["ipa"])}
+        elif req.get("say"):
+            entries[word] = {"say": str(req["say"])}
+        else:
+            raise AudioError('Give --say "respelling" or --ipa "phonemes".', "bad-request")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", "utf8")
+        # validate by loading it the way the voice step will
+        load_lexicon(path)
+    if action == "remove":
+        entries.pop(str(_need(req, "word")), None)
+        path.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", "utf8")
+    result: dict = {"lexicon": str(path), "entries": entries}
+    if action == "check" or req.get("lines"):
+        from .voice.g2p import Phonemizer
+
+        pz = Phonemizer(load_lexicon(path if path.exists() else None))
+        seen: set[str] = set()
+        words = []
+        for line in req.get("lines", []):
+            for raw in str(line).replace("*", "").split():
+                key = raw.strip('.,;:!?"()').lower()
+                if key and key not in seen and any(ch.isalpha() for ch in key):
+                    seen.add(key)
+                    words.append(pz.explain(key))
+        result["words"] = words
+        result["needCheck"] = [
+            w["word"]
+            for w in words
+            if w["source"] in ("letter rules",) or w["source"].startswith("built")
+        ]
+    return result
+
+
 def run_captions(req: dict) -> dict:
     source = _need(req, "words")
     items = (
@@ -159,6 +201,8 @@ def run_music(req: dict) -> dict:
         cuts=[float(c) for c in req.get("cuts") or []],
         speech_words=[float(w) for w in req.get("speechWords") or []],
         arrange=bool(req.get("arrange", True)),
+        legacy=bool(req.get("legacy", False)),
+        fps=float(req.get("fps", 30.0)),
     )
     name = req.get("provider", "auto")
     provider = get_provider(name)
@@ -263,6 +307,7 @@ def _run_sfx_auto(
     )
     audio = dry + wet
     write_wav(out, audio, SAMPLE_RATE, 24)
+    write_wav(out.with_suffix(".dry.wav"), dry, SAMPLE_RATE, 24)
     plan = {
         "version": 1,
         "material": material,
@@ -387,6 +432,7 @@ def _has(module: str) -> bool:
 COMMANDS = {
     "voice": run_voice,
     "captions": run_captions,
+    "lexicon": run_lexicon,
     "music": run_music,
     "beats": run_beats,
     "sfx": run_sfx,

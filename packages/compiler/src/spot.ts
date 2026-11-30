@@ -169,7 +169,9 @@ export function spotEvents(
         if (anim.preset === "count") {
           const ev = eventFrom(motion, scene.start, scene.id, layer, anim, "counter");
           const ease = easeFromName(anim.ease);
-          const span = Math.max(1, Math.min(14, Math.round(anim.count > 1 ? anim.count : 8)));
+          // a counter ticks once per whole step it takes, up to a dozen, spread over the eased time
+          const shown = Number.parseFloat((layer.text?.value ?? "").replace(/[^0-9.]/g, ""));
+          const span = Number.isFinite(shown) ? Math.max(1, Math.min(12, Math.round(shown))) : 8;
           const start = scene.start + anim.at;
           const times: number[] = [];
           for (let k = 1; k <= span; k += 1) {

@@ -205,7 +205,7 @@ def voicings(s: Spot, material: str) -> list[Voicing]:
                     "tick",
                     t - s.t,
                     {"pitch": 2500 * (1 + 0.5 * i / max(1, len(picks) - 1))},
-                    -2.0 * (1 - i / max(1, len(picks))),
+                    5.0 - 2.0 * (1 - i / max(1, len(picks))),
                     0.12,
                     0.0,
                 )
@@ -245,7 +245,7 @@ def voicings(s: Spot, material: str) -> list[Voicing]:
                     "direction": -direction or -0.4,
                     "brightness": 0.8,
                 },
-                -5.0,
+                -1.0,
                 0.12,
                 None,
             )
@@ -309,7 +309,7 @@ def voicings(s: Spot, material: str) -> list[Voicing]:
                     "direction": direction,
                     "brightness": 0.7 + 0.5 * size_c,
                 },
-                -4.0 + 3.0 * size_c,
+                0.0 + 3.0 * size_c,
                 0.18,
                 None,
             )
@@ -324,7 +324,7 @@ def voicings(s: Spot, material: str) -> list[Voicing]:
                 "direction": direction * 0.5,
                 "brightness": 0.5,
             },
-            -7.0 + 3.0 * size_c,
+            -2.0 + 3.0 * size_c,
             0.15,
             None,
         )
@@ -435,9 +435,9 @@ def plan_auto(
             if sound == "sonic-logo":
                 gain = -12.0 + v.gain_db
             if under and sp.kind not in ("hit", "logo", "transition"):
-                gain -= 6.0
+                gain -= 4.0
             elif under:
-                gain -= 2.5
+                gain -= 2.0
             if "gainDb" in ov and j == 0:
                 gain += float(ov["gainDb"])
             pan = v.pan if v.pan is not None else _clamp(sp.x * 0.8, -0.8, 0.8)
@@ -511,7 +511,7 @@ def render(
     wet = np.zeros((total, 2), dtype=np.float32)
     for p in placements:
         clip = make_clip(p, key)
-        off = materials.peak_offset(clip)
+        off = materials.peak_offset(clip, materials.hit_window(p.sound))
         p.peak_offset = off
         p.clip_seconds = clip.shape[0] / SR
         p.t = p.event_t - off

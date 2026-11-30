@@ -76,6 +76,10 @@ class MusicRequest:
     #: start time of each spoken word, to find stretches of dense speech
     speech_words: list[float] = field(default_factory=list)
     arrange: bool = True
+    #: the film's frame rate, so beats can be chosen that fall on frames
+    fps: float = 30.0
+    #: the composer as it was before the arrangement work (for before and after comparisons)
+    legacy: bool = False
 
 
 @dataclass
@@ -129,7 +133,12 @@ def choose_tempo(
 
 
 def choose_tempo_for_cuts(
-    mood: Mood, duration: float, cuts: list[float], bpb: int, requested: float | None = None
+    mood: Mood,
+    duration: float,
+    cuts: list[float],
+    bpb: int,
+    requested: float | None = None,
+    fps: float = 30.0,
 ) -> tuple[float, int, bool]:
     """The tempo (whole bars filling the film) that puts the most cuts closest to a beat.
 
@@ -145,10 +154,20 @@ def choose_tempo_for_cuts(
     center = round(duration * base / (60.0 * bpb))
     for bars in range(max(2, center - 6), center + 7):
         bpm = bars * bpb * 60.0 / duration
-        if requested is None and not (lo * 0.9 <= bpm <= hi * 1.1):
+        # stay near the tempo asked for (or the mood's own range): the music keeps its character
+        if requested is None:
+            if not (lo * 0.9 <= bpm <= hi * 1.1):
+                continue
+        elif abs(bpm - base) / base > 0.12:
             continue
         beat = 60.0 / bpm
-        err = float(np.mean([min(c % beat, beat - (c % beat)) for c in cuts]))
+        # how far each cut is from its beat, plus how far that beat is from a frame of the film:
+        # a cut can only be placed on a frame, so a beat between frames is always a little off
+        total = 0.0
+        for c in cuts:
+            b = round(c / beat) * beat
+            total += abs(c - b) + abs(round(b * fps) / fps - b)
+        err = total / len(cuts)
         span = hi - lo
         pull = abs(bpm - base) / max(10.0, span) * 0.012
         score = err + pull
@@ -245,7 +264,7 @@ class Composer:
         ]
         if request.arrange and key_cuts:
             self.bpm, self.bars, self.adjusted = choose_tempo_for_cuts(
-                self.mood, request.duration, key_cuts, bpb, request.bpm
+                self.mood, request.duration, key_cuts, bpb, request.bpm, request.fps
             )
         else:
             self.bpm, self.bars, self.adjusted = choose_tempo(
@@ -273,7 +292,10 @@ class Composer:
     # ---- cues and arrangement ----------------------------------------------------------------
 
     def _snap_downbeat(self, t: float) -> float:
-        """The nearest bar start when one is within a beat and a half, else the nearest beat."""
+        """The beat the cue is on (within 80 ms), else the nearest bar start, else a beat."""
+        beat = round(t / self.beat) * self.beat
+        if abs(beat - t) <= 0.08:
+            return min(max(0.0, beat), self.req.duration)
         bar = round(t / self.bar_len) * self.bar_len
         if abs(bar - t) <= self.beat * 1.5:
             return min(max(0.0, bar), self.req.duration)
@@ -779,7 +801,7 @@ class Composer:
         mix = np.zeros((n, 2), np.float32)
         for g in grouped.values():
             mix += g
-        mix = self._bus(mix, self._macro_gain(bars, n))
+        mix = self._bus(mix, None if self.req.legacy else self._macro_gain(bars, n))
         grid = self._grid(bars, sections, hits)
         stems = layers = None
         if self.req.stems:
@@ -838,7 +860,7 @@ class Composer:
     def _macro_gain(self, bars, n: int) -> np.ndarray:
         """Loud where the arrangement is big, quiet where it is small: a build is felt."""
         centers = np.array([b.start + b.length / 2 for b in bars])
-        db = -3.5 + 5.5 * np.array([b.energy for b in bars])
+        db = -4.5 + 7.0 * np.array([b.energy for b in bars])
         t = np.arange(n) / SR
         curve = np.interp(t, centers, db)
         k = int(0.4 * SR)
@@ -878,6 +900,8 @@ class Composer:
         loud = dsp.integrated_lufs(x, SR)
         x = x * np.float32(dsp.db_to_lin(MUSIC_TARGET_LUFS - loud))
         x = dsp.limit_peak(x, -1.5, SR)
+        if self.req.legacy:
+            return dsp.fade(x, SR, 0.02, 0.6)
         return _land(x, self.bar_len)
 
     def _grid(self, bars, sections, hits) -> dict:
@@ -918,14 +942,20 @@ class Composer:
 
 
 def _land(x: np.ndarray, bar_len: float) -> np.ndarray:
-    """The last chord rings and dies exactly at the last sample: a quiet start, a cosine tail."""
+    """The last chord rings and dies exactly at the last sample.
+
+    The tail falls like a real decay, 26 dB over about a bar and held back until the end, then
+    closes to zero in the last few milliseconds, so the chord is still audible until the final
+    frame (within 90 ms of it, measured).
+    """
     n = x.shape[0]
-    tail = int(min(1.6, max(0.7, bar_len * 0.75)) * SR)
+    tail = int(min(1.8, max(0.9, bar_len * 0.9)) * SR)
     tail = min(tail, n // 2)
     out = x.copy()
     head = int(0.02 * SR)
     out[:head] *= np.linspace(0.0, 1.0, head, dtype=np.float32)[:, None]
-    curve = (0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, tail))) ** 1.4
+    u = np.linspace(0.0, 1.0, tail)
+    curve = np.power(10.0, -26.0 * u**2.2 / 20.0) * (1.0 - u**14)
     out[n - tail :] *= curve.astype(np.float32)[:, None]
     out[-1] = 0.0
     return out

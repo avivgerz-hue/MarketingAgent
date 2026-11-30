@@ -279,6 +279,11 @@ def test_the_arrangement_has_a_drop_a_sting_and_resolves_on_the_last_sample(arra
     assert float(np.abs(audio[-4:]).max()) < 1e-4  # silent on the last frame
     last_bar = arranged.grid["lastChordAt"]
     assert 24.0 - last_bar <= 3.5  # the final chord is one bar long
+    from marketingagent_audio.analysis import ending
+
+    end = ending(audio, 24.0)
+    assert end["endsBeforeEndMs"] < 250.0  # still ringing within a quarter second of the last frame
+    assert end["lastFrameLevelDb"] < -35.0  # and not cut off
     tail = audio[int(last_bar * SR) : int((last_bar + 0.3) * SR)]
     assert dsp.rms_db(tail) > dsp.rms_db(audio) - 12  # and it is audible when it lands
 
@@ -371,3 +376,91 @@ def test_stems_duck_by_role_and_hits_stay_loud():
         dsp.rms_db(kept[int(3.05 * SR) : int(3.3 * SR)])
         > dsp.rms_db(out[int(3.05 * SR) : int(3.3 * SR)]) + 1.0
     )
+
+
+# ---- audio critique ---------------------------------------------------------------------------
+
+
+def test_analysis_finds_masking_only_where_the_music_is_close_to_the_voice():
+    from marketingagent_audio import analysis
+
+    n = 6 * SR
+    t = np.arange(n) / SR
+    voice = (np.sin(2 * np.pi * 1800 * t) * 0.3).astype(np.float32)
+    quiet_music = (np.sin(2 * np.pi * 2000 * t) * 0.02).astype(np.float32)
+    loud_music = (np.sin(2 * np.pi * 2000 * t) * 0.3).astype(np.float32)
+    words = [{"start": 1.0, "end": 2.0}, {"start": 3.5, "end": 4.5}]
+    ok = analysis.masking(voice, quiet_music, words)
+    assert ok["phrases"] == 2 and ok["masked"] == 0 and ok["maskedShare"] == 0.0
+    bad = analysis.masking(voice, loud_music, words)
+    assert bad["masked"] == 2 and bad["maskedShare"] == 1.0
+    assert bad["worstDb"] > -6.0
+
+
+def test_analysis_measures_hit_sync_from_the_rendered_track_and_flags_a_late_one():
+    from marketingagent_audio import analysis
+
+    spots = auto.parse_spots(
+        [
+            {
+                "t": 1.0,
+                "kind": "entrance",
+                "style": "pop",
+                "importance": 0.9,
+                "size": 0.2,
+                "ref": "a",
+            },
+            {"t": 3.0, "kind": "click", "style": "click", "importance": 0.9, "ref": "b"},
+        ]
+    )
+    placed, _ = auto.plan_auto(spots, 5.0, [], "rich", 1, "glass")
+    dry, _wet = auto.render(placed, 5.0)
+    plan = {
+        "placed": [
+            {"ref": p.ref, "sound": p.sound, "eventT": p.event_t, "syncMs": p.sync_ms}
+            for p in placed
+        ]
+    }
+    good = analysis.hit_sync(dry, plan)
+    assert good["worstMs"] <= 20.0 and good["outside"] == []
+    late = {"placed": [{**p, "eventT": p["eventT"] + 0.05} for p in plan["placed"]]}
+    assert analysis.hit_sync(dry, late)["outside"]
+
+
+def test_analysis_density_and_ending():
+    from marketingagent_audio import analysis
+
+    plan = {"placed": [{"eventT": 1.0 + i * 0.1, "kind": "entrance"} for i in range(8)]}
+    d = analysis.density(plan, 10.0)
+    assert d["sounds"] == 8 and d["busiestSecond"] >= 8
+    cut = np.ones((10 * SR, 2), np.float32) * 0.2  # a file that is still loud on its last sample
+    assert analysis.ending(cut, 10.0)["lastFrameLevelDb"] > -3.0
+
+
+def test_lexicon_command_adds_checks_and_validates(tmp_path):
+    from marketingagent_audio.service import run_lexicon
+    from marketingagent_audio.wavio import AudioError
+
+    path = tmp_path / "lexicon.json"
+    out = run_lexicon(
+        {"lexicon": str(path), "action": "add", "word": "Streakly", "say": "streak lee"}
+    )
+    assert out["entries"] == {"Streakly": {"say": "streak lee"}}
+    checked = run_lexicon(
+        {"lexicon": str(path), "action": "check", "lines": ["Meet *Streakly*, a tapper."]}
+    )
+    sources = {w["word"]: w["source"] for w in checked["words"]}
+    assert sources["streakly"] == "lexicon"
+    assert sources["meet"] == "dictionary"
+    assert "tapper" in sources
+    with pytest.raises(AudioError):
+        run_lexicon({"lexicon": str(path), "action": "add", "word": "Oops"})
+    run_lexicon({"lexicon": str(path), "action": "remove", "word": "Streakly"})
+    assert run_lexicon({"lexicon": str(path)})["entries"] == {}
+
+
+def test_a_name_built_from_words_is_explained():
+    ph = Phonemizer(load_lexicon(None))
+    info = ph.explain("Streakly")
+    assert info["source"] == "built from streak + ly"
+    assert ph.explain("zxqvj")["source"] == "letter rules"

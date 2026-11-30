@@ -14,6 +14,7 @@ import {
   intakeCommand,
   retimeCommand,
   storyboardCommand,
+  variantsCommand,
 } from "./commands/director.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
@@ -59,6 +60,7 @@ export const COMMANDS: readonly Command[] = [
   conceptsCommand,
   storyboardCommand,
   retimeCommand,
+  variantsCommand,
   copyCommand,
   captureCommand,
   safezonesCommand,

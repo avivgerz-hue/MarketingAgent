@@ -8,15 +8,21 @@ import { SUBJECTS } from "./subjects.mjs";
 
 const spread = (list, i) => list[i % list.length];
 const tone = (i) => spread(["ground", "ground", "lift"], i);
+/** Puts the last word of a line in the accent color: "Your week, fitted." becomes "Your week, **fitted.**". */
+const emphasise = (text) => text.replace(/(\S+)$/, "**$1**");
 
 /** What each template needs, filled from the campaign. `n` counts uses of the template so far. */
 const MAKERS = {
-  "hero-title": (s, n) => ({
-    eyebrow: n === 0 ? "Introducing" : "Meet",
-    title: `Meet **${s.name}**`,
-    subtitle: s.tagline,
-    tone: tone(n),
-  }),
+  "hero-title": (s, n, _brief, planned, legacy) =>
+    planned?.beat === "hook" && !legacy
+      ? // a hook is a promise the viewer wants kept, not an introduction (references/director.md)
+        { title: emphasise(s.tagline), tone: tone(n) }
+      : {
+          eyebrow: n === 0 ? "Introducing" : "Meet",
+          title: `Meet **${s.name}**`,
+          subtitle: s.tagline,
+          tone: tone(n),
+        },
   "problem-statement": (s) => ({ statement: s.problem.statement }),
   "product-reveal": (s) => ({
     headline: "Everything in **one view**",
@@ -146,7 +152,7 @@ const MAKERS = {
 const FALLBACK = { "app-demo": ["product-reveal", "feature-callout"] };
 
 /** Builds the video.json for a brief. */
-export function buildVideo(brief, subjects = SUBJECTS) {
+export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
   const s = subjects[brief.subject];
   if (!s) throw new Error(`Unknown subject "${brief.subject}" in ${brief.id}.`);
   const playbook = loadGenre(brief.genre);
@@ -194,7 +200,7 @@ export function buildVideo(brief, subjects = SUBJECTS) {
         "",
       ),
       template,
-      params: MAKERS[template](s, n, brief),
+      params: MAKERS[template](s, n, brief, planned, options.legacy === true),
       duration: Number((planned.seconds + (last ? 0 : overlap)).toFixed(3)),
       // The logo holds on purpose: the stillness is the sting's payoff.
       ...(planned.hold ? { hold: true } : {}),

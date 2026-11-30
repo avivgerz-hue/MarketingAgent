@@ -38,8 +38,8 @@ export function modeSettings(
     case "animatic":
       return {
         mode,
-        shortSide: 270,
-        fps: fpsOverride ?? 10,
+        shortSide: 480,
+        fps: fpsOverride ?? 12,
         crf: 30,
         preset: "veryfast",
         maxrateMbps: 4,

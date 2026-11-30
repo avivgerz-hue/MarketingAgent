@@ -122,7 +122,15 @@ def line_key(
     lexicon_hash: str,
 ) -> str:
     blob = json.dumps(
-        [provider.fingerprint(), voice, round(speed, 4), emotion, text, lexicon_hash, "line-v2"],
+        [
+            provider.fingerprint(),
+            voice,
+            round(speed, 4),
+            emotion,
+            text,
+            lexicon_hash,
+            "line-v4-clean-words",
+        ],
         ensure_ascii=False,
     )
     return hashlib.sha256(blob.encode()).hexdigest()[:20]
@@ -188,7 +196,9 @@ def synthesize_text(
     voice_audio = np.concatenate(pieces)
     # drop a trailing explicit pause: the line gap is applied by the track builder
     words = [
-        WordTiming(all_words[i], i, round(timings[i][0], 4), round(timings[i][1], 4))
+        WordTiming(
+            all_words[i].replace("*", ""), i, round(timings[i][0], 4), round(timings[i][1], 4)
+        )
         for i in range(len(all_words))
         if i in timings
     ]

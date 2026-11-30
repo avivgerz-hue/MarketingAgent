@@ -710,3 +710,75 @@ no dependency was added. Shader backgrounds draw with the 2D canvas on the CPU a
 levels, redrawn from the film clock on every seek. `luma-dissolve` is a luminance mask whose matte is
 seeded SVG noise, regenerated per frame at 192 by 108 pixels. Not done: Rough.js (the sketch look is
 our own seeded wobble), Lottie, D3 adapters.
+
+### D77. The director's tools give structure and validation; the words stay the agent's
+
+`concepts` scaffolds three directions (problem first, transformation, bold claim, and a fourth angle
+for `--n 4`) from the genre playbook: beats, lengths, a template per scene (with that template's
+example copy in its params), a pack per concept, an energy curve that follows the beat names. It does
+not write copy. `concepts --check` is what makes that safe: it fails on an empty title, logline,
+metaphor or hook, on example copy left in a scene, on invalid params, on a hook that is not in the
+first scene, and on concepts that are alike (hook words, logline, metaphor, pack). A tool that wrote
+the copy would produce three films that share a voice, and an agent that trusted it would stop thinking.
+`storyboard` renders real frames of the real compiled concept (one engine call per concept), so the
+choice is made on what will be rendered, not on a mock-up.
+
+### D78. Copy craft is rules with rewrite rules, in `check` and `copy`, not in the MA Score
+
+Every finding carries a rewrite rule (what to do, not just what is wrong). The linter is pure over
+copy and numbers; the motion data supplies when the first words appear. It sits in `check`, `copy` and
+the new sub-scores, not in `critique`'s findings, because the stand in builder of the eval writes
+fixed campaign copy and a new rule there would only move numbers, not teach anything. The builder now
+opens on a promise (the campaign's tagline), as the skill teaches, which is the change the hook
+sub-score measures. The type engine learned two copy rules at the same time, because a lint that the
+engine then violates is worse than none: two sentences that each fit a line are set as two lines,
+and line breaks are chosen by a small dynamic program that penalises ending a line on a, the, of,
+to, your and so on and uneven lines (compiler version 8).
+
+### D79. Sound is spotted from motion data and placed by each sound's own peak
+
+`spotEvents` reads `motion.json` (what really moves, when, how fast, how far, how big, where on the
+frame) plus the authored device cursors, and `sfx` (auto by default) chooses by velocity, distance,
+size and position, colors by the pack's material (glass, paper, synth, wood, digital), pans by x and
+sends to the pack's room. A sound is placed so that its loudest instant, found with a 3 ms window for
+a tap and 40 ms for a swell, is on the visual event; the plan file records event time, peak time and
+the offset, and `critique` measures it again from the dry track (not the wet one: a reverb smears a
+swell's peak by tens of milliseconds and the room is not part of the hit). The whoosh of a transition
+peaks on the middle of the overlap, where the picture changes. `--classic` keeps the old placement.
+Honest limit: the visual event is a time in the plan, and a viewer sees it on the next frame (33 ms
+at 30 fps), so "within 20 ms" is against the plan.
+
+### D80. Music reads the film: the tempo serves the cuts, the ending is a decay to the last sample
+
+The composer chooses, among bar counts within 12 percent of the requested tempo, the one whose beats
+put the cuts closest, counting how far each beat is from a frame (a cut can only sit on a frame), so
+a 30 fps film prefers 15 frame beats (120 bpm). A reveal scene becomes a drop (energy ramp over two
+bars, the last beat hollowed out, crash and impact on the downbeat), a `logo` hit a sting, dense
+speech a breakdown. A slow macro gain (about 7 dB across the energy range) is applied after the
+compressor so a build is felt, because the bus compressor and normalisation otherwise squash it. The
+last chord is struck on the last downbeat and falls 36 dB along a real decay curve, closing to zero
+in the last few milliseconds, so it is audible until the final frame. Stems are cut from the finished
+music by short term energy shares that sum to one, so they add back to `music.wav` exactly (tested).
+
+### D81. Speech aware ducking is a role matrix, not a fixed sidechain
+
+Each stem steps aside by its role (lead 15 dB, harmony 11, fx 10, drums 6, bass 5), starting 150 ms
+before a phrase, deeper for denser speech, released over half a second, with 2 to 4 kHz carved a few
+dB in the stems that live there. Drops and stings are exempt for half a second. The FFmpeg sidechain
+stays, set to a light 2.5 dB, to catch what the matrix cannot. The mix measures the result (voice 10
+dB over music while speaking on the Streakly film) and `critique` measures masking per phrase.
+
+### D82. A brand name is built from words the dictionary has
+
+The voice dictionary (misaki, Apache 2.0) is the only source; the new fallback composes it: a known
+word plus an ending (`streak` + `ly`) or two known words joined (`ping` + `board`), before letter to
+sound rules. No GPL or LGPL phonemizer was added. The word is still listed in `unknownWords` so the
+author checks it, and `lexicon --check` says where every word's sound comes from.
+
+### D83. The eval keeps its score and adds four sub-scores, with a legacy switch for before and after
+
+The MA Score formula is unchanged (the ratchet would otherwise measure the formula, not the film).
+`hook`, `message`, `rhythm` and `sound` (0 to 100, `critique/src/subscores.ts`) are stored with each
+brief and may not fall by more than 3 points. `MA_EVAL_LEGACY=1` runs the pipeline as it was before
+M8 (the old composer without cues or stems, classic effects, the old builder's introduction hook), so
+before and after are measured on one machine on the same briefs.

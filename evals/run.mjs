@@ -16,13 +16,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { maScore, SCORE_WEIGHTS, TOLERANCES } from "@marketingagent/critique";
+import { maScore, SCORE_WEIGHTS, subscores, TOLERANCES } from "@marketingagent/critique";
 import { HyperFramesEngine, run } from "@marketingagent/engine";
 import {
   buildMix,
   buildMusic,
   buildSfx,
   critiqueFilm,
+  lintFilmWords,
   loadProject,
   snapCuts,
 } from "@marketingagent/project";
@@ -48,6 +49,13 @@ const accept = flag("accept");
 const noAudio = flag("no-audio");
 const keep = flag("keep");
 const reuse = flag("reuse-latest");
+// The pipeline as it was before M8 (older composer, classic effects, the old builder's copy): for
+// before and after numbers on the same machine. Never accepted into the baseline.
+const legacy = process.env.MA_EVAL_LEGACY === "1";
+if (legacy && accept) {
+  console.error("A legacy run cannot be accepted into the baseline.");
+  process.exit(2);
+}
 const baselineFile = join(root, "baseline.json");
 const resultsDir = join(root, "results");
 
@@ -102,7 +110,7 @@ async function runBrief(brief) {
   const dir = join(work, brief.id);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  const video = buildVideo(brief);
+  const video = buildVideo(brief, undefined, { legacy });
   writeFileSync(join(dir, "video.json"), `${JSON.stringify(video, null, 2)}\n`);
   let project = await loadProject(dir);
   const stages = {};
@@ -113,15 +121,15 @@ async function runBrief(brief) {
     return result;
   };
   if (video.audio && !noAudio) {
-    const music = await timed("music", () => buildMusic(project, services));
+    const music = await timed("music", () => buildMusic(project, services, { legacy }));
     project = music.project;
     const genre = loadGenre(brief.genre);
     if (genre.pacing.cutsOnBeat) {
       const snapped = await timed("snap", () => snapCuts(project, 0.3, true));
       project = snapped.project;
     }
-    await timed("sfx", () => buildSfx(project, services));
-    await timed("mix", () => buildMix(project, services));
+    await timed("sfx", () => buildSfx(project, services, { mode: legacy ? "classic" : "auto" }));
+    await timed("mix", () => buildMix(project, services, { legacy }));
     project = await loadProject(dir);
   }
   const critique = await timed("critique", () =>
@@ -142,11 +150,33 @@ async function runBrief(brief) {
     ...metrics,
     checkErrors: metrics.checkErrors + expectFailures.length * 0,
   }).score;
+  // what a viewer feels: the words and the pace (from the film), the sound (from the mix)
+  const words = (() => {
+    try {
+      return lintFilmWords(project, brief.aspect, []);
+    } catch {
+      return { copy: [], pacing: [], firstTextAt: null };
+    }
+  })();
+  const feel = subscores({
+    firstTextAt: words.firstTextAt,
+    copy: words.copy,
+    pacing: words.pacing,
+    findings: critique.findings,
+    readingMargin: metrics.readingMargin,
+    cutOnBeatMs: metrics.cutOnBeatMs,
+    energyDistance: metrics.energyDistance,
+    lufsOff: metrics.lufsOff,
+    truePeakDb: metrics.truePeakDb,
+    deep: critique.audioDeep,
+    silentGaps: critique.metrics.audio?.silentGaps?.length ?? 0,
+  });
   const findings = {};
   for (const f of critique.findings)
     findings[`${f.rule}:${f.severity}`] = (findings[`${f.rule}:${f.severity}`] ?? 0) + 1;
   const entry = {
     score,
+    subscores: feel,
     metrics,
     expectFailures: expectFailures.length,
     ...(expectFailures.length ? { expectNotes: expectFailures } : {}),
@@ -157,7 +187,7 @@ async function runBrief(brief) {
   return { entry, secs: (Date.now() - started) / 1000, stages };
 }
 
-const latestFile = join(resultsDir, "latest.json");
+const latestFile = join(resultsDir, legacy ? "latest-legacy.json" : "latest.json");
 const current = {};
 const t0 = Date.now();
 if (reuse) {
@@ -177,7 +207,7 @@ for (const brief of reuse ? [] : briefs) {
     current[brief.id] = entry;
     const e = entry.metrics;
     console.log(
-      `score ${String(entry.score).padStart(5)}  errors ${e.lintErrors + e.checkErrors}  warnings ${e.lintWarnings + e.checkWarnings}  ${secs.toFixed(0)} s${entry.expectFailures ? `  EXPECT: ${entry.expectNotes.join("; ")}` : ""}`,
+      `score ${String(entry.score).padStart(5)}  hook ${String(entry.subscores.hook).padStart(5)} message ${String(entry.subscores.message).padStart(5)} rhythm ${String(entry.subscores.rhythm).padStart(5)} sound ${String(entry.subscores.sound).padStart(5)}  errors ${e.lintErrors + e.checkErrors}  warnings ${e.lintWarnings + e.checkWarnings}  ${secs.toFixed(0)} s${entry.expectFailures ? `  EXPECT: ${entry.expectNotes.join("; ")}` : ""}`,
     );
   } catch (error) {
     console.log("FAILED");
@@ -199,6 +229,15 @@ if (!reuse) writeFileSync(latestFile, `${JSON.stringify(summary, null, 1)}\n`);
 const scores = Object.values(current).map((e) => e.score);
 console.log(
   `\n${scores.length} briefs in ${totalSec} s. Mean MA Score ${(scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length)).toFixed(1)}.`,
+);
+
+const mean = (key) =>
+  (
+    Object.values(current).reduce((n, e) => n + (e.subscores?.[key] ?? 0), 0) /
+    Math.max(1, Object.keys(current).length)
+  ).toFixed(1);
+console.log(
+  `Mean sub-scores${legacy ? " (legacy pipeline)" : ""}: hook ${mean("hook")}, message ${mean("message")}, rhythm ${mean("rhythm")}, sound ${mean("sound")}.`,
 );
 
 const baseline = existsSync(baselineFile)
@@ -231,4 +270,4 @@ if (accept) {
   );
   process.exit(process.exitCode ?? 0);
 }
-if (regressions.length) process.exit(1);
+if (regressions.length && !legacy) process.exit(1);

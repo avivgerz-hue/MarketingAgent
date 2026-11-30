@@ -324,6 +324,22 @@ class Phonemizer:
             return guess[0]
         return lts.to_phonemes(letters)
 
+    def explain(self, word: str) -> dict[str, str]:
+        """How a word will be said, and why: lexicon, dictionary, built from words, or rules."""
+        letters = "".join(ch for ch in word if ch.isalpha() or ch == "'")
+        if not letters:
+            return {"word": word, "source": "silent", "phonemes": ""}
+        custom = self.lexicon.custom_entry(letters)
+        if custom:
+            return {"word": word, "source": "lexicon", "phonemes": self._entry(custom, [])}
+        if self.lexicon.lookup(letters.replace("’", "'")):
+            hit = self.lexicon.lookup(letters.replace("’", "'")) or ""
+            return {"word": word, "source": "dictionary", "phonemes": hit}
+        guess = self.lexicon.morph(letters)
+        if guess:
+            return {"word": word, "source": f"built from {guess[1]}", "phonemes": guess[0]}
+        return {"word": word, "source": "letter rules", "phonemes": lts.to_phonemes(letters)}
+
     def run(self, text: str) -> Phonemized:
         """Phonemes for a script. A word written *like this* gets stress and a rising pitch."""
         emphasised: set[int] = set()

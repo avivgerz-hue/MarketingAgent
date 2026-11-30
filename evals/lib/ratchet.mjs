@@ -39,6 +39,10 @@ export function compareEntry(base, now, tolerances = TOLERANCES) {
       tolerance: tolerances.renderSpeedFactor,
     });
   }
+  // what a viewer feels: may not fall by more than 3 points once the baseline has it
+  for (const key of ["hook", "message", "rhythm", "sound"]) {
+    worse(`subscores.${key}`, base.subscores?.[key], now.subscores?.[key], 3, true);
+  }
   if (now.expectFailures > base.expectFailures) {
     out.push({
       metric: "expectFailures",

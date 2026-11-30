@@ -147,6 +147,10 @@ const DESCENDER_EM = 0.22;
 const MIN_SHRINK = 0.45;
 const MIN_FILL = 0.2;
 
+const WEAK_LINE_END = new Set(
+  "a an the of to in on for and or but with your my our is at by from as that than so".split(" "),
+);
+
 interface Measured {
   token: WordToken;
   width: number;
@@ -210,6 +214,101 @@ function layoutOnce(
   const lineWidth = (words: Measured[]) =>
     words.reduce((sum, w, i) => sum + w.width + (i > 0 ? gap : 0), 0);
 
+  const sentenceLines = (words: Measured[]): Measured[][] | undefined => {
+    const groups: Measured[][] = [];
+    let current: Measured[] = [];
+    for (const word of words) {
+      current.push(word);
+      if (/[.!?]["'”’)]*$/.test(word.token.text)) {
+        groups.push(current);
+        current = [];
+      }
+    }
+    if (current.length > 0) groups.push(current);
+    if (groups.length < 2 || groups.length > 3) return undefined;
+    if (groups.some((g) => lineWidth(g) > input.maxWidth + 0.01)) return undefined;
+    // an orphaned single word is only worth its own line when every line is that short
+    return groups;
+  };
+
+  /**
+   * A line never ends on a small function word ("You broke your / streak"): the word goes down to
+   * the next line when that line has room, so the break falls at a phrase.
+   */
+  const weakEnd = (words: Measured[]) =>
+    words.length > 1 &&
+    WEAK_LINE_END.has(
+      (words[words.length - 1] as Measured).token.text.toLowerCase().replace(/[^a-z]/g, ""),
+    );
+
+  /**
+   * The line breaks a typographer would choose: lines of even length, none ending on a small
+   * function word ("of", "the", "your"), found by dynamic programming over every possible break.
+   * It may use one more line than the greedy fit when that is the only way to avoid a bad end.
+   */
+  const phraseBreaks = (
+    lines: Measured[][],
+    paragraph: Measured[],
+    target: number,
+  ): Measured[][] => {
+    const n = paragraph.length;
+    const cost = (from: number, to: number, last: boolean): number => {
+      const words = paragraph.slice(from, to);
+      const width = lineWidth(words);
+      if (width > input.maxWidth + 0.01) return Number.POSITIVE_INFINITY;
+      let c = 0;
+      if (!last) {
+        const slack = width - target;
+        c += slack < 0 ? slack * slack : 4 * slack * slack;
+        if (weakEnd(words)) c += (0.7 * target) ** 2;
+      } else if (words.length === 1 && n > 2) {
+        c += (0.3 * target) ** 2;
+      }
+      return c;
+    };
+    const solve = (count: number): { total: number; breaks: number[] } => {
+      const best: number[][] = Array.from({ length: count + 1 }, () =>
+        new Array<number>(n + 1).fill(Number.POSITIVE_INFINITY),
+      );
+      const from: number[][] = Array.from({ length: count + 1 }, () =>
+        new Array<number>(n + 1).fill(0),
+      );
+      best[0]![0] = 0;
+      for (let k = 1; k <= count; k += 1) {
+        for (let j = k; j <= n; j += 1) {
+          for (let i = k - 1; i < j; i += 1) {
+            const prev = best[k - 1]![i] as number;
+            if (!Number.isFinite(prev)) continue;
+            const c = prev + cost(i, j, k === count && j === n);
+            if (c < (best[k]![j] as number)) {
+              best[k]![j] = c;
+              from[k]![j] = i;
+            }
+          }
+        }
+      }
+      const breaks: number[] = [];
+      let j = n;
+      for (let k = count; k >= 1; k -= 1) {
+        breaks.unshift(j);
+        j = from[k]![j] as number;
+      }
+      return { total: best[count]![n] as number, breaks };
+    };
+    const base = solve(lines.length);
+    const more = lines.length + 1 <= n ? solve(lines.length + 1) : base;
+    const extraLine = (0.5 * target) ** 2;
+    const pick = more.total + extraLine < base.total ? more : base;
+    if (!Number.isFinite(pick.total)) return lines;
+    const out: Measured[][] = [];
+    let start = 0;
+    for (const end of pick.breaks) {
+      out.push(paragraph.slice(start, end));
+      start = end;
+    }
+    return out;
+  };
+
   const paragraphs = tokens.map((p) => p.map(measure));
   const tooWide: string[] = [];
   for (const p of paragraphs)
@@ -217,10 +316,14 @@ function layoutOnce(
 
   const broken = paragraphs.flatMap((p) => {
     const greedy = breakParagraph(p, input.maxWidth);
+    // Two sentences that each fit a line are set as two lines: the break falls where the voice pauses.
+    const sentences = sentenceLines(p);
+    if (greedy.length >= 2 && sentences) return sentences;
     // A lone word on the last line (an orphan) is evened out even when balancing was not asked for.
     const orphan =
       greedy.length >= 2 && (greedy[greedy.length - 1]?.length ?? 0) === 1 && p.length > 2;
-    if ((!input.balance && !orphan) || greedy.length < 2) return greedy;
+    if ((!input.balance && !orphan) || greedy.length < 2)
+      return phraseBreaks(greedy, p, input.maxWidth);
     // Narrowest width that keeps the same number of lines: even out the line lengths.
     let low = Math.max(...p.map((w) => w.width));
     let high = input.maxWidth;
@@ -229,7 +332,7 @@ function layoutOnce(
       if (breakParagraph(p, mid).length <= greedy.length) high = mid;
       else low = mid;
     }
-    return breakParagraph(p, high);
+    return phraseBreaks(breakParagraph(p, high), p, high);
   });
 
   const lineHeight = size * input.leading;

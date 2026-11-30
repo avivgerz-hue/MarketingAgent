@@ -10,20 +10,13 @@
     "genre": "product-launch",
     "duration": 30,
     "platform": "web and social",
-    "aspects": [
-      "16:9",
-      "9:16"
-    ],
+    "aspects": ["16:9", "9:16"],
     "tone": "neutral",
     "pack": "soft-gradient-saas",
     "voice": "af_heart",
     "mood": "corporate-uplifting",
     "audience": "people who would use Streakly",
-    "stated": [
-      "genre",
-      "duration",
-      "name"
-    ]
+    "stated": ["genre", "duration", "name"]
   },
   "concepts": [
     {
@@ -40,66 +33,21 @@
       "pack": "soft-gradient-saas",
       "mood": "corporate-uplifting",
       "energy": [
-        [
-          0.2,
-          0.4
-        ],
-        [
-          2.7,
-          0.4
-        ],
-        [
-          3.6,
-          0.3
-        ],
-        [
-          6.9,
-          0.3
-        ],
-        [
-          8,
-          0.92
-        ],
-        [
-          11.6,
-          0.92
-        ],
-        [
-          12.7,
-          0.7
-        ],
-        [
-          16.3,
-          0.7
-        ],
-        [
-          17.5,
-          0.7
-        ],
-        [
-          21.1,
-          0.7
-        ],
-        [
-          22.3,
-          0.78
-        ],
-        [
-          25.1,
-          0.78
-        ],
-        [
-          26.1,
-          0.62
-        ],
-        [
-          29.2,
-          0.62
-        ],
-        [
-          30,
-          0.3
-        ]
+        [0.2, 0.4],
+        [2.7, 0.4],
+        [3.6, 0.3],
+        [6.9, 0.3],
+        [8, 0.92],
+        [11.6, 0.92],
+        [12.7, 0.7],
+        [16.3, 0.7],
+        [17.5, 0.7],
+        [21.1, 0.7],
+        [22.3, 0.78],
+        [25.1, 0.78],
+        [26.1, 0.62],
+        [29.2, 0.62],
+        [30, 0.3]
       ],
       "structure": "hook 3.4s > problem 4.4s > reveal 4.7s > features 4.8s > features 4.8s > proof 3.8s > cta 4.1s",
       "scenes": [
@@ -233,66 +181,21 @@
       "pack": "editorial-serif",
       "mood": "emotional-piano",
       "energy": [
-        [
-          0.2,
-          0.5
-        ],
-        [
-          2.7,
-          0.5
-        ],
-        [
-          3.6,
-          0.4
-        ],
-        [
-          6.9,
-          0.4
-        ],
-        [
-          8,
-          0.82
-        ],
-        [
-          11.6,
-          0.82
-        ],
-        [
-          12.7,
-          0.7
-        ],
-        [
-          16.3,
-          0.7
-        ],
-        [
-          17.5,
-          0.7
-        ],
-        [
-          21.1,
-          0.7
-        ],
-        [
-          22.3,
-          0.85
-        ],
-        [
-          25.1,
-          0.85
-        ],
-        [
-          26.1,
-          0.7
-        ],
-        [
-          29.2,
-          0.7
-        ],
-        [
-          30,
-          0.3
-        ]
+        [0.2, 0.5],
+        [2.7, 0.5],
+        [3.6, 0.4],
+        [6.9, 0.4],
+        [8, 0.82],
+        [11.6, 0.82],
+        [12.7, 0.7],
+        [16.3, 0.7],
+        [17.5, 0.7],
+        [21.1, 0.7],
+        [22.3, 0.85],
+        [25.1, 0.85],
+        [26.1, 0.7],
+        [29.2, 0.7],
+        [30, 0.3]
       ],
       "structure": "hook 3.4s > problem 4.4s > reveal 4.7s > features 4.8s > features 4.8s > proof 3.8s > cta 4.1s",
       "scenes": [
@@ -318,16 +221,8 @@
             "title": "Same person, **one tap** apart",
             "leftLabel": "Day 1",
             "rightLabel": "Day 100",
-            "left": [
-              "A plan in your head",
-              "Nothing written down",
-              "Hope it sticks"
-            ],
-            "right": [
-              "A tap that takes two seconds",
-              "A chain you can see",
-              "A habit that sticks"
-            ]
+            "left": ["A plan in your head", "Nothing written down", "Hope it sticks"],
+            "right": ["A tap that takes two seconds", "A chain you can see", "A habit that sticks"]
           }
         },
         {
@@ -435,58 +330,19 @@
       "pack": "neo-brutalist",
       "mood": "minimal-techno",
       "energy": [
-        [
-          0.2,
-          0.8
-        ],
-        [
-          2.7,
-          0.8
-        ],
-        [
-          3.6,
-          0.88
-        ],
-        [
-          8,
-          0.88
-        ],
-        [
-          9.4,
-          0.78
-        ],
-        [
-          13.9,
-          0.78
-        ],
-        [
-          15.3,
-          0.78
-        ],
-        [
-          19.8,
-          0.78
-        ],
-        [
-          21.2,
-          0.9
-        ],
-        [
-          24.9,
-          0.9
-        ],
-        [
-          26.1,
-          0.7
-        ],
-        [
-          29.2,
-          0.7
-        ],
-        [
-          30,
-          0.3
-        ]
+        [0.2, 0.8],
+        [2.7, 0.8],
+        [3.6, 0.88],
+        [8, 0.88],
+        [9.4, 0.78],
+        [13.9, 0.78],
+        [15.3, 0.78],
+        [19.8, 0.78],
+        [21.2, 0.9],
+        [24.9, 0.9],
+        [26.1, 0.7],
+        [29.2, 0.7],
+        [30, 0.3]
       ],
       "structure": "hook 3.4s > reveal 5.8s > features 5.9s > features 5.9s > proof 4.9s > cta 4.1s",
       "scenes": [

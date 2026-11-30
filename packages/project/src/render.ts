@@ -22,6 +22,7 @@ import {
 import { lintProject } from "@marketingagent/lint";
 import { type Diagnostic, writeProject } from "@marketingagent/scenes";
 import { type Aspect, hashOf, shortHash } from "@marketingagent/schema";
+import { animaticGraph } from "./animatic.js";
 import { ClipCache } from "./cache.js";
 import { assembleVideo, encodeClip } from "./ffmpeg.js";
 import { buildFinishGraph } from "./finish.js";
@@ -335,20 +336,28 @@ export async function renderFilm(
         seed: project.video.meta.seed,
       })
     : undefined;
-  await assembleVideo(
-    {
-      ...(graph ? { finish: { graph: graph.graph } } : {}),
-      ...(mix ? { audio: { path: mix, durationSec: film.timing.duration } } : {}),
-      clips: keyed.map(({ key }) => cache.path(key)),
-      fps: settings.fps,
-      crf: settings.crf,
-      preset: settings.preset,
-      maxrateMbps: settings.maxrateMbps,
-      output,
-      workDir: join(project.paths.work, "assemble"),
-    },
-    runner,
-  );
+  const assemble = (animatic: string | undefined) =>
+    assembleVideo(
+      {
+        ...(graph ? { finish: { graph: graph.graph } } : {}),
+        ...(animatic ? { finish: { graph: animatic } } : {}),
+        ...(mix ? { audio: { path: mix, durationSec: film.timing.duration } } : {}),
+        clips: keyed.map(({ key }) => cache.path(key)),
+        fps: settings.fps,
+        crf: settings.crf,
+        preset: settings.preset,
+        maxrateMbps: settings.maxrateMbps,
+        output,
+        workDir: join(project.paths.work, "assemble"),
+      },
+      runner,
+    );
+  if (options.mode === "animatic") {
+    // beats, hit points and scene names on the picture; some FFmpeg builds cannot draw text
+    await assemble(animaticGraph(film)).catch(() => assemble(animaticGraph(film, false)));
+  } else {
+    await assemble(undefined);
+  }
   const media = await probeMedia(output, runner);
   const assembleMs = Date.now() - assembleStart;
 

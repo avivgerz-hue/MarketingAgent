@@ -6,6 +6,7 @@ import { findBrowser } from "@marketingagent/engine";
 import { easeFromName, interpolate } from "@marketingagent/motion";
 import type { EnergyTarget } from "./energy.js";
 import { energyFit } from "./motion-lint.js";
+import { pacingCurves } from "./pacing.js";
 import type { Finding } from "./types.js";
 
 /**
@@ -555,6 +556,8 @@ export interface TimelineInput {
   }[];
   sfx: { t: number; kind: string }[];
   energyTarget?: EnergyTarget;
+  /** The mix's loudness per second in dB, drawn against the picture's energy and the target. */
+  loudness?: number[];
   findings: Finding[];
 }
 
@@ -708,6 +711,7 @@ export function timelineHtml(input: TimelineInput): {
   );
   const fit = energyFit(motion, input.energyTarget);
   const eh = 70;
+  const curves = pacingCurves(motion, input.energyTarget, input.loudness ?? []);
   parts.push(
     `<rect x="${left}" y="${y}" width="${plotW}" height="${eh}" fill="${PANEL}" stroke="${GRID}"/>`,
   );
@@ -718,8 +722,11 @@ export function timelineHtml(input: TimelineInput): {
       `<path d="${values.map((v, i) => `${i === 0 ? "M" : "L"}${n(x((i + 0.5) * bin))},${n(y + eh - 6 - v * (eh - 12))}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
     parts.push(line(fit.target, "#e8a838", "6 4"));
     parts.push(line(measured, "#56b4e9"));
+    const loud = curves?.loudness ?? [];
+    if (loud.length > 0) parts.push(line(loud, "#7bd88f"));
+    const feltDistance = curves ? ` (picture and sound ${curves.distance.toFixed(2)})` : "";
     parts.push(
-      `<text x="${left + plotW - 4}" y="${y + 12}" font-size="10" fill="${MUTED}" text-anchor="end">blue: measured picture energy   amber: target   distance ${fit.distance.toFixed(2)}</text>`,
+      `<text x="${left + plotW - 4}" y="${y + 12}" font-size="10" fill="${MUTED}" text-anchor="end">blue: picture energy${loud.length > 0 ? "   green: loudness" : ""}   amber: genre target   distance ${fit.distance.toFixed(2)}${loud.length > 0 ? feltDistance : ""}</text>`,
     );
   } else if (measured.length === 0) {
     parts.push(

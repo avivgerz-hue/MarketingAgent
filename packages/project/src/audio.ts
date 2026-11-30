@@ -399,7 +399,14 @@ export function musicCues(
 export async function buildMusic(
   project: Project,
   services: Services,
-  overrides: { mood?: string; provider?: string; seed?: number; bpm?: number } = {},
+  overrides: {
+    mood?: string;
+    provider?: string;
+    seed?: number;
+    bpm?: number;
+    /** The composer as it was before M8: no cues, no cut aware tempo, no stems. For evals. */
+    legacy?: boolean;
+  } = {},
 ): Promise<{ project: Project; result: MusicStepResult }> {
   const music = need(
     project.video.audio?.music,
@@ -459,11 +466,13 @@ export async function buildMusic(
         ([n]) => !DROP_HITS.has(n) && n !== "logo",
       ),
     ),
-    cues,
-    cuts,
-    speechWords: (project.video.markers?.words ?? []).map((w) => w.start),
-    arrange: music.arrange !== false,
-    stems: true,
+    cues: overrides.legacy ? [] : cues,
+    cuts: overrides.legacy ? [] : cuts,
+    speechWords: overrides.legacy ? [] : (project.video.markers?.words ?? []).map((w) => w.start),
+    arrange: overrides.legacy ? false : music.arrange !== false,
+    stems: !overrides.legacy,
+    fps: project.video.meta.fps,
+    legacy: overrides.legacy === true,
     out: abs(project, "audio/music.wav"),
   };
   const result = await callAudio<MusicResult>(project, "music", request, services);
@@ -731,7 +740,7 @@ export interface MixStepResult {
 export async function buildMix(
   project: Project,
   services: Services,
-  options: { verify?: boolean; target?: string } = {},
+  options: { verify?: boolean; target?: string; legacy?: boolean } = {},
 ): Promise<MixStepResult> {
   const audio = project.video.audio ?? {};
   const voice = abs(project, "audio/voice.wav");
@@ -761,7 +770,8 @@ export async function buildMix(
       .map((n) => [n, abs(project, `audio/music.${n}.wav`)] as const)
       .filter(([, f]) => existsSync(f)),
   );
-  const useStems = !audio.music?.src && Object.keys(stems).length === stemNames.length;
+  const useStems =
+    !options.legacy && !audio.music?.src && Object.keys(stems).length === stemNames.length;
   const grid = await readJsonFile<{ cues?: MusicCue[] }>(abs(project, "audio/music.grid.json"));
   const keepLoud = (grid?.cues ?? [])
     .filter((c) => c.kind === "drop" || c.kind === "sting")
@@ -808,6 +818,36 @@ export async function buildMix(
     sync,
     passed: (report as { pass?: boolean }).pass === true && syncPass,
   };
+}
+
+/** Momentary loudness of a file, averaged per second (LUFS), for the pacing curve. */
+export async function loudnessPerSecond(
+  file: string,
+  services: Pick<Services, "runner">,
+): Promise<number[]> {
+  if (!existsSync(file)) return [];
+  const runner = services.runner ?? run;
+  const result = await runner(
+    "ffmpeg",
+    ["-hide_banner", "-nostats", "-i", file, "-af", "ebur128=framelog=verbose", "-f", "null", "-"],
+    { timeoutMs: 120_000 },
+  );
+  const buckets = new Map<number, number[]>();
+  for (const line of result.stderr.split("\n")) {
+    const m = /t:\s*([\d.]+)\s.*?\sM:\s*(-?[\d.]+)/.exec(line);
+    if (!m) continue;
+    const t = Math.floor(Number(m[1]));
+    const v = Number(m[2]);
+    if (!Number.isFinite(v) || v < -69) continue;
+    const list = buckets.get(t) ?? [];
+    list.push(v);
+    buckets.set(t, list);
+  }
+  const last = Math.max(-1, ...buckets.keys());
+  return Array.from({ length: last + 1 }, (_, i) => {
+    const list = buckets.get(i) ?? [];
+    return list.length > 0 ? list.reduce((a, b) => a + b, 0) / list.length : -60;
+  });
 }
 
 /** Masking, hit sync, density and how the music ends, measured from the files the mix was made of. */

@@ -14,6 +14,7 @@ from scipy import signal
 
 from . import dsp
 from .constants import SAMPLE_RATE
+from .sfx.materials import BROAD
 from .wavio import load_audio
 
 SR = SAMPLE_RATE
@@ -58,8 +59,11 @@ def masking(voice: np.ndarray, music: np.ndarray, words: list[dict]) -> dict:
 def hit_sync(sfx: np.ndarray, plan: dict, tolerance_ms: float = 20.0) -> dict:
     """Finds each sound's audible peak in the rendered track and compares it with its event."""
     mono = np.abs(sfx).max(axis=1)
-    win = max(1, int(0.003 * SR))
-    env = np.convolve(mono, np.ones(win) / win, mode="same")
+    fine = np.convolve(
+        mono, np.ones(max(1, int(0.003 * SR))) / max(1, int(0.003 * SR)), mode="same"
+    )
+    wide_n = max(1, int(0.04 * SR))
+    wide = np.convolve(mono, np.ones(wide_n) / wide_n, mode="same")
     placed = sorted(plan.get("placed", []), key=lambda p: p["eventT"])
     offsets = []
     checked = 0
@@ -72,6 +76,8 @@ def hit_sync(sfx: np.ndarray, plan: dict, tolerance_ms: float = 20.0) -> dict:
             offsets.append({"ref": p["ref"], "ms": abs(declared), "measured": False})
             continue
         # the clip's own peak is inside [event - clip, event + clip]: find the local maximum near it
+        broad = p["sound"] in BROAD
+        env = wide if broad else fine
         lo = max(0, int((p["eventT"] - 0.06) * SR))
         hi = min(env.shape[0], int((p["eventT"] + 0.06) * SR))
         if hi - lo < 8:
@@ -107,16 +113,20 @@ def density(plan: dict, duration: float) -> dict:
 
 
 def ending(music: np.ndarray, duration: float) -> dict:
-    """When the music is last audible, against the end of the film."""
+    """When the music is last audible, against the end of the film.
+
+    Levels are against the final chord (the loudest moment of the last two seconds): the chord is
+    audible until it is 45 dB down, and a music file that is cut off is loud on its last frame.
+    """
     mono = np.abs(music).max(axis=1) if music.ndim == 2 else np.abs(music)
-    peak = float(mono.max() or 1.0)
-    floor = peak * 10 ** (-50 / 20)
+    reference = float(mono[-int(2.0 * SR) :].max() or 1.0)
+    floor = reference * 10 ** (-45 / 20)
     idx = np.nonzero(mono > floor)[0]
     last = (idx[-1] / SR) if idx.size else 0.0
-    tail_db = float(dsp.lin_to_db(mono[-int(0.02 * SR) :].max() / peak))
+    tail_db = float(dsp.lin_to_db(mono[-int(0.02 * SR) :].max() / reference))
     return {
-        "lastAudibleAt": round(last, 3),
-        "endsBeforeEndMs": round(max(0.0, duration - last) * 1000.0, 1),
+        "lastAudibleAt": round(float(last), 3),
+        "endsBeforeEndMs": round(float(max(0.0, duration - last)) * 1000.0, 1),
         "lastFrameLevelDb": round(tail_db, 1),
     }
 
@@ -137,6 +147,9 @@ def analyze(req: dict) -> dict:
         )
     plan_path = Path(req["sfxPlan"]) if req.get("sfxPlan") else None
     sfx_path = Path(req["sfx"]) if req.get("sfx") else None
+    dry = sfx_path.with_suffix(".dry.wav") if sfx_path else None
+    if dry and dry.exists():
+        sfx_path = dry  # the sounds as placed, before the room smears their peaks
     if plan_path and plan_path.exists() and sfx_path and sfx_path.exists():
         plan = json.loads(plan_path.read_text("utf8"))
         out["sfxSync"] = hit_sync(load_audio(sfx_path, SR), plan)

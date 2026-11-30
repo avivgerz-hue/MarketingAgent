@@ -57,7 +57,7 @@ import {
 import { run } from "@marketingagent/engine";
 import { type Diagnostic, loadGenre } from "@marketingagent/scenes";
 import type { Aspect } from "@marketingagent/schema";
-import { inspectAudio, measureAudioDeep } from "./audio.js";
+import { inspectAudio, loudnessPerSecond, measureAudioDeep } from "./audio.js";
 import { modeSettings } from "./modes.js";
 import { renderFrameFiles, renderSheet } from "./probe.js";
 import { type Project, ProjectError } from "./project.js";
@@ -87,6 +87,8 @@ export interface CritiqueResult {
   summary: { errors: number; warnings: number; info: number };
   findings: Finding[];
   maScore: number;
+  /** Masking, hit sync, density and how the music ends, when there is a mix. */
+  audioDeep?: AudioDeep | undefined;
   metrics: EvalMetrics & {
     duration: number;
     scenes: number;
@@ -253,6 +255,7 @@ export async function critiqueFilm(
   t0 = Date.now();
   let audio: AudioMetrics = { present: false, targetLufs: -14, silentGaps: [] };
   let deep: AudioDeep | undefined;
+  let loudness: number[] = [];
   try {
     audio = await measureAudio(root, { words: project.video.markers?.words, runner });
     findings.push(
@@ -263,6 +266,7 @@ export async function critiqueFilm(
       }),
     );
     if (audio.present) {
+      loudness = await loudnessPerSecond(join(root, "audio", "mix.wav"), services).catch(() => []);
       deep = await measureAudioDeep(project, services, motion.duration).catch(() => undefined);
       if (deep)
         findings.push(
@@ -692,7 +696,7 @@ export async function critiqueFilm(
       }
     })();
     if (draw) {
-      const tl = timelineHtml({ motion, readings, sfx: fx, energyTarget, findings });
+      const tl = timelineHtml({ motion, readings, sfx: fx, energyTarget, loudness, findings });
       const timelineFile = join(out, "timeline.png");
       await charts.shoot("timeline", tl.html, { width: tl.width, height: tl.height }, timelineFile);
       images.timeline = relative(out, timelineFile);
@@ -790,6 +794,7 @@ export async function critiqueFilm(
     summary: { errors: counts.error, warnings: counts.warning, info: counts.info },
     findings: ordered,
     maScore: score.score,
+    ...(deep ? { audioDeep: deep } : {}),
     metrics: {
       ...evalMetrics,
       duration: round(motion.duration, 2),

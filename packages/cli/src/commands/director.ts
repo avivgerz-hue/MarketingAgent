@@ -14,6 +14,7 @@ import {
 } from "../types.js";
 import {
   type Aspect,
+  applyVariant,
   type Concept,
   checkConcepts,
   conceptToVideo,
@@ -22,9 +23,11 @@ import {
   intake,
   lintFilmWords,
   loadProject,
+  makeVariants,
   ProjectError,
   readConcepts,
   renderBoard,
+  renderVariants,
   retimeToVoice,
   type Services,
   scaffoldConcepts,
@@ -325,3 +328,76 @@ export const copyCommand: Command = {
 };
 
 export type { Concept };
+
+export const variantsCommand: Command = {
+  name: "variants",
+  summary:
+    "Best of N for one scene (default: the first, the hook): other templates for the same words, tones, layouts and exits, scored and drawn as strips. Choose with your eyes, then --apply.",
+  usage: `${PRODUCT.cli} variants [scene] [--n 4] [--seed 1] [--out variants.png] [--apply v3] [--dir <project>] [--json]`,
+  positionals: [0, 1],
+  options: {
+    json: JSON_OPTION,
+    n: {
+      type: "string",
+      value: "<2-6>",
+      description: "How many versions, including the scene as it is. Default 4.",
+    },
+    seed: { type: "string", value: "<n>", description: "Another seed gives other candidates." },
+    out: {
+      type: "string",
+      value: "<file.png>",
+      description: "Where to write the strips. Default variants.png.",
+    },
+    apply: {
+      type: "string",
+      value: "<id>",
+      description: "Write this variant (v1 is the scene as it is) into video.json.",
+    },
+    dir: {
+      type: "string",
+      value: "<folder>",
+      description: "The project folder. Default: the current one.",
+    },
+  },
+  async run(args, io, deps): Promise<CommandResult> {
+    const project = await loadProject(resolve(io.cwd, stringOption(args, "dir") ?? "."));
+    const sceneId = args.positionals[0] ?? project.video.scenes[0]?.id;
+    if (!sceneId) throw new UsageError("The film has no scenes.");
+    const n = numberOption(args, "n") ?? 4;
+    if (!Number.isInteger(n) || n < 2 || n > 6)
+      throw new UsageError("--n must be a whole number from 2 to 6.");
+    const seed = numberOption(args, "seed") ?? 1;
+    const apply = stringOption(args, "apply");
+    if (apply) {
+      const spec = makeVariants(project, sceneId, n, seed).find((v) => v.id === apply);
+      if (!spec)
+        throw new UsageError(
+          `There is no variant "${apply}" for these --n and --seed. Run \`variants\` first with the same ones.`,
+        );
+      await applyVariant(project, spec);
+      return {
+        ok: true,
+        data: { applied: apply, scene: sceneId, label: spec.label },
+        text: `Scene "${sceneId}" is now "${spec.label}" (${spec.changes.join("; ") || "unchanged"}). Run \`check\` and render again.`,
+      };
+    }
+    const out = resolve(io.cwd, stringOption(args, "out") ?? "variants.png");
+    const started = Date.now();
+    const result = await renderVariants(project, services(deps, io, boolOption(args, "json")), {
+      scene: sceneId,
+      n,
+      seed,
+      out,
+      workDir: resolve(project.paths.work, "variants"),
+    });
+    const lines = [
+      result.output,
+      ...result.variants.map(
+        (v) =>
+          `  ${v.id}  score ${String(v.score.score).padStart(3)}  ${v.label.padEnd(24)} ${v.changes.join("; ") || "the scene as it is"}`,
+      ),
+      `  highest score: ${result.best}. The score is measured; open the image and choose with your eyes. Then \`variants ${sceneId} --n ${n} --seed ${seed} --apply <id>\`. (${((Date.now() - started) / 1000).toFixed(1)} s)`,
+    ];
+    return { ok: true, data: result, text: lines.join("\n") };
+  },
+};

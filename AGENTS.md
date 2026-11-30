@@ -46,7 +46,7 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 | `packages/project` | Project folders, `init`, render modes, the clip cache, rendering, stills, contact sheets, exports |
 | `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
 | `packages/critique` | The eye: motion lint (from `motion.json`), structure lint, pixel lint, audio measurements, the charts (strips, graphs, attention, timeline), the rubric, the MA Score, perceptual hashes |
-| `packages/cli` | The `marketingagent` command (`init`, `render`, `still`, `sheet`, `export`, `check`, `critique`, `styles`, `preview`, `brand`, `grid`, `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
+| `packages/cli` | The `marketingagent` command (`init`, `intake`, `concepts`, `storyboard`, `variants`, `retime`, `copy`, `render`, `still`, `sheet`, `export`, `check`, `critique`, `styles`, `preview`, `brand`, `grid`, `voice`, `lexicon`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
 | `schemas/` | Generated JSON Schemas. A test fails when they drift from the zod source |
 | `audio/` | Python 3.12 project (uv): voice (Kokoro, lexicon, G2P, alignment), captions, the music composer and beat tools, the SFX synthesizer and placement, the FFmpeg mix and measurements, and the CC0 sample pack. Called by the Node CLI as `python -m marketingagent_audio <command> --json` |
 | `styles/` | One folder per style pack (`tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`, `README.md`), the reference film (`reference/`), bundled fonts (`fonts/`, with `fonts.json`), icon license (`icons/`) |
@@ -217,3 +217,23 @@ Learned by reading its docs and source and by experiment. Keep this list current
 - The museum has no shimmer film: `will-change: transform` (compiler 6) made slow drifts and pushes smooth in
   the draft. The shimmer rule is covered by unit tests on synthetic frames and still fires on the odd
   shipped film. Do not loosen it to get a museum case back.
+
+## Lessons from M8 (the director and sound)
+
+- Decide before building: `intake`, `concepts` (the tool scaffolds and checks, the agent writes), `storyboard`
+  (look at the board), `concepts --pick`, `voice`, `retime`. See `skills/marketingagent/references/director.md`.
+- Copy rules live in `packages/critique/src/copy-lint.ts` (pure) and run in `check` and `copy`. A rule that
+  the type engine can break is a bug in the engine: two sentences that fit a line are two lines, and a line
+  never ends on a, the, of, to, your (compiler version 8).
+- Sound: `sfx` is spotted from motion (`packages/compiler/src/spot.ts`, `audio/.../sfx/auto.py`). Every sound
+  is placed by its own peak; test sync against the dry track, never the wet one. Materials live in
+  `styles/*/audio.json`. Music reads cues (`drop`, `sting`, `breakdown`) from the film, picks a tempo that
+  puts cuts on frames, and ends on a decay to the last sample. Stems add back to the music exactly.
+- Templates keep content out of the caption band on 9:16 by using the social frame (`social: true`) and rows
+  1 to 8. A template that does not do this fails `caption-collision` as soon as captions are on.
+- You cannot listen. Open `audio.png` and `review/*.png`, read `audio/mix.report.json`, `sfx.plan.json` and
+  critique's masking and ending numbers, and say what they show, not what it sounds like.
+- Before and after: `MA_EVAL_LEGACY=1 node evals/run.mjs --subset quick` runs the pre M8 pipeline; compare its
+  sub-scores with a normal run. Never accept a legacy run.
+- The baseline eval of a session runs in a copy of the repository (`tar` it out), so edits do not disturb it.
+  Heavy jobs share 4 cores: renders, evals and pytest slow each other badly.

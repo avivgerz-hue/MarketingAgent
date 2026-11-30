@@ -19,7 +19,7 @@ from .constants import SAMPLE_RATE
 SR = SAMPLE_RATE
 
 #: how far each stem steps aside while someone speaks, in dB, at normal speech density
-ROLE_DEPTH_DB = {"lead": 13.0, "harmony": 9.0, "fx": 8.0, "bass": 3.5, "drums": 4.5}
+ROLE_DEPTH_DB = {"lead": 15.0, "harmony": 11.0, "fx": 10.0, "bass": 5.0, "drums": 6.0}
 #: how much of the voice band each stem gives up on top of the dip, in dB
 ROLE_CARVE_DB = {"lead": 4.0, "harmony": 3.5, "fx": 2.0, "bass": 0.0, "drums": 1.5}
 LOOKAHEAD = 0.09
@@ -75,7 +75,7 @@ def duck_stems(
         a = int(max(0, (t - 0.05)) * SR)
         b = int(min(n, (t + 0.5) * SR))
         fade = np.linspace(1.0, 0.0, max(1, b - a))
-        env[a:b] = env[a:b] * (1 - 0.85 * fade)
+        env[a:b] = env[a:b] * (1 - 0.6 * fade)
     out = np.zeros((n, 2), np.float32)
     depths = {}
     for name, stem in stems.items():

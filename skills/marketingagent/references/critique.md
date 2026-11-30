@@ -9,7 +9,7 @@ marketingagent critique                       # first aspect, writes critique/
 marketingagent critique --aspect all          # critique/16x9/, critique/9x16/ ...
 marketingagent critique --scene hook          # strips, graph and attention for one scene only
 marketingagent critique --no-render           # plan level checks only, no pictures from the render
-marketingagent critique --animatic            # a 270p, 10 fps preview: faster, less exact
+marketingagent critique --animatic            # a 480p, 12 fps preview: faster, less exact
 marketingagent critique --verify              # check the rubric you filled in
 ```
 
@@ -147,3 +147,21 @@ It cannot hear. It measures loudness, peaks, gaps, balance and sync, and draws t
 it cannot tell you the music is wrong for the story: that is your judgment, from the timeline.
 It judges against the genre in `meta.genre`; set it, or the generic pace applies. Shimmer needs a
 draft render, not an animatic.
+
+
+## M8 additions: words, pace and sound
+
+| Rule | Where | Meaning and fix |
+| --- | --- | --- |
+| `copy-*` (filler, passive, jargon, empty-adjective, repeated-word, line-break, hook-long, hook-intro, hook-slow, cta-missing, cta-weak, word-budget, one-idea, long-sentence, no-number) | `check`, `copy` | Each finding carries a rewrite rule. `references/director.md` has the table with good and bad lines |
+| `pacing-flat` | `check`, `copy` | The film never changes gear. Give it a quiet stretch and a loud one |
+| `pacing-peak-misplaced` | `check`, `copy` | The busiest moment is not where the genre puts its peak. Move the reveal or quiet the wrong stretch |
+| `voice-masked` | `critique` | The music is within 6 dB of the voice in 1 to 4 kHz in over a quarter of phrases. Lower `music.level`, or let a breakdown cover the dense lines |
+| `hit-out-of-sync` | `critique` | A sound's peak is over 20 ms from its picture. Run `sfx` again after the last scene edit |
+| `sfx-too-dense` | `critique` | Over 1.2 sounds a second or 5 in one second. `density: sparse`, or mute minor hits with `overrides` |
+| `music-ends-early`, `music-cut-off` | `critique` | The music is not audible to the last frame, or is cut off while loud. Run `music` for the final length |
+| `loudness-range` | `critique` | Over 12 LU between quiet and loud parts. Raise the quiet sections, lower the biggest hit |
+
+`timeline.png` plots the picture's energy and, with a mix, the loudness, against the genre's target
+curve. The animatic (`render --animatic`) has a square on the top right that flashes on every beat (red
+on the downbeat), an orange one on named hits, and the scene's name top left: judge rhythm there first.

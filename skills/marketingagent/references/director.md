@@ -1,0 +1,129 @@
+# The director's desk
+
+Great videos are decided before the first frame: the idea, the hook, the words, the pace. The tools
+here make that fast to do and impossible to skip. They give structure and validation. **The words are
+yours**, and this page teaches how to write them well.
+
+```text
+intake "<brief>"          what the brief already says; at most 3 questions, each with a default
+concepts "<brief>"        three directions, structure from the genre playbook, a scaffold to fill in
+concepts --check          refuses until the three are real and different
+storyboard                one board image: 6 to 9 captioned keyframes per concept, real scenes and pack
+concepts --pick <id>      the chosen concept becomes the project's video.json
+variants <scene> --n 4    four versions of one scene, scored, drawn as strips; --apply v3 keeps one
+voice, retime             the script is spoken; scenes start just before their line
+check, copy               fit, reading time, copy craft and pacing
+```
+
+## 1. Intake: at most three questions
+
+`intake` reads the brief and keeps only the questions the brief does not answer, from three: who it is
+for and what they want most, where it plays, what it should feel like. Each has a default, and the
+default is what you use when the user says "whatever" or is not there.
+
+Good: "Who is Streakly for, and what do they want most? [default: people building daily habits]" and
+"Where will it play? [default: 16:9 and 9:16 for the web and social]". Ask all of them in one message.
+Bad: asking about fonts, colors or music (you decide those), asking a question the brief answers, asking
+one question at a time over five turns.
+
+**Just make it.** When the user says so, ask nothing. State every decision in one sentence ("Making a
+30 s launch film for Streakly, 16:9 and 9:16, soft-gradient-saas, voice af_heart, corporate uplifting
+music; I picked the problem-first concept") and go.
+
+## 2. Concepts: three genuinely different films
+
+`concepts` writes `concepts.json` with the structure already filled from the genre playbook: the
+beats, their lengths, a template for each, a style pack per concept and an energy curve. The three
+angles are different on purpose:
+
+| Angle | Opens on | Spends its time on | Energy |
+| --- | --- | --- | --- |
+| problem first | the pain the viewer feels today | the turn at the reveal | quiet, then a drop on the reveal |
+| transformation | a before and an after | the change, shown side by side | a steady build, proof lands high |
+| bold claim | one number or one big promise | the proof, fast | loud from the first second |
+
+You write, for each concept: `title`, `logline` (one sentence, 6 to 30 words: who, what changes, why
+it matters), `hook.text`, `metaphor`, and every scene's `params` copy and spoken `line`.
+`concepts --check` fails while any of it is empty, while a scene still has the template's example copy,
+while two concepts open the same way, and while a scene's params are not valid.
+
+**A strong hook** is read in 1.5 seconds: at most 7 words, a pain, a promise or a number, never an
+introduction. **A strong metaphor** is one image the film is built around, something you could draw.
+
+| | Hook | Why |
+| --- | --- | --- |
+| good | "You broke your streak. Again." | the viewer's own pain, five words, no name yet |
+| good | "Day 1. Day 100." | two numbers and a story |
+| good | "21 days. One tap." | a number and a promise |
+| bad | "Welcome to Streakly, the all in one habit platform" | an introduction, nine words, jargon |
+| bad | "Introducing a smarter way to build better habits" | filler adjectives, nothing to see |
+| bad | "Have you ever wondered why habits are hard?" | a throat clearing question with no stakes |
+
+| | Metaphor | Why |
+| --- | --- | --- |
+| good | "A chain of lit links that snaps in two, then re-forms longer than before." | it moves, it has a before and after, it is the logo |
+| good | "A calendar that lights up square by square." | the product is the picture |
+| bad | "Growth" | an idea, not an image |
+| bad | "A person using a phone happily" | a stock photo, not a concept |
+
+**Three concepts, not one concept three times.** Change the story, the first image and the pack, not
+the adjectives. If your logline for B could replace A's without anyone noticing, B is not a concept.
+
+## 3. The storyboard: choose by looking
+
+`storyboard` renders each concept with its real scenes in its real pack: the hook twice (at 0.5 s and
+settled, to show what the first second is), every other scene once, each with its time and its spoken
+line. Open `storyboard.png`. Judge: does the hook read at a glance? Is the product visible by the
+middle? Do the three look different? Is the call to action the last thing on screen? Give the user the
+board when they are there. Say in one line why the winner won ("A: the broken chain is relatable in
+1.5 s and its metaphor carries to the logo").
+
+## 4. Copy craft: rules the linter enforces
+
+Words per second: about 2.4 spoken words per second for a product film (the genre playbook sets it),
+so a 4 second scene carries 8 words. One idea per scene: one sentence of big text. Concrete nouns and
+numbers over adjectives. `check` and `copy` report these, each with a rewrite rule:
+
+| Rule | Bad | Good | Rewrite rule |
+| --- | --- | --- | --- |
+| `copy-filler` | "It is really just a very simple app" | "Check in with one tap" | delete it; if the line dies, it needed a number |
+| `copy-passive` | "Habits are tracked by Streakly" | "Streakly tracks your habits" | actor first, active verb |
+| `copy-jargon` | "Leverage a holistic solution" | "Cut ten steps to two" | what it does, in a customer's words |
+| `copy-empty-adjective` | "Amazing, powerful productivity" | "Two extra hours a day" | the number or object it stands for |
+| `copy-repeated-word` | "Build habits / Habits that stick / Your habits" | each scene a different word | say it once, where it matters |
+| `copy-line-break` | "Stop losing your / habits to the" | "Stop losing / your habits" | break at a phrase, never after a, the, of, to |
+| `copy-hook-long` | a 9 word opener | a 5 word opener | keep the noun and the verb |
+| `copy-hook-intro` | "Meet Streakly" in scene one | "Meet Streakly" in the reveal | open on the reason to watch |
+| `copy-hook-slow` | first text at 2 s | first text at 0.2 s | start the headline at 0 to 0.4 s |
+| `copy-cta-missing`, `copy-cta-weak` | "Learn more" | "Start your streak free" at streakly.app | a verb, a reward, a place |
+| `copy-word-budget` | 14 words in 4 s | 9 words in 4 s | cut adjectives, then the second clause |
+| `copy-one-idea` | three sentences in one scene | one sentence, the rest its own scene | one scene, one idea |
+| `copy-no-number` | no digit in the film | "2 seconds a day" | one real number per film |
+
+**Hook patterns** (from the playbook): the sting (names a pain), the promise (states a result), the
+number (specific and checkable). **Call to action pattern**: a verb, a reward, a place, held at least
+3 seconds. **Line length**: 20 to 32 characters a line in big text; two lines beats three; the
+type engine breaks at sentence ends and never leaves a small word at a line end when it can help it.
+
+Do not repeat the spoken sentence as big text when captions are on: show the key word, the number, the
+mark. The caption carries the sentence.
+
+## 5. Variants: best of N
+
+`variants hook --n 4` makes the hook in four ways (other templates for the same words, tones, layouts,
+exits), renders four moments of each as a strip with its score, and prints the numbers. The score is
+measured: compile errors and warnings, motion lint on that scene, and a bonus for the first text
+arriving within 0.4 s. It cannot see taste. **Open the image, choose with your eyes, and say why**, then
+`variants hook --apply v3`. Only the hook is worth doing by default.
+
+## 6. Pacing
+
+`check` and `critique` compare the film's measured energy (motion from the animation plans, plus
+loudness once there is a mix) with the genre's target curve. `pacing-flat` means the film never changes
+gear: give it a quiet stretch and a loud one. `pacing-peak-misplaced` means its busiest moment is not
+where the genre puts it: move the reveal or quiet the wrong stretch. `timeline.png` plots both curves.
+
+## 7. What to say at the end
+
+The files; the concept and why it won; the pack, voice and mood; the measured loudness, true peak,
+sync and critique result; three specific follow ups that work today. Never "let me know".

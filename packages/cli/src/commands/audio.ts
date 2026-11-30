@@ -19,6 +19,7 @@ import {
   buildSfx,
   buildVoice,
   callAudio,
+  editVideoJson,
   inspectAudio,
   loadProject,
   type Services,
@@ -430,6 +431,88 @@ export const inspectCommand: Command = {
   },
 };
 
+export const lexiconCommand: Command = {
+  name: "lexicon",
+  summary:
+    "Say how a word is pronounced: list the project's lexicon, add or remove a word, or check how every word of the script will be said.",
+  usage: `${PRODUCT.cli} lexicon [project-dir] [--add <word> (--say "<respelling>" | --ipa "<phonemes>")] [--remove <word>] [--check] [--json]`,
+  positionals: [0, 1],
+  options: {
+    json: JSON_OPTION,
+    add: { type: "string", value: "<word>", description: "Add or replace this word." },
+    say: {
+      type: "string",
+      value: "<words>",
+      description: 'A respelling in ordinary words: "stree kly".',
+    },
+    ipa: {
+      type: "string",
+      value: "<phonemes>",
+      description: "Kokoro phoneme symbols, for the exact sound.",
+    },
+    remove: { type: "string", value: "<word>", description: "Remove this word." },
+    check: {
+      type: "boolean",
+      description: "Say, for every word of the script, how it is pronounced and from what.",
+    },
+  },
+  async run(args, io, deps): Promise<CommandResult> {
+    const project = await loadProject(dirOf(args, io));
+    const svc = services(deps, io, boolOption(args, "json"));
+    const file = project.video.audio?.voice?.lexicon ?? "audio/lexicon.json";
+    const add = stringOption(args, "add");
+    const remove = stringOption(args, "remove");
+    if (add && !stringOption(args, "say") && !stringOption(args, "ipa"))
+      throw new UsageError('lexicon --add needs --say "respelling" or --ipa "phonemes".');
+    const lines = (project.video.audio?.voice?.lines ?? []).map((l) => l.text);
+    const result = await callAudio<{
+      lexicon: string;
+      entries: Record<string, unknown>;
+      words?: { word: string; source: string; phonemes: string }[];
+      needCheck?: string[];
+    }>(
+      project,
+      "lexicon",
+      {
+        lexicon: resolve(project.paths.root, file),
+        action: add ? "add" : remove ? "remove" : boolOption(args, "check") ? "check" : "list",
+        ...(add
+          ? { word: add, say: stringOption(args, "say"), ipa: stringOption(args, "ipa") }
+          : {}),
+        ...(remove ? { word: remove } : {}),
+        ...(boolOption(args, "check") ? { lines } : {}),
+      },
+      svc,
+    );
+    if (add && !project.video.audio?.voice?.lexicon) {
+      await editVideoJson(project, (raw) => {
+        const audio = (raw.audio as Record<string, Record<string, unknown>> | undefined) ?? {};
+        if (audio.voice) audio.voice.lexicon = file;
+        raw.audio = audio;
+      });
+    }
+    const entries = Object.entries(result.entries).map(([w, v]) => `  ${w}: ${JSON.stringify(v)}`);
+    const out = [
+      `${file}: ${entries.length} entr${entries.length === 1 ? "y" : "ies"}`,
+      ...entries,
+      ...(result.words
+        ? [
+            "How the script will be said:",
+            ...result.words.map(
+              (w) => `  ${w.word.padEnd(14)} ${w.source.padEnd(28)} ${w.phonemes}`,
+            ),
+            ...(result.needCheck && result.needCheck.length > 0
+              ? [
+                  `Check these by ear or by rewriting them: ${result.needCheck.join(", ")}. Fix with \`lexicon --add <word> --say "..."\`.`,
+                ]
+              : []),
+          ]
+        : []),
+    ];
+    return { ok: true, data: result, text: out.join("\n") };
+  },
+};
+
 export const AUDIO_COMMANDS: readonly Command[] = [
   voiceCommand,
   captionsCommand,
@@ -438,4 +521,5 @@ export const AUDIO_COMMANDS: readonly Command[] = [
   sfxCommand,
   mixCommand,
   inspectCommand,
+  lexiconCommand,
 ];

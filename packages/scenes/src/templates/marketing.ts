@@ -55,6 +55,9 @@ const heroTitle = defineTemplate({
     const startRow = p.eyebrow ? 5 : p.subtitle ? 4 : 3;
     const endRow = p.subtitle ? 7 : 10;
     const rows = endRow - startRow + 1;
+    // on a tall frame the block lives in rows 2 to 8 of the social frame: the captions own 9 to 12
+    const tallStart = p.eyebrow ? 4 : p.subtitle ? 3 : 2;
+    const tallEnd = p.subtitle ? 7 : 8;
     const span = center ? 10 : 11;
     const col = center ? 2 : 1;
     const layers = [background(p.tone)];
@@ -65,7 +68,10 @@ const heroTitle = defineTemplate({
           scale: 1.15,
           color: p.tone === "accent" || p.tone === "accent2" ? "ground" : "accent",
           align,
-          layout: L(box(col, span, 4, 1), box(1, 12, 4, 1), undefined, { valign: "end" }),
+          layout: L(box(col, span, 4, 1), box(1, 12, 3, 1), box(1, 12, 4, 1), {
+            valign: "end",
+            social: true,
+          }),
           in: enter(0),
         }),
       );
@@ -79,9 +85,12 @@ const heroTitle = defineTemplate({
         align,
         fit: "fill",
         maxLines: 4,
-        layout: L(box(col, span, startRow, rows), box(1, 12, startRow, rows), undefined, {
-          valign: "center",
-        }),
+        layout: L(
+          box(col, span, startRow, rows),
+          box(1, 12, tallStart, tallEnd - tallStart + 1),
+          box(1, 12, startRow, rows),
+          { valign: "center", social: true },
+        ),
         in: enter(0.15),
       }),
     );
@@ -92,8 +101,9 @@ const heroTitle = defineTemplate({
           color: ink.muted,
           align,
           maxLines: 3,
-          layout: L(box(col, center ? 8 : 8, 9, 2), box(1, 12, 9, 2), undefined, {
+          layout: L(box(col, center ? 8 : 8, 9, 2), box(1, 12, 8, 1), box(1, 12, 9, 2), {
             valign: "start",
+            social: true,
           }),
           in: enter(0.7),
         }),
@@ -133,9 +143,12 @@ const problemStatement = defineTemplate({
         emphasis: ink.emphasis,
         fit: "fill",
         maxLines: 5,
-        layout: L(box(1, 11, 2, hasPoints ? 5 : 9), box(1, 12, 2, hasPoints ? 5 : 9), undefined, {
-          valign: hasPoints ? "end" : "center",
-        }),
+        layout: L(
+          box(1, 11, 2, hasPoints ? 5 : 9),
+          box(1, 12, 1, hasPoints ? 5 : 8),
+          box(1, 12, 2, hasPoints ? 5 : 9),
+          { valign: hasPoints ? "end" : "center", social: true },
+        ),
         in: enter(0),
       }),
     ];
@@ -153,7 +166,10 @@ const problemStatement = defineTemplate({
             maxLines: 1,
           },
           {
-            layout: L(box(1, 9, 8, 4), box(1, 12, 8, 4), undefined, { valign: "start" }),
+            layout: L(box(1, 9, 8, 4), box(1, 12, 6, 3), box(1, 12, 8, 4), {
+              valign: "start",
+              social: true,
+            }),
             in: enter(1.1, { stagger: 0.28 }),
           },
         ),
@@ -209,10 +225,11 @@ const productReveal = defineTemplate({
         maxLines: 4,
         layout: L(
           p.subhead ? { ...textBox, rows: 4 } : textBox,
+          box(1, 12, 1, p.subhead ? 3 : 4),
           box(1, 12, 1, p.subhead ? 4 : 5),
-          undefined,
           {
             valign: p.subhead ? "end" : "center",
+            social: true,
           },
         ),
         in: enter(0.5),
@@ -224,8 +241,9 @@ const productReveal = defineTemplate({
           role: "body",
           color: ink.muted,
           maxLines: 4,
-          layout: L(right ? box(1, 5, 7, 3) : box(8, 5, 7, 3), box(1, 12, 6, 1), undefined, {
+          layout: L(right ? box(1, 5, 7, 3) : box(8, 5, 7, 3), box(1, 12, 4, 1), box(1, 12, 6, 1), {
             valign: "start",
+            social: true,
           }),
           in: enter(1),
         }),
@@ -233,9 +251,12 @@ const productReveal = defineTemplate({
     }
     layers.push(
       layer("device", "device", clean({ kind, src: p.screenshot, screen: p.screen, url: p.url }), {
-        layout: L(devBox, phone ? box(3, 8, 7, 6) : box(1, 12, 7, 6), undefined, {
-          valign: "center",
-        }),
+        layout: L(
+          devBox,
+          phone ? box(3, 8, 5, 4) : box(1, 12, 5, 4),
+          phone ? box(3, 8, 7, 6) : box(1, 12, 7, 6),
+          { valign: "center", social: true },
+        ),
         in: anim("slide", 0, { direction: "up", distance: 0.12, duration: 1, ease: "outExpo" }),
       }),
     );
@@ -780,7 +801,10 @@ const ctaEndCard = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 3,
-        layout: L(box(2, 10, 2, 4), box(1, 12, 3, 3), undefined, { valign: "end" }),
+        layout: L(box(2, 10, 2, 4), box(1, 12, 2, 3), box(1, 12, 3, 3), {
+          valign: "end",
+          social: true,
+        }),
         in: enter(0),
       }),
       layer(
@@ -788,7 +812,8 @@ const ctaEndCard = defineTemplate({
         "shape",
         { kind: "rect", fill: solid ? "ground" : "accent", radius: 0.5 },
         {
-          layout: L(box(4, 6, 7, 2), box(2, 10, 7, 2), undefined, {
+          layout: L(box(4, 6, 7, 2), box(2, 10, 5, 2), box(2, 10, 7, 2), {
+            social: true,
             align: "center",
             valign: "center",
           }),
@@ -809,7 +834,8 @@ const ctaEndCard = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 1,
-        layout: L(box(4, 6, 7, 2), box(2, 10, 7, 2), undefined, {
+        layout: L(box(4, 6, 7, 2), box(2, 10, 5, 2), box(2, 10, 7, 2), {
+          social: true,
           align: "center",
           valign: "center",
           overlap: true,
@@ -826,7 +852,10 @@ const ctaEndCard = defineTemplate({
           align: "center",
           fit: "fill",
           maxLines: 1,
-          layout: L(box(3, 8, 9, 2), box(1, 12, 9, 2), undefined, { valign: "center" }),
+          layout: L(box(3, 8, 9, 2), box(1, 12, 7, 2), box(1, 12, 9, 2), {
+            valign: "center",
+            social: true,
+          }),
           in: enter(1.0),
         }),
       );
@@ -838,7 +867,10 @@ const ctaEndCard = defineTemplate({
           color: ink.muted,
           align: "center",
           maxLines: 2,
-          layout: L(box(3, 8, 11, 1), box(1, 12, 11, 1), undefined, { valign: "center" }),
+          layout: L(box(3, 8, 11, 1), box(1, 12, 9, 1), box(1, 12, 11, 1), {
+            valign: "center",
+            social: true,
+          }),
           in: enter(1.3),
         }),
       );

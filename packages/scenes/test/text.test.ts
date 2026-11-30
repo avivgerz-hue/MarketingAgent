@@ -232,3 +232,38 @@ describe("word gaps in tracked capitals", () => {
     expect(gapOf(0.18)).toBeGreaterThan(gapOf(0) * 1.4);
   });
 });
+
+describe("breaks fall where a person would put them", () => {
+  const lines = (text: string, maxWidth: number) =>
+    layoutText({ ...base, text, maxWidth, balance: true }).lines.map((l) =>
+      l.words.map((w) => w.text).join(" "),
+    );
+
+  it("two sentences that each fit a line are set as two lines", () => {
+    expect(lines("Day one is easy. Day four is gone.", 520)).toEqual([
+      "Day one is easy.",
+      "Day four is gone.",
+    ]);
+    expect(lines("Plan less. Do more.", 360)).toEqual(["Plan less.", "Do more."]);
+  });
+
+  it("a line never ends on a small function word when the next line has room", () => {
+    const text = "Build a streak that survives every Monday morning";
+    for (const width of [380, 440, 500, 560]) {
+      const out = lines(text, width);
+      for (const line of out.slice(0, -1)) {
+        expect(line.split(" ").at(-1)).not.toMatch(/^(a|an|the|of|to|in|on|for|and|or|your)$/);
+      }
+    }
+  });
+
+  it("does not make a line wider than the box", () => {
+    const out = layoutText({
+      ...base,
+      text: "Day one is easy. Day four is gone.",
+      maxWidth: 520,
+      balance: true,
+    });
+    for (const l of out.lines) expect(l.width).toBeLessThanOrEqual(520.5);
+  });
+});

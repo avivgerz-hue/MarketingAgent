@@ -11,5 +11,6 @@ export * from "./pixel-lint.js";
 export * from "./rubric.js";
 export * from "./score.js";
 export * from "./structure-lint.js";
+export * from "./subscores.js";
 export * from "./types.js";
 export * from "./phash.js";

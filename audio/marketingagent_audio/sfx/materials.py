@@ -36,17 +36,36 @@ def _ring(freqs: list[tuple[float, float, float]], n: int, phase: float = 0.0) -
     return out
 
 
-def _onset(clip: np.ndarray) -> int:
-    """The sample where the clip's loudest short stretch begins: the sound's hit."""
+#: sounds with no sharp attack: their peak is where the swell is, found with a wider window
+BROAD = {
+    "whoosh",
+    "swish",
+    "riser",
+    "downlifter",
+    "paper",
+    "pen-scratch",
+    "sparkle",
+    "glitch",
+    "typing",
+}
+
+
+def hit_window(sound: str) -> float:
+    """Seconds of smoothing that find a sound's hit: short for a tap, long for a swell."""
+    return 0.04 if sound in BROAD else 0.003
+
+
+def _onset(clip: np.ndarray, window: float = 0.003) -> int:
+    """The sample where the clip's loudest stretch is: the sound's hit."""
     mono = np.abs(clip).max(axis=1) if clip.ndim == 2 else np.abs(clip)
-    win = max(1, int(0.003 * SR))
+    win = max(1, int(window * SR))
     env = np.convolve(mono, np.ones(win) / win, mode="same")
     return int(np.argmax(env))
 
 
-def peak_offset(clip: np.ndarray) -> float:
+def peak_offset(clip: np.ndarray, window: float = 0.003) -> float:
     """Seconds from a clip's start to its loudest moment: where it hits the picture."""
-    return _onset(clip) / SR
+    return _onset(clip, window) / SR
 
 
 def colorize(
