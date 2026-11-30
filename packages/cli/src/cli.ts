@@ -8,6 +8,13 @@ import { captureCommand } from "./commands/capture.js";
 import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
+import {
+  conceptsCommand,
+  copyCommand,
+  intakeCommand,
+  retimeCommand,
+  storyboardCommand,
+} from "./commands/director.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
 import { genresCommand } from "./commands/genres.js";
@@ -48,6 +55,11 @@ export const COMMANDS: readonly Command[] = [
   animatorsCommand,
   componentsCommand,
   genresCommand,
+  intakeCommand,
+  conceptsCommand,
+  storyboardCommand,
+  retimeCommand,
+  copyCommand,
   captureCommand,
   safezonesCommand,
   previewCommand,

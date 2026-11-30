@@ -21,6 +21,8 @@ export class ProjectError extends Error {
       | "lint-failed"
       | "bad-asset"
       | "gif-too-large"
+      | "no-concepts"
+      | "invalid-concepts"
       | "usage",
     message: string,
     readonly issues?: Issue[],

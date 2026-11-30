@@ -1,6 +1,6 @@
 export type Severity = "error" | "warning" | "info";
 
-export type FindingSource = "compile" | "motion" | "pixel" | "audio" | "structure";
+export type FindingSource = "compile" | "motion" | "pixel" | "audio" | "structure" | "copy";
 
 /**
  * One thing wrong with a film. Every finding names where it is (scene, layer, frame) and what to

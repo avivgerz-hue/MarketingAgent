@@ -1,0 +1,327 @@
+import { existsSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { PRODUCT } from "@marketingagent/engine";
+import {
+  boolOption,
+  type Command,
+  type CommandResult,
+  type Deps,
+  type IO,
+  numberOption,
+  stringOption,
+  UsageError,
+} from "../types.js";
+import {
+  type Aspect,
+  type Concept,
+  checkConcepts,
+  conceptToVideo,
+  findConcept,
+  initProject,
+  intake,
+  lintFilmWords,
+  loadProject,
+  ProjectError,
+  readConcepts,
+  renderBoard,
+  retimeToVoice,
+  type Services,
+  scaffoldConcepts,
+  writeConcepts,
+} from "./project-api.js";
+import { progressSink } from "./video.js";
+
+const JSON_OPTION = { type: "boolean", description: "Print one JSON document." } as const;
+
+function services(deps: Deps, io: IO, json: boolean): Services {
+  return { engine: deps.engine, runner: deps.runner, onProgress: progressSink(io, json) };
+}
+
+export const intakeCommand: Command = {
+  name: "intake",
+  summary:
+    "Read a one line brief: what it already says, what was decided for you, and the (at most three) questions worth asking, each with its default.",
+  usage: `${PRODUCT.cli} intake "<brief>" [--json]`,
+  positionals: [1, 1],
+  options: { json: JSON_OPTION },
+  async run(args): Promise<CommandResult> {
+    const result = intake(args.positionals[0] as string);
+    const a = result.analysis;
+    const lines = [
+      `${a.subject.name} (${a.subject.category}): ${a.genre}, ${a.duration} s, ${a.aspects.join(" and ")}, ${a.pack}`,
+      `stated in the brief: ${a.stated.join(", ") || "nothing but the subject"}`,
+      ...(result.questions.length > 0
+        ? [
+            "ask (the default applies if the user does not answer):",
+            ...result.questions.map((q) => `  ${q.question}  [default: ${q.default}]`),
+          ]
+        : ["nothing to ask: the brief answers it"]),
+      `just make it: ${result.justMakeIt}`,
+    ];
+    return { ok: true, data: result, text: lines.join("\n") };
+  },
+};
+
+export const conceptsCommand: Command = {
+  name: "concepts",
+  summary:
+    "Three creative directions for a brief (a scaffold you fill in), a check that they are real and different, and a way to pick one into video.json.",
+  usage: `${PRODUCT.cli} concepts "<brief>" [--n 3] [--out concepts.json] | concepts --check [concepts.json] | concepts --pick <id> [concepts.json] [--dir <project>] [--force] [--json]`,
+  positionals: [0, 2],
+  options: {
+    json: JSON_OPTION,
+    n: { type: "string", value: "<2-4>", description: "How many directions. Default 3." },
+    out: {
+      type: "string",
+      value: "<file>",
+      description: "Where to write the scaffold. Default concepts.json.",
+    },
+    check: { type: "boolean", description: "Validate a filled in concepts file." },
+    pick: {
+      type: "string",
+      value: "<id>",
+      description: "Write this concept into the project's video.json.",
+    },
+    dir: {
+      type: "string",
+      value: "<folder>",
+      description: "With --pick: the project folder. Default: the current folder.",
+    },
+    force: {
+      type: "boolean",
+      description: "With --pick: replace a video.json that already has your scenes.",
+    },
+  },
+  async run(args, io): Promise<CommandResult> {
+    const pick = stringOption(args, "pick");
+    if (boolOption(args, "check") || pick) {
+      const file = resolve(io.cwd, args.positionals[0] ?? "concepts.json");
+      const doc = await readConcepts(file);
+      if (!pick) {
+        const problems = checkConcepts(doc);
+        const errors = problems.filter((p) => p.severity === "error");
+        const text = problems.length
+          ? problems
+              .map((p) => `${p.severity} ${p.rule} [${p.concept}]: ${p.message}\n    fix: ${p.fix}`)
+              .join("\n")
+          : `${doc.concepts.length} concepts, no problems.`;
+        return {
+          ok: errors.length === 0,
+          data: { problems },
+          text,
+          ...(errors.length
+            ? {
+                error: {
+                  code: "concepts-incomplete",
+                  message: `${errors.length} problems to fix.`,
+                },
+              }
+            : {}),
+        };
+      }
+      const concept = findConcept(doc, pick);
+      const blocking = checkConcepts(doc).filter(
+        (p) => p.severity === "error" && p.concept.split("+").includes(concept.id),
+      );
+      if (blocking.length > 0 && !boolOption(args, "force")) {
+        throw new UsageError(
+          `Concept "${concept.id}" is not finished:\n${blocking.map((p) => `  ${p.rule}: ${p.message}`).join("\n")}\nFix it, or pass --force.`,
+        );
+      }
+      const dir = resolve(io.cwd, stringOption(args, "dir") ?? ".");
+      const videoFile = join(dir, "video.json");
+      if (existsSync(videoFile)) {
+        const current = JSON.parse(await readFile(videoFile, "utf8")) as { scenes?: unknown[] };
+        if ((current.scenes?.length ?? 0) > 4 && !boolOption(args, "force"))
+          throw new UsageError(
+            "video.json already has scenes. Pass --force to replace it with the concept.",
+          );
+      } else {
+        await initProject(doc.analysis.subject.name, dir);
+      }
+      const video = conceptToVideo(doc, concept);
+      await writeFile(videoFile, `${JSON.stringify(video, null, 2)}\n`);
+      doc.chosen = concept.id;
+      await writeConcepts(file, doc);
+      await loadProject(dir);
+      return {
+        ok: true,
+        data: { dir, video: videoFile, concept: concept.id, scenes: video.scenes.length },
+        text: `${videoFile}\n  concept "${concept.id}" (${concept.title}), ${video.scenes.length} scenes, pack ${concept.pack}.\n  Next: voice, retime, music, snap, sfx, captions, mix, check, render --draft.`,
+      };
+    }
+    const brief = args.positionals[0];
+    if (!brief)
+      throw new UsageError(
+        `concepts needs a brief: ${PRODUCT.cli} concepts "a 30 second launch video for Acme".`,
+      );
+    const doc = scaffoldConcepts(brief, numberOption(args, "n") ?? 3);
+    const out = resolve(io.cwd, stringOption(args, "out") ?? "concepts.json");
+    await writeConcepts(out, doc);
+    const lines = [
+      out,
+      `${doc.analysis.subject.name}: ${doc.analysis.genre}, ${doc.analysis.duration} s`,
+      ...doc.concepts.map((c) => `  ${c.id.padEnd(15)} ${c.pack.padEnd(18)} ${c.structure}`),
+      "Fill in title, logline, hook.text, metaphor, each scene's line and params copy, then run `concepts --check`.",
+    ];
+    return { ok: true, data: { file: out, doc }, text: lines.join("\n") };
+  },
+};
+
+export const storyboardCommand: Command = {
+  name: "storyboard",
+  summary:
+    "Draw a concept board: 6 to 9 captioned keyframes per concept, from the real scenes in the real pack, in one image.",
+  usage: `${PRODUCT.cli} storyboard [concepts.json] [--concept <id,...>] [--aspect 16:9|9:16|1:1] [--out board.png] [--json]`,
+  positionals: [0, 1],
+  options: {
+    json: JSON_OPTION,
+    concept: {
+      type: "string",
+      value: "<id,...>",
+      description: "Only these concepts. Default: all.",
+    },
+    aspect: {
+      type: "string",
+      value: "<16:9|9:16|1:1>",
+      description: "Which shape to draw. Default 16:9.",
+    },
+    out: {
+      type: "string",
+      value: "<file.png>",
+      description: "Where to write the board. Default storyboard.png.",
+    },
+  },
+  async run(args, io, deps): Promise<CommandResult> {
+    const doc = await readConcepts(resolve(io.cwd, args.positionals[0] ?? "concepts.json"));
+    const aspect = (stringOption(args, "aspect") ?? "16:9") as Aspect;
+    if (!["16:9", "9:16", "1:1"].includes(aspect))
+      throw new UsageError("--aspect must be 16:9, 9:16 or 1:1.");
+    const only = stringOption(args, "concept")
+      ?.split(",")
+      .map((s) => findConcept(doc, s.trim()).id);
+    const started = Date.now();
+    const out = resolve(io.cwd, stringOption(args, "out") ?? "storyboard.png");
+    const result = await renderBoard(doc, services(deps, io, boolOption(args, "json")), {
+      out,
+      aspect,
+      ...(only ? { only } : {}),
+      workDir: resolve(io.cwd, ".marketingagent/work/storyboard"),
+    });
+    const seconds = (Date.now() - started) / 1000;
+    return {
+      ok: true,
+      data: { ...result, seconds },
+      text: [
+        result.output,
+        ...result.concepts.map(
+          (c) => `  ${c.concept}: ${c.tiles.length} frames, ${c.seconds.toFixed(0)} s film`,
+        ),
+        `  drawn in ${seconds.toFixed(1)} s`,
+      ].join("\n"),
+    };
+  },
+};
+
+export const retimeCommand: Command = {
+  name: "retime",
+  summary:
+    "After `voice`: set every scene to start just before its spoken line and end where the next begins, so the picture follows the script.",
+  usage: `${PRODUCT.cli} retime [project-dir] [--lead 0.3] [--hold 2.6] [--dry-run] [--json]`,
+  positionals: [0, 1],
+  options: {
+    json: JSON_OPTION,
+    lead: {
+      type: "string",
+      value: "<seconds>",
+      description: "How long before its line a scene starts. Default 0.3.",
+    },
+    hold: {
+      type: "string",
+      value: "<seconds>",
+      description: "How long the last scene holds after its line. Default 2.6.",
+    },
+    "dry-run": { type: "boolean", description: "Show the moves without writing video.json." },
+  },
+  async run(args, io): Promise<CommandResult> {
+    const dir = resolve(io.cwd, args.positionals[0] ?? ".");
+    const project = await loadProject(dir);
+    const wordsFile = join(dir, "audio", "voice.words.json");
+    if (!existsSync(wordsFile))
+      throw new ProjectError(
+        "usage",
+        `There is no audio/voice.words.json. Run \`${PRODUCT.cli} voice\` first.`,
+      );
+    const { lines } = JSON.parse(await readFile(wordsFile, "utf8")) as {
+      lines: { id: string; start: number; end: number }[];
+    };
+    const lead = numberOption(args, "lead");
+    const hold = numberOption(args, "hold");
+    const { scenes, moves } = retimeToVoice(project.video, lines, {
+      ...(lead !== undefined ? { lead } : {}),
+      ...(hold !== undefined ? { hold } : {}),
+    });
+    if (!boolOption(args, "dry-run")) {
+      const raw = JSON.parse(await readFile(project.paths.videoJson, "utf8")) as {
+        scenes: { id: string; start?: number; duration?: number }[];
+      };
+      for (const s of raw.scenes) {
+        const t = scenes.find((x) => x.id === s.id);
+        if (t) {
+          s.start = t.start;
+          s.duration = t.duration;
+        }
+      }
+      await writeFile(project.paths.videoJson, `${JSON.stringify(raw, null, 2)}\n`);
+    }
+    const total = scenes.length ? (scenes.at(-1)?.start ?? 0) + (scenes.at(-1)?.duration ?? 0) : 0;
+    return {
+      ok: true,
+      data: { moves, duration: total, written: !boolOption(args, "dry-run") },
+      text: [
+        ...moves.map(
+          (m) =>
+            `${m.scene.padEnd(14)} ${m.before.start.toFixed(2)} + ${m.before.duration.toFixed(2)}  ->  ${m.after.start.toFixed(2)} + ${m.after.duration.toFixed(2)}`,
+        ),
+        `film length ${total.toFixed(2)} s${boolOption(args, "dry-run") ? " (dry run, nothing written)" : ""}`,
+      ].join("\n"),
+    };
+  },
+};
+
+export const copyCommand: Command = {
+  name: "copy",
+  summary:
+    "Lint the film's words and pacing: filler, passive voice, jargon, hook, call to action, word budget, line breaks, flat or misplaced energy.",
+  usage: `${PRODUCT.cli} copy [project-dir] [--aspect 16:9|9:16|1:1] [--json]`,
+  positionals: [0, 1],
+  options: {
+    json: JSON_OPTION,
+    aspect: { type: "string", value: "<aspect>", description: "Which shape. Default: the first." },
+  },
+  async run(args, io): Promise<CommandResult> {
+    const project = await loadProject(resolve(io.cwd, args.positionals[0] ?? "."));
+    const aspect = (stringOption(args, "aspect") ?? project.video.meta.aspects[0]) as Aspect;
+    const r = lintFilmWords(project, aspect);
+    const all = [...r.copy, ...r.pacing];
+    const errors = all.filter((f) => f.severity === "error");
+    return {
+      ok: errors.length === 0,
+      data: r,
+      text: all.length
+        ? all
+            .map(
+              (f) =>
+                `${f.severity} ${f.rule}${f.scene ? ` (${f.scene})` : ""}: ${f.message}\n    fix: ${f.fix}`,
+            )
+            .join("\n")
+        : "No copy or pacing findings.",
+      ...(errors.length
+        ? { error: { code: "copy-errors", message: `${errors.length} copy errors.` } }
+        : {}),
+    };
+  },
+};
+
+export type { Concept };
