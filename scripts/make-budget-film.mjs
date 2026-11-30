@@ -91,7 +91,7 @@ function film({ pack, aspect, shader }) {
       { id: "plane", component: "illustration", props: { kind: "object", name: "travel/plane" }, layout: wide ? { box: { col: 10, span: 3, row: 4, rows: 4 }, overlap: true } : { box: { col: 8, span: 5, row: 10, rows: 3 }, overlap: true }, depth: 0.4, in: { preset: "slide", at: 2, duration: 1, direction: "right" } },
       { id: "bar-label", component: "text", props: { text: "Lisbon trip: 72 percent", role: "label", fit: "shrink", maxLines: 1 }, layout: wide ? { box: { col: 2, span: 6, row: 10, rows: 1 } } : { box: { col: 1, span: 8, row: 10, rows: 1 } }, in: { preset: "auto", at: 2.4 } },
     ],
-    transitionOut: { type: "auto", duration: T },
+    transitionOut: { type: wide ? "auto" : "shape-morph", duration: T },
   });
 
   scenes.push({
@@ -116,7 +116,9 @@ function film({ pack, aspect, shader }) {
       { id: "plan", component: "card", props: { kind: "pricing", plan: "Nest Plus", price: "$6", period: "/ month", features: ["Unlimited budgets", "Shared with your partner", "Goals and alerts"], highlight: true }, layout: wide ? { box: { col: 5, span: 5, row: 2, rows: 10 }, overlap: true } : { box: { col: 2, span: 10, row: 6, rows: 7 }, overlap: true }, in: { preset: "slide", at: 0.8, duration: 0.9, direction: "up" } },
       { id: "badge", component: "card", props: { kind: "badge", text: "Free for 30 days", icon: "star" }, layout: wide ? { box: { col: 10, span: 3, row: 5, rows: 1 }, overlap: true } : { box: { col: 3, span: 8, row: 5, rows: 1 }, overlap: true }, in: { preset: "pop", at: 2.2, duration: 0.6 } },
     ],
-    transitionOut: { type: "auto", duration: T },
+    // zoom-through into the end card tripped a sub-frame count bug in the master encode (one frame
+    // short), so the saas film dissolves on a luma matte instead.
+    transitionOut: { type: wide ? "luma-dissolve" : "auto", duration: T },
   });
 
   scenes.push({

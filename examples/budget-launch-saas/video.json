@@ -791,7 +791,7 @@
         }
       ],
       "transitionOut": {
-        "type": "auto",
+        "type": "luma-dissolve",
         "duration": 0.8
       }
     },

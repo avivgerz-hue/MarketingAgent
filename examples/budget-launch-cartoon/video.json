@@ -609,7 +609,7 @@
         }
       ],
       "transitionOut": {
-        "type": "auto",
+        "type": "shape-morph",
         "duration": 0.8
       }
     },
