@@ -605,13 +605,13 @@ const BackgroundProps = z
 
 const DeviceProps = z
   .object({
-    kind: z.enum(["laptop", "phone", "tablet", "browser"]),
+    kind: z.enum(["laptop", "phone", "tablet", "browser", "desktop", "terminal"]),
     src: z
       .string()
       .optional()
       .describe("A screenshot inside the project. Without it a generic interface is drawn."),
     screen: z
-      .enum(["dashboard", "list", "chat", "chart", "blank"])
+      .enum(["dashboard", "list", "chat", "chart", "blank", "terminal"])
       .optional()
       .describe("The generic interface drawn when there is no `src`. Default: dashboard."),
     url: z.string().optional().describe("Address shown in a browser frame."),
@@ -619,6 +619,48 @@ const DeviceProps = z
     fit: z.enum(["cover", "contain"]).optional(),
     position: z.string().optional().describe("CSS object-position of the screenshot."),
     tint: ColorRefSchema.optional().describe("Frame color. Default: a dark bezel."),
+    toasts: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0).describe("When it slides in, seconds after the track starts."),
+            title: z.string().min(1),
+            text: z.string().optional(),
+            hold: z.number().positive().optional().describe("Seconds it stays. Default 2.2."),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Notification toasts that slide in from the top of the screen."),
+    modals: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0),
+            title: z.string().min(1),
+            text: z.string().optional(),
+            button: z.string().optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("A modal that slides up over a dimmed screen and stays."),
+    scroll: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0),
+            to: z
+              .number()
+              .min(0.05)
+              .max(4)
+              .describe("How far, in screen heights. The screenshot must be that much taller."),
+            duration: z.number().positive().optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Scroll inside the screen: the screenshot moves up by `to` screen heights."),
     screens: z
       .array(
         z

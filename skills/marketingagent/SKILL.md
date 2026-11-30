@@ -65,7 +65,8 @@ This is milestone M7 (in progress: see the not built rows). Be honest with the u
 | Shape morphing (`reshape`), liquid blobs, shape reveals, a true luma matte for `luma-dissolve` | works |
 | Camera: multiplane parallax by `depth`, focus pull, whip pan blur, seeded handheld | works |
 | Callouts, an illustration kit (96 objects, 12 poses, isometric blocks), marketing cards, shader backgrounds (CPU, three quality levels): `components`, `components --sheet --pack <id>` | works |
-| Device toasts, scroll, modals and a desktop app window; stacked bars, progress ring; chart label collision check; icon morph; Lottie import | **not built** |
+| Device toasts, scroll, modals, a desktop app window and a terminal window; stacked bars, a progress ring, chart readability checks; icon morph | works |
+| Lottie import, Rough.js sketching (the Whiteboard pack uses our own seeded wobble) | **not built** |
 
 If the user asks for something marked not built, say so plainly and offer the closest thing that
 works today. Do not fake it by hand writing HTML that skips the checks.

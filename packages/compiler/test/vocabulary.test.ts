@@ -498,3 +498,42 @@ describe("shapes and icons that morph", () => {
     expect(planOf(reveal)?.in?.shape).toBe("star");
   });
 });
+
+describe("devices: windows, toasts, modals and scroll", () => {
+  const device = (props: object) =>
+    place("d", "device", props, {
+      layout: { box: { col: 2, span: 10, row: 2, rows: 10 }, overlap: true },
+    });
+  it("a desktop app window and a terminal window compile in every aspect", () => {
+    for (const props of [
+      { kind: "desktop", title: "Nest", screen: "dashboard" },
+      { kind: "terminal", title: "zsh", screen: "terminal" },
+    ]) {
+      for (const aspect of ASPECTS) {
+        expect(
+          errors(filmOf([device(props)]), aspect),
+          `${(props as { kind: string }).kind} ${aspect}`,
+        ).toEqual([]);
+      }
+    }
+  });
+
+  it("toasts, a modal and scroll are pieces a track can move", () => {
+    const layer = device({
+      kind: "phone",
+      src: "assets/shot.png",
+      toasts: [{ t: 1, title: "Food is at 80 percent", text: "You have $62 left this month." }],
+      modals: [{ t: 3, title: "Set a limit", text: "How much for dining out?", button: "Save" }],
+      scroll: [{ t: 2, to: 1, duration: 1 }],
+    });
+    const result = compile(filmOf([layer]), "9:16");
+    expect(hasErrors(result.diagnostics)).toBe(false);
+    const motion = buildMotion(result);
+    expect(motion.scenes[0]?.layers.find((l) => l.id === "d")?.counts.items).toBeGreaterThanOrEqual(
+      4,
+    );
+    const html = result.scenes[0]?.composition({ id: "m", offsetSec: 0, durationSec: 4 }) ?? "";
+    expect(html).toContain("Food is at 80 percent");
+    expect(html).toContain("Set a limit");
+  });
+});

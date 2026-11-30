@@ -201,3 +201,23 @@ Marketing blocks, drawn in the pack's card language, with parts you can bring in
 `quote` (**the user's real words only, never invent a quote**; `quote`, `author`, `role`), `pricing` (`plan`, `price`, `period`,
 `features`, `highlight`), `features` (`items` with `title`, `text`, `icon`; `grid`), `stats` (`stats` with `value`, `label`),
 `badge` (`text`, `icon`), `cta` (`headline`, `button`, `url`), `table` (`columns`, `rows`, `highlight`), `stepper` (`steps`, `active`).
+
+## device, more
+
+`kind` also takes `desktop` (an app window with a title) and `terminal` (a dark window with prompt lines, `screen: "terminal"`).
+Pieces that arrive on a clock, in seconds after the layer starts:
+
+- `toasts: [{ "t": 1, "title": "Food is at 80 percent", "text": "$62 left." }]` slide in from the top, hold, and leave.
+- `modals: [{ "t": 3, "title": "Set a limit", "button": "Save" }]` slide up over a dimmed screen and stay.
+- `scroll: [{ "t": 2, "to": 1, "duration": 1 }]` scrolls a tall screenshot up by `to` screen heights.
+
+## chart, more
+
+`kind: "stacked"` stacks the `value` fields of each row (a total sits above every bar). `kind: "ring"` is a progress ring for one row:
+`value` is the number, `max` (default 100) fills the ring, `label` is the caption; `{"preset": "draw"}` draws it on. Every chart is
+checked for readability: `chart-colors` (more than 7), `chart-label-small` and `chart-label-collision` (category names wider than their slot; use `hbar` or fewer).
+
+## icon, morph
+
+`{"name": "check", "morphable": true}` draws the whole icon as one path. `"during": [{"preset": "reshape", "icon": "x", "at": 1, "duration": 0.6}]`
+turns it into another icon.

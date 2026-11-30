@@ -4,9 +4,7 @@
     "id": "budget-launch-cartoon",
     "title": "Nest launch",
     "fps": 30,
-    "aspects": [
-      "9:16"
-    ],
+    "aspects": ["9:16"],
     "seed": 2026,
     "genre": "product-launch"
   },
@@ -669,11 +667,7 @@
           "component": "card",
           "props": {
             "kind": "stepper",
-            "steps": [
-              "Connect",
-              "Set limits",
-              "Relax"
-            ],
+            "steps": ["Connect", "Set limits", "Relax"],
             "active": 2
           },
           "layout": {
@@ -743,11 +737,7 @@
             "plan": "Nest Plus",
             "price": "$6",
             "period": "/ month",
-            "features": [
-              "Unlimited budgets",
-              "Shared with your partner",
-              "Goals and alerts"
-            ],
+            "features": ["Unlimited budgets", "Shared with your partner", "Goals and alerts"],
             "highlight": true
           },
           "layout": {

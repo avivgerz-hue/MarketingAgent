@@ -275,18 +275,25 @@ Done and tested:
 - [x] Lint: `long-straight-move`, `exit-slower-than-entrance`, `magic-*`, `key-duplicate`, `card-missing`, `unknown-illustration`
 - [x] Skill: SKILL.md, `references/animation.md`, `references/components.md`, `references/critique.md`
 
-Not done (be honest, the next session starts here):
+Added after the first commit of this milestone:
 
-- [ ] Part B 9: device toasts, scroll inside the screen, modals, a desktop app window kind, a terminal window frame (the phone, tablet, laptop and browser exist from M5)
-- [ ] Part B 10: stacked bars, progress ring, label collision and 7 color checks in charts (the M5 charts are unchanged)
-- [ ] Part B 12: icon morph between two icons (path morphing exists; the icon component does not use it yet)
-- [ ] Part B 15: Lottie import. Shiki and KaTeX exist from M5
-- [ ] Rough.js for the Whiteboard pack (replaced by a seeded wobble in our own code)
-- [ ] The launch film for the fictional budgeting app (45 s, two packs, 16:9 and 9:16), the motion graphs of its magic move scene and the components sheet sent as the milestone video
-- [ ] `pnpm eval` after the change, `eval:accept`, `node scripts/hash-examples.mjs --update`, critique on every example, museum cases for the new rules, `check:licenses`, `check:determinism`, `check:offline`
-- [ ] Shader cost measurements per quality level
+- [x] Part B 9: device toasts, modals, scroll, desktop and terminal windows
+- [x] Part B 10: stacked bars, progress ring, chart readability checks (colors, label size, label collisions)
+- [x] Part B 12: icon morph
+- [x] The 45 second Nest launch films (47 s) in two packs, masters rendered: `examples/budget-launch-saas` (16:9, Soft Gradient SaaS) and `examples/budget-launch-cartoon` (9:16, Playful Cartoon). Critique: 0 errors in both (72.4 and 78.6)
+- [x] Museum cases for `long-straight-move` and the slow exit; hashes refreshed (every older example is pixel identical, only the two new films were added)
+- [x] A still strip per animator, committed under `skills/marketingagent/references/animators/`
 
-Numbers: baseline eval before the change, full subset: mean MA Score 64.2 over 40 briefs (3020 s; the committed baseline is 64.4 and `explainer-fernly` read 55.6 instead of 60.9 because the machine was busy with my own renders).
+Eval after the change (full, 40 briefs): every brief within tolerance except what was fixed along the way. Two real regressions were found and fixed: idle drift moved a badge circle off its number (`vertical-short-ledgerly`), and the new exit rule fired on logo outros (reveal played backwards on purpose, now exempt). Scores equal the baseline (mean 64.4); no brief improved, because the older briefs use templates that set their own times, so the choreographer and the pack principles do not touch them. The new motion and vocabulary are measured by their own tests, the museum cases and the two Nest films, not by the old briefs. `evals/baseline.json` was not raised.
+
+Not done (the next session starts here):
+
+- [ ] Part B 15: Lottie import. Rough.js for the Whiteboard pack (our own seeded wobble instead)
+- [ ] Shader cost measurements per quality level (`scripts/bench-shaders.mjs` does not exist yet)
+- [ ] A master render of a `zoom-through` transition sometimes comes out one frame short ("The clip for transition:... has 23 frames but 24 were expected"). It happened on two transitions in the Nest films (frame counts of sub-frame blending, see D46). The films use other transitions. Root cause not found; the ffmpeg filter itself is right on synthetic frames, so a frame is probably missing on disk.
+- [ ] `check:offline` was not run this session
+- [ ] Critique on every older example, the new motion rules on their shipped films
+- [ ] Voice and music for the Nest films (they are silent)
 
 Watch out next session:
 

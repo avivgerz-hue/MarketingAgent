@@ -17919,7 +17919,9 @@
                             "laptop",
                             "phone",
                             "tablet",
-                            "browser"
+                            "browser",
+                            "desktop",
+                            "terminal"
                           ]
                         },
                         "src": {
@@ -17934,7 +17936,8 @@
                             "list",
                             "chat",
                             "chart",
-                            "blank"
+                            "blank",
+                            "terminal"
                           ]
                         },
                         "url": {
@@ -17977,6 +17980,93 @@
                               "pattern": "^#[0-9a-fA-F]{6}$"
                             }
                           ]
+                        },
+                        "toasts": {
+                          "description": "Notification toasts that slide in from the top of the screen.",
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "t": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "When it slides in, seconds after the track starts."
+                              },
+                              "title": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "hold": {
+                                "description": "Seconds it stays. Default 2.2.",
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              }
+                            },
+                            "required": [
+                              "t",
+                              "title"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "modals": {
+                          "description": "A modal that slides up over a dimmed screen and stays.",
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "t": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "title": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "button": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "t",
+                              "title"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "scroll": {
+                          "description": "Scroll inside the screen: the screenshot moves up by `to` screen heights.",
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "t": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "to": {
+                                "type": "number",
+                                "minimum": 0.05,
+                                "maximum": 4,
+                                "description": "How far, in screen heights. The screenshot must be that much taller."
+                              },
+                              "duration": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              }
+                            },
+                            "required": [
+                              "t",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          }
                         },
                         "screens": {
                           "description": "Further screenshots that replace `src` over time: the screen after a click.",

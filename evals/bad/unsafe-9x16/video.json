@@ -3,9 +3,7 @@
   "meta": {
     "id": "unsafe-9x16",
     "fps": 30,
-    "aspects": [
-      "9:16"
-    ],
+    "aspects": ["9:16"],
     "seed": 1,
     "genre": "vertical-short"
   },

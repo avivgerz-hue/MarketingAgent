@@ -31,6 +31,8 @@ const SPECS = {
     radius: 0.025,
   },
   browser: { ratio: 1.45, screen: { x: 0, y: 0.065, w: 1, h: 0 }, bezel: 0, radius: 0.012 },
+  desktop: { ratio: 1.5, screen: { x: 0, y: 0.055, w: 1, h: 0 }, bezel: 0, radius: 0.014 },
+  terminal: { ratio: 1.55, screen: { x: 0, y: 0.055, w: 1, h: 0 }, bezel: 0, radius: 0.014 },
 } as const;
 
 const BEZEL = "#15171c";
@@ -106,10 +108,16 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
     screen = { x: 0, y: bar, w, h: h - bar };
     const dot = (cx: number, color: string) =>
       `<div style="position:absolute;left:${px(cx)};top:${px(bar / 2 - w * 0.0065)};width:${px(w * 0.013)};height:${px(w * 0.013)};border-radius:50%;background:${color}"></div>`;
+    const windowed = props.kind === "desktop" || props.kind === "terminal";
     const urlW = w * 0.46;
     const urlText = props.url
       ? `<div style="position:absolute;left:${px(w * 0.5 - urlW / 2 + w * 0.02)};top:${px(bar / 2 - w * 0.0105)};width:${px(urlW - w * 0.03)};height:${px(w * 0.021)};line-height:${px(w * 0.021)};font:600 ${px(w * 0.0145)} 'Inter',sans-serif;color:${dark ? "#aeb4bf" : "#5c6270"};overflow:hidden;white-space:nowrap">${escapeHtml(props.url)}</div>`
       : "";
+    const night = dark || props.kind === "terminal";
+    const titleText =
+      windowed && (props.title || props.url)
+        ? `<div style="position:absolute;left:${px(w * 0.2)};top:${px(bar / 2 - w * 0.0105)};width:${px(w * 0.6)};height:${px(w * 0.021)};line-height:${px(w * 0.021)};text-align:center;font:600 ${px(w * 0.0145)} 'Inter',sans-serif;color:${night ? "#aeb4bf" : "#5c6270"};overflow:hidden;white-space:nowrap">${escapeHtml(props.title ?? props.url ?? "")}</div>`
+        : "";
     body =
       roundedRect(
         0,
@@ -117,20 +125,21 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
         w,
         h,
         radius,
-        `background:${dark ? "#1b1e24" : "#f2f3f5"};box-shadow:0 0 0 ${round(w * 0.0025)}px ${dark ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.12)"}`,
+        `background:${props.kind === "terminal" ? "#14161b" : dark ? "#1b1e24" : "#f2f3f5"};box-shadow:0 0 0 ${round(w * 0.0025)}px ${night ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.12)"}`,
       ) +
       dot(w * 0.022, "#ff6058") +
       dot(w * 0.044, "#ffbd2e") +
       dot(w * 0.066, "#28c940") +
-      roundedRect(
-        w * 0.5 - urlW / 2,
-        bar / 2 - w * 0.0125,
-        urlW,
-        w * 0.025,
-        w * 0.0125,
-        `background:${dark ? "#2a2e36" : "#ffffff"}`,
-      ) +
-      urlText;
+      (windowed
+        ? titleText
+        : roundedRect(
+            w * 0.5 - urlW / 2,
+            bar / 2 - w * 0.0125,
+            urlW,
+            w * 0.025,
+            w * 0.0125,
+            `background:${dark ? "#2a2e36" : "#ffffff"}`,
+          ) + urlText);
   }
 
   const inside = props.src
@@ -173,6 +182,60 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
         : "") +
       "</div>";
   }
+  // Notification toasts slide in from the top of the screen, hold, and leave.
+  for (const toast of props.toasts ?? []) {
+    const tw = sw * (props.kind === "phone" ? 0.9 : 0.42);
+    const th = tw * (toast.text ? 0.26 : 0.17);
+    const margin = sw * 0.03;
+    const hold = toast.hold ?? 2.2;
+    const track: Keyframe[] = [
+      [0, margin, -th - margin, 1, 0, 0],
+      [round(toast.t, 3), margin, -th - margin, 1, 0, 0],
+      [round(toast.t + 0.05, 3), margin, -th - margin, 1, 1, 0],
+      [round(toast.t + 0.5, 3), margin, margin, 1, 1, 0],
+      [round(toast.t + 0.5 + hold, 3), margin, margin, 1, 1, 0],
+      [round(toast.t + 0.95 + hold, 3), margin, -th - margin, 1, 0, 0],
+    ];
+    const left = props.kind === "phone" ? 0 : sw - tw - margin * 2;
+    overlays +=
+      `${kf(track, "", `left:${px(left)};width:${px(tw)};height:${px(th)};z-index:6;border-radius:${px(th * 0.26)};background:${dark ? "#2a2e36" : "#ffffff"};box-shadow:0 ${px(th * 0.12)} ${px(th * 0.4)} rgba(0,0,0,0.25);overflow:hidden`)}` +
+      `<div style="position:absolute;left:${px(th * 0.16)};top:${px(th * 0.18)};width:${px(th * 0.26)};height:${px(th * 0.26)};border-radius:${px(th * 0.07)};background:${style.colors.accent}"></div>` +
+      `<div style="position:absolute;left:${px(th * 0.56)};top:${px(th * 0.16)};width:${px(tw - th * 0.7)};font:700 ${px(th * 0.2)} '${style.fonts.text.family}',sans-serif;color:${dark ? "#f3f5f8" : "#14161b"};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(toast.title)}</div>` +
+      (toast.text
+        ? `<div style="position:absolute;left:${px(th * 0.56)};top:${px(th * 0.44)};width:${px(tw - th * 0.7)};font:500 ${px(th * 0.17)} '${style.fonts.text.family}',sans-serif;color:${dark ? "#aeb4bf" : "#5c6270"};line-height:1.25;overflow:hidden;max-height:${px(th * 0.46)}">${escapeHtml(toast.text)}</div>`
+        : "") +
+      "</div>";
+  }
+  // A modal slides up over a dimmed screen and stays.
+  for (const modal of props.modals ?? []) {
+    const mw = sw * 0.72;
+    const mh = sh * 0.34;
+    const dim: Keyframe[] = [
+      [0, 0, 0, 1, 0, 0],
+      [round(modal.t, 3), 0, 0, 1, 0, 0],
+      [round(modal.t + 0.35, 3), 0, 0, 1, 1, 0],
+    ];
+    overlays += `${kf(dim, "", `width:${px(sw)};height:${px(sh)};background:rgba(0,0,0,0.45);z-index:6`, true)}</div>`;
+    const rise: Keyframe[] = [
+      [0, (sw - mw) / 2, sh * 0.5, 0.96, 0, 0],
+      [round(modal.t, 3), (sw - mw) / 2, sh * 0.5, 0.96, 0, 0],
+      [round(modal.t + 0.5, 3), (sw - mw) / 2, (sh - mh) / 2, 1, 1, 0],
+    ];
+    overlays +=
+      kf(
+        rise,
+        "",
+        `width:${px(mw)};height:${px(mh)};z-index:7;border-radius:${px(mh * 0.1)};background:${dark ? "#2a2e36" : "#ffffff"};box-shadow:0 ${px(mh * 0.1)} ${px(mh * 0.3)} rgba(0,0,0,0.35)`,
+      ) +
+      `<div style="position:absolute;left:${px(mw * 0.08)};top:${px(mh * 0.12)};width:${px(mw * 0.84)};font:800 ${px(mh * 0.13)} '${style.fonts.text.family}',sans-serif;color:${dark ? "#f3f5f8" : "#14161b"}">${escapeHtml(modal.title)}</div>` +
+      (modal.text
+        ? `<div style="position:absolute;left:${px(mw * 0.08)};top:${px(mh * 0.34)};width:${px(mw * 0.84)};font:500 ${px(mh * 0.095)} '${style.fonts.text.family}',sans-serif;line-height:1.3;color:${dark ? "#aeb4bf" : "#5c6270"}">${escapeHtml(modal.text)}</div>`
+        : "") +
+      (modal.button
+        ? `<div style="position:absolute;right:${px(mw * 0.06)};bottom:${px(mh * 0.1)};padding:${px(mh * 0.05)} ${px(mh * 0.12)};border-radius:${px(mh * 0.08)};background:${style.colors.accent};color:${style.colors.ground};font:800 ${px(mh * 0.09)} '${style.fonts.text.family}',sans-serif">${escapeHtml(modal.button)}</div>`
+        : "") +
+      "</div>";
+  }
   const clicks = (props.cursor ?? []).filter((p) => p.click);
   for (const c of clicks) {
     const d = w * 0.075;
@@ -187,12 +250,25 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
       "</div>";
   }
   const zoomed = props.zooms && props.zooms.length > 0;
+  let scrolled = inside;
+  if (props.scroll && props.scroll.length > 0) {
+    // The screenshot is taller than the screen and scrolls: eased moves between offsets.
+    const track: Keyframe[] = [[0, 0, 0, 1, 1, 0]];
+    let y = 0;
+    for (const move of [...props.scroll].sort((a, b) => a.t - b.t)) {
+      track.push([round(move.t, 3), 0, y, 1, 1, 0]);
+      y = -move.to * sh;
+      track.push([round(move.t + (move.duration ?? 0.9), 3), 0, y, 1, 1, 0]);
+    }
+    overlayCount += 1;
+    scrolled = `<div ${kfAttr(track)} style="position:absolute;left:0;top:0;width:${px(sw)};height:${px(sh * (1 + Math.max(...props.scroll.map((m) => m.to))))};">${inside.replace(/inset:0/, "left:0;top:0;width:100%;height:100%").replace(/background-size:[a-z]+;background-position:[^;"]+/, "background-size:100% auto;background-position:top center")}</div>`;
+  }
   const content = zoomed
-    ? `<div ${kfAttr(zoomTrack(props.zooms ?? [], sw, sh))} style="position:absolute;left:0;top:0;width:${px(sw)};height:${px(sh)};transform-origin:0 0">${inside}${overlays}</div>`
-    : `${inside}${overlays}`;
+    ? `<div ${kfAttr(zoomTrack(props.zooms ?? [], sw, sh))} style="position:absolute;left:0;top:0;width:${px(sw)};height:${px(sh)};transform-origin:0 0">${scrolled}${overlays}</div>`
+    : `${scrolled}${overlays}`;
   if (zoomed) overlayCount += 1;
   const screenRadius =
-    props.kind === "browser"
+    props.kind === "browser" || props.kind === "desktop" || props.kind === "terminal"
       ? `0 0 ${round(radius)}px ${round(radius)}px`
       : `${round(radius * 0.72)}px`;
   const screenHtml = `<div style="position:absolute;left:${px(screen.x)};top:${px(screen.y)};width:${px(screen.w)};height:${px(screen.h)};border-radius:${screenRadius};overflow:hidden;background:${style.colors.groundLift}" data-screen>${content}</div>`;
@@ -240,6 +316,17 @@ function placeholderScreen(kind: string, s: Rect, style: BuildContext["style"]):
   const H = 100 * ratio;
   let out = `<div style="position:absolute;inset:0;background:${c.groundLift}"></div>`;
   if (kind === "blank") return out;
+  if (kind === "terminal") {
+    out = `<div style="position:absolute;inset:0;background:#14161b"></div>`;
+    const lines = Math.max(4, Math.floor((H - 8) / 6.2));
+    for (let i = 0; i < lines; i += 1) {
+      const y = 5 + i * 6.2;
+      const prompt = i % 3 === 0;
+      out += bar(4, y + 1, 2.2, 2, prompt ? c.accent : "#6b7280");
+      out += bar(8, y + 1, 14 + ((i * 13) % 40), 2, prompt ? "#e5e7eb" : "#9ca3af");
+    }
+    return out;
+  }
   if (kind === "list") {
     const rows = Math.max(4, Math.floor((H - 16) / 11));
     out += bar(5, 5, 40, 3.2, c.ink);

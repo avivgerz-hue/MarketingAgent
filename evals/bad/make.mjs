@@ -255,7 +255,9 @@ add("slow-exit", {
   title: "An exit slower than its entrance",
   why: "A line arrives in 0.4 s and leaves in 1.4 s, so the scene drags as it ends.",
   stage: "plan",
-  expect: [{ rule: "exit-slower-than-entrance", severity: "warning", scene: "drag", layer: "line" }],
+  expect: [
+    { rule: "exit-slower-than-entrance", severity: "warning", scene: "drag", layer: "line" },
+  ],
   video: film("slow-exit", [
     scene("drag", 5, [
       title("line", "Quick in, slow out", {

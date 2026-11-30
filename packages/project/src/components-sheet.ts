@@ -161,11 +161,17 @@ export function componentPages(): ComponentPage[] {
     name: "Devices",
     layers: [
       bg(),
-      label("Phone, laptop, browser window"),
+      label("Phone with a toast, laptop, browser, desktop app, terminal"),
       {
         id: "ph",
         component: "device",
-        props: { kind: "phone", screen: "chart" },
+        props: {
+          kind: "phone",
+          screen: "chart",
+          toasts: [
+            { t: 0.2, title: "Food is at 80 percent", text: "$62 left this month.", hold: 8 },
+          ],
+        },
         layout: grid(1, 3, 2, 10),
         in: at(0),
       },
@@ -184,11 +190,18 @@ export function componentPages(): ComponentPage[] {
         in: at(2),
       },
       {
-        id: "tb",
+        id: "ds",
         component: "device",
-        props: { kind: "tablet", screen: "chat" },
-        layout: grid(9, 4, 4, 6),
+        props: { kind: "desktop", title: "Nest", screen: "list" },
+        layout: grid(9, 4, 2, 5),
         in: at(3),
+      },
+      {
+        id: "tm",
+        component: "device",
+        props: { kind: "terminal", title: "zsh", screen: "terminal" },
+        layout: grid(9, 4, 7, 5),
+        in: at(4),
       },
     ] as Layer[],
   });
@@ -342,7 +355,7 @@ export function componentPages(): ComponentPage[] {
           ],
           highlight: true,
         },
-        layout: grid(3, 8, 9, 4),
+        layout: grid(3, 8, 10, 3),
         in: at(2),
       },
     ] as Layer[],
