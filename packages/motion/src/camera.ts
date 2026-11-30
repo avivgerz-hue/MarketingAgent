@@ -1,5 +1,5 @@
 import type { EaseFn, EaseName } from "./easing.js";
-import type { Timeline } from "./timeline.js";
+import { Timeline } from "./timeline.js";
 
 export interface CameraState {
   /** Pan as a share of the canvas width. Positive moves the camera right, so content moves left. */
@@ -107,4 +107,47 @@ export class Camera {
     this.timeline.to(this.state, target, { at, duration, ease });
     return this;
   }
+}
+
+/**
+ * Where a camera is at a time, for tools that need to know where a thing lands on screen (a magic
+ * move starts and ends under the camera of two different scenes). Runs the same moves the renderer
+ * runs, on a stand in for the world.
+ */
+export function cameraStateAt(
+  camera: {
+    size: { width: number; height: number };
+    start?:
+      | {
+          x?: number | undefined;
+          y?: number | undefined;
+          zoom?: number | undefined;
+          rotate?: number | undefined;
+        }
+      | undefined;
+    moves: CameraMove[];
+  },
+  time: number,
+): CameraState {
+  const element = { style: { setProperty() {}, getPropertyValue: () => "" } };
+  const horizon = Math.max(1, time + 1, ...camera.moves.map((m) => m.at + m.duration + 1));
+  const timeline = new Timeline({ duration: horizon, resolve: () => [] });
+  const cam = new Camera(timeline, element, camera.size, camera.start);
+  for (const move of camera.moves) cam.move(move);
+  timeline.time(Math.max(0, Math.min(horizon, time)));
+  return { ...cam.state };
+}
+
+/** Where a point of the canvas lands on screen under a camera state (rotation is ignored). */
+export function cameraMapPoint(
+  state: CameraState,
+  size: { width: number; height: number },
+  point: { x: number; y: number },
+): { x: number; y: number } {
+  const fx = state.fx * size.width;
+  const fy = state.fy * size.height;
+  return {
+    x: fx + state.zoom * (point.x - fx - state.x * size.width),
+    y: fy + state.zoom * (point.y - fy - state.y * size.height),
+  };
 }

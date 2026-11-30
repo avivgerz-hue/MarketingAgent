@@ -109,5 +109,12 @@ export function buildShape(layer: ShapeLayer, ctx: BuildContext): Built {
     fonts: [],
     readWords: 0,
     diagnostics,
+    meta: {
+      kind: props.kind,
+      fill,
+      stroke,
+      radius:
+        props.kind === "rect" ? ((props.radius ?? style.shape.radius) * Math.min(w, h)) / 2 : 0,
+    },
   };
 }

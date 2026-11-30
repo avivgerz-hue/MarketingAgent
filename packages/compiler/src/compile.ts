@@ -49,8 +49,16 @@ import {
   type Slot,
   seedOf,
 } from "./defaults.js";
-import { flowOfTransition } from "./flow.js";
-import type { CompiledFilm, CompiledScene, CompileOptions, LayerInfo, Mount } from "./types.js";
+import { DEFAULT_DIRECTION, flowOfTransition } from "./flow.js";
+import { planMagic } from "./magic.js";
+import type {
+  CompiledFilm,
+  CompiledMagic,
+  CompiledScene,
+  CompileOptions,
+  LayerInfo,
+  Mount,
+} from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
 export const COMPILER_VERSION = 7;
@@ -130,6 +138,10 @@ function compileScene(
   scene: Scene,
   index: number,
   overlay?: { timing: ResolvedScene },
+  magic?: {
+    hideFrom?: Map<string, number> | undefined;
+    hideUntil?: Map<string, number> | undefined;
+  },
 ): CompiledScene {
   const timing = overlay?.timing ?? (film.timing.scenes[index] as ResolvedScene);
   const { video, style, canvas } = film;
@@ -222,8 +234,8 @@ function compileScene(
               : {}),
           }
         : undefined;
-      const animIn = authoredIn ? resolve("in", authoredIn, [...base, "in"]) : undefined;
-      const animOut = authoredOut ? resolve("out", authoredOut, [...base, "out"]) : undefined;
+      let animIn = authoredIn ? resolve("in", authoredIn, [...base, "in"]) : undefined;
+      let animOut = authoredOut ? resolve("out", authoredOut, [...base, "out"]) : undefined;
       const during = (layer.during ?? []).flatMap((a, k) => {
         const resolved = resolve("during", a, [...base, "during", k]);
         if (!resolved) return [];
@@ -234,6 +246,31 @@ function compileScene(
             : { ...resolved, unit: "block" as Unit },
         ];
       });
+      // A magic move: the object travels on a layer of its own while this one is out of the way.
+      const hideFrom = magic?.hideFrom?.get(layer.id);
+      const hideUntil = magic?.hideUntil?.get(layer.id);
+      if (hideFrom !== undefined) {
+        animOut = undefined;
+        during.push({
+          preset: "fade",
+          at: hideFrom,
+          duration: 0.001,
+          ease: "drift",
+          unit: "block",
+          to: { opacity: 0 },
+        });
+      }
+      if (hideUntil !== undefined) {
+        animIn = undefined;
+        during.push({
+          preset: "fade",
+          at: hideUntil,
+          duration: 0.001,
+          ease: "drift",
+          unit: "block",
+          enter: true,
+        });
+      }
       // Secondary motion: a held object drifts a little, in the packs whose vector wants it.
       const secondary = principlesOf(style).secondary;
       if (
@@ -491,6 +528,14 @@ function compileScene(
         from: animIn ? animIn.at : 0,
         to: animOut ? finishTime(animOut, countOf(animOut.unit)) : timing.duration,
         fixed: needs.fixed,
+        box: built.box,
+        ...(layer.key ? { key: layer.key } : {}),
+        paint: {
+          kind: typeof built.meta?.kind === "string" ? built.meta.kind : undefined,
+          fill: typeof built.meta?.fill === "string" ? built.meta.fill : undefined,
+          color: built.text?.color,
+          radius: typeof built.meta?.radius === "number" ? built.meta.radius : undefined,
+        },
       });
       planLayers.push({
         id: layer.id,
@@ -809,8 +854,55 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   assets.set("assets/ma-motion.js", new TextEncoder().encode(runtime));
 
   const context = { video, opts, style, canvas, timing, assets };
-  const scenes = video.scenes.map((scene, i) => compileScene(context, scene, i));
-  const diagnostics = [...expanded.diagnostics, ...scenes.flatMap((scene) => scene.diagnostics)];
+  let scenes = video.scenes.map((scene, i) => compileScene(context, scene, i));
+  // Continuity across cuts: motivated transitions hide the objects they carry and compile the carrier.
+  const magicPlan = planMagic({
+    scenes: video.scenes,
+    compiled: scenes,
+    transitions: timing.transitions,
+    canvas,
+    style,
+    fps,
+    directionOf: (i) =>
+      timing.transitions[i]?.direction ??
+      DEFAULT_DIRECTION[(timing.transitions[i]?.type ?? "push") as keyof typeof DEFAULT_DIRECTION],
+  });
+  if (magicPlan.hideFrom.size > 0 || magicPlan.hideUntil.size > 0) {
+    scenes = scenes.map((compiled, i) => {
+      const id = (video.scenes[i] as Scene).id;
+      const hideFrom = magicPlan.hideFrom.get(id);
+      const hideUntil = magicPlan.hideUntil.get(id);
+      return hideFrom || hideUntil
+        ? compileScene(context, video.scenes[i] as Scene, i, undefined, { hideFrom, hideUntil })
+        : compiled;
+    });
+  }
+  const magic: CompiledMagic[] = magicPlan.plans.map((plan) => {
+    const t = timing.transitions[plan.transition] as NonNullable<
+      (typeof timing.transitions)[number]
+    >;
+    const carrier = plan.carrier
+      ? compileScene(context, plan.carrier, scenes.length + 1 + plan.transition, {
+          timing: {
+            id: plan.carrier.id,
+            index: scenes.length + 1 + plan.transition,
+            start: t.startFrame / fps,
+            end: t.endFrame / fps,
+            duration: t.seconds,
+            startFrame: t.startFrame,
+            endFrame: t.endFrame,
+            frames: t.frames,
+          } as ResolvedScene,
+        })
+      : undefined;
+    const { carrier: _synthetic, ...rest } = plan;
+    return { ...rest, scene: carrier } as CompiledMagic;
+  });
+  const diagnostics = [
+    ...expanded.diagnostics,
+    ...magicPlan.diagnostics,
+    ...scenes.flatMap((scene) => scene.diagnostics),
+  ];
   for (const t of timing.transitions) {
     if (!style.motion.transitions.includes(t.type) && !MOTIVATED.has(t.type)) {
       diagnostics.push({
@@ -828,6 +920,7 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
     compiler: COMPILER_VERSION,
     runtime: hashOf(runtime),
     sceneHashes: scenes.map((s) => s.hash),
+    magic: magic.map((m) => [m.transition, m.scene?.hash, m.focus, m.edge]),
   });
   return {
     video,
@@ -838,6 +931,7 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
     timing,
     scenes,
     ...(captions ? { captions, captionCues: opts.captions?.cues ?? [] } : {}),
+    ...(magic.length > 0 ? { magic } : {}),
     diagnostics,
     assets,
     fingerprint,

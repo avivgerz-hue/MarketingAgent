@@ -131,6 +131,8 @@ export interface ResolvedTransition {
   type: TransitionType;
   direction: Transition["direction"];
   ease: Transition["ease"];
+  /** The layer key a motivated transition is built around. */
+  key?: string | undefined;
   startFrame: number;
   endFrame: number;
   frames: number;
@@ -278,6 +280,7 @@ export function resolveTiming(video: VideoJson, fps: number): ResolvedTiming {
           type,
           direction: transition.direction,
           ease: transition.ease,
+          ...(transition.key ? { key: transition.key } : {}),
           startFrame,
           endFrame: previous.endFrame,
           frames: overlap,

@@ -777,26 +777,28 @@ function apply(
       const morph = anim.morph;
       if (!morph) throw new Error(`The morph animation on layer "${layer.id}" needs "morph".`);
       tl.set(targets, { transformOrigin: `${morph.origin.x}px ${morph.origin.y}px` }, 0);
-      const state = { p: 0 };
-      tl.fromTo(state as unknown as object, { p: 0 }, { p: 1 }, opts);
+      // Progress lives on the element as a custom property, so graphs and lint can read it.
+      tl.fromTo(targets, { "--morph": 0 }, { "--morph": 1 }, opts);
       const blend = (pair: [string, string] | undefined, p: number): string | undefined => {
         if (!pair) return undefined;
         const a = parseColor(pair[0]);
         const b = parseColor(pair[1]);
         return a && b ? formatColor(mixColors(a, b, Math.min(1, Math.max(0, p)))) : pair[1];
       };
-      tl.addApplier(() => {
-        const p = state.p;
-        const lerp = (a: number, b: number) => a + (b - a) * p;
-        const sx = lerp(morph.from.sx, morph.to.sx);
-        const sy = lerp(morph.from.sy, morph.to.sy);
-        const transform = `translate(${lerp(morph.from.cx, morph.to.cx).toFixed(2)}px, ${lerp(morph.from.cy, morph.to.cy).toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      tl.addApplier((time) => {
         for (const target of targets) {
+          const progress = tl.sample(target, "--morph", time);
+          const p = typeof progress === "number" ? progress : 0;
+          const lerp = (a: number, b: number) => a + (b - a) * p;
+          const sx = lerp(morph.from.sx, morph.to.sx);
+          const sy = lerp(morph.from.sy, morph.to.sy);
+          const transform = `translate(${lerp(morph.from.cx, morph.to.cx).toFixed(2)}px, ${lerp(morph.from.cy, morph.to.cy).toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
           const el = target as {
             style: { setProperty(n: string, v: string): void };
             querySelectorAll?: (s: string) => ArrayLike<{
               style: { setProperty(n: string, v: string): void };
               setAttribute(n: string, v: string): void;
+              tagName: string;
             }>;
           };
           el.style.setProperty("transform", transform);
@@ -810,7 +812,7 @@ function apply(
           }
           for (const node of Array.from(el.querySelectorAll?.("[data-p]") ?? [])) {
             if (fill) node.setAttribute("fill", fill);
-            if (morph.radius) {
+            if (morph.radius && node.tagName === "rect") {
               // The radius is what the viewer sees after the scale, so it is divided by it.
               const r = lerp(morph.radius[0], morph.radius[1]);
               node.setAttribute("rx", (r / Math.max(0.01, sx)).toFixed(3));

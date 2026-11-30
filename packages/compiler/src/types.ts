@@ -10,6 +10,7 @@ import type {
 } from "@marketingagent/schema";
 import type { CaptionCue, CaptionFile } from "./captions.js";
 import type { ChoreoSummary } from "./choreography.js";
+import type { MagicPlan } from "./magic.js";
 
 export type { Diagnostic };
 
@@ -61,6 +62,19 @@ export interface LayerInfo {
   to: number;
   /** Whether the layer is fixed to the screen (a caption, a progress bar). */
   fixed: boolean;
+  /** The layer's own box, where its element sits (the ink is inside it). */
+  box: { x: number; y: number; w: number; h: number };
+  /** The key that ties it to a layer of the next or previous scene for a magic move. */
+  key?: string | undefined;
+  /** What a morph needs to blend: the kind of shape, its fill, its corner radius in pixels. */
+  paint?:
+    | {
+        kind?: string | undefined;
+        fill?: string | undefined;
+        color?: string | undefined;
+        radius?: number | undefined;
+      }
+    | undefined;
 }
 
 export interface Mount {
@@ -95,6 +109,11 @@ export interface CompiledScene {
   choreography?: ChoreoSummary | undefined;
 }
 
+/** A motivated transition with what it needs to render: the compiled carrier layer, a focus point, an edge. */
+export interface CompiledMagic extends Omit<MagicPlan, "carrier"> {
+  scene?: CompiledScene | undefined;
+}
+
 export interface CompiledFilm {
   video: VideoJson;
   aspect: Aspect;
@@ -110,6 +129,8 @@ export interface CompiledFilm {
   diagnostics: Diagnostic[];
   /** Files every render project needs: fonts, images, the motion runtime. Keyed by project path. */
   assets: Map<string, Uint8Array>;
+  /** Motivated transitions (magic move, zoom into, carry), by transition index. */
+  magic?: CompiledMagic[];
   /** Hash of everything shared by every scene: compiler, runtime and fonts. */
   fingerprint: string;
 }

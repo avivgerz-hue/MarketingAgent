@@ -78,6 +78,19 @@ export function buildStitchedProject(
         ? [host(fromId, cursor, spec.frames * sub), host(toId, cursor, spec.frames * sub)]
         : [host(toId, cursor, spec.frames * sub), host(fromId, cursor, spec.frames * sub)];
       hosts.push(...pair);
+      // The object a motivated transition carries sits above both scenes.
+      if (ref.magic?.scene) {
+        const carrierId = `m${n}`;
+        files.set(
+          `compositions/${carrierId}.html`,
+          ref.magic.scene.composition({
+            id: carrierId,
+            offsetSec: spec.fromFrame / fps,
+            durationSec: spec.frames / fps,
+          }),
+        );
+        hosts.push(host(carrierId, cursor, spec.frames * sub));
+      }
       const overlayId = `o${n}`;
       const overlay = transitionOverlay(ref.type, overlayId);
       if (overlay) hosts.push(overlay);
@@ -92,6 +105,8 @@ export function buildStitchedProject(
         to: `#${toId}`,
         size: { width: canvas.width, height: canvas.height },
         ...(overlay ? { overlay: `#${overlayId}` } : {}),
+        ...(ref.magic?.focus ? { focus: ref.magic.focus } : {}),
+        ...(ref.magic?.edge ? { edge: ref.magic.edge } : {}),
         seed: film.video.meta.seed + ref.index,
       });
     }

@@ -2,7 +2,7 @@ import type { TransitionKind } from "@marketingagent/motion";
 import { hashOf } from "@marketingagent/schema";
 import { COMPILER_VERSION } from "./compile.js";
 import { DEFAULT_DIRECTION } from "./flow.js";
-import type { CompiledFilm, CompiledScene } from "./types.js";
+import type { CompiledFilm, CompiledMagic, CompiledScene } from "./types.js";
 
 /**
  * A film is cut into segments that never overlap in time: the part of each scene that is shown
@@ -53,6 +53,8 @@ export interface TransitionRef {
   fromLocalStart: number;
   frames: number;
   filmStart: number;
+  /** What a motivated transition adds: the carrier layer, a focus, an edge. */
+  magic?: CompiledMagic | undefined;
 }
 
 export function transitionRefs(film: CompiledFilm): TransitionRef[] {
@@ -71,6 +73,9 @@ export function transitionRefs(film: CompiledFilm): TransitionRef[] {
       fromLocalStart: t.startFrame - from.timing.startFrame,
       frames: t.frames,
       filmStart: t.startFrame,
+      ...(film.magic?.find((m) => m.transition === index)
+        ? { magic: film.magic.find((m) => m.transition === index) }
+        : {}),
     };
   });
 }
@@ -132,6 +137,9 @@ const MOVING_TRANSITIONS: ReadonlySet<string> = new Set([
   "whip-pan",
   "flip",
   "shape-morph",
+  "magic-move",
+  "zoom-into",
+  "carry",
 ]);
 
 export function bodyKey(
@@ -171,6 +179,9 @@ export function transitionKey(
     type: ref.type,
     direction: ref.direction,
     ease: ref.ease,
+    magic: ref.magic
+      ? [ref.magic.scene?.hash, ref.magic.focus, ref.magic.edge, ref.magic.keys]
+      : null,
   });
 }
 
