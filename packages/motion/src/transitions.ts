@@ -92,6 +92,30 @@ export function transitionOverlay(type: TransitionKind, id: string): string {
   return "";
 }
 
+/**
+ * The luminance matte of a luma dissolve at a progress from 0 to 1, as an SVG data URI. Fractal
+ * noise (seeded, so the same film gets the same clouds) is turned grey and thresholded with a soft
+ * edge: white where the new scene shows. The matte is small and stretched over the frame, so
+ * the clouds are soft and it costs nothing to rasterise every frame.
+ */
+export function lumaMatte(seed: number, progress: number): string {
+  const soft = 0.2;
+  // Slides the threshold from below the darkest grey to above the lightest one.
+  const level = -soft + (1 + 2 * soft) * Math.min(1, Math.max(0, progress));
+  const slope = -(1 / soft);
+  const intercept = level / soft + 0.5;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="108" viewBox="0 0 192 108">` +
+    `<filter id="m" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="${Math.abs(Math.floor(seed)) % 9973}"/>` +
+    `<feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1"/>` +
+    `<feComponentTransfer><feFuncR type="linear" slope="${slope.toFixed(3)}" intercept="${intercept.toFixed(4)}"/>` +
+    `<feFuncG type="linear" slope="${slope.toFixed(3)}" intercept="${intercept.toFixed(4)}"/>` +
+    `<feFuncB type="linear" slope="${slope.toFixed(3)}" intercept="${intercept.toFixed(4)}"/></feComponentTransfer></filter>` +
+    `<rect width="192" height="108" filter="url(#m)"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 /** Everything that is not visible yet is hidden with a one frame switch, never a fade. */
 const SWITCH = 0.001;
 
@@ -421,26 +445,32 @@ export function applyTransition(tl: Timeline, plan: TransitionPlan): void {
       break;
     }
     case "luma-dissolve": {
-      // A halftone matte: dots grow until they merge. Dots at the far edge start later.
-      const cell = Math.round(plan.size.width / 32);
-      tl.set(
-        to,
-        {
-          ...mask(
-            `radial-gradient(circle at 50% 50%, #000 var(--d), transparent calc(var(--d) + 1.5px)), linear-gradient(${ANGLE[dir]}deg, #000, #000)`,
-          ),
-          ...maskSize(`${cell}px ${cell}px, 100% 100%`),
-          maskComposite: "intersect",
-          WebkitMaskComposite: "source-in",
-        },
-        0,
-      );
-      tl.fromTo(
-        to,
-        { "--d": "0px" },
-        { "--d": `${Math.round(cell * 0.78)}px` },
-        { at, duration, ease: resolveEase("inOut") },
-      );
+      // A true luminance matte. A seeded cloud of grey is the matte; the new scene shows wherever
+      // the matte is darker than a level that rises with time, so it blooms out of the dark parts
+      // first and the last bright specks fill in at the end.
+      const els = tl.targets(to) as { style: { setProperty(n: string, v: string): void } }[];
+      tl.fromTo(to, { "--luma": 0 }, { "--luma": 1 }, { at, duration, ease: resolveEase("inOut") });
+      const seed = plan.seed ?? 0;
+      const target = tl.targets(to)[0];
+      tl.addApplier((time) => {
+        const raw = target ? tl.sample(target, "--luma", time) : undefined;
+        const progress = typeof raw === "number" ? raw : time >= at + duration ? 1 : 0;
+        for (const el of els) {
+          if (progress >= 1) {
+            for (const name of ["mask-image", "-webkit-mask-image"])
+              el.style.setProperty(name, "none");
+            continue;
+          }
+          const matte = `url("${lumaMatte(seed, progress)}")`;
+          el.style.setProperty("mask-image", matte);
+          el.style.setProperty("-webkit-mask-image", matte);
+          el.style.setProperty("mask-mode", "luminance");
+          el.style.setProperty("mask-size", "100% 100%");
+          el.style.setProperty("-webkit-mask-size", "100% 100%");
+          el.style.setProperty("mask-repeat", "no-repeat");
+        }
+      });
+      tl.fromTo(from, { scale: 1 }, { scale: 0.98 }, opts);
       break;
     }
     case "blinds": {

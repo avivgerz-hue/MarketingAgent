@@ -168,3 +168,18 @@ naming the field. Times inside params (`at`, `time`) accept seconds or a marker 
 
 `check --platform tiktok|reels|shorts|all` warns (`platform-ui`) about content under that
 platform's buttons, header or caption area on 9:16.
+
+
+## Object transitions
+
+`magic-move`, `zoom-into` and `carry` are built around a layer `key`, not around the style. They are never
+reported as off style. See "Continuity across cuts" in `animation.md`. In `transitionOut`:
+
+```json
+{ "type": "magic-move", "duration": 0.8 }
+{ "type": "zoom-into", "key": "phone" }
+{ "type": "carry", "key": "bar", "direction": "right" }
+```
+
+A layer's `parent` (another layer's id) makes the choreographer enter it after its parent and leave it before, and a
+scene's `choreography` (`order`, `flow`, `exit`) overrides the choreographer.

@@ -2,8 +2,10 @@ import { tmpdir } from "node:os";
 import { parseArgs } from "node:util";
 import { EngineError, HyperFramesEngine, MediaError, PRODUCT, run } from "@marketingagent/engine";
 import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketingagent/project";
+import { animatorsCommand } from "./commands/animators.js";
 import { AUDIO_COMMANDS } from "./commands/audio.js";
 import { captureCommand } from "./commands/capture.js";
+import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
 import { doctorCommand } from "./commands/doctor.js";
@@ -43,6 +45,8 @@ export const COMMANDS: readonly Command[] = [
   critiqueCommand,
   stylesCommand,
   templatesCommand,
+  animatorsCommand,
+  componentsCommand,
   genresCommand,
   captureCommand,
   safezonesCommand,

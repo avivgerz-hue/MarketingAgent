@@ -7,7 +7,7 @@ import {
   type UnitCounts,
 } from "@marketingagent/motion";
 import type { ChoreoSummary } from "./choreography.js";
-import { finishTime, principlesOf } from "./defaults.js";
+import { finishTime, principlesOf, readyTime } from "./defaults.js";
 import type { CompiledFilm, CompiledScene, LayerInfo } from "./types.js";
 
 /**
@@ -43,6 +43,8 @@ export interface MotionAnimation {
   drag?: number | undefined;
   /** For animate: which kinetic typography animator. */
   animator?: string | undefined;
+  /** When the words can be read, scene seconds (the reading time model of the animator). */
+  readyAt?: number | undefined;
   /** The longest straight run of a move, in canvas pixels (slides and tweens). For the arc rule. */
   travel?: number | undefined;
 }
@@ -190,6 +192,7 @@ function summarize(
     ...(anim.squash ? { squash: anim.squash } : {}),
     ...(anim.drag ? { drag: anim.drag } : {}),
     ...(anim.animator ? { animator: anim.animator } : {}),
+    ...(anim.animator ? { readyAt: Number(readyTime(anim, only).toFixed(4)) } : {}),
     ...(travelOf(anim, size) > 0 ? { travel: Math.round(travelOf(anim, size)) } : {}),
     // A slow tween in the background (a float, a drift) is secondary motion: it does not announce
     // anything, so it is not counted as something starting or something moving.

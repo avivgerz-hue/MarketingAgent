@@ -17,6 +17,7 @@ import {
   LOUDNESS_TARGET_NAMES,
   MUSIC_MOODS,
   MUSIC_PROVIDERS,
+  PERSON_POSES,
   ROLES,
   SFX_DENSITIES,
   TEXT_ANIMATOR_IDS,
@@ -367,6 +368,16 @@ export const AnimationSchema = z
       .describe(
         'For preset "animate": which kinetic typography animator. `marketingagent animators list` shows them all.',
       ),
+    path: z
+      .string()
+      .optional()
+      .describe(
+        "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
+      ),
+    shape: z
+      .enum(["circle", "diamond", "ellipse", "star"])
+      .optional()
+      .describe("For shape-reveal: the shape the layer is revealed through."),
     anticipate: z
       .number()
       .min(0)
@@ -497,7 +508,15 @@ const ListProps = z
   .strict();
 const ShapeProps = z
   .object({
-    kind: z.enum(["rect", "ellipse", "line", "path"]),
+    kind: z.enum(["rect", "ellipse", "line", "path", "blob"]),
+    seed: z.number().int().optional().describe("For blob: the same seed gives the same blob."),
+    points: z.number().int().min(5).max(12).optional().describe("For blob: number of lobes."),
+    irregularity: z
+      .number()
+      .min(0)
+      .max(0.6)
+      .optional()
+      .describe("For blob: how far from a circle."),
     fill: ColorRefSchema.optional(),
     stroke: ColorRefSchema.optional(),
     strokeWidth: z
@@ -546,6 +565,31 @@ const BackgroundProps = z
     angle: z.number().optional(),
     grain: z.number().min(0).max(0.3).optional(),
     vignette: z.number().min(0).max(1).optional(),
+    shader: z
+      .enum(["mesh", "flow", "aurora", "halftone", "scanlines", "grain", "paper", "particles"])
+      .optional()
+      .describe(
+        "A procedural background drawn over the ground, a pure function of the film clock and the seed. Runs on the CPU.",
+      ),
+    seed: z.number().int().optional().describe("For shader: the same seed draws the same picture."),
+    speed: z
+      .number()
+      .min(0)
+      .max(8)
+      .optional()
+      .describe("For shader: how fast time runs. Default 1."),
+    quality: z
+      .enum(["high", "medium", "low"])
+      .optional()
+      .describe(
+        "For shader: the CPU fallback level. high draws 960 pixels wide, medium 480, low 240 with the cheapest version of each effect. Default medium.",
+      ),
+    intensity: z
+      .number()
+      .min(0)
+      .max(1)
+      .optional()
+      .describe("For shader: how strong it is. Default 0.8."),
   })
   .strict();
 
@@ -729,6 +773,126 @@ const LogoProps = z
   })
   .strict();
 
+const Pt = z
+  .object({ x: z.number().min(-0.25).max(1.25), y: z.number().min(-0.25).max(1.25) })
+  .strict();
+
+const CalloutProps = z
+  .object({
+    kind: z
+      .enum(["arrow", "box", "circle", "underline", "spotlight", "pointer", "magnifier", "bracket"])
+      .describe(
+        "arrow draws a curve from `from` to `to`; box, circle and underline mark a region (`at` and `size`); spotlight dims everything but a region; pointer is a label on a leader line to `to`; magnifier zooms an image `src` inside a lens; bracket spans `from` to `to` with a label.",
+      ),
+    from: Pt.optional().describe("Start, as shares of the layer's box."),
+    to: Pt.optional().describe("Target, as shares of the layer's box."),
+    at: Pt.optional().describe("Centre of the marked region, as shares of the layer's box."),
+    size: z
+      .object({ w: z.number().min(0.005).max(2), h: z.number().min(0.005).max(2) })
+      .strict()
+      .optional()
+      .describe("Size of the marked region, as shares of the layer's box."),
+    curve: z.number().min(-1).max(1).optional().describe("Bend of an arrow: 0 is straight."),
+    label: z.string().optional(),
+    side: z.enum(["above", "below", "left", "right"]).optional().describe("Where the label sits."),
+    color: ColorRefSchema.optional(),
+    strokeWidth: z
+      .number()
+      .min(1)
+      .max(40)
+      .optional()
+      .describe("Pixels at a 1080 pixel short side."),
+    src: z.string().optional().describe("For magnifier: the image inside the lens."),
+    zoom: z.number().min(1.2).max(8).optional().describe("For magnifier: how much it enlarges."),
+    dim: z.number().min(0).max(1).optional().describe("For spotlight: how dark the rest goes."),
+  })
+  .strict();
+
+const IllustrationProps = z
+  .object({
+    kind: z.enum(["object", "person", "iso"]),
+    name: z
+      .string()
+      .optional()
+      .describe(
+        "For object: a name from the kit, like money/coin. `components list` has them all.",
+      ),
+    pose: z.enum(PERSON_POSES).optional().describe("For person."),
+    shirt: ColorRefSchema.optional(),
+    pants: ColorRefSchema.optional(),
+    skin: ColorRefSchema.optional(),
+    hair: ColorRefSchema.optional(),
+    tone: ColorRefSchema.optional().describe("For object: the main color. Default: the accent."),
+    flip: z.boolean().optional(),
+    blocks: z
+      .array(
+        z
+          .object({
+            x: z.number().int().min(0).max(20),
+            y: z.number().int().min(0).max(20),
+            w: z.number().int().min(1).max(12).optional(),
+            d: z.number().int().min(1).max(12).optional(),
+            h: z.number().min(0.1).max(12).optional(),
+            z: z.number().min(0).max(12).optional(),
+            color: ColorRefSchema.optional(),
+          })
+          .strict(),
+      )
+      .max(60)
+      .optional()
+      .describe("For iso: boxes on an isometric grid. x and y are cells, h their height."),
+  })
+  .strict();
+
+const CardProps = z
+  .object({
+    kind: z.enum(["quote", "pricing", "features", "stats", "badge", "cta", "table", "stepper"]),
+    quote: z
+      .string()
+      .optional()
+      .describe("A real quote from a real person that the user gave you. Never invent one."),
+    author: z.string().optional(),
+    role: z.string().optional(),
+    plan: z.string().optional(),
+    price: z.string().optional(),
+    period: z.string().optional(),
+    features: z.array(z.string()).max(8).optional(),
+    highlight: z.boolean().optional().describe("Draw the card in the accent color."),
+    items: z
+      .array(
+        z
+          .object({ title: z.string(), text: z.string().optional(), icon: z.string().optional() })
+          .strict(),
+      )
+      .max(9)
+      .optional(),
+    columns: z
+      .array(z.string())
+      .max(5)
+      .optional()
+      .describe("Table headings, or feature columns count as a number via `grid`."),
+    grid: z.number().int().min(1).max(4).optional().describe("Columns of a feature grid."),
+    rows: z.array(z.array(z.string())).max(10).optional(),
+    stats: z
+      .array(z.object({ value: z.string(), label: z.string() }).strict())
+      .max(5)
+      .optional(),
+    text: z.string().optional().describe("The words of a badge."),
+    icon: z.string().optional(),
+    headline: z.string().optional(),
+    button: z.string().optional(),
+    url: z.string().optional(),
+    steps: z.array(z.string()).max(6).optional(),
+    active: z
+      .number()
+      .int()
+      .min(0)
+      .max(5)
+      .optional()
+      .describe("For stepper: the step that is current."),
+  })
+  .strict();
+
 const layerBase = {
   id,
   key: z
@@ -790,6 +954,11 @@ export const LayerSchema = z.discriminatedUnion("component", [
   z.object({ ...layerBase, component: z.literal("math"), props: MathProps }).strict(),
   z.object({ ...layerBase, component: z.literal("diagram"), props: DiagramProps }).strict(),
   z.object({ ...layerBase, component: z.literal("logo"), props: LogoProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("callout"), props: CalloutProps }).strict(),
+  z
+    .object({ ...layerBase, component: z.literal("illustration"), props: IllustrationProps })
+    .strict(),
+  z.object({ ...layerBase, component: z.literal("card"), props: CardProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 
@@ -846,11 +1015,59 @@ export const CameraSchema = z
           })
           .strict(),
       )
-      .min(1),
+      .default([]),
+    handheld: z
+      .union([z.boolean(), z.number().min(0).max(0.03)])
+      .optional()
+      .describe(
+        "Seeded handheld shake. true uses the pack's own amount (or a small one), a number is a share of the frame width, false keeps the camera locked. The cinematic pack shakes by default.",
+      ),
+    whip: z
+      .number()
+      .min(0)
+      .max(80)
+      .optional()
+      .describe(
+        "Directional motion blur while the camera moves fast (a whip pan), the most it smears in pixels at a 1080 pixel short side.",
+      ),
+    focus: z
+      .object({
+        start: z
+          .number()
+          .min(-1)
+          .max(1)
+          .optional()
+          .describe("Depth that is sharp at the start. Default 0, the focus plane."),
+        maxBlur: z
+          .number()
+          .min(0)
+          .max(60)
+          .optional()
+          .describe(
+            "Blur in pixels (at 1080) of a layer one full depth unit from the focus. Default 14.",
+          ),
+        pulls: z
+          .array(
+            z
+              .object({
+                at: LocalTimeSchema,
+                duration: z.number().positive(),
+                depth: z.number().min(-1).max(1),
+                ease: Ease.optional(),
+              })
+              .strict(),
+          )
+          .min(1),
+      })
+      .strict()
+      .optional()
+      .describe(
+        "A focus pull (rack focus): layers with a `depth` away from the sharp depth blur, and the sharp depth moves on cue.",
+      ),
   })
   .strict()
   .describe(
-    "A 2D camera over the scene's layers. x and y are shares of the canvas width and height.",
+    "A 2D camera over the scene's layers. x and y are shares of the canvas width and height. Layers with a `depth` follow the camera by different amounts (parallax).",
   );
 export type Camera = z.infer<typeof CameraSchema>;
 

@@ -138,6 +138,12 @@ export const TokensSchema = z
         radius: z.number().min(0).max(1).describe("Corner radius of rectangles, 0 square, 1 pill."),
         stroke: z.number().min(0).describe("Default stroke width in pixels at 1080."),
         depth: z.enum(DEPTH_STYLES).describe("How raised surfaces look."),
+        illustration: z
+          .enum(["flat", "hard", "cutout", "sketch", "outline"])
+          .default("flat")
+          .describe(
+            "How the illustration kit is drawn: flat fills, hard ink outline with an offset shadow, paper cutouts, a hand drawn sketch, or outline only.",
+          ),
       })
       .strict(),
     ground: z

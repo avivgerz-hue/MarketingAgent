@@ -59,6 +59,9 @@ importers:
       '@marketingagent/lint':
         specifier: workspace:*
         version: link:../lint
+      '@marketingagent/motion':
+        specifier: workspace:*
+        version: link:../motion
       '@marketingagent/project':
         specifier: workspace:*
         version: link:../project

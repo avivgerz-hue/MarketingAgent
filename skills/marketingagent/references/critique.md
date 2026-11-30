@@ -90,6 +90,8 @@ Motion (read from the plans, no render needed):
 | `too-busy` | more things move at once than the pack carries (`motion.lint.maxConcurrent`); a group of like layers doing one move counts as one | spread the entrances, drop the least important motion |
 | `missing-exit` | text that was read long ago never leaves while more arrives, over 14 words on screen | an `out` animation that ends before the next arrives |
 | `overlapping-tweens` | two animations on one property of one element at once (the render would fail) | start the later one after the first finishes |
+| `long-straight-move` | a slide or tween travels more than 30 percent of the frame width in a straight line, in a pack that moves on arcs | add `arc` to the animation, or shorten `distance` |
+| `exit-slower-than-entrance` | a layer leaves more slowly than it arrived | set the exit `duration` to about 65 percent of the entrance, or drop it and let the choreographer set it |
 | `direction-inconsistency` | opposite entrance directions in one scene | one `direction` per scene |
 | `focal-conflict` | two hero elements enter together | start the second 0.4 s after the first lands; mark the lead `"focus": true` |
 | `off-beat-cut` | in a genre that cuts on the beat, a cut is more than 40 ms from a beat (error at 80 ms) | `snap`, or change the scene before by the printed milliseconds |

@@ -24,6 +24,7 @@
   "dependencies": {
     "@marketingagent/engine": "workspace:*",
     "@marketingagent/lint": "workspace:*",
+    "@marketingagent/motion": "workspace:*",
     "@marketingagent/scenes": "workspace:*",
     "@marketingagent/project": "workspace:*",
     "@marketingagent/schema": "workspace:*"

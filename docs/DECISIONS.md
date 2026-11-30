@@ -671,3 +671,42 @@ neighbouring letter after a cut stroke (the old check wanted bare ground 60 px i
 camera is still it only counts edge pixels near the words' own box, so a divider tip on the frame
 edge is not a clipped word. The focal conflict case uses two loud entrances: masked rises count as
 quiet reveals.
+
+### D73. Principles are effects over tweens, derived from one vector per pack
+
+Arcs, squash and stretch, drag and idle drift are not tweens. They are pure functions of time added
+to an element's transform by `Timeline.addEffect`, reading the tweens that already move it (`sample`),
+so they can never raise "two tweens on one property". Every pack carries a motion vector (energy,
+bounce, precision, weight, rhythm). `principlesFromVector` is the only place that turns it into
+numbers (overshoot, settle time, spring stiffness and damping, anticipation, follow lag, idle size,
+arc, squash, drag, handheld). The twelve vectors were chosen to match the durations, staggers and
+overshoots the packs already had, and a test measures the compiled motion of one scene in every pack
+and checks it against its vector, so the personality cannot drift from the numbers.
+
+### D74. The choreographer only fills what the author left open
+
+It places an entrance whose `in` has no `at`, never moves an explicit one, and never overwrites a
+`direction`. Templates give every layer an `at`, so they render as before. The scene is built twice:
+once to learn each layer's unit counts and durations, once with the hints. Its decisions, with a
+reason each, are in `motion.json` so the critic can explain a scene.
+
+### D75. A magic move is a carrier layer, not a trick on the transition
+
+Elements inside a faded or wiped scene cannot escape the scene's transition, so the keyed object is
+copied into a synthetic overlay scene mounted above both scenes of the transition (like the caption
+overlay). The originals are hidden by a one frame switch half a frame before the carrier starts and
+half a frame before it ends, and the carrier is at rest one frame before the transition ends, so
+the hand over is exact at every frame rate (checked on a draft: the same pixels before and after).
+Camera moves of both scenes are folded into the carrier's start and end positions. Rotation is
+ignored. Text that wraps differently in the two scenes jumps; the compiler warns when the words differ.
+
+### D76. Kinetic typography is a registry, shapes morph without a library, shaders are 2D canvas
+
+44 animators live in one table with metadata (unit, slots, reading share, seeded, properties) that
+the compiler, `animators list` and the docs all read. Animators built on an existing preset are
+aliases resolved at compile time. Path morphing is about 300 lines of our own (flatten, resample to
+equal arc length, align winding and rotation, blend, smooth with Catmull-Rom) instead of flubber, so
+no dependency was added. Shader backgrounds draw with the 2D canvas on the CPU at three quality
+levels, redrawn from the film clock on every seek. `luma-dissolve` is a luminance mask whose matte is
+seeded SVG noise, regenerated per frame at 192 by 108 pixels. Not done: Rough.js (the sketch look is
+our own seeded wobble), Lottie, D3 adapters.

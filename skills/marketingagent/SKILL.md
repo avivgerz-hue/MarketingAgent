@@ -11,7 +11,7 @@ Animated and designed video only: never live-action or photoreal footage.
 
 ## What works today
 
-This is milestone M6. Be honest with the user about it.
+This is milestone M7 (in progress: see the not built rows). Be honest with the user about it.
 
 | Capability | Status |
 | --- | --- |
@@ -58,7 +58,14 @@ This is milestone M6. Be honest with the user about it.
 | Edits as versions ("punchier", "switch to retro") | **not built** (M11). Edit `video.json` yourself |
 | Repo to video, product demos from a URL, brand to video | **not built** (M9) |
 | Characters, Lottie, Three.js scenes, trailers | **not built** (M10) |
-| Motion presets beyond the current list (anticipation, follow through, squash and stretch) | **not built** (M7) |
+| Animation principles from a motion vector per pack (anticipation, spring settle, follow through, secondary motion, arcs, squash and stretch, drag, handheld) | works; see `references/animation.md` |
+| A choreographer that orders, times and directs entrances and exits, with its reasons in `motion.json` | works for layers whose `in` has no `at` |
+| Layer `key` and three object transitions: `magic-move`, `zoom-into`, `carry` | works |
+| 44 kinetic typography animators (`animate`), `marketingagent animators list|show` | works |
+| Shape morphing (`reshape`), liquid blobs, shape reveals, a true luma matte for `luma-dissolve` | works |
+| Camera: multiplane parallax by `depth`, focus pull, whip pan blur, seeded handheld | works |
+| Callouts, an illustration kit (96 objects, 12 poses, isometric blocks), marketing cards, shader backgrounds (CPU, three quality levels): `components`, `components --sheet --pack <id>` | works |
+| Device toasts, scroll, modals and a desktop app window; stacked bars, progress ring; chart label collision check; icon morph; Lottie import | **not built** |
 
 If the user asks for something marked not built, say so plainly and offer the closest thing that
 works today. Do not fake it by hand writing HTML that skips the checks.
@@ -126,6 +133,10 @@ Exit codes: 0 success, 1 problem reported, 2 bad usage. Commands never ask quest
 
 ```bash
 marketingagent init "My Film" --dir my-film
+marketingagent animators list
+marketingagent animators show scramble
+marketingagent components
+marketingagent components --sheet [--pack soft-gradient-saas] [--aspect 16:9|9:16|1:1] [--master] [--out sheet.png]
 marketingagent genres list
 marketingagent genres show product-launch
 marketingagent genres plan vertical-short --duration 30
@@ -197,8 +208,8 @@ marketingagent snapshot ./some-html-project --at 0.5,2
 - `references/styles.md`: the twelve packs, previews, mixes, brand colors and the finishing pass.
 - `references/taste-rules.md`: what is enforced for you, and what is left to your judgment.
 - `references/video-json.md`: the file format, timing anchors, markers, transitions, a full example.
-- `references/components.md`: text, title, list, shape, icon, image, background, and the type roles.
-- `references/animation.md`: every preset, its units and parameters, easing, staggers, the camera.
+- `references/components.md`: text, title, list, shape, icon, image, background, the type roles, callouts, illustrations, cards, shaders, and how to see them all (`components --sheet`).
+- `references/animation.md`: every preset, its units and parameters, easing, staggers, the camera, the animation principles, the choreographer, continuity across cuts, and the 44 text animators with a still strip each.
 - `references/audio.md`: voice, captions, music, sound effects, mix, and how to review sound you cannot hear.
 - `references/layout.md`: the grid, safe frames, anchors, and how to reflow to 9:16 and 1:1.
 - `references/design-principles.md`: the quality bar in short form, and how to judge a render.

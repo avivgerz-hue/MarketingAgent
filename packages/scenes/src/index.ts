@@ -12,6 +12,8 @@ export {
 export * from "./fonts.js";
 export * from "./genres.js";
 export * from "./grade.js";
+export { KIT, kitThemes, type Prim } from "./illustrations/kit.js";
+export { POSES } from "./illustrations/people.js";
 export * from "./layout.js";
 export { MeasuredFont, measureRun } from "./measure.js";
 export * from "./packs.js";

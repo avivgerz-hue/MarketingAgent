@@ -3,11 +3,14 @@ import type { FontFile } from "../fonts.js";
 import type { Built } from "../types.js";
 import { type BuildContext, uniqueFonts } from "../util.js";
 import { buildBackground } from "./background.js";
+import { buildCallout } from "./callout.js";
+import { buildCard } from "./card.js";
 import { buildChart } from "./chart.js";
 import { buildCode } from "./code.js";
 import { buildDevice } from "./device.js";
 import { buildDiagram } from "./diagram.js";
 import { buildIcon } from "./icon.js";
+import { buildIllustration } from "./illustration.js";
 import { buildImage } from "./image.js";
 import { buildList } from "./list.js";
 import { buildLogo } from "./logo.js";
@@ -70,6 +73,12 @@ function buildOne(layer: Layer, ctx: BuildContext): Built {
       return buildCode(layer, ctx);
     case "chart":
       return buildChart(layer, ctx);
+    case "callout":
+      return buildCallout(layer, ctx);
+    case "card":
+      return buildCard(layer, ctx);
+    case "illustration":
+      return buildIllustration(layer, ctx);
   }
 }
 

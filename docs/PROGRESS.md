@@ -259,9 +259,40 @@ Next session must watch:
 - Heavy jobs run one at a time on 4 cores; two renders at once stall each other.
 - Start long renders with `setsid nohup bash -c '...' < /dev/null &`; a plain background job is cancelled when the tool call ends (HyperFrames cancels when its parent exits).
 
-## M7 Motion craft and visual vocabulary
+## M7 Motion craft and visual vocabulary: partly done (2026-11-30)
 
-- [ ] Motion vocabulary (anticipation, follow through, squash and stretch, arcs), visual vocabulary, Lottie, Rough.js, D3 adapters
+Done and tested:
+
+- [x] Part A1: animation principles as runtime effects (anticipation, spring settle per pack, drag, idle drift, arcs, squash and stretch, seeded handheld) and a motion vector per pack (`styles/*/motion.json`), with a test that measures compiled motion against it (D73)
+- [x] Part A2: the choreographer (order by genre beat, rhythm from the vector, voice and beat alignment, grid anchor directions, reverse exits at 65 percent), decisions in `motion.json` (D74)
+- [x] Part A3: layer `key`; `magic-move`, `zoom-into` and `carry` transitions; directional flow across cuts (D75)
+- [x] Part A4: 44 kinetic typography animators with metadata, `animators list|show`, a gallery script (`scripts/animator-gallery.mjs`)
+- [x] Part A5: path morphing, liquid blobs, shape reveals
+- [x] Part A6: focus pull, whip pan blur, seeded handheld, depth parallax (existed since M4, now tested)
+- [x] Part A7: `luma-dissolve` is a real luma matte. `check` already saw overlapping tweens since M6
+- [x] Part A8: vectors drive durations, staggers, overshoot, arcs, idle, squash, anticipation
+- [x] Part B 11, 12, 13, 14, 16: illustration kit (96 objects, 12 poses, isometric builder, five looks by pack), callouts (8 kinds), marketing cards (8 kinds), CPU shader backgrounds (8 kinds, 3 quality levels), `components` and `components --sheet --pack`
+- [x] Lint: `long-straight-move`, `exit-slower-than-entrance`, `magic-*`, `key-duplicate`, `card-missing`, `unknown-illustration`
+- [x] Skill: SKILL.md, `references/animation.md`, `references/components.md`, `references/critique.md`
+
+Not done (be honest, the next session starts here):
+
+- [ ] Part B 9: device toasts, scroll inside the screen, modals, a desktop app window kind, a terminal window frame (the phone, tablet, laptop and browser exist from M5)
+- [ ] Part B 10: stacked bars, progress ring, label collision and 7 color checks in charts (the M5 charts are unchanged)
+- [ ] Part B 12: icon morph between two icons (path morphing exists; the icon component does not use it yet)
+- [ ] Part B 15: Lottie import. Shiki and KaTeX exist from M5
+- [ ] Rough.js for the Whiteboard pack (replaced by a seeded wobble in our own code)
+- [ ] The launch film for the fictional budgeting app (45 s, two packs, 16:9 and 9:16), the motion graphs of its magic move scene and the components sheet sent as the milestone video
+- [ ] `pnpm eval` after the change, `eval:accept`, `node scripts/hash-examples.mjs --update`, critique on every example, museum cases for the new rules, `check:licenses`, `check:determinism`, `check:offline`
+- [ ] Shader cost measurements per quality level
+
+Numbers: baseline eval before the change, full subset: mean MA Score 64.2 over 40 briefs (3020 s; the committed baseline is 64.4 and `explainer-fernly` read 55.6 instead of 60.9 because the machine was busy with my own renders).
+
+Watch out next session:
+
+- The compiler version is 7. Scene pixels changed (springs settle by the pack, idle drift on shapes in the loose packs, anticipation, arcs), so every cached clip and `evals/hashes.json` need refreshing.
+- Do not run two heavy jobs at once; the baseline eval and my renders disturbed each other.
+- biome reformatting breaks scripted search and replace on multi line objects. Edit by reading first.
 
 ## M8 The Director and sound
 

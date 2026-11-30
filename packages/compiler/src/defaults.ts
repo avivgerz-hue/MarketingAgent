@@ -1,7 +1,9 @@
 import {
+  type AnimatorMeta,
   type MotionPrinciples,
   type PlanAnimation,
   principlesFromVector,
+  TEXT_ANIMATORS,
   type Unit,
 } from "@marketingagent/motion";
 import type {
@@ -94,6 +96,61 @@ function withPackMove(anim: Animation, slot: Slot, kind: LayerKind, style: Style
 }
 
 /**
+ * A kinetic typography animator becomes a complete animation: the pack decides how long it takes,
+ * how far apart its pieces start and which ease it uses; an animator built on a base preset (a mask
+ * rise, a blur in) becomes that preset, so masks and units are built the usual way.
+ */
+function withAnimator(
+  anim: Animation,
+  slot: Slot,
+  style: StylePack,
+): { anim: Animation; meta: AnimatorMeta } | undefined {
+  if (anim.preset !== "animate") return undefined;
+  const meta = anim.animator ? TEXT_ANIMATORS[anim.animator] : undefined;
+  if (!meta) {
+    throw new Error(
+      `The animate preset needs an "animator" from the library${anim.animator ? ` and "${anim.animator}" is not in it` : ""}. Run \`marketingagent animators list\`.`,
+    );
+  }
+  if (!meta.slots.includes(slot)) {
+    throw new Error(
+      `The "${meta.id}" animator plays in ${meta.slots.join(" and ")}, not in "${slot}".`,
+    );
+  }
+  const tokens = style.motion;
+  const ease =
+    meta.ease === "enter"
+      ? tokens.ease.enter
+      : meta.ease === "move"
+        ? tokens.ease.move
+        : meta.ease === "spring"
+          ? "spring"
+          : "drift";
+  const staggerEach =
+    meta.stagger === "none"
+      ? 0
+      : Number((tokens.stagger[meta.stagger] * (meta.staggerScale ?? 1)).toFixed(4));
+  const merged: Record<string, unknown> = {
+    unit: meta.unit,
+    duration: Number((tokens.duration.base * meta.durationShare).toFixed(3)),
+    ease,
+    stagger: staggerEach,
+    ...meta.defaults,
+  };
+  for (const [key, value] of Object.entries(anim)) if (value !== undefined) merged[key] = value;
+  merged.preset = meta.alias ?? "animate";
+  merged.to = { ...(anim.to ?? {}), color: anim.to?.color ?? style.colors.accent };
+  return { anim: merged as unknown as Animation, meta };
+}
+
+/** When the words of an animation can be read: at its end, or earlier for animators that read as they play. */
+export function readyTime(anim: PlanAnimation, count: number): number {
+  const finish = finishTime(anim, count);
+  const meta = anim.animator ? TEXT_ANIMATORS[anim.animator] : undefined;
+  return meta ? anim.at + (finish - anim.at) * meta.readyShare : finish;
+}
+
+/**
  * Turns an authored animation into a complete one. Every default comes from the style pack's
  * motion tokens, so changing the pack changes the feel of every animation that did not say.
  */
@@ -108,6 +165,8 @@ export function resolveAnimation(
 ): PlanAnimation {
   const tokens = style.motion;
   anim = withPackMove(anim, slot, kind, style);
+  const animator = withAnimator(anim, slot, style);
+  if (animator) anim = animator.anim;
   const preset = anim.preset;
   if (preset === "auto") throw new Error("An auto animation was not resolved.");
   const textual = kind.isText || kind.isList;
@@ -168,9 +227,13 @@ export function resolveAnimation(
     enter: anim.enter,
     seed: seedOf(path),
     blur: preset === "blur" ? (anim.blur ?? 24) * kind.canvasUnit : undefined,
-    axes: anim.axes ? axisStrings(anim.axes) : undefined,
+    axes: anim.axes
+      ? "from" in anim.axes && typeof anim.axes.from === "string"
+        ? (anim.axes as unknown as { from: string; to: string })
+        : axisStrings(anim.axes)
+      : undefined,
     count: anim.count ? { ...anim.count, from: anim.count.from ?? 0 } : undefined,
-    animator: anim.animator,
+    ...(animator ? { animator: animator.meta.id } : {}),
     amplitude: anim.amplitude !== undefined ? anim.amplitude * kind.canvasUnit : undefined,
     morph: anim.morph,
   };

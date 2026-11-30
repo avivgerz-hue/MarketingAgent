@@ -95,6 +95,9 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "device",
   "code",
   "math",
+  "callout",
+  "illustration",
+  "card",
 ]);
 
 /** Entrances that reveal rather than move: they do not pull the eye like a slide or a pop. */
@@ -424,6 +427,70 @@ function missingExit(ctx: Ctx, pace: PaceStandard): Finding[] {
   return out;
 }
 
+// ---- long-straight-move, exit-slower-than-entrance -------------------------------------------
+
+/** A straight move longer than this share of the frame width looks mechanical in a pack that arcs. */
+const STRAIGHT_LIMIT = 0.3;
+
+function principlesOfFilm(m: MotionFilm): { arc: number } {
+  const arc = (m.personality?.principles as { arc?: number } | undefined)?.arc;
+  return { arc: typeof arc === "number" ? arc : 0 };
+}
+
+function longStraightMoves(ctx: Ctx): Finding[] {
+  const out: Finding[] = [];
+  const { arc } = principlesOfFilm(ctx.m);
+  if (arc < 0.08) return out;
+  for (const scene of ctx.m.scenes) {
+    for (const layer of scene.layers) {
+      for (const anim of layer.animations) {
+        if (anim.travel === undefined || anim.arc) continue;
+        if (anim.travel <= STRAIGHT_LIMIT * ctx.m.canvas.width) continue;
+        out.push({
+          rule: "long-straight-move",
+          source: "motion",
+          severity: "warning",
+          scene: scene.id,
+          layer: layer.id,
+          frame: ctx.frame(scene.start + anim.at),
+          timeSec: round(scene.start + anim.at),
+          message: `"${layer.id}" in scene "${scene.id}" travels ${Math.round(anim.travel)} px in a straight line (more than ${Math.round(STRAIGHT_LIMIT * 100)} percent of the frame width). The ${ctx.m.pack} pack moves on arcs, so this looks mechanical.`,
+          fix: `Add "arc": ${arc.toFixed(2)} to the animation so it swings out and back, or shorten "distance".`,
+          details: { travel: anim.travel, arc },
+        });
+      }
+    }
+  }
+  return out;
+}
+
+function exitsSlower(ctx: Ctx): Finding[] {
+  const out: Finding[] = [];
+  for (const scene of ctx.m.scenes) {
+    for (const layer of scene.layers) {
+      const enter = layer.animations.find((a) => a.slot === "in");
+      const leave = layer.animations.find((a) => a.slot === "out");
+      if (!enter || !leave || ambientOnly(enter)) continue;
+      if (leave.duration <= enter.duration * 1.05) continue;
+      out.push({
+        rule: "exit-slower-than-entrance",
+        source: "motion",
+        severity: "warning",
+        scene: scene.id,
+        layer: layer.id,
+        frame: ctx.frame(scene.start + leave.at),
+        timeSec: round(scene.start + leave.at),
+        message: `"${layer.id}" in scene "${scene.id}" leaves in ${fmt(leave.duration)} but arrived in ${fmt(enter.duration)}. Exits should be quicker than entrances (about 65 percent), or the scene drags as it ends.`,
+        fix: `Set the exit's "duration" to about ${fmt(enter.duration * 0.65)}, or leave it out so the choreographer sets it.`,
+        details: { enter: enter.duration, leave: leave.duration },
+      });
+    }
+  }
+  return out;
+}
+
+const ambientOnly = (a: MotionAnimation) => a.ambient;
+
 // ---- overlapping-tweens, animation-failed ---------------------------------------------------
 
 function tweenProblems(ctx: Ctx): Finding[] {
@@ -664,6 +731,8 @@ export const MOTION_RULES = [
   "missing-exit",
   "overlapping-tweens",
   "animation-failed",
+  "long-straight-move",
+  "exit-slower-than-entrance",
   "direction-inconsistency",
   "focal-conflict",
   "off-beat-cut",
@@ -675,6 +744,8 @@ export function lintMotion(m: MotionFilm, options: MotionLintOptions = {}): Find
   const ctx: Ctx = { m, frame: (t) => Math.round(t * m.masterFps) };
   return [
     ...tweenProblems(ctx),
+    ...longStraightMoves(ctx),
+    ...exitsSlower(ctx),
     ...simultaneousStarts(ctx),
     ...linearEasing(ctx),
     ...deadAir(ctx, pace),

@@ -158,3 +158,46 @@ become the mark. Units: `items`, `paths`, `lines` (the wordmark), `chars`, `note
 and, for `particles`, `labels` (the solid logo the particles settle into). The `logo-reveal`
 template times each style to land on a downbeat. Never draw someone else's logo: use the files
 the user gives you.
+
+## Seeing every component
+
+`marketingagent components` lists them. `marketingagent components --sheet --pack <id>` renders a gallery of
+all of them drawn in that pack (type, devices, charts, cards, callouts, the whole illustration kit, people,
+isometric blocks, the shader backgrounds). Look at it before you design in a pack you have not used.
+
+## shape: blob
+
+`{"kind": "blob", "seed": 4, "points": 8, "irregularity": 0.22, "fill": "accent"}` is a soft blob, the same for the same seed. Animate it with
+`liquid` (it breathes) or `reshape` (it turns into a path).
+
+## background: shaders
+
+`"props": {"shader": "aurora", "seed": 3, "quality": "medium", "speed": 1, "intensity": 0.8}` draws a procedural
+background over the ground: `mesh`, `flow`, `aurora`, `halftone`, `scanlines`, `grain`, `paper`, `particles`. It is
+drawn on a small canvas by the CPU from the film clock and the seed, so any frame is reproducible. `quality` is the
+fallback level: `high` 960 px wide, `medium` 480, `low` 240 with the cheapest version of each. Use `low` on a weak machine.
+
+## callout
+
+Annotations drawn over what they point at. Give the callout the same `layout.box` as the thing it annotates (with
+`"overlap": true`) and place its parts as shares of that box. Kinds: `arrow` (`from`, `to`, `curve`, `label`), `box`,
+`circle`, `underline` (`at`, `size`, `label`), `spotlight` (dims everything outside `at` and `size`), `pointer` (a label on a
+leader line to `to`), `bracket` (`from` to `to`), `magnifier` (`src`, `zoom`, a lens over an image). Strokes are `paths`:
+`{"preset": "draw"}` draws them on. Labels are `notes`.
+
+## illustration
+
+`{"kind": "object", "name": "money/coin"}` picks from 96 objects in eight themes (tech, office, money, health, travel,
+food, education, nature; `components list` has the names). `{"kind": "person", "pose": "wave"}` is a geometric person in one of
+12 poses (stand, wave, point, walk, run, sit, celebrate, think, present, carry, type, shrug) with `shirt`, `pants`, `skin` and
+`hair` colors. `{"kind": "iso", "blocks": [{"x": 0, "y": 0, "w": 2, "d": 2, "h": 1}]}` builds an isometric scene from boxes.
+Everything is drawn from colors by role, so the pack restyles it: flat fills, a hard outline with a shadow (Neo-Brutalist,
+Playful Cartoon), paper cutouts (Paper Cutout), a wobbly seeded sketch (Whiteboard Sketch) or lines only (Swiss, Terminal).
+The look is `shape.illustration` in the pack's tokens.
+
+## card
+
+Marketing blocks, drawn in the pack's card language, with parts you can bring in one by one (`unit: "items"`):
+`quote` (**the user's real words only, never invent a quote**; `quote`, `author`, `role`), `pricing` (`plan`, `price`, `period`,
+`features`, `highlight`), `features` (`items` with `title`, `text`, `icon`; `grid`), `stats` (`stats` with `value`, `label`),
+`badge` (`text`, `icon`), `cta` (`headline`, `button`, `url`), `table` (`columns`, `rows`, `highlight`), `stepper` (`steps`, `active`).

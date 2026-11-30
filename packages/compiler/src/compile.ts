@@ -45,6 +45,7 @@ import {
   type LayerKind,
   moveKeyFor,
   principlesOf,
+  readyTime,
   resolveAnimation,
   type Slot,
   seedOf,
@@ -71,13 +72,25 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "math",
   "diagram",
   "logo",
+  "callout",
+  "illustration",
+  "card",
 ]);
 
 /** Ambient presets that move their units one by one, so they keep the unit they were given. */
-const KEEPS_UNIT: ReadonlySet<string> = new Set(["highlight", "track", "race"]);
+const KEEPS_UNIT: ReadonlySet<string> = new Set(["highlight", "track", "race", "animate"]);
 
 /** Components that expose strokes to draw. */
-const DRAWABLE: ReadonlySet<string> = new Set(["shape", "icon", "chart", "diagram", "logo"]);
+const DRAWABLE: ReadonlySet<string> = new Set([
+  "shape",
+  "icon",
+  "chart",
+  "diagram",
+  "logo",
+  "callout",
+  "illustration",
+  "card",
+]);
 
 /** Transitions built around an object in the scenes, not around the style: any pack may use them. */
 export const MOTIVATED: ReadonlySet<string> = new Set(["magic-move", "zoom-into", "carry"]);
@@ -102,6 +115,7 @@ const MOVING_PRESETS: ReadonlySet<string> = new Set([
   "assemble",
   "turn",
   "track",
+  "animate",
 ]);
 
 interface Assembled {
@@ -271,6 +285,16 @@ function compileScene(
           enter: true,
         });
       }
+      // A shader background is redrawn from the clock for the whole scene.
+      if (layer.component === "background" && layer.props.shader) {
+        during.push({
+          preset: "shader",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
       // Secondary motion: a held object drifts a little, in the packs whose vector wants it.
       const secondary = principlesOf(style).secondary;
       if (
@@ -322,8 +346,8 @@ function compileScene(
       const needs: MarkupNeeds = {
         words:
           slots.some((a) => a.unit === "words" || a.unit === "chars") ||
-          during.some((a) => a.preset === "highlight"),
-        chars: slots.some((a) => a.unit === "chars"),
+          during.some((a) => a.preset === "highlight" || a.unit === "words" || a.unit === "chars"),
+        chars: slots.some((a) => a.unit === "chars") || during.some((a) => a.unit === "chars"),
         fixed: layer.camera === false || layer.component === "background",
       };
       const masked = slots.filter((a) => a.mask);
@@ -431,7 +455,7 @@ function compileScene(
 
       // Reading time: text has to sit still and readable long enough to read twice.
       if (built.readWords > 0) {
-        const arrive = animIn ? finishTime(animIn, countOf(animIn.unit)) : 0;
+        const arrive = animIn ? readyTime(animIn, countOf(animIn.unit)) : 0;
         // A transition still shows the leaving scene for the first part of it.
         const leave = animOut
           ? animOut.at
@@ -591,7 +615,7 @@ function compileScene(
     // blur the ones away from the focus plane (depth of field).
     const parallax = style.motion.camera.parallax;
     const blurFor = (depth: number) =>
-      film.opts.finish && depth !== 0
+      film.opts.finish && depth !== 0 && !scene.camera?.focus
         ? Math.abs(depth) * style.finish.depthOfField * 7 * canvas.unit
         : 0;
     const depths = [...worlds.keys()].sort((x, y) => x - y);
@@ -627,7 +651,47 @@ function compileScene(
           }
         : undefined);
     if (cameraSpec) {
-      const moves = cameraSpec.moves.map((move, k) => ({
+      // Handheld shake, a focus pull and a whip blur ride on the same camera.
+      const principles = principlesOf(style);
+      const setting = scene.camera?.handheld;
+      const handheld =
+        setting === false || overlay
+          ? 0
+          : typeof setting === "number"
+            ? setting
+            : setting === true
+              ? principles.handheld || 0.004
+              : principles.handheld;
+      const whip = scene.camera?.whip ? scene.camera.whip * canvas.unit : 0;
+      const cameraExtras: Partial<NonNullable<ScenePlan["camera"]>> = {
+        ...(handheld > 0
+          ? { handheld: { amount: handheld, seed: seedOf(["scenes", index, "handheld"]) } }
+          : {}),
+        ...(whip > 0 ? { whip } : {}),
+        ...(scene.camera?.focus
+          ? {
+              focus: {
+                maxBlur: (scene.camera.focus.maxBlur ?? 14) * canvas.unit,
+                start: scene.camera.focus.start ?? 0,
+                moves: scene.camera.focus.pulls.map((pull, k) => ({
+                  at: resolveLocalTime(pull.at, timing, video.markers, [
+                    "scenes",
+                    index,
+                    "camera",
+                    "focus",
+                    "pulls",
+                    k,
+                    "at",
+                  ]),
+                  duration: pull.duration,
+                  depth: pull.depth,
+                  ...(pull.ease ? { ease: pull.ease } : {}),
+                })),
+              },
+            }
+          : {}),
+      };
+      const moves = (cameraSpec.moves ?? []).map((move, k) => ({
         at: resolveLocalTime(move.at, timing, video.markers, [
           "scenes",
           index,
@@ -645,10 +709,15 @@ function compileScene(
         world: `#${groupId(0)}`,
         layers: depths
           .filter((depth) => depth !== 0)
-          .map((depth) => ({ world: `#${groupId(depth)}`, factor: 1 + depth * parallax })),
+          .map((depth) => ({
+            world: `#${groupId(depth)}`,
+            factor: 1 + depth * parallax,
+            depth,
+          })),
         size: { width: canvas.width, height: canvas.height },
         ...(cameraSpec.start ? { start: cameraSpec.start } : {}),
         moves,
+        ...cameraExtras,
       };
     }
     // An explicit camera move is motion the author asked for, so it is worth blurring too.

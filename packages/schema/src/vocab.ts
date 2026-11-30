@@ -38,6 +38,9 @@ export const COMPONENTS = [
   "math",
   "diagram",
   "logo",
+  "callout",
+  "illustration",
+  "card",
 ] as const;
 export type ComponentName = (typeof COMPONENTS)[number];
 
@@ -157,6 +160,7 @@ export const ENTRANCE_PRESETS = [
   "race",
   "track",
   "animate",
+  "shape-reveal",
 ] as const;
 export const AMBIENT_PRESETS = [
   "drift",
@@ -168,6 +172,8 @@ export const AMBIENT_PRESETS = [
   "fade",
   "idle",
   "morph",
+  "reshape",
+  "liquid",
 ] as const;
 export const ANIMATION_PRESETS = [...ENTRANCE_PRESETS, ...AMBIENT_PRESETS] as const;
 export type AnimationPreset = (typeof ANIMATION_PRESETS)[number];
@@ -286,3 +292,33 @@ export const TEXT_ANIMATOR_IDS = [
   "type-on-path",
 ] as const;
 export type TextAnimatorId = (typeof TEXT_ANIMATOR_IDS)[number];
+
+/** The twelve poses of the geometric people in the illustration kit. */
+export const PERSON_POSES = [
+  "stand",
+  "wave",
+  "point",
+  "walk",
+  "run",
+  "sit",
+  "celebrate",
+  "think",
+  "present",
+  "carry",
+  "type",
+  "shrug",
+] as const;
+export type PersonPose = (typeof PERSON_POSES)[number];
+
+/** The themes of the illustration kit. The objects of each are listed by `components list`. */
+export const ILLUSTRATION_THEMES = [
+  "tech",
+  "office",
+  "money",
+  "health",
+  "travel",
+  "food",
+  "education",
+  "nature",
+] as const;
+export type IllustrationTheme = (typeof ILLUSTRATION_THEMES)[number];

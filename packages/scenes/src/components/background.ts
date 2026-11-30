@@ -1,3 +1,4 @@
+import { SHADER_WIDTH, type ShaderQuality } from "@marketingagent/motion";
 import type { GroundPattern, Layer } from "@marketingagent/schema";
 import { type Built, round } from "../types.js";
 import { type BuildContext, elementId, resolveColor } from "../util.js";
@@ -11,6 +12,17 @@ function mixWithBlack(hex: string, amount: number): string {
   const n = Number.parseInt(hex.slice(1), 16);
   const channel = (shift: number) => Math.round(((n >> shift) & 255) * (1 - amount));
   return `rgb(${channel(16)}, ${channel(8)}, ${channel(0)})`;
+}
+
+function toHex(rgb: string): string {
+  const parts = /rgba?\(([^)]+)\)/
+    .exec(rgb)?.[1]
+    ?.split(",")
+    .map((v) => Number(v.trim())) ?? [128, 128, 128];
+  return `#${parts
+    .slice(0, 3)
+    .map((v) => Math.round(v).toString(16).padStart(2, "0"))
+    .join("")}`;
 }
 
 function rgba(hex: string, alpha: number): string {
@@ -134,9 +146,28 @@ export function buildBackground(layer: BackgroundLayer, ctx: BuildContext): Buil
           style.ground.strength,
         )
       : [];
+  // A shader is a small canvas stretched over the frame and redrawn from the clock.
+  let canvasHtml = "";
+  if (props.shader) {
+    const quality = (props.quality ?? "medium") as ShaderQuality;
+    const width = Math.min(SHADER_WIDTH[quality], canvas.width);
+    const height = Math.max(1, Math.round((width * canvas.height) / canvas.width));
+    const c = style.colors;
+    const palette =
+      props.shader === "grain"
+        ? [style.mode === "dark" ? "#ffffff" : "#000000"]
+        : props.shader === "paper"
+          ? ["#4a3622"]
+          : props.shader === "scanlines"
+            ? [c.ink, c.accent]
+            : [c.accent, c.accent2, c.accent, c.accent2];
+    const colors = palette.map((v) => (v.startsWith("#") ? v : toHex(v)));
+    canvasHtml = `<canvas class="fx" data-shader="${props.shader}" data-seed="${props.seed ?? 1}" data-q="${quality}" data-speed="${props.speed ?? 1}" data-i="${props.intensity ?? 0.8}" data-colors='${JSON.stringify(colors)}' width="${width}" height="${height}" style="width:100%;height:100%;${props.shader === "grain" || props.shader === "paper" ? `mix-blend-mode:${style.mode === "dark" ? "screen" : "multiply"}` : ""}"></canvas>`;
+  }
   const html =
     `<div id="${id}" class="bg" style="${ground}">` +
     pattern.map((css) => `<div class="fx" style="${css}"></div>`).join("") +
+    canvasHtml +
     (vignette > 0
       ? `<div class="fx" style="background:radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 45%, ${shade.replace("rgb(", "rgba(").replace(")", `, ${round(vignette, 3)})`)} 100%)"></div>`
       : "") +

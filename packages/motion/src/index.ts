@@ -1,15 +1,18 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+export * from "./animators.js";
 export * from "./camera.js";
 export * from "./color.js";
 export * from "./describe.js";
 export * from "./easing.js";
 export * from "./format.js";
 export * from "./interpolate.js";
+export * from "./morph.js";
 export * from "./presets.js";
 export * from "./principles.js";
 export * from "./random.js";
+export * from "./shaders.js";
 export * from "./stagger.js";
 export * from "./text.js";
 export * from "./timeline.js";

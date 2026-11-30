@@ -1,3 +1,4 @@
+import { blobPath } from "@marketingagent/motion";
 import type { Layer } from "@marketingagent/schema";
 import { type Built, px, type Rect, round } from "../types.js";
 import { type BuildContext, diagnostic, elementId, resolveColor } from "../util.js";
@@ -78,7 +79,17 @@ export function buildShape(layer: ShapeLayer, ctx: BuildContext): Built {
       const scale = Math.min(w, h) / 100;
       const ox = (w - 100 * scale) / 2;
       const oy = (h - 100 * scale) / 2;
-      body = `<g transform="translate(${round(ox)} ${round(oy)}) scale(${round(scale, 4)})"><path d="${(props.d ?? "").replace(/"/g, "")}" ${common} vector-effect="non-scaling-stroke"/></g>`;
+      const blob =
+        props.kind === "blob"
+          ? {
+              seed: props.seed ?? 1,
+              points: props.points ?? 8,
+              irregularity: props.irregularity ?? 0.22,
+            }
+          : undefined;
+      const d = blob ? blobPath(blob) : (props.d ?? "").replace(/"/g, "");
+      const marker = blob ? ` data-blob="${blob.seed}|${blob.points}|${blob.irregularity}"` : "";
+      body = `<g transform="translate(${round(ox)} ${round(oy)}) scale(${round(scale, 4)})"><path d="${d}"${marker} ${common} vector-effect="non-scaling-stroke"/></g>`;
       ink = { x: rect.x + ox, y: rect.y + oy, w: 100 * scale, h: 100 * scale };
     }
   }

@@ -27,6 +27,12 @@ function of time, so a frame is the same however you get to it.
 | `bump` | during: a quick scale pulse | | `scale` (default 1.08). Use on a beat or a hit. |
 | `tween` | during: any change | | `to: { x, y, scale, rotate, color }`. |
 | `auto` | The style pack's own entrance (or exit) for this layer's role | Its own exit | Change the style and the same `video.json` moves differently. Any other field you add on the animation wins over the pack's. See `styles.md`. |
+| `animate` | One of 44 kinetic typography animators, chosen with `animator` | most of them | See "Kinetic typography animators" below. |
+| `idle` | during: a small seeded drift that keeps a held object alive | | `amplitude` in pixels. Added for you in the packs that want it. |
+| `morph` | A magic move, set by the compiler | | Do not write it by hand. |
+| `reshape` | during: a shape turns into another path | | `path` is the new path data in a 0 to 100 box. |
+| `liquid` | during: a blob breathes | | Shape kind `blob`. `amplitude` sets how much. |
+| `shape-reveal` | Uncovered through a circle, ellipse, diamond or star | The reverse | `shape`, and `to: { x, y }` for where it opens from. |
 | `reveal` | A clip opens along `direction` while the unit settles a little | Closes the other way | Mask reveal. Clean on lines and words, `direction` right by default. |
 | `punch` | Slams in from `scale` (default 1.5) with a quick fade and a spring | Shrinks away | Scale punch for big statements. |
 | `blur` | Sharpens from a blur of `blur` pixels (default 24, at a 1080 short side) while fading up | Blurs away | Focus pull. Slow and cinematic. |
@@ -123,3 +129,333 @@ moments: a diagram step on the word that names it, a chart callout on its cue.
 ```
 
 `check` says `no-units` when an animation names a unit the component does not have.
+
+## Principles of animation (M7)
+
+Every style pack has a **motion vector**: `energy`, `bounce`, `precision`, `weight`, `rhythm`, each 0 to 1
+(`styles show <pack>` prints it). Everything below is derived from it, so one scene moves twelve
+different ways. `critique` writes the numbers it used into `motion.json` (`personality`).
+
+| Principle | What it does | Where it comes from |
+| --- | --- | --- |
+| Overshoot and settle | Springs with a stiffness and damping per pack | `bounce` sets the overshoot, `energy` the settle time |
+| Anticipation | An entrance pulls back first (`slide`, `pop`, `drop`) | `anticipate` on the animation, or the pack's default |
+| Follow through and overlapping action | A layer with `parent` enters later than its parent and leaves earlier | `weight` sets the lag, the choreographer applies it |
+| Secondary motion | A small seeded idle drift on held shapes, icons, images and devices | `precision`: off in precise packs (Swiss, Terminal), on in loose ones |
+| Arcs | A slide swings out and back instead of a straight line | `arc` on the animation, or the pack's default for slides |
+| Squash and stretch | Stretch along the way it moves, squash as it lands | `squash`, only in the bouncy packs by default |
+| Drag | Leans back against its speed | `drag` |
+| Handheld | Seeded camera shake | `camera.handheld`; the Cinematic Dark pack shakes by default |
+
+Authors can set `anticipate`, `arc`, `squash`, `drag` and `amplitude` on any animation. The linter
+reports `long-straight-move` (a straight move over 30 percent of the frame width in a pack that arcs)
+and `exit-slower-than-entrance`.
+
+## The choreographer
+
+A layer whose `in` has no `at` is placed for you, in `motion.json` under `choreography` with the
+reason for every decision:
+
+- **Order.** `hero-first` enters the focal layer, then its support in reading order. `build-up` enters the
+  support first and the hero last. First and last scenes are hero first; in explainer, data story, app
+  demo and code scenes the middle ones build up. Override with `scene.choreography.order`
+  (`hero-first`, `build-up`, `off`).
+- **Rhythm.** The gap comes from the pack's `rhythm`. Each entrance lands on the first spoken word of its
+  own text, or on the nearest beat.
+- **Direction.** Slides, wipes, reveals and grows arrive from the side the layer is anchored to in the
+  12 by 12 grid. Across a directional cut (push, cover, reveal, wipe, whip pan) things keep travelling
+  the way the cut goes.
+- **Exits.** In reverse order, each at 65 percent of its entrance, the last ending with the scene
+  (`choreography.exit`: `reverse`, `together`, `off`). An exit never starts before its entrance ends.
+
+An `in` with an explicit `at` is never moved. Templates set theirs, so they are unchanged.
+
+## Continuity across cuts
+
+Give a layer a `key`. Then:
+
+- `{"type": "magic-move"}` between two scenes: layers with the same key are one object. It travels on a
+  layer of its own above both scenes, from its place in the old scene to its place in the new one, blending
+  position, size, color and corner radius, and hands over on the last frame of the transition. Both
+  originals are hidden meanwhile. Keys must match in kind (`magic-shape-mismatch`); different words warn
+  (`magic-text-differs`); no shared key warns (`magic-key-missing`).
+- `{"type": "zoom-into", "key": "hero"}`: the old scene dives into that layer, the new one settles out of it.
+- `{"type": "carry", "key": "bar"}`: a keyed shape crosses the frame and the new scene is revealed up to its centre.
+
+These transitions are never reported as off style. Camera `handheld`, `whip` (directional blur on fast
+moves) and `focus` (a focus pull between depths) are in the scene `camera`; layers at other `depth`
+values follow the camera by different amounts (multiplane parallax).
+
+## Kinetic typography animators
+
+`{"preset": "animate", "animator": "scramble"}` plays one of 44 text animators on characters, words or
+lines. The pack decides the duration, the stagger and the spring, and `marketingagent animators list|show <id>`
+prints each with its unit, slots, seeding and an example. The reading time model is per animator
+(`readyAt` in `motion.json`): a typewriter can be read while it types, a scramble only at the end.
+
+Strips below were rendered in Soft Gradient SaaS at draft quality, six frames from 0.1 s to 2.1 s.
+
+### cascade
+
+![cascade](animators/cascade.png)
+
+### typewriter
+
+![typewriter](animators/typewriter.png)
+
+### scramble
+
+![scramble](animators/scramble.png)
+
+### split-flap
+
+![split-flap](animators/split-flap.png)
+
+### mask-rise
+
+![mask-rise](animators/mask-rise.png)
+
+### blur-in
+
+![blur-in](animators/blur-in.png)
+
+### tracking-expand
+
+![tracking-expand](animators/tracking-expand.png)
+
+### tracking-contract
+
+![tracking-contract](animators/tracking-contract.png)
+
+### weight-morph
+
+![weight-morph](animators/weight-morph.png)
+
+### baseline-wave
+
+![baseline-wave](animators/baseline-wave.png)
+
+### highlight-sweep
+
+![highlight-sweep](animators/highlight-sweep.png)
+
+### underline-draw
+
+![underline-draw](animators/underline-draw.png)
+
+### strike-through
+
+![strike-through](animators/strike-through.png)
+
+### word-carousel
+
+![word-carousel](animators/word-carousel.png)
+
+### counter-roll
+
+![counter-roll](animators/counter-roll.png)
+
+### scale-punch
+
+![scale-punch](animators/scale-punch.png)
+
+### outline-to-fill
+
+![outline-to-fill](animators/outline-to-fill.png)
+
+### stacked-repeat
+
+![stacked-repeat](animators/stacked-repeat.png)
+
+### letter-drop
+
+![letter-drop](animators/letter-drop.png)
+
+### pop-in
+
+![pop-in](animators/pop-in.png)
+
+### flip-in
+
+![flip-in](animators/flip-in.png)
+
+### spin-in
+
+![spin-in](animators/spin-in.png)
+
+### zoom-settle
+
+![zoom-settle](animators/zoom-settle.png)
+
+### fade-up
+
+![fade-up](animators/fade-up.png)
+
+### slide-in
+
+![slide-in](animators/slide-in.png)
+
+### elastic
+
+![elastic](animators/elastic.png)
+
+### wobble
+
+![wobble](animators/wobble.png)
+
+### jitter
+
+![jitter](animators/jitter.png)
+
+### rgb-split
+
+![rgb-split](animators/rgb-split.png)
+
+### neon-flicker
+
+![neon-flicker](animators/neon-flicker.png)
+
+### shimmer
+
+![shimmer](animators/shimmer.png)
+
+### color-wave
+
+![color-wave](animators/color-wave.png)
+
+### curtain
+
+![curtain](animators/curtain.png)
+
+### rotate-3d
+
+![rotate-3d](animators/rotate-3d.png)
+
+### unfold
+
+![unfold](animators/unfold.png)
+
+### word-drop
+
+![word-drop](animators/word-drop.png)
+
+### skew-slide
+
+![skew-slide](animators/skew-slide.png)
+
+### gravity-fall
+
+![gravity-fall](animators/gravity-fall.png)
+
+### dissolve-out
+
+![dissolve-out](animators/dissolve-out.png)
+
+### random-fade
+
+![random-fade](animators/random-fade.png)
+
+### wave-reveal
+
+![wave-reveal](animators/wave-reveal.png)
+
+### ripple-scale
+
+![ripple-scale](animators/ripple-scale.png)
+
+### orbit-in
+
+![orbit-in](animators/orbit-in.png)
+
+### type-on-path
+
+![type-on-path](animators/type-on-path.png)
+
+### stand
+
+![stand](animators/stand.png)
+
+### wave
+
+![wave](animators/wave.png)
+
+### point
+
+![point](animators/point.png)
+
+### walk
+
+![walk](animators/walk.png)
+
+### run
+
+![run](animators/run.png)
+
+### sit
+
+![sit](animators/sit.png)
+
+### celebrate
+
+![celebrate](animators/celebrate.png)
+
+### think
+
+![think](animators/think.png)
+
+### present
+
+![present](animators/present.png)
+
+### carry
+
+![carry](animators/carry.png)
+
+### type
+
+![type](animators/type.png)
+
+### shrug
+
+![shrug](animators/shrug.png)
+
+### tech
+
+![tech](animators/tech.png)
+
+### office
+
+![office](animators/office.png)
+
+### money
+
+![money](animators/money.png)
+
+### health
+
+![health](animators/health.png)
+
+### travel
+
+![travel](animators/travel.png)
+
+### food
+
+![food](animators/food.png)
+
+### education
+
+![education](animators/education.png)
+
+### nature
+
+![nature](animators/nature.png)
+
+## Shapes that morph, liquid and reveal
+
+- `reshape` (a `during` animation on a shape of kind `path`): `{"preset": "reshape", "path": "M..."}` turns the shape
+  into any other path. Both are resampled to equal arc length, wound the same way and turned to line up, so there is
+  no twisting. Several subpaths pair by size.
+- Shape kind `blob` (`seed`, `points`, `irregularity`) and the `liquid` preset make a blob that breathes.
+- `shape-reveal` with `shape` circle, ellipse, diamond or star uncovers a layer through that shape.
+- `luma-dissolve` is a true luminance matte now: a seeded cloud of grey, thresholded with a soft edge.

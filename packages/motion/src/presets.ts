@@ -1,3 +1,4 @@
+import { runAnimator } from "./animators.js";
 import { Camera, type CameraMove } from "./camera.js";
 import { formatColor, mixColors, parseColor } from "./color.js";
 import {
@@ -10,8 +11,10 @@ import {
 } from "./easing.js";
 import { formatNumber, type NumberFormat } from "./format.js";
 import type { Value } from "./interpolate.js";
+import { blobPath, morphPaths } from "./morph.js";
 import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
 import { createRandom } from "./random.js";
+import { type Context2D, drawShader, type ShaderKind, type ShaderQuality } from "./shaders.js";
 import { staggerDelays } from "./stagger.js";
 import { Timeline } from "./timeline.js";
 
@@ -54,7 +57,11 @@ export interface PlanAnimation {
     | "fade"
     | "idle"
     | "morph"
-    | "animate";
+    | "animate"
+    | "reshape"
+    | "liquid"
+    | "shape-reveal"
+    | "shader";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -105,6 +112,10 @@ export interface PlanAnimation {
   amplitude?: number | undefined;
   /** The overlapping action this animation was given: seconds it lags its parent. For the critic. */
   lag?: number | undefined;
+  /** For reshape: the path data (0 to 100 box) the shape's own path turns into. */
+  path?: string | undefined;
+  /** For shape-reveal: the shape the picture is revealed through. */
+  shape?: "circle" | "diamond" | "ellipse" | "star" | undefined;
   /** For animate: the kinetic typography animator (see TEXT_ANIMATORS). */
   animator?: string | undefined;
   /**
@@ -821,6 +832,126 @@ function apply(
           }
         }
       });
+      break;
+    }
+    case "animate": {
+      runAnimator(tl, layer, anim, targets, slot);
+      break;
+    }
+    case "reshape": {
+      // The path of a shape turns into another path: resampled, aligned and blended point by point.
+      if (!anim.path) throw new Error(`The reshape animation on layer "${layer.id}" needs "path".`);
+      const paths = layer.units.paths ? tl.targets(layer.units.paths) : targets;
+      tl.fromTo(paths, { "--reshape": entering ? 0 : 1 }, { "--reshape": entering ? 1 : 0 }, opts);
+      const morphs = new Map<unknown, (progress: number) => string>();
+      tl.addApplier((time) => {
+        for (const path of paths) {
+          const el = path as {
+            getAttribute?: (n: string) => string | null;
+            setAttribute?: (n: string, v: string) => void;
+          };
+          if (!el.getAttribute || !el.setAttribute) continue;
+          let morph = morphs.get(path);
+          if (!morph) {
+            const start = el.getAttribute("data-d0") ?? el.getAttribute("d") ?? "";
+            el.setAttribute("data-d0", start);
+            morph = morphPaths(start, anim.path as string);
+            morphs.set(path, morph);
+          }
+          const value = tl.sample(path, "--reshape", time);
+          el.setAttribute("d", morph(typeof value === "number" ? value : 0));
+        }
+      });
+      break;
+    }
+    case "shader": {
+      // Procedural backgrounds: the canvas is redrawn from the clock on every seek.
+      tl.addApplier((time) => {
+        for (const target of layerEls) {
+          const root = target as {
+            querySelectorAll?: (s: string) => ArrayLike<{
+              getAttribute(n: string): string | null;
+              getContext(kind: "2d"): Context2D | null;
+            }>;
+          };
+          for (const canvas of Array.from(root.querySelectorAll?.("canvas[data-shader]") ?? [])) {
+            const context = canvas.getContext("2d");
+            if (!context) continue;
+            const speed = Number(canvas.getAttribute("data-speed") ?? 1);
+            drawShader(context, {
+              kind: (canvas.getAttribute("data-shader") ?? "mesh") as ShaderKind,
+              time: Math.max(0, time) * speed,
+              seed: Number(canvas.getAttribute("data-seed") ?? 1),
+              quality: (canvas.getAttribute("data-q") ?? "medium") as ShaderQuality,
+              colors: JSON.parse(canvas.getAttribute("data-colors") ?? "[]") as string[],
+              intensity: Number(canvas.getAttribute("data-i") ?? 1),
+            });
+          }
+        }
+      });
+      break;
+    }
+    case "liquid": {
+      // A blob that wobbles like a drop of liquid: every lobe breathes at its own rate and phase.
+      const paths = layer.units.paths ? tl.targets(layer.units.paths) : targets;
+      const amount = Math.min(0.3, (anim.amplitude ?? 10) / 100);
+      tl.addApplier((time) => {
+        for (const path of paths) {
+          const el = path as {
+            getAttribute?: (n: string) => string | null;
+            setAttribute?: (n: string, v: string) => void;
+          };
+          const spec = el.getAttribute?.("data-blob");
+          if (!spec || !el.setAttribute) continue;
+          const [seed, points, irregularity] = spec.split("|");
+          const ramp = Math.max(
+            0,
+            Math.min(1, (time - anim.at) / 0.5, (anim.at + anim.duration - time) / 0.5),
+          );
+          el.setAttribute(
+            "d",
+            blobPath(
+              { seed: seed ?? "0", points: Number(points), irregularity: Number(irregularity) },
+              { time: time - anim.at, amount: amount * ramp },
+            ),
+          );
+        }
+      });
+      break;
+    }
+    case "shape-reveal": {
+      const shape = anim.shape ?? "circle";
+      const star = (k: number) =>
+        `polygon(${Array.from({ length: 10 }, (_, i) => {
+          const angle = (i / 10) * Math.PI * 2 - Math.PI / 2;
+          const r = (i % 2 === 0 ? 1 : 0.42) * k;
+          return `${(50 + Math.cos(angle) * r).toFixed(2)}% ${(50 + Math.sin(angle) * r).toFixed(2)}%`;
+        }).join(", ")})`;
+      const at = anim.to
+        ? `${50 + (anim.to.x ?? 0) * 100}% ${50 + (anim.to.y ?? 0) * 100}%`
+        : "50% 50%";
+      const hidden =
+        shape === "circle"
+          ? `circle(0% at ${at})`
+          : shape === "ellipse"
+            ? `ellipse(0% 0% at ${at})`
+            : shape === "diamond"
+              ? "polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)"
+              : star(0);
+      const shown =
+        shape === "circle"
+          ? `circle(78% at ${at})`
+          : shape === "ellipse"
+            ? `ellipse(95% 78% at ${at})`
+            : shape === "diamond"
+              ? "polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%)"
+              : star(210);
+      tl.fromTo(
+        targets,
+        { clipPath: entering ? hidden : shown },
+        { clipPath: entering ? shown : hidden },
+        opts,
+      );
       break;
     }
     case "idle": {

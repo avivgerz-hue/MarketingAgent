@@ -2,6 +2,7 @@ export { checkRubric, formatFinding, RUBRIC } from "@marketingagent/critique";
 export * from "./audio.js";
 export * from "./cache.js";
 export * from "./capture.js";
+export * from "./components-sheet.js";
 export * from "./critique.js";
 export * from "./export.js";
 export * from "./ffmpeg.js";

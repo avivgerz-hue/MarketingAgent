@@ -136,7 +136,8 @@ function defaultReadInitial(target: unknown, property: string): Value | undefine
 
 function toCss(property: string, value: Value): string {
   if (typeof value === "string") return value;
-  return UNITLESS.has(property) ? String(value) : `${value}px`;
+  // A custom property holding a plain number (a progress, a share) is a number, not a length.
+  return UNITLESS.has(property) || property.startsWith("--") ? String(value) : `${value}px`;
 }
 
 /**
@@ -239,6 +240,11 @@ export class Timeline {
       list.push(effect);
     }
     return this;
+  }
+
+  /** The value a property has before any animation (a color from the page's own styles, for instance). */
+  initialOf(target: unknown, property: string): Value | undefined {
+    return this.initialValue(target, property);
   }
 
   /** The value a property holds at a time on the timeline's own clock, or undefined if it is not animated. */
