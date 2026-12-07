@@ -67,12 +67,9 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 176,
-    "renderSecPerFilmSec": 0.554
+    "renderSecPerFilmSec": 0.535
    },
-   "expectFailures": 1,
-   "expectNotes": [
-    "missing device"
-   ],
+   "expectFailures": 0,
    "findings": {},
    "durationSec": 29.5
   },
