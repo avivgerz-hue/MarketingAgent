@@ -312,6 +312,8 @@ export const AUDIO_LIMITS = {
   endEarlyMs: 250,
   cutOffDb: -30,
   loudnessRangeWarn: 12,
+  /** Rates and ranges (effects per second, loudness range) are only judged on films this long. */
+  rateMinSeconds: 10,
 } as const;
 
 /** Masking, hit sync, effect density, how the music ends and how wide the loudness is. */
@@ -349,7 +351,13 @@ export function lintAudioDeep(
     });
   }
   const d = deep.sfxDensity;
-  if (d && (d.perSecond > AUDIO_LIMITS.perSecondWarn || d.busiestSecond > AUDIO_LIMITS.busiestWarn)) {
+  // a sting of a few seconds is all hits by design: only the busiest second says anything about it
+  const longEnough = film.duration >= AUDIO_LIMITS.rateMinSeconds;
+  if (
+    d &&
+    ((longEnough && d.perSecond > AUDIO_LIMITS.perSecondWarn) ||
+      d.busiestSecond > AUDIO_LIMITS.busiestWarn)
+  ) {
     out.push({
       rule: "sfx-too-dense",
       source: "audio",
@@ -385,7 +393,12 @@ export function lintAudioDeep(
       });
     }
   }
-  if (metrics.loudnessRange !== undefined && metrics.loudnessRange > AUDIO_LIMITS.loudnessRangeWarn) {
+  // loudness range is measured over 3 second blocks: it says nothing about a clip of a few seconds
+  if (
+    metrics.loudnessRange !== undefined &&
+    film.duration >= AUDIO_LIMITS.rateMinSeconds &&
+    metrics.loudnessRange > AUDIO_LIMITS.loudnessRangeWarn
+  ) {
     out.push({
       rule: "loudness-range",
       source: "audio",

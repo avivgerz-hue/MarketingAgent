@@ -596,8 +596,8 @@ export async function snapCuts(
       deltaMs: Math.round(delta * 1000),
       moved: false,
     };
-    if (Math.abs(delta) <= 1.5 / fps) {
-      // within a frame and a half is as close as a frame based film can get (QUALITY_BAR allows 80 ms)
+    if (Math.abs(delta) <= 0.5 / fps) {
+      // within half a frame is as close as a frame based film can get
       moves.push({ ...entry, after: entry.beat });
     } else if (Math.abs(delta) > toleranceSec) {
       moves.push({ ...entry, reason: "no beat close enough" });
