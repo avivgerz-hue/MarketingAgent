@@ -87,7 +87,7 @@ const REAL = [
     genre: "app-demo",
     subject: "fieldnotes",
     style: "soft-gradient-saas",
-    mustHave: ["hook", "device"],
+    mustHave: ["hook", "demo"],
     source: {
       kind: "capture-demo",
       dir: "examples/demo-app",

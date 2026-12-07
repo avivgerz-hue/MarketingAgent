@@ -25,7 +25,7 @@
     "genre": "app-demo",
     "mustHave": [
       "hook",
-      "device"
+      "demo"
     ]
   }
 }
