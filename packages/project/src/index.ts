@@ -1,6 +1,8 @@
 export { checkRubric, formatFinding, RUBRIC } from "@marketingagent/critique";
+export * from "./action.js";
 export * from "./animatic.js";
 export * from "./audio.js";
+export * from "./badge.js";
 export * from "./brand-extract.js";
 export * from "./cache.js";
 export * from "./capture.js";

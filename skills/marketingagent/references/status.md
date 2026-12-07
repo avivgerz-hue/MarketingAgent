@@ -34,6 +34,13 @@ user about anything marked **not built**, and offer the closest thing that works
 | 36 scene templates that build a whole scene from a few parameters, laid out for every aspect: `templates list|show|example` | works |
 | Devices drawn in code (laptop, phone, tablet, browser) with your screenshots, a gliding cursor, click ripples, zooms and highlight rings | works |
 | Real app screenshots captured from a URL, a dev server or a static folder by a list of steps: `capture` | works (needs Chrome). Short clips are screenshot sequences, **not built** as video |
+| Flow capture (goto, click, type, hover, scroll, wait, select, press) with element boxes, typing frames, full page scrolls, redaction and automatic blur of emails, phones and keys, in a fresh profile: `capture --flow` | works (needs Chrome). No login: it starts logged out |
+| The `demo` scene: a cursor on curved paths with Fitts timing, click pulses, spring auto zoom, seeded typing, smooth scrolls, callouts, in a device frame; `demo plan`; sound spotted from the plan; demo lint | works |
+| App demo from screenshots with hotspots: `screens`, the `screens-demo` scene | works. You write the hotspots by looking |
+| A brand from a URL or folder (palette with fixed contrast, fonts mapped to bundled families, logo, tagline, tone) and a custom style pack: `brand --from` | works. A URL is fetched at authoring time, a folder needs no network |
+| Logo reveals chosen from the file (draw on, assemble, morph, light sweep, mask), a 5 s sting with the sonic logo and a 2 s outro: `logo` | works for SVG. Bitmaps get mask and sweep only: **no tracing** (the tracers are GPL) |
+| A launch film from a repository: README, manifest, license, changelog, history, pictures, code and terminal output into a 30 s film and a 15 s 9:16 short: `repo` | works as a first draft you must edit. No star counts or other numbers that need an API |
+| A GitHub Actions release workflow and the Made with badge and end card: `init-action`, `badge` | works. The workflow's run time is documented in `references/real-material.md`; it was tested by running its steps in a scratch repository, not on GitHub |
 | Charts from CSV or JSON: bar, horizontal bar, line, area, donut, bar race, world map; formatted numbers, highlights, callouts | works. Maps use country names |
 | Code in Shiki highlighted editor and terminal windows with typing, line focus, diffs, a file tree, side by side compare; KaTeX math | works for 16 languages (`code-block`) |
 | Diagrams (flow, cycle, timeline, stack, comparison) whose steps arrive on the narration | works |
@@ -46,7 +53,6 @@ user about anything marked **not built**, and offer the closest thing that works
 | A rubric of ten dimensions for your own vision pass, checked by `critique --verify` | works. You score it; the tool checks that you looked and cited frames |
 | Evals (`pnpm eval`: 40 briefs, the MA Score, a baseline that only moves up) and a museum of 30 bad films | works (in the repository, for people changing the tool) |
 | Edits as versions ("punchier", "switch to retro") | **not built** (M11). Edit `video.json` yourself |
-| Repo to video, product demos from a URL, brand to video | **not built** (M9) |
 | Characters, Lottie, Three.js scenes, trailers | **not built** (M10) |
 | Animation principles from a motion vector per pack (anticipation, spring settle, follow through, secondary motion, arcs, squash and stretch, drag, handheld) | works; see `references/animation.md` |
 | A choreographer that orders, times and directs entrances and exits, with its reasons in `motion.json` | works for layers whose `in` has no `at` |

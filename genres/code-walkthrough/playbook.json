@@ -136,7 +136,12 @@
   },
   "assets": {
     "required": ["The code (inline or a file)", "What it does and why it matters"],
-    "optional": ["The project's file list", "The command and its output", "Brand color"]
+    "optional": [
+      "The project's file list",
+      "The command and its output",
+      "Brand color",
+      "A repository: marketingagent repo <folder|github-url> reads its README, code, terminal output, license and history and writes a 30 second film and a 15 second short to edit"
+    ]
   },
   "script": {
     "formula": "Problem, code, change, result",

@@ -546,7 +546,8 @@ export function planRepoFilm(
   concept.metaphor = "The real repository on screen: real code, real output, nothing staged";
   concept.hook = {
     pattern: concept.hookOptions[0]?.id ?? "claim",
-    text: hook.line || p.hookLine,
+    // what the viewer reads in the first scene: the claim on the screen
+    text: String(hook.params.title ?? p.hookLine).replace(/\*\*/g, ""),
     seconds: hook.seconds,
   };
   concept.structure = film.scenes.map((s) => s.id).join(", ");
@@ -555,7 +556,7 @@ export function planRepoFilm(
   doc.chosen = concept.id;
   // Only this concept is judged: the others stay as the scaffold left them.
   const problems = checkConcepts({ ...doc, concepts: [concept] }).filter(
-    (x) => !x.rule.startsWith("concepts-"),
+    (x) => !x.rule.startsWith("concepts-") && (voice || x.rule !== "concept-no-voice"),
   );
   const videoShort = (() => {
     const shortConcept: Concept = { ...concept, scenes: short.scenes };

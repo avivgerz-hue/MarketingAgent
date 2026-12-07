@@ -24,11 +24,15 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
      sentence ("Making a 30 s launch film for X, 16:9 and 9:16, soft-gradient-saas, voice af_heart.") and go on.
    - Otherwise ask only the questions it lists, all at once, defaults shown, and go on with the defaults
      if the answer is "whatever".
-3. **Is it something this tool does?** Check the list under "Not built yet" below. If not, say so in
+3. **Does the user have real material?** A web app or URL, screenshots, a website to take the brand from,
+   a logo, a repository: use it instead of a stand in. `references/real-material.md` has the command for
+   each (`capture`, `screens`, `brand --from`, `logo`, `repo`). They are authoring time and opt in: say
+   what you are about to open or fetch, and tell the user what a capture blurred.
+4. **Is it something this tool does?** Check the list under "Not built yet" below. If not, say so in
    one line and offer the nearest thing that works. Never fake it with hand written HTML.
-4. **Which genre?** `intake` names one. Read `references/genres/<genre>.md` and run
+5. **Which genre?** `intake` names one. Read `references/genres/<genre>.md` and run
    `marketingagent genres plan <genre> --duration <s>` for the beat list with times.
-5. **Is the idea decided?** If you cannot say the hook, the metaphor and why this angle, it is not.
+6. **Is the idea decided?** If you cannot say the hook, the metaphor and why this angle, it is not.
    Go to "Decide" before touching `video.json`. A film with no idea is a slideshow with a voice.
 
 ## The workflow
@@ -50,8 +54,9 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 
 **Build**
 4. Fill and refine `video.json`. Scenes come from templates (`templates list`, `templates show <id>`);
-   `references/templates.md`, `video-json.md` and `layout.md` say how. App demos need real screenshots first
-   (`references/app-demo.md`). Use `"preset": "auto"` and `"type": "auto"` so the pack's own motion applies.
+   `references/templates.md`, `video-json.md` and `layout.md` say how. App demos need real screenshots or a
+   capture first (`references/app-demo.md`, `references/real-material.md`); `marketingagent demo plan`
+   gives the times to write the voice to. A repository gets `marketingagent repo` first, then you rewrite it. Use `"preset": "auto"` and `"type": "auto"` so the pack's own motion applies.
 5. For the hook (or any scene you doubt): `marketingagent variants hook --n 4`, open the strip, pick with your
    eyes and the numbers, `variants hook --apply v3`.
 
@@ -90,6 +95,11 @@ marketingagent intake "<brief>"                       # at most 3 questions, def
 marketingagent concepts "<brief>"                     # three directions to fill in; then check them
 marketingagent storyboard                             # the concept board; then pick one into a project
 marketingagent genres plan product-launch --duration 30
+marketingagent capture ./site --flow flow.yaml        # a web app, driven and photographed; then demo plan
+marketingagent screens ./shots/*.png                  # a demo from screenshots; write the hotspots
+marketingagent brand --from https://example.com       # palette, fonts, logo, tone, a style pack
+marketingagent logo logo.svg                          # the reveal that fits the file, a sting and an outro
+marketingagent repo ./project                         # a 30 s film and a 15 s short from a repository
 marketingagent templates show hero-title
 marketingagent variants hook --n 4                    # best of N for one scene; apply keeps one
 marketingagent voice                                  # then: retime, music, snap, sfx, captions, mix
@@ -131,9 +141,10 @@ Render output is `renders/<aspect>/<id>-<mode>.mp4`; it carries `audio/mix.wav` 
 
 ## Not built yet (say so plainly, offer the nearest thing)
 
-Edits as versions ("punchier"), repo to video and product demos from a URL (M9), characters, Lottie,
+Edits as versions ("punchier"), characters, Lottie,
 Three.js scenes and trailers (M10), languages other than English, singing or cloned voices, Rough.js
-sketching, short video clips inside devices (screenshot sequences only), GPU voice and music (written, **not tested on real hardware**). The full table of what works is `references/status.md`.
+sketching, short video clips inside devices (screenshot sequences only), tracing a bitmap logo into vectors,
+logging in to an app to capture it (a capture starts from a fresh, logged out profile), GPU voice and music (written, **not tested on real hardware**). The full table of what works is `references/status.md`.
 
 ## References (read only what the step needs)
 
@@ -142,7 +153,7 @@ sketching, short video clips inside devices (screenshot sequences only), GPU voi
 | Deciding the idea, writing the words, choosing by looking | `references/director.md` |
 | Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough) |
 | Building scenes | `references/templates.md`, `video-json.md`, `components.md`, `layout.md`, `animation.md` |
-| Real app screenshots | `references/app-demo.md` |
+| Real app screenshots, a capture, a repository, a brand, a logo | `references/app-demo.md`, `references/real-material.md` |
 | Choosing or mixing a look | `references/styles.md`, `taste-rules.md`, `design-principles.md` |
 | Voice, music, sound effects, mix | `references/audio.md` |
 | Judging and fixing a film | `references/critique.md` |

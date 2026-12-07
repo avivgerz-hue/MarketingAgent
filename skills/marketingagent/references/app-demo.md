@@ -1,5 +1,11 @@
 # App demos from real screenshots
 
+**Start with the flow route**: `capture <url|folder> --flow flow.yaml` then the `demo` scene, or
+`screens ./shots/*.png` for screenshots you already have. Both are in `references/real-material.md`
+(cursor on curved paths, auto zoom, typing, scrolls, callouts, `demo plan` for voice timing). This
+page is the older `app-shot` route: one screenshot per scene and a hand written step list. It still
+works and is the right tool for a single screen with two or three targets.
+
 A demo shows the real interface. `capture` drives a web app with a list of steps, photographs each
 screen at twice the display resolution, and measures where every element you will interact with
 sits. The `app-shot` template turns those numbers into a cursor that glides to each target, a
