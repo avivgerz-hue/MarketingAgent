@@ -374,7 +374,10 @@ def _balance(
         speaking[a:b] = True
         near[max(0, a - int(0.6 * SAMPLE_RATE)) : b + int(0.6 * SAMPLE_RATE)] = True
     quiet = ~near
-    out: dict = {}
+    out: dict = {
+        "stemSeconds": round(n / SAMPLE_RATE, 2),
+        "quietSeconds": round(float(quiet.sum()) / SAMPLE_RATE, 2),
+    }
     if speaking.any():
         music_speaking = dsp.rms_db(stems["music"][:n][speaking])
         out["voiceToMusicDb"] = round(dsp.rms_db(stems["voice"][:n][speaking]) - music_speaking, 2)
