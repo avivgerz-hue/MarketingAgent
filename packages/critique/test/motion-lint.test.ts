@@ -185,18 +185,37 @@ describe("motion lint", () => {
 
   it("focal-conflict: two headlines sliding in together", () => {
     const slide = (id: string, row: number, at: number) =>
-      title(id, `Big ${id}`, { row, rows: 4, at, extra: { in: { preset: "slide", direction: "left", unit: "block", at, duration: 0.7 } } as never });
-    const v = video([{ id: "f", duration: 3, layers: [bg, slide("one", 1, 0.3), slide("two", 7, 0.35)] }]);
+      title(id, `Big ${id}`, {
+        row,
+        rows: 4,
+        at,
+        extra: {
+          in: { preset: "slide", direction: "left", unit: "block", at, duration: 0.7 },
+        } as never,
+      });
+    const v = video([
+      { id: "f", duration: 3, layers: [bg, slide("one", 1, 0.3), slide("two", 7, 0.35)] },
+    ]);
     const found = lintMotion(motionOf(v)).find((f) => f.rule === "focal-conflict");
     expect(found?.message).toContain("one");
     expect(found?.message).toContain("two");
-    const sequenced = video([{ id: "f", duration: 3, layers: [bg, slide("one", 1, 0.3), slide("two", 7, 1.4)] }]);
+    const sequenced = video([
+      { id: "f", duration: 3, layers: [bg, slide("one", 1, 0.3), slide("two", 7, 1.4)] },
+    ]);
     expect(rules(sequenced)).not.toContain("focal-conflict");
   });
 
   it("focal-conflict: two masked rises are a quiet reveal, not a conflict", () => {
     const v = video([
-      { id: "f", duration: 3, layers: [bg, title("one", "Big one", { row: 1, rows: 4, at: 0.3 }), title("two", "Big two", { row: 7, rows: 4, at: 0.35 })] },
+      {
+        id: "f",
+        duration: 3,
+        layers: [
+          bg,
+          title("one", "Big one", { row: 1, rows: 4, at: 0.3 }),
+          title("two", "Big two", { row: 7, rows: 4, at: 0.35 }),
+        ],
+      },
     ]);
     expect(rules(v)).not.toContain("focal-conflict");
   });

@@ -364,7 +364,7 @@ export function lintAudioDeep(
       severity: "warning",
       layer: "sfx",
       message: `${d.sounds} effects in ${film.duration.toFixed(0)} s (${d.perSecond.toFixed(2)} per second, ${d.busiestSecond} in the busiest second). That is a sound for everything, which is the same as no design.`,
-      fix: "Set `audio.sfx.density` to `sparse`, or mute the minor hits with `audio.sfx.overrides` ({\"ref\": \"scene/\", \"mute\": true}).",
+      fix: 'Set `audio.sfx.density` to `sparse`, or mute the minor hits with `audio.sfx.overrides` ({"ref": "scene/", "mute": true}).',
     });
   }
   const e = deep.musicEnding;

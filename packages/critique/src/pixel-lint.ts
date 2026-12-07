@@ -463,7 +463,9 @@ export function lintStills(
       const panned =
         scene.camera.some((m) => Math.abs(m.x ?? 0) > 0.02 || Math.abs(m.y ?? 0) > 0.02) ||
         (start !== undefined &&
-          (Math.abs(start.x ?? 0) > 0.02 || Math.abs(start.y ?? 0) > 0.02 || (start.zoom ?? 1) > 1.15)) ||
+          (Math.abs(start.x ?? 0) > 0.02 ||
+            Math.abs(start.y ?? 0) > 0.02 ||
+            (start.zoom ?? 1) > 1.15)) ||
         scene.camera.some((m) => (m.zoom ?? 1) > 1.15);
       const separable =
         (nearEdge || panned) &&
@@ -493,13 +495,21 @@ export function lintStills(
       const xTo = panned ? image.width : (ink.x + ink.w) * s + pad;
       const yFrom = panned ? 0 : ink.y * s - pad;
       const yTo = panned ? image.height : (ink.y + ink.h) * s + pad;
-      for (let y = Math.max(0, Math.floor(yFrom)); separable && y < Math.min(image.height, yTo); y += 1) {
+      for (
+        let y = Math.max(0, Math.floor(yFrom));
+        separable && y < Math.min(image.height, yTo);
+        y += 1
+      ) {
         for (const x of [edge - 1, image.width - edge]) {
           const dx = x < image.width / 2 ? 1 : -1;
           if (near(x, y) && near(x + dx * inward, y) && ends(x, y, dx, 0)) touching += 1;
         }
       }
-      for (let x = Math.max(0, Math.floor(xFrom)); separable && x < Math.min(image.width, xTo); x += 1) {
+      for (
+        let x = Math.max(0, Math.floor(xFrom));
+        separable && x < Math.min(image.width, xTo);
+        x += 1
+      ) {
         for (const y of [edge - 1, image.height - edge]) {
           const dy = y < image.height / 2 ? 1 : -1;
           if (near(x, y) && near(x, y + dy * inward) && ends(x, y, 0, dy)) touching += 1;
