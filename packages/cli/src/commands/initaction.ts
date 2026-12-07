@@ -43,7 +43,7 @@ export const initActionCommand: Command = {
       const text = [
         `${result.created ? "Wrote" : "Replaced"} ${result.file} (builds ${PRODUCT.name} at ${result.ref}).`,
         "On every tag that starts with v it makes a 30 second film and a 15 second short and attaches both to the release.",
-        "It reads no secrets and sends nothing out of the runner. Expect 6 to 9 minutes a run.",
+        "It reads no secrets and sends nothing out of the runner. Expect about 10 minutes a run.",
         "Commit it, then push a tag to try it: git tag v0.1.0 && git push origin v0.1.0",
       ].join("\n");
       return { ok: true, text, data: result };

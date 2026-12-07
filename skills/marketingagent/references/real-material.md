@@ -103,7 +103,7 @@ writes no script. The pack comes from the concept; `--pack` overrides it.
 `marketingagent init-action` writes `.github/workflows/marketingagent-release.yml`. On a `v*` tag it
 builds this tool at `--ref` (pin a tag), runs `repo . --no-voice`, renders both aspects and attaches
 two mp4 files to the release. No secrets (only the run's own token). Silent, because the voice model
-is a 350 MB download. About 6 to 9 minutes a run.
+is a 350 MB download. About 10 minutes a run (the renders alone took 416 s on 4 cores).
 
 `marketingagent badge` writes a local SVG and prints the README snippet. `badge --end-card` adds a
 2.5 s "Made with" scene to a film, `--remove-end-card` takes it off. **Off by default for client work.**

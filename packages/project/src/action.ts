@@ -37,8 +37,8 @@ export function actionWorkflow(options: Omit<ActionOptions, "dir" | "force">): s
 # Written by \`${PRODUCT.cli} init-action\`. Edit freely. It reads no secrets: the one credential is the
 # token GitHub gives every run, which is how the film is attached to the release.
 #
-# Typical run time on a standard runner: about 6 to 9 minutes (installing the tool 2 to 3, rendering
-# the 30 second film and the 15 second short 4 to 6). It is silent: a voice needs a model download,
+# Typical run time on a standard runner: about 10 minutes (installing the tool 2 to 3, rendering
+# the 30 second film 4 to 5 and the 15 second short 2 to 3, measured on 4 cores). It is silent: a voice needs a model download,
 # so the film is for the release page. Run \`${PRODUCT.cli} voice\` yourself for a narrated cut.
 name: ${PRODUCT.cli}-release
 
