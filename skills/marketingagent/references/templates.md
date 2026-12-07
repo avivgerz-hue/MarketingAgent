@@ -18,7 +18,7 @@ Example params: `{"src":"assets/shots/dashboard.png","device":"browser","url":"a
 
 A real product on a device: a cursor on curved paths with human timing, clicks, typing in the app's own pixels, smooth scrolls, an auto zoom camera that eases toward each action and back out, and callouts that mark the elements you named.
 
-**Use:** Run `capture <url|folder> --flow flow.yaml` first, then point `capture` at its manifest.json. One scene can show the whole flow, or use `range` to split it over several scenes. Labels in the flow become callouts. Tell the agent how long the scene must be with `demo plan`; the scene needs at least the plan's duration.
+**Use:** Run `capture <url|folder> --flow flow.yaml` first, then point `capture` at its manifest.json. One scene can show the whole flow, or use `range` to split it over several scenes. Labels in the flow become callouts. Tell the agent how long the scene must be with `demo plan`; the scene needs at least the plan's duration. On 9:16, `captions: "upper"` (with `captions.position: "upper"`) puts the device low and big under the captions.
 
 Example params: `{"capture":"assets/capture/fieldnotes/manifest.json","device":"browser","url":"fieldnotes.app","headline":"Capture a thought in **seconds**","overrides":{"new":{"label":"Start a note"}}}`
 

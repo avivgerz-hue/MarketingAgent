@@ -4,9 +4,7 @@
     "id": "marketingagent-short",
     "title": "MarketingAgent: MarketingAgent, in its own words",
     "fps": 30,
-    "aspects": [
-      "9:16"
-    ],
+    "aspects": ["9:16"],
     "seed": 7,
     "genre": "vertical-short"
   },
@@ -40,50 +38,17 @@
     "music": {
       "mood": "cinematic-tension",
       "energy": [
-        [
-          0.2,
-          0.5
-        ],
-        [
-          3.8,
-          0.5
-        ],
-        [
-          5,
-          0.7
-        ],
-        [
-          11.4,
-          0.7
-        ],
-        [
-          13.3,
-          0.7
-        ],
-        [
-          19.7,
-          0.7
-        ],
-        [
-          21.6,
-          0.7
-        ],
-        [
-          25.4,
-          0.7
-        ],
-        [
-          26.6,
-          0.7
-        ],
-        [
-          29.4,
-          0.7
-        ],
-        [
-          30.1,
-          0.3
-        ]
+        [0.2, 0.5],
+        [3.8, 0.5],
+        [5, 0.7],
+        [11.4, 0.7],
+        [13.3, 0.7],
+        [19.7, 0.7],
+        [21.6, 0.7],
+        [25.4, 0.7],
+        [26.6, 0.7],
+        [29.4, 0.7],
+        [30.1, 0.3]
       ],
       "level": 0
     },
@@ -119,10 +84,7 @@
         "commands": [
           {
             "cmd": "marketingagent check",
-            "output": [
-              "16:9: ok (0 errors, 0 warnings)",
-              "9:16: ok (0 errors, 0 warnings)"
-            ]
+            "output": ["16:9: ok (0 errors, 0 warnings)", "9:16: ok (0 errors, 0 warnings)"]
           }
         ]
       },

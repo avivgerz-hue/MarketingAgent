@@ -97,10 +97,7 @@
   "images": [],
   "cli": {
     "command": "marketingagent check",
-    "output": [
-      "16:9: ok (0 errors, 0 warnings)",
-      "9:16: ok (0 errors, 0 warnings)"
-    ],
+    "output": ["16:9: ok (0 errors, 0 warnings)", "9:16: ok (0 errors, 0 warnings)"],
     "origin": "readme"
   },
   "history": {

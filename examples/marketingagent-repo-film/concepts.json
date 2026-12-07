@@ -10,22 +10,13 @@
     "genre": "code-walkthrough",
     "duration": 30,
     "platform": "web and social",
-    "aspects": [
-      "16:9",
-      "9:16"
-    ],
+    "aspects": ["16:9", "9:16"],
     "tone": "serious",
     "pack": "swiss-minimal",
     "voice": "am_michael",
     "mood": "minimal-tech",
     "audience": "developers",
-    "stated": [
-      "genre",
-      "duration",
-      "tone",
-      "name",
-      "audience"
-    ]
+    "stated": ["genre", "duration", "tone", "name", "audience"]
   },
   "concepts": [
     {
@@ -42,50 +33,17 @@
       "pack": "swiss-minimal",
       "mood": "minimal-tech",
       "energy": [
-        [
-          0.2,
-          0.3
-        ],
-        [
-          3.8,
-          0.3
-        ],
-        [
-          5,
-          0.55
-        ],
-        [
-          11.4,
-          0.55
-        ],
-        [
-          13.3,
-          0.55
-        ],
-        [
-          19.7,
-          0.55
-        ],
-        [
-          21.6,
-          0.55
-        ],
-        [
-          25.4,
-          0.55
-        ],
-        [
-          26.6,
-          0.55
-        ],
-        [
-          29.4,
-          0.55
-        ],
-        [
-          30.1,
-          0.3
-        ]
+        [0.2, 0.3],
+        [3.8, 0.3],
+        [5, 0.55],
+        [11.4, 0.55],
+        [13.3, 0.55],
+        [19.7, 0.55],
+        [21.6, 0.55],
+        [25.4, 0.55],
+        [26.6, 0.55],
+        [29.4, 0.55],
+        [30.1, 0.3]
       ],
       "structure": "problem 4.8s > walkthrough 8.3s > walkthrough 8.3s > result 5s > recap 3.7s",
       "scenes": [
@@ -102,11 +60,7 @@
             "tone": "ground"
           },
           "write": {
-            "keys": [
-              "eyebrow",
-              "title",
-              "subtitle"
-            ],
+            "keys": ["eyebrow", "title", "subtitle"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show hero-title` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -123,34 +77,19 @@
             "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
             "focus": [
               {
-                "lines": [
-                  [
-                    2,
-                    2
-                  ]
-                ],
+                "lines": [[2, 2]],
                 "at": 1.5,
                 "note": "Build the message"
               },
               {
-                "lines": [
-                  [
-                    3,
-                    4
-                  ]
-                ],
+                "lines": [[3, 4]],
                 "at": 3,
                 "note": "Print it, then hand it back"
               }
             ]
           },
           "write": {
-            "keys": [
-              "file",
-              "headline",
-              "code",
-              "focus"
-            ],
+            "keys": ["file", "headline", "code", "focus"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -167,34 +106,19 @@
             "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
             "focus": [
               {
-                "lines": [
-                  [
-                    2,
-                    2
-                  ]
-                ],
+                "lines": [[2, 2]],
                 "at": 1.5,
                 "note": "Build the message"
               },
               {
-                "lines": [
-                  [
-                    3,
-                    4
-                  ]
-                ],
+                "lines": [[3, 4]],
                 "at": 3,
                 "note": "Print it, then hand it back"
               }
             ]
           },
           "write": {
-            "keys": [
-              "file",
-              "headline",
-              "code",
-              "focus"
-            ],
+            "keys": ["file", "headline", "code", "focus"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -210,25 +134,16 @@
             "commands": [
               {
                 "cmd": "npx marketingagent init launch",
-                "output": [
-                  "Created launch/video.json"
-                ]
+                "output": ["Created launch/video.json"]
               },
               {
                 "cmd": "npx marketingagent render",
-                "output": [
-                  "Rendering 16:9",
-                  "Done: launch/out/launch.mp4"
-                ]
+                "output": ["Rendering 16:9", "Done: launch/out/launch.mp4"]
               }
             ]
           },
           "write": {
-            "keys": [
-              "title",
-              "headline",
-              "commands"
-            ],
+            "keys": ["title", "headline", "commands"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show terminal-run` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -240,17 +155,10 @@
           "line": "",
           "params": {
             "title": "What to **remember**",
-            "points": [
-              "Interest earns interest",
-              "Start early",
-              "Time does the heavy lifting"
-            ]
+            "points": ["Interest earns interest", "Start early", "Time does the heavy lifting"]
           },
           "write": {
-            "keys": [
-              "title",
-              "points"
-            ],
+            "keys": ["title", "points"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show recap` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         }
@@ -284,50 +192,17 @@
       "pack": "cinematic-dark",
       "mood": "warm-acoustic",
       "energy": [
-        [
-          0.2,
-          0.4
-        ],
-        [
-          3.8,
-          0.4
-        ],
-        [
-          5,
-          0.6
-        ],
-        [
-          11.4,
-          0.6
-        ],
-        [
-          13.3,
-          0.6
-        ],
-        [
-          19.7,
-          0.6
-        ],
-        [
-          21.6,
-          0.6
-        ],
-        [
-          25.4,
-          0.6
-        ],
-        [
-          26.6,
-          0.6
-        ],
-        [
-          29.4,
-          0.6
-        ],
-        [
-          30.1,
-          0.3
-        ]
+        [0.2, 0.4],
+        [3.8, 0.4],
+        [5, 0.6],
+        [11.4, 0.6],
+        [13.3, 0.6],
+        [19.7, 0.6],
+        [21.6, 0.6],
+        [25.4, 0.6],
+        [26.6, 0.6],
+        [29.4, 0.6],
+        [30.1, 0.3]
       ],
       "structure": "problem 4.8s > walkthrough 8.3s > walkthrough 8.3s > result 5s > recap 3.7s",
       "scenes": [
@@ -344,11 +219,7 @@
             "tone": "ground"
           },
           "write": {
-            "keys": [
-              "eyebrow",
-              "title",
-              "subtitle"
-            ],
+            "keys": ["eyebrow", "title", "subtitle"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show hero-title` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -365,34 +236,19 @@
             "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
             "focus": [
               {
-                "lines": [
-                  [
-                    2,
-                    2
-                  ]
-                ],
+                "lines": [[2, 2]],
                 "at": 1.5,
                 "note": "Build the message"
               },
               {
-                "lines": [
-                  [
-                    3,
-                    4
-                  ]
-                ],
+                "lines": [[3, 4]],
                 "at": 3,
                 "note": "Print it, then hand it back"
               }
             ]
           },
           "write": {
-            "keys": [
-              "file",
-              "headline",
-              "code",
-              "focus"
-            ],
+            "keys": ["file", "headline", "code", "focus"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -409,34 +265,19 @@
             "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
             "focus": [
               {
-                "lines": [
-                  [
-                    2,
-                    2
-                  ]
-                ],
+                "lines": [[2, 2]],
                 "at": 1.5,
                 "note": "Build the message"
               },
               {
-                "lines": [
-                  [
-                    3,
-                    4
-                  ]
-                ],
+                "lines": [[3, 4]],
                 "at": 3,
                 "note": "Print it, then hand it back"
               }
             ]
           },
           "write": {
-            "keys": [
-              "file",
-              "headline",
-              "code",
-              "focus"
-            ],
+            "keys": ["file", "headline", "code", "focus"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -452,25 +293,16 @@
             "commands": [
               {
                 "cmd": "npx marketingagent init launch",
-                "output": [
-                  "Created launch/video.json"
-                ]
+                "output": ["Created launch/video.json"]
               },
               {
                 "cmd": "npx marketingagent render",
-                "output": [
-                  "Rendering 16:9",
-                  "Done: launch/out/launch.mp4"
-                ]
+                "output": ["Rendering 16:9", "Done: launch/out/launch.mp4"]
               }
             ]
           },
           "write": {
-            "keys": [
-              "title",
-              "headline",
-              "commands"
-            ],
+            "keys": ["title", "headline", "commands"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show terminal-run` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         },
@@ -482,17 +314,10 @@
           "line": "",
           "params": {
             "title": "What to **remember**",
-            "points": [
-              "Interest earns interest",
-              "Start early",
-              "Time does the heavy lifting"
-            ]
+            "points": ["Interest earns interest", "Start early", "Time does the heavy lifting"]
           },
           "write": {
-            "keys": [
-              "title",
-              "points"
-            ],
+            "keys": ["title", "points"],
             "help": "Replace every one of these with this film's own words. `marketingagent templates show recap` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
           }
         }
@@ -526,50 +351,17 @@
       "pack": "soft-gradient-saas",
       "mood": "cinematic-tension",
       "energy": [
-        [
-          0.2,
-          0.5
-        ],
-        [
-          3.8,
-          0.5
-        ],
-        [
-          5,
-          0.7
-        ],
-        [
-          11.4,
-          0.7
-        ],
-        [
-          13.3,
-          0.7
-        ],
-        [
-          19.7,
-          0.7
-        ],
-        [
-          21.6,
-          0.7
-        ],
-        [
-          25.4,
-          0.7
-        ],
-        [
-          26.6,
-          0.7
-        ],
-        [
-          29.4,
-          0.7
-        ],
-        [
-          30.1,
-          0.3
-        ]
+        [0.2, 0.5],
+        [3.8, 0.5],
+        [5, 0.7],
+        [11.4, 0.7],
+        [13.3, 0.7],
+        [19.7, 0.7],
+        [21.6, 0.7],
+        [25.4, 0.7],
+        [26.6, 0.7],
+        [29.4, 0.7],
+        [30.1, 0.3]
       ],
       "structure": "hook, does, terminal, code, cta, made-with",
       "scenes": [
@@ -620,10 +412,7 @@
             "commands": [
               {
                 "cmd": "marketingagent check",
-                "output": [
-                  "16:9: ok (0 errors, 0 warnings)",
-                  "9:16: ok (0 errors, 0 warnings)"
-                ]
+                "output": ["16:9: ok (0 errors, 0 warnings)", "9:16: ok (0 errors, 0 warnings)"]
               }
             ]
           }
@@ -641,21 +430,11 @@
             "code": "{\n  \"meta\": { \"fps\": 30, \"aspects\": [\"16:9\"] },\n  \"style\": { \"pack\": \"swiss-minimal\" },\n  \"scenes\": [\n    { \"template\": \"hero-title\", \"duration\": 4,\n      \"params\": { \"title\": \"Meet **Orbit**\" } }\n  ]\n}",
             "focus": [
               {
-                "lines": [
-                  [
-                    1,
-                    4
-                  ]
-                ],
+                "lines": [[1, 4]],
                 "at": 1.32
               },
               {
-                "lines": [
-                  [
-                    5,
-                    8
-                  ]
-                ],
+                "lines": [[5, 8]],
                 "at": 3.4799999999999995
               }
             ]

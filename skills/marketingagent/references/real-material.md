@@ -48,6 +48,12 @@ Open `critique`'s strips and attention map for every demo scene. What the lint e
 never jumps, zoom never exceeds the pack's maximum, a zoom in holds 0.6 s or more, every action stays
 visible long enough to read, typed text is readable at its zoom.
 
+On 9:16 the device sits above the caption band, so it is about half the frame high. For a bigger device
+set `"captions": "upper"` in the scene params **and** `captions.position` to `upper` in video.json: the
+captions go to the top and the device fills the lower part. `check` reports `caption-collision` if the two
+disagree. `examples/demo-app/short` is a finished 15 s example (phone screenshots from `flow-phone.yaml`
+and `screens`), `examples/demo-app/film` the 30 s 16:9 one.
+
 Known limits: a page with sticky chrome moves it when the film scrolls; a live filtered list updates
 only at the swap after typing; callout chips can land on a field (move them with `overrides`).
 

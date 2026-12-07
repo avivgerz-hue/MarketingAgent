@@ -51,7 +51,7 @@ user about anything marked **not built**, and offer the closest thing that works
 | Pixel lint on the rendered frames: black, frozen and flickering frames, real text contrast, clipped text, platform safe zones, banding, shimmer, small logos | works (shimmer needs a draft, not an animatic) |
 | Structure lint: wall of text, short scenes, missing call to action, no hook, fonts, colors, orphans, transition speeds, caption collisions | works |
 | A rubric of ten dimensions for your own vision pass, checked by `critique --verify` | works. You score it; the tool checks that you looked and cited frames |
-| Evals (`pnpm eval`: 40 briefs, the MA Score, a baseline that only moves up) and a museum of 30 bad films | works (in the repository, for people changing the tool) |
+| Evals (`pnpm eval`: 43 briefs, the MA Score, a baseline that only moves up) and a museum of 30 bad films | works (in the repository, for people changing the tool) |
 | Edits as versions ("punchier", "switch to retro") | **not built** (M11). Edit `video.json` yourself |
 | Characters, Lottie, Three.js scenes, trailers | **not built** (M10) |
 | Animation principles from a motion vector per pack (anticipation, spring settle, follow through, secondary motion, arcs, squash and stretch, drag, handheld) | works; see `references/animation.md` |

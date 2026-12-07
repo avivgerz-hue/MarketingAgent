@@ -4,9 +4,7 @@
     "id": "marketingagent",
     "title": "MarketingAgent: MarketingAgent, in its own words",
     "fps": 30,
-    "aspects": [
-      "16:9"
-    ],
+    "aspects": ["16:9"],
     "seed": 7,
     "genre": "code-walkthrough"
   },
@@ -49,32 +47,7 @@
     },
     "music": {
       "mood": "cinematic-tension",
-      "energy": [
-        [
-          0,
-          0.4
-        ],
-        [
-          4,
-          0.55
-        ],
-        [
-          12,
-          0.6
-        ],
-        [
-          20,
-          0.65
-        ],
-        [
-          25,
-          0.7
-        ],
-        [
-          29,
-          0.3
-        ]
-      ],
+      "energy": [[0, 0.4], [4, 0.55], [12, 0.6], [20, 0.65], [25, 0.7], [29, 0.3]],
       "level": 0
     },
     "sfx": {
@@ -133,10 +106,7 @@
         "commands": [
           {
             "cmd": "marketingagent check",
-            "output": [
-              "16:9: ok (0 errors, 0 warnings)",
-              "9:16: ok (0 errors, 0 warnings)"
-            ]
+            "output": ["16:9: ok (0 errors, 0 warnings)", "9:16: ok (0 errors, 0 warnings)"]
           }
         ]
       },
@@ -156,21 +126,11 @@
         "code": "{\n  \"meta\": { \"fps\": 30, \"aspects\": [\"16:9\"] },\n  \"style\": { \"pack\": \"swiss-minimal\" },\n  \"scenes\": [\n    { \"template\": \"hero-title\", \"duration\": 4,\n      \"params\": { \"title\": \"Meet **Orbit**\" } }\n  ]\n}",
         "focus": [
           {
-            "lines": [
-              [
-                1,
-                4
-              ]
-            ],
+            "lines": [[1, 4]],
             "at": 1.32
           },
           {
-            "lines": [
-              [
-                5,
-                8
-              ]
-            ],
+            "lines": [[5, 8]],
             "at": 3.4799999999999995
           }
         ]
