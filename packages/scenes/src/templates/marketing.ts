@@ -225,7 +225,7 @@ const productReveal = defineTemplate({
         maxLines: 4,
         layout: L(
           p.subhead ? { ...textBox, rows: 4 } : textBox,
-          box(1, 12, 1, p.subhead ? 3 : 4),
+          box(1, 12, 1, 2),
           box(1, 12, 1, p.subhead ? 4 : 5),
           {
             valign: p.subhead ? "end" : "center",
@@ -241,7 +241,7 @@ const productReveal = defineTemplate({
           role: "body",
           color: ink.muted,
           maxLines: 4,
-          layout: L(right ? box(1, 5, 7, 3) : box(8, 5, 7, 3), box(1, 12, 4, 1), box(1, 12, 6, 1), {
+          layout: L(right ? box(1, 5, 7, 3) : box(8, 5, 7, 3), box(1, 12, 3, 1), box(1, 12, 6, 1), {
             valign: "start",
             social: true,
           }),
@@ -253,9 +253,11 @@ const productReveal = defineTemplate({
       layer("device", "device", clean({ kind, src: p.screenshot, screen: p.screen, url: p.url }), {
         layout: L(
           devBox,
-          phone ? box(3, 8, 5, 4) : box(1, 12, 5, 4),
+          phone
+            ? box(3, 8, p.subhead ? 4 : 3, p.subhead ? 5 : 6)
+            : box(1, 12, p.subhead ? 4 : 3, p.subhead ? 5 : 6),
           phone ? box(3, 8, 7, 6) : box(1, 12, 7, 6),
-          { valign: "center", social: true },
+          { valign: "center", align: "center", social: true },
         ),
         in: anim("slide", 0, { direction: "up", distance: 0.12, duration: 1, ease: "outExpo" }),
       }),

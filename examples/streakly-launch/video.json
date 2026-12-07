@@ -4,7 +4,10 @@
     "id": "streakly",
     "title": "Streakly: The broken chain",
     "fps": 30,
-    "aspects": ["16:9", "9:16"],
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
     "seed": 7,
     "genre": "product-launch"
   },
@@ -58,7 +61,36 @@
     "music": {
       "mood": "corporate-uplifting",
       "seed": 5,
-      "energy": [[0, 0.3], [4, 0.4], [7.5, 0.5], [10, 0.9], [19, 0.8], [22.75, 0.85], [30, 0.3]],
+      "energy": [
+        [
+          0,
+          0.3
+        ],
+        [
+          4,
+          0.4
+        ],
+        [
+          7.5,
+          0.5
+        ],
+        [
+          10,
+          0.9
+        ],
+        [
+          19,
+          0.8
+        ],
+        [
+          22.75,
+          0.85
+        ],
+        [
+          30,
+          0.3
+        ]
+      ],
       "level": -3
     },
     "sfx": {
@@ -150,9 +182,6 @@
       "transitionOut": {
         "type": "auto",
         "duration": 0.5
-      },
-      "camera": {
-        "moves": []
       }
     },
     {
@@ -185,10 +214,7 @@
         "tone": "accent"
       },
       "start": 22.75,
-      "duration": 7.25,
-      "camera": {
-        "moves": []
-      }
+      "duration": 7.25
     }
   ],
   "markers": {
@@ -450,7 +476,7 @@
       }
     ],
     "hits": {
-      "logo": 23.5
+      "logo": 23.5261
     },
     "tempo": {
       "bpm": 119.8668,

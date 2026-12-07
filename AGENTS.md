@@ -158,7 +158,7 @@ Learned by reading its docs and source and by experiment. Keep this list current
   9 to 12 in the social frame) free in scenes. A segment's cache key includes only the cues near it.
 - The audio tools may only use permissive licenses. `kokoro-onnx`, `phonemizer`, `espeak-ng` and
   `num2words` are GPL or LGPL: do not add them. numpy and scipy are a recorded exception (D36).
-- Bump `COMPILER_VERSION` when scene pixels change (it is 8). Masks hide units by travelling
+- Bump `COMPILER_VERSION` when scene pixels change (it is 9). Masks hide units by travelling
   165 percent down or 135 percent up because the mask is padded.
 - Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
   excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0
@@ -224,7 +224,7 @@ Learned by reading its docs and source and by experiment. Keep this list current
   (look at the board), `concepts --pick`, `voice`, `retime`. See `skills/marketingagent/references/director.md`.
 - Copy rules live in `packages/critique/src/copy-lint.ts` (pure) and run in `check` and `copy`. A rule that
   the type engine can break is a bug in the engine: two sentences that fit a line are two lines, and a line
-  never ends on a, the, of, to, your (compiler version 8).
+  never ends on a, the, of, to, your (compiler version 9).
 - Sound: `sfx` is spotted from motion (`packages/compiler/src/spot.ts`, `audio/.../sfx/auto.py`). Every sound
   is placed by its own peak; test sync against the dry track, never the wet one. Materials live in
   `styles/*/audio.json`. Music reads cues (`drop`, `sting`, `breakdown`) from the film, picks a tempo that
