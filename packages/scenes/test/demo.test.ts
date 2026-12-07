@@ -42,7 +42,8 @@ describe("Fitts's law and the hand", () => {
     expect(pointerEase(0)).toBe(0);
     expect(pointerEase(1)).toBe(1);
     expect(pointerEase(0.5)).toBeGreaterThan(0.5);
-    for (let i = 1; i <= 20; i += 1) expect(pointerEase(i / 20)).toBeGreaterThan(pointerEase((i - 1) / 20));
+    for (let i = 1; i <= 20; i += 1)
+      expect(pointerEase(i / 20)).toBeGreaterThan(pointerEase((i - 1) / 20));
   });
   it("reads a label in about a third of a second per word, never under a second", () => {
     expect(readingTime(undefined)).toBe(0.9);
@@ -109,7 +110,9 @@ describe("planDemo", () => {
     const input = inputFromFixture();
     const plan = planDemo(input);
     for (const click of plan.clicks) {
-      const near = plan.cursor.reduce((best, c) => (Math.abs(c.t - click.t) < Math.abs(best.t - click.t) ? c : best));
+      const near = plan.cursor.reduce((best, c) =>
+        Math.abs(c.t - click.t) < Math.abs(best.t - click.t) ? c : best,
+      );
       expect(Math.hypot(near.x - click.x, near.y - click.y)).toBeLessThan(0.02);
     }
     const targets = input.steps.filter((s) => s.target && ["click", "type"].includes(s.action));
@@ -190,7 +193,9 @@ describe("planDemo", () => {
     for (const typing of plan.typings) {
       expect(typing.frames[0]?.t).toBeLessThan(typing.tLast);
       for (let k = 1; k < typing.frames.length; k += 1)
-        expect((typing.frames[k] as { t: number }).t).toBeGreaterThanOrEqual((typing.frames[k - 1] as { t: number }).t);
+        expect((typing.frames[k] as { t: number }).t).toBeGreaterThanOrEqual(
+          (typing.frames[k - 1] as { t: number }).t,
+        );
       expect(typing.t1).toBeGreaterThan(typing.tLast);
     }
   });
@@ -240,7 +245,10 @@ describe("lintDemoPlan", () => {
     expect(lintDemoPlan(broken).some((i) => i.code === "demo-cursor-teleport")).toBe(true);
   });
   it("flags a zoom past the limit", () => {
-    const broken = { ...good, camera: [...good.camera, { t: good.duration, cx: 0.5, cy: 0.5, z: 3.4 }] };
+    const broken = {
+      ...good,
+      camera: [...good.camera, { t: good.duration, cx: 0.5, cy: 0.5, z: 3.4 }],
+    };
     expect(lintDemoPlan(broken).some((i) => i.code === "demo-zoom-too-deep")).toBe(true);
   });
   it("flags a zoom in that takes under 0.6 seconds, and one that does not stay", () => {
@@ -285,7 +293,9 @@ describe("manifestToDemo", () => {
     expect(tail.steps.some((s) => s.action === "click")).toBe(false);
   });
   it("applies overrides by index or name", () => {
-    const demo = manifestToDemo(manifest, "d", { overrides: { new: { label: "Make one", zoom: "none" } } });
+    const demo = manifestToDemo(manifest, "d", {
+      overrides: { new: { label: "Make one", zoom: "none" } },
+    });
     const step = demo.steps.find((s) => s.label === "Make one");
     expect(step?.zoom).toBe("none");
   });

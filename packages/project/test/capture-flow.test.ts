@@ -221,7 +221,11 @@ describe.skipIf(!haveBrowser)("capture, end to end and offline", () => {
         }),
       ).rejects.toThrow(/No visible element/);
       await expect(
-        captureFlow({ target: "/definitely/not/here", flow: "steps:\n  - goto: /\n", projectDir: dir }),
+        captureFlow({
+          target: "/definitely/not/here",
+          flow: "steps:\n  - goto: /\n",
+          projectDir: dir,
+        }),
       ).rejects.toThrow(/not a URL/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
