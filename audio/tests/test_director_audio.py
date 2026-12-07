@@ -464,3 +464,13 @@ def test_a_name_built_from_words_is_explained():
     info = ph.explain("Streakly")
     assert info["source"] == "built from streak + ly"
     assert ph.explain("zxqvj")["source"] == "letter rules"
+
+
+@pytest.mark.parametrize("mood", sorted(MOODS))
+def test_every_mood_is_still_ringing_when_the_film_ends(mood):
+    from marketingagent_audio.analysis import ending
+
+    result = compose(MusicRequest(mood=mood, duration=12.0, seed=3))
+    end = ending(result.audio, 12.0)
+    assert end["endsBeforeEndMs"] < 200.0, f"{mood} dies {end['endsBeforeEndMs']} ms early"
+    assert end["lastFrameLevelDb"] < -35.0

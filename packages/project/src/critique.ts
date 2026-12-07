@@ -314,6 +314,7 @@ export async function critiqueFilm(
     // 5. pixels
     const renderOk = request.render !== false && !hasErrors(film.diagnostics);
     let videoFile: string | undefined;
+    let renderedFrames = Number.POSITIVE_INFINITY;
     if (renderOk) {
       t0 = Date.now();
       try {
@@ -324,6 +325,7 @@ export async function critiqueFilm(
           finish: false,
         });
         videoFile = rendered.output;
+        renderedFrames = rendered.totalFrames;
         lap("render", t0);
         timings.renderSecPerFilmSec = round(
           rendered.timings.renderMs / 1000 / Math.max(1, motion.duration),
@@ -347,7 +349,8 @@ export async function critiqueFilm(
 
     if (videoFile) {
       const fps = draftSettings.fps;
-      const maxFrame = Math.floor(motion.duration * fps) - 1;
+      // the film is planned at its own frame rate and drawn at the mode's, so the last frame is the smaller of the two
+      const maxFrame = Math.min(Math.floor(motion.duration * fps) - 1, renderedFrames - 1);
       // 5a. over time
       t0 = Date.now();
       const gray = await decodeGray(videoFile, {
@@ -487,6 +490,7 @@ export async function critiqueFilm(
         aspect,
         mode: previewMode,
         frames: samples.map((s) => s.frame),
+        clamp: true,
       });
       try {
         const loaded: StillSample[] = [];

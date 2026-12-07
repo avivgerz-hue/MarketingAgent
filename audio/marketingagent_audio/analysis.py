@@ -68,8 +68,20 @@ def hit_sync(sfx: np.ndarray, plan: dict, tolerance_ms: float = 20.0) -> dict:
     offsets = []
     checked = 0
     for i, p in enumerate(placed):
+        # another sound that is still sounding in this one's window hides its peak: not measurable
         neighbours = [
-            q for j, q in enumerate(placed) if j != i and abs(q["eventT"] - p["eventT"]) < 0.25
+            q
+            for j, q in enumerate(placed)
+            if j != i
+            and (
+                abs(q["eventT"] - p["eventT"]) < 0.25
+                or (
+                    float(q.get("t", q["eventT"])) - 0.06 <= p["eventT"] + 0.06
+                    and float(q.get("t", q["eventT"])) + float(q.get("clipSeconds", 0.0))
+                    >= p["eventT"] - 0.06
+                    and float(q.get("gainDb", 0.0)) > float(p.get("gainDb", 0.0)) - 14.0
+                )
+            )
         ]
         declared = float(p["syncMs"])
         if neighbours:
@@ -101,13 +113,21 @@ def hit_sync(sfx: np.ndarray, plan: dict, tolerance_ms: float = 20.0) -> dict:
 
 
 def density(plan: dict, duration: float) -> dict:
-    times = sorted(p["eventT"] for p in plan.get("placed", []) if p.get("kind") != "typing")
+    """Separate sounds: a roll of counter ticks or typing is one texture, not many."""
+    seen: set[str] = set()
+    times: list[float] = []
+    for p in sorted(plan.get("placed", []), key=lambda q: q["eventT"]):
+        if p.get("kind") in ("typing", "counter"):
+            if p.get("ref") in seen:
+                continue
+            seen.add(p.get("ref"))
+        times.append(p["eventT"])
     per_second = [
         sum(1 for t in times if s <= t < s + 1.0) for s in np.arange(0, max(1.0, duration), 0.5)
     ]
     return {
-        "sounds": len(plan.get("placed", [])),
-        "perSecond": round(len(plan.get("placed", [])) / max(1.0, duration), 3),
+        "sounds": len(times),
+        "perSecond": round(len(times) / max(1.0, duration), 3),
         "busiestSecond": int(max(per_second, default=0)),
     }
 

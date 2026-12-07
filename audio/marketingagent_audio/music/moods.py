@@ -421,6 +421,7 @@ _add(
         ),
         bus={"comp": 1.8, "sat": 1.0, "tilt": -0.5},
         ending="guitar",
+        ending_extra=("cello",),
     )
 )
 
@@ -978,10 +979,23 @@ _add(
                 seed_shift=5,
                 params={"density": 1},
             ),
+            L(
+                name="strings-end",
+                inst="violin",
+                role="pad",
+                enter=2.0,  # never plays in the body: only the last chord uses it, so the ending rings
+                pats=("whole",),
+                gain_db=-14,
+                pan=-0.1,
+                send=0.4,
+                room="studio",
+                low=60,
+                high=79,
+            ),
         ),
         bus={"comp": 1.8, "sat": 1.0, "tilt": 0.5},
         ending="marimba",
-        ending_extra=("glockenspiel",),
+        ending_extra=("glockenspiel", "violin"),
     )
 )
 
@@ -1737,6 +1751,6 @@ _add(
         ),
         bus={"comp": 1.8, "sat": 1.0, "tilt": 0.5},
         ending="glockenspiel",
-        ending_extra=("violin-pizz",),
+        ending_extra=("violin-pizz", "violin"),
     )
 )

@@ -298,6 +298,8 @@ export interface FrameFilesRequest {
   mode?: RenderMode | undefined;
   /** Film frame numbers (at the mode's frame rate). */
   frames: number[];
+  /** A frame past the end of the film shows its last frame, instead of being refused. For callers that plan on the film's own frame rate and render at the mode's. */
+  clamp?: boolean | undefined;
 }
 
 export interface FrameFiles {
@@ -317,7 +319,11 @@ export async function renderFrameFiles(
   const mode = request.mode ?? "draft";
   const settings = modeSettings(mode, project.video);
   const film = compileProject(project, request.aspect, settings);
-  const wanted = [...new Set(request.frames)].sort((a, b) => a - b);
+  const last = film.timing.totalFrames - 1;
+  const asked = request.clamp
+    ? request.frames.map((f) => Math.max(0, Math.min(f, last)))
+    : request.frames;
+  const wanted = [...new Set(asked)].sort((a, b) => a - b);
   const specs = wanted.map((frame) => specAtFrame(film, frame));
   const { dir, projectDir, stitched } = await prepare(
     project,
@@ -345,6 +351,12 @@ export async function renderFrameFiles(
       ),
     );
   });
+  if (request.clamp) {
+    for (const frame of request.frames) {
+      const made = files.get(Math.max(0, Math.min(frame, last)));
+      if (made !== undefined) files.set(frame, made);
+    }
+  }
   return {
     files,
     size: { width: film.canvas.width, height: film.canvas.height },
