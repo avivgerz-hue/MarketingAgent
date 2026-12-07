@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { PRODUCT } from "@marketingagent/engine";
+import { iconNames } from "@marketingagent/scenes";
 import {
   boolOption,
   type Command,
@@ -424,5 +425,29 @@ export const variantsCommand: Command = {
       `  highest score: ${result.best}. The score is measured; open the image and choose with your eyes. Then \`variants ${sceneId} --n ${n} --seed ${seed} --apply <id>\`. (${((Date.now() - started) / 1000).toFixed(1)} s)`,
     ];
     return { ok: true, data: result, text: lines.join("\n") };
+  },
+};
+
+export const iconsCommand: Command = {
+  name: "icons",
+  summary: "Search the icon names a template's `icon` param accepts.",
+  usage: `${PRODUCT.cli} icons [word] [--json]`,
+  positionals: [0, 1],
+  options: { json: JSON_OPTION },
+  async run(args): Promise<CommandResult> {
+    const word = (args.positionals[0] ?? "").toLowerCase();
+    const all = iconNames();
+    const found = word ? all.filter((n) => n.includes(word)) : all;
+    return {
+      ok: found.length > 0,
+      data: { query: word, count: found.length, icons: found.slice(0, 200) },
+      text:
+        found.length === 0
+          ? `No icon name contains "${word}". Try a shorter word.`
+          : `${found.length} icon${found.length === 1 ? "" : "s"}${word ? ` containing "${word}"` : ""}:\n${found.slice(0, 60).join(", ")}${found.length > 60 ? `, and ${found.length - 60} more (narrow the word)` : ""}`,
+      ...(found.length === 0
+        ? { error: { code: "no-icons", message: `No icon matches "${word}".` } }
+        : {}),
+    };
   },
 };

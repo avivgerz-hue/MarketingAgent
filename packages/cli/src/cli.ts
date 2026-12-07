@@ -11,6 +11,7 @@ import { brandCommand, gridCommand, previewCommand } from "./commands/design.js"
 import {
   conceptsCommand,
   copyCommand,
+  iconsCommand,
   intakeCommand,
   retimeCommand,
   storyboardCommand,
@@ -61,6 +62,7 @@ export const COMMANDS: readonly Command[] = [
   storyboardCommand,
   retimeCommand,
   variantsCommand,
+  iconsCommand,
   copyCommand,
   captureCommand,
   safezonesCommand,

@@ -28,3 +28,11 @@
 | `mix` fails on loudness or sync | Read `audio/mix.report.json` and `audio/sync.report.json`; see `references/audio.md` |
 | `snap` keeps a cut where it was | The scene before it has no plain number of seconds, or no beat is within `--tolerance` |
 | The render has no sound | `audio/mix.wav` is missing (run `mix`), or `--no-audio` was given |
+| `critique` says `off-beat-cut` after `snap` kept a cut | The music was made before the final timing. `retime`, then `music` (it chooses its tempo from the cuts), then `snap`. If one cut still misses, change the scene before it by that many milliseconds |
+| `critique` says `shimmer` on text that drifts | The pack's slow camera push moves text by sub pixels. Give the scene `"camera": { "moves": [] }`, or a pan instead of a zoom |
+| `critique` says `low-contrast` on small text | Change the scene's `tone`, or drop the small line: the voice and captions carry it |
+| `check` says `caption-collision` | A layer sits in the caption band (rows 10 to 12, rows 9 to 12 in the 9:16 social frame). Move it up, shorten the title (over 3 big words often wraps down), or use a template variant that clears the band |
+| `render --animatic` failed on an odd width | Fixed in M8 (canvas sizes are even). Update; `--draft` is the fallback |
+| The film is not the length the user asked for | `retime --to <seconds>` says what the voice allows; add words, lengthen `pauseAfter`, or use `--hold`. After any change to words or timing run `retime`, `music`, `snap`, `sfx`, `captions`, `mix` again, in that order |
+| `concepts --check` says an icon is not valid | `marketingagent icons <word>` searches the names; `references/components.md` has them all |
+

@@ -11,6 +11,7 @@ marketingagent storyboard [concepts.json] [--concept id,id] [--aspect 16:9|9:16|
 marketingagent variants [scene] [--n 4] [--seed 1] [--out variants.png] [--apply v3]
 marketingagent retime [--lead 0.3] [--hold 2.6] [--to 30] [--dry-run]
 marketingagent copy [--aspect 16:9]
+marketingagent icons [word]
 marketingagent lexicon [--add Streakly --say "streak lee"] [--remove word] [--check]
 marketingagent sfx [--auto|--classic] [--density sparse|normal|rich|off]
 marketingagent init "My Film" --dir my-film

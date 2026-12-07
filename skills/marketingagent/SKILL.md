@@ -38,7 +38,7 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
    transformation, bold claim) with real structure from the genre playbook. **You write** each one's title,
    logline, hook (at most 7 words, readable in 1.5 s), visual metaphor, and every scene's copy and spoken line.
    The scaffold starts every scene on another product's example copy: replace **every** param it lists under
-   `write.keys` (`marketingagent templates show <id>` gives each param's limits and the valid icon names).
+   `write.keys` (`marketingagent templates show <id>` gives each param's limits; `marketingagent icons <word>` finds a valid icon name). Edit `concepts.json` directly.
    The hook text must be the first scene's headline or the start of its `line`.
    `marketingagent concepts --check` builds each concept and refuses it until the three are real, different
    and compile.
@@ -56,9 +56,9 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
    eyes and the numbers, `variants hook --apply v3`.
 
 **Sound** (skip for a silent film; `references/audio.md`)
-6. In this order: `voice`, `retime [--to <seconds>]` (scenes follow the spoken lines; `--to` makes the film
+6. In this order, and again in this order after any change to the words or the timing: `voice`, `retime [--to <seconds>]` (scenes follow the spoken lines; `--to` makes the film
    the length the user asked for, or says why it cannot), `music`, `snap`, `sfx`, `captions`, `mix`.
-   Each reads its settings from `video.json`. `music` hears the film: it picks a tempo so the cuts land on beats,
+   Each reads its settings from `video.json`. `music` picks its tempo from the cut times, so `retime` first. `music` hears the film: it picks a tempo so the cuts land on beats,
    builds into the reveal, drops on it, thins under dense speech, stings on a `logo` hit and resolves on the
    last frame. `sfx` places a sound on every beat of motion and proves each peak lands on its picture.
 7. You cannot listen. `marketingagent inspect audio/mix.wav --out review/mix.png` and open the picture.

@@ -66,7 +66,7 @@ introduction. **A strong metaphor** is one image the film is built around, somet
 | bad | "Growth" | an idea, not an image |
 | bad | "A person using a phone happily" | a stock photo, not a concept |
 
-**Fill in every param**, not only the headline: the scaffold's `write.keys` lists them, and `templates show <id>` gives limits and valid icon names. Keep a hook title to about 4 words and a feature body to about 8. `concepts --check` builds each concept and reports what does not fit before the storyboard does.
+**Edit `concepts.json` directly**: a scene's copy is under `concepts[].scenes[].params` and what the voice says is its `line`. **Scenes made from one template start with identical copy**, labels included ("Before", "With X"): rewrite all of them. **Fill in every param**, not only the headline: the scaffold's `write.keys` lists them, and `templates show <id>` gives limits and valid icon names. Keep a hook title to about 4 words and a feature body to about 8. `concepts --check` builds each concept and reports what does not fit before the storyboard does.
 
 **Three concepts, not one concept three times.** Change the story, the first image and the pack, not
 the adjectives. If your logline for B could replace A's without anyone noticing, B is not a concept.
@@ -110,13 +110,13 @@ type engine breaks at sentence ends and never leaves a small word at a line end 
 Do not repeat the spoken sentence as big text when captions are on: show the key word, the number, the
 mark. The caption carries the sentence.
 
-## 5. Variants: best of N
+## 5. Variants: best of N (optional, once, on the hook)
 
 `variants hook --n 4` makes the hook in four ways (other templates for the same words, tones, layouts,
 exits), renders four moments of each as a strip with its score, and prints the numbers. The score is
 measured: compile errors and warnings, motion lint on that scene, and a bonus for the first text
 arriving within 0.4 s. It cannot see taste. **Open the image, choose with your eyes, and say why**, then
-`variants hook --apply v3`. Only the hook is worth doing by default.
+`variants hook --apply v3`. Only the hook is worth doing by default; stop when the top two are within five points of each other and pick by eye. With no facts given, invent plausible features and a web address, and say in the delivery which ones are placeholders.
 
 ## 6. Pacing
 

@@ -10,7 +10,7 @@ A launch film is a persuasion in thirty seconds. Professionals write the last li
 
 ## Structure
 
-Default length 30 s (allowed: 15, 30, 45, 60, 90). 30 seconds is the sweet spot for social and landing pages. 60 seconds only when there are three real features.
+Default length 30 s. Any length from 15 to 90 s works and the plan scales the beats (15, 30, 45, 60 and 90 are the usual ones). 30 seconds is the sweet spot for social and landing pages. 60 seconds only when there are three real features.
 
 | Beat | Purpose | Templates | Seconds |
 | --- | --- | --- | --- |

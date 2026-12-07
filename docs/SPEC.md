@@ -61,7 +61,8 @@ what a good one looks like. The first eight are in milestone M5, the rest in M8.
 The agent follows these ten steps. Each step names the command that supports it and its status.
 
 1. **Intake** (at most 3 questions). Goal and audience, platform, tone. Skipped when the prompt
-   already answers them. *Skill text only.*
+   already answers them. *Built (M8): `intake` keeps the questions the brief does not answer, each
+   with a default, and prints the one line for a "just make it" request.*
 2. **Brief.** The agent writes `brief.md`: goal, audience, platform and aspect ratios, length,
    tone, key message, call to action, constraints. *Planned: `marketingagent brief` validates it.*
 3. **Style previews.** The same hero frame rendered in 3 to 4 style packs as a contact sheet. The
@@ -71,7 +72,8 @@ The agent follows these ten steps. Each step names the command that supports it 
    script is split into beats, one idea each. *Planned (M3).*
 5. **Audio first.** Voice is generated first and its word timestamps become the timing grid.
    Music tempo is chosen so cuts land on beats. *Planned (M3).*
-6. **Storyboard.** One keyframe per scene, reviewed visually before building. *Planned (M5).*
+6. **Storyboard.** One keyframe per scene, reviewed visually before building. *Built (M8): `concepts`
+   writes three directions, `storyboard` draws 6 to 9 captioned keyframes of each in its own pack.*
 7. **Build** `video.json` and HTML compositions from genre templates plus style tokens.
    *Partial: `video.json`, the compiler and seven components exist (M2). Genre templates are M5.*
 8. **Draft render, check, critique.** `render --draft`, `check`, `sheet`, then the agent looks at
