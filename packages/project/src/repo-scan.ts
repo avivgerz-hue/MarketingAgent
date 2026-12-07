@@ -319,7 +319,7 @@ export function parseReadme(text: string, ext: string): NonNullable<RepoFacts["r
   const features = (featureSection ? bulletsOf(featureSection) : [])
     .map((raw) => {
       const clean = plain(raw);
-      const m = clean.match(/^(.{3,48}?)\s*(?:[:–—-]\s+|\.\s+)(.+)$/);
+      const m = clean.match(/^(.{3,48}?)\s*(?:[:\u2013\u2014-]\s+|\.\s+)(.+)$/);
       if (m)
         return { title: (m[1] ?? "").replace(/[.:]$/, ""), body: firstSentence(m[2] ?? "", 70) };
       return { title: firstSentence(clean, 46), body: "" };

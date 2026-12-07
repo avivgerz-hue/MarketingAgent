@@ -23,7 +23,7 @@ export function cut(text: string, max: number): string {
   out = out.slice(0, max);
   const at = out.lastIndexOf(" ");
   if (at > max * 0.5) out = out.slice(0, at);
-  out = out.replace(/[,;:\s\-–—(]+$/, "");
+  out = out.replace(/[,;:\s\-\u2013\u2014(]+$/, "");
   while (ENDS_BADLY.test(out) && out.includes(" ")) out = out.replace(/\s+\S+$/, "");
   return out;
 }

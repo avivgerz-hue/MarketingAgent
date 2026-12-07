@@ -454,7 +454,7 @@ const madeWith = defineTemplate({
       tone: ToneParam,
     })
     .strict(),
-  example: { name: "MarketingAgent", url: "github.com/you/marketingagent" },
+  example: { name: "Orbit", url: "github.com/you/orbit" },
   expand(p) {
     const ink = inkOn(p.tone);
     const layers = [

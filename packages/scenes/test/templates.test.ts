@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { crc32 } from "node:zlib";
 import { type Layer, LayerSchema, type VideoJson } from "@marketingagent/schema";
 import { describe, expect, it } from "vitest";
 import {
@@ -18,7 +21,30 @@ import {
   zonesHit,
 } from "../src/index.js";
 
+// A PNG with a real screenshot's size (header only) stands in for a screenshot.
+function pngHeader(width: number, height: number): Uint8Array {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr.set([8, 6, 0, 0, 0], 8);
+  const body = Buffer.concat([Buffer.from("IHDR"), ihdr]);
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(13, 0);
+  head.write("IHDR", 4);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(body), 0);
+  return Uint8Array.from(
+    Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), head.subarray(0, 4), body, crc]),
+  );
+}
+const PNG = pngHeader(1280, 800);
+const demoManifest = readFileSync(
+  fileURLToPath(new URL("./fixtures/demo-manifest.json", import.meta.url)),
+);
+
 const noFiles = (path: string): Uint8Array => {
+  if (path.endsWith("manifest.json")) return demoManifest;
+  if (path.endsWith(".png")) return PNG;
   if (path.endsWith(".ts")) return new TextEncoder().encode("export const a = 1;\n");
   throw new Error(`no such file: ${path}`);
 };
