@@ -344,8 +344,10 @@ function demoScene(
   layers.push(
     layer("demo", "demo", props, {
       layout: {
-        box: box(narrow ? 4 : 1, narrow ? 6 : 12, hasHead ? 3 : 1, hasHead ? 10 : 12),
+        // rows 10 to 12 stay free for captions
+        box: box(narrow ? 4 : 1, narrow ? 6 : 12, hasHead ? 3 : 1, hasHead ? 7 : 9),
         frame: "action",
+        align: "center",
         valign: "center",
         ...(hasHead ? { overlap: true } : {}),
         at: {
@@ -357,7 +359,7 @@ function demoScene(
       during: live,
     }),
   );
-  return { layers, duration: plan.duration };
+  return { layers, duration: end };
 }
 
 const demoCommon = {

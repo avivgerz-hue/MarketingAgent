@@ -5,9 +5,9 @@ import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketing
 import { animatorsCommand } from "./commands/animators.js";
 import { AUDIO_COMMANDS } from "./commands/audio.js";
 import { captureCommand } from "./commands/capture.js";
-import { screensCommand } from "./commands/screens.js";
 import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
+import { demoCommand } from "./commands/demo.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
 import {
   conceptsCommand,
@@ -24,6 +24,7 @@ import { genresCommand } from "./commands/genres.js";
 import { lintCommand } from "./commands/lint.js";
 import { renderHtmlCommand } from "./commands/render-html.js";
 import { safezonesCommand } from "./commands/safezones.js";
+import { screensCommand } from "./commands/screens.js";
 import { snapshotCommand } from "./commands/snapshot.js";
 import { stylesCommand } from "./commands/styles.js";
 import { templatesCommand } from "./commands/templates.js";
@@ -67,6 +68,7 @@ export const COMMANDS: readonly Command[] = [
   copyCommand,
   captureCommand,
   screensCommand,
+  demoCommand,
   safezonesCommand,
   previewCommand,
   brandCommand,

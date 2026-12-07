@@ -6,6 +6,7 @@ export * from "./capture.js";
 export * from "./capture-flow.js";
 export * from "./components-sheet.js";
 export * from "./critique.js";
+export * from "./demo-plan.js";
 export * from "./director.js";
 export * from "./export.js";
 export * from "./ffmpeg.js";
