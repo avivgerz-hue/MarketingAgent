@@ -1,0 +1,16 @@
+# Phone-sized shots of the sample app, for a screens mode film. Run from this folder:
+#   marketingagent capture site --flow flow-phone.yaml --out /tmp/phone
+name: fieldnotes-phone
+viewport: { width: 390, height: 844 }
+scale: 3
+steps:
+  - goto: /
+  - click: "#new-note"
+    name: new
+  - type: "#title"
+    text: Launch checklist
+    name: title
+  - click: "#save"
+    name: save
+  - scroll: ".insights"
+    name: insights

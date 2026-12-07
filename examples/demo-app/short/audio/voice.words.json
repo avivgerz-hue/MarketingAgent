@@ -1,0 +1,190 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "One",
+   "start": 0.475,
+   "end": 0.7,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "tap.",
+   "start": 0.775,
+   "end": 1.35,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "Noted.",
+   "start": 1.945,
+   "end": 2.695,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "Start",
+   "start": 3.885,
+   "end": 4.16,
+   "line": "new",
+   "index": 0
+  },
+  {
+   "text": "a",
+   "start": 4.185,
+   "end": 4.21,
+   "line": "new",
+   "index": 1
+  },
+  {
+   "text": "note.",
+   "start": 4.235,
+   "end": 4.86,
+   "line": "new",
+   "index": 2
+  },
+  {
+   "text": "Save",
+   "start": 6.19,
+   "end": 6.49,
+   "line": "save",
+   "index": 0
+  },
+  {
+   "text": "it.",
+   "start": 6.54,
+   "end": 6.94,
+   "line": "save",
+   "index": 1
+  },
+  {
+   "text": "See",
+   "start": 9.23,
+   "end": 9.33,
+   "line": "week",
+   "index": 0
+  },
+  {
+   "text": "your",
+   "start": 9.38,
+   "end": 9.505,
+   "line": "week",
+   "index": 1
+  },
+  {
+   "text": "week",
+   "start": 9.58,
+   "end": 9.805,
+   "line": "week",
+   "index": 2
+  },
+  {
+   "text": "at",
+   "start": 9.83,
+   "end": 9.88,
+   "line": "week",
+   "index": 3
+  },
+  {
+   "text": "a",
+   "start": 9.905,
+   "end": 9.93,
+   "line": "week",
+   "index": 4
+  },
+  {
+   "text": "glance.",
+   "start": 9.98,
+   "end": 10.78,
+   "line": "week",
+   "index": 5
+  },
+  {
+   "text": "Find",
+   "start": 11.765,
+   "end": 12.04,
+   "line": "cta",
+   "index": 0
+  },
+  {
+   "text": "it",
+   "start": 12.065,
+   "end": 12.115,
+   "line": "cta",
+   "index": 1
+  },
+  {
+   "text": "in",
+   "start": 12.165,
+   "end": 12.265,
+   "line": "cta",
+   "index": 2
+  },
+  {
+   "text": "one",
+   "start": 12.315,
+   "end": 12.54,
+   "line": "cta",
+   "index": 3
+  },
+  {
+   "text": "second.",
+   "start": 12.615,
+   "end": 13.34,
+   "line": "cta",
+   "index": 4
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "One tap. Noted.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 0.35,
+   "end": 2.895,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "new",
+   "text": "Start a note.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 3.745,
+   "end": 5.035,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "save",
+   "text": "Save it.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 6.035,
+   "end": 7.115,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "week",
+   "text": "See your week at a glance.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 9.115,
+   "end": 10.955,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "cta",
+   "text": "Find it in one second.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 11.655,
+   "end": 13.5151,
+   "cached": true,
+   "unknownWords": []
+  }
+ ]
+}

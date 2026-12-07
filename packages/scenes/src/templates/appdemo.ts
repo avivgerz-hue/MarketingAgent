@@ -243,7 +243,7 @@ const appShot = defineTemplate({
             valign: "center",
             ...(hasHead ? { overlap: true } : {}),
             at: {
-              "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
+              "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 6 : 8) },
               "1:1": { frame: "title", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
             },
           },
@@ -351,7 +351,7 @@ function demoScene(
         valign: "center",
         ...(hasHead ? { overlap: true } : {}),
         at: {
-          "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
+          "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 6 : 8) },
           "1:1": { frame: "title", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
         },
       },
