@@ -57,7 +57,7 @@ export type DeviceGuess = "phone" | "tablet" | "browser" | "laptop";
 export function guessDevice(width: number, height: number): { kind: DeviceGuess; reason: string } {
   const ratio = width / height;
   const shape = `${width}x${height} (${ratio.toFixed(2)} wide over tall)`;
-  if (ratio < 0.7)
+  if (ratio < 0.62)
     return { kind: "phone", reason: `${shape} is tall and narrow, like a phone held upright` };
   if (ratio < 1.05)
     return { kind: "tablet", reason: `${shape} is close to square, like a tablet held upright` };

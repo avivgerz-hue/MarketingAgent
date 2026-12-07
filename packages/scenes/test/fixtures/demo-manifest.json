@@ -1,0 +1,511 @@
+{
+ "version": 1,
+ "name": "notes",
+ "url": "http://127.0.0.1:35649/",
+ "viewport": {
+  "width": 1600,
+  "height": 800
+ },
+ "scale": 2,
+ "screens": [
+  "screen-00.png",
+  "screen-01.png",
+  "screen-02.png",
+  "screen-03.png",
+  "screen-04.png",
+  "screen-05.png",
+  "screen-06.png",
+  "screen-07.png"
+ ],
+ "steps": [
+  {
+   "index": 0,
+   "action": "click",
+   "selector": "#new-note",
+   "label": "Start a note",
+   "name": "new",
+   "before": 0,
+   "after": 1,
+   "target": {
+    "x": 0.9092,
+    "y": 0.0275,
+    "w": 0.0696,
+    "h": 0.0575
+   },
+   "element": {
+    "tag": "button",
+    "text": "New note",
+    "fontPx": 15,
+    "lineHeightPx": 21.75
+   }
+  },
+  {
+   "index": 1,
+   "action": "type",
+   "selector": "#title",
+   "name": "title",
+   "before": 1,
+   "after": 2,
+   "target": {
+    "x": 0.7619,
+    "y": 0.2186,
+    "w": 0.2088,
+    "h": 0.0536
+   },
+   "text": "Launch checklist",
+   "element": {
+    "tag": "input",
+    "text": "",
+    "fontPx": 13,
+    "lineHeightPx": 18.85
+   },
+   "context": {
+    "x": 0.7475,
+    "y": 0.105,
+    "w": 0.2375,
+    "h": 0.5397
+   },
+   "typing": {
+    "rect": {
+     "x": 0.7582,
+     "y": 0.2111,
+     "w": 0.2163,
+     "h": 0.0686
+    },
+    "frames": [
+     {
+      "chars": 0,
+      "file": "type-01-00.png",
+      "caretX": null
+     },
+     {
+      "chars": 1,
+      "file": "type-01-01.png",
+      "caretX": 0.7746
+     },
+     {
+      "chars": 2,
+      "file": "type-01-02.png",
+      "caretX": 0.7792
+     },
+     {
+      "chars": 3,
+      "file": "type-01-03.png",
+      "caretX": 0.7841
+     },
+     {
+      "chars": 4,
+      "file": "type-01-04.png",
+      "caretX": 0.789
+     },
+     {
+      "chars": 5,
+      "file": "type-01-05.png",
+      "caretX": 0.7937
+     },
+     {
+      "chars": 6,
+      "file": "type-01-06.png",
+      "caretX": 0.7986
+     },
+     {
+      "chars": 7,
+      "file": "type-01-07.png",
+      "caretX": 0.8007
+     },
+     {
+      "chars": 8,
+      "file": "type-01-08.png",
+      "caretX": 0.8054
+     },
+     {
+      "chars": 9,
+      "file": "type-01-09.png",
+      "caretX": 0.8103
+     },
+     {
+      "chars": 10,
+      "file": "type-01-10.png",
+      "caretX": 0.8151
+     },
+     {
+      "chars": 11,
+      "file": "type-01-11.png",
+      "caretX": 0.8198
+     },
+     {
+      "chars": 12,
+      "file": "type-01-12.png",
+      "caretX": 0.8243
+     },
+     {
+      "chars": 13,
+      "file": "type-01-13.png",
+      "caretX": 0.8264
+     },
+     {
+      "chars": 14,
+      "file": "type-01-14.png",
+      "caretX": 0.8284
+     },
+     {
+      "chars": 15,
+      "file": "type-01-15.png",
+      "caretX": 0.8328
+     },
+     {
+      "chars": 16,
+      "file": "type-01-16.png",
+      "caretX": 0.8355
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "action": "type",
+   "selector": "#body",
+   "name": "details",
+   "before": 2,
+   "after": 3,
+   "target": {
+    "x": 0.7619,
+    "y": 0.3207,
+    "w": 0.2088,
+    "h": 0.1242
+   },
+   "text": "Record the demo, send it Tuesday.",
+   "element": {
+    "tag": "textarea",
+    "text": "",
+    "fontPx": 13,
+    "lineHeightPx": 18.85
+   },
+   "context": {
+    "x": 0.7475,
+    "y": 0.105,
+    "w": 0.2375,
+    "h": 0.5397
+   },
+   "typing": {
+    "rect": {
+     "x": 0.7582,
+     "y": 0.3132,
+     "w": 0.2163,
+     "h": 0.1392
+    },
+    "frames": [
+     {
+      "chars": 0,
+      "file": "type-02-00.png",
+      "caretX": null
+     },
+     {
+      "chars": 1,
+      "file": "type-02-01.png",
+      "caretX": null
+     },
+     {
+      "chars": 2,
+      "file": "type-02-02.png",
+      "caretX": null
+     },
+     {
+      "chars": 3,
+      "file": "type-02-03.png",
+      "caretX": null
+     },
+     {
+      "chars": 4,
+      "file": "type-02-04.png",
+      "caretX": null
+     },
+     {
+      "chars": 5,
+      "file": "type-02-05.png",
+      "caretX": null
+     },
+     {
+      "chars": 6,
+      "file": "type-02-06.png",
+      "caretX": null
+     },
+     {
+      "chars": 7,
+      "file": "type-02-07.png",
+      "caretX": null
+     },
+     {
+      "chars": 8,
+      "file": "type-02-08.png",
+      "caretX": null
+     },
+     {
+      "chars": 9,
+      "file": "type-02-09.png",
+      "caretX": null
+     },
+     {
+      "chars": 10,
+      "file": "type-02-10.png",
+      "caretX": null
+     },
+     {
+      "chars": 11,
+      "file": "type-02-11.png",
+      "caretX": null
+     },
+     {
+      "chars": 12,
+      "file": "type-02-12.png",
+      "caretX": null
+     },
+     {
+      "chars": 13,
+      "file": "type-02-13.png",
+      "caretX": null
+     },
+     {
+      "chars": 14,
+      "file": "type-02-14.png",
+      "caretX": null
+     },
+     {
+      "chars": 15,
+      "file": "type-02-15.png",
+      "caretX": null
+     },
+     {
+      "chars": 16,
+      "file": "type-02-16.png",
+      "caretX": null
+     },
+     {
+      "chars": 17,
+      "file": "type-02-17.png",
+      "caretX": null
+     },
+     {
+      "chars": 18,
+      "file": "type-02-18.png",
+      "caretX": null
+     },
+     {
+      "chars": 19,
+      "file": "type-02-19.png",
+      "caretX": null
+     },
+     {
+      "chars": 20,
+      "file": "type-02-20.png",
+      "caretX": null
+     },
+     {
+      "chars": 21,
+      "file": "type-02-21.png",
+      "caretX": null
+     },
+     {
+      "chars": 22,
+      "file": "type-02-22.png",
+      "caretX": null
+     },
+     {
+      "chars": 23,
+      "file": "type-02-23.png",
+      "caretX": null
+     },
+     {
+      "chars": 24,
+      "file": "type-02-24.png",
+      "caretX": null
+     },
+     {
+      "chars": 25,
+      "file": "type-02-25.png",
+      "caretX": null
+     },
+     {
+      "chars": 26,
+      "file": "type-02-26.png",
+      "caretX": null
+     },
+     {
+      "chars": 27,
+      "file": "type-02-27.png",
+      "caretX": null
+     },
+     {
+      "chars": 28,
+      "file": "type-02-28.png",
+      "caretX": null
+     },
+     {
+      "chars": 29,
+      "file": "type-02-29.png",
+      "caretX": null
+     },
+     {
+      "chars": 30,
+      "file": "type-02-30.png",
+      "caretX": null
+     },
+     {
+      "chars": 31,
+      "file": "type-02-31.png",
+      "caretX": null
+     },
+     {
+      "chars": 32,
+      "file": "type-02-32.png",
+      "caretX": null
+     },
+     {
+      "chars": 33,
+      "file": "type-02-33.png",
+      "caretX": null
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "action": "click",
+   "selector": "#save",
+   "label": "Saved in one click",
+   "name": "save",
+   "before": 3,
+   "after": 4,
+   "target": {
+    "x": 0.8992,
+    "y": 0.5634,
+    "w": 0.0714,
+    "h": 0.0525
+   },
+   "element": {
+    "tag": "button",
+    "text": "Save note",
+    "fontPx": 15,
+    "lineHeightPx": 21.75
+   },
+   "context": {
+    "x": 0.7475,
+    "y": 0.105,
+    "w": 0.2375,
+    "h": 0.5397
+   }
+  },
+  {
+   "index": 4,
+   "action": "scroll",
+   "label": "See your week",
+   "name": "insights",
+   "before": 4,
+   "after": 5,
+   "target": {
+    "x": 0.1688,
+    "y": 0.4362,
+    "w": 0.81,
+    "h": 0.4199
+   },
+   "scroll": {
+    "fromY": 0,
+    "toY": 561,
+    "pageHeight": 1361,
+    "page": "page-04.png"
+   }
+  },
+  {
+   "index": 5,
+   "action": "scroll",
+   "name": "back-up",
+   "before": 5,
+   "after": 6,
+   "scroll": {
+    "fromY": 561,
+    "toY": 0,
+    "pageHeight": 1361,
+    "page": "page-05.png"
+   }
+  },
+  {
+   "index": 6,
+   "action": "type",
+   "selector": "#search",
+   "label": "Find anything instantly",
+   "name": "search",
+   "before": 6,
+   "after": 7,
+   "target": {
+    "x": 0.1956,
+    "y": 0.0288,
+    "w": 0.6954,
+    "h": 0.055
+   },
+   "text": "launch",
+   "element": {
+    "tag": "input",
+    "text": "",
+    "fontPx": 15,
+    "lineHeightPx": 21.75
+   },
+   "typing": {
+    "rect": {
+     "x": 0.1919,
+     "y": 0.0213,
+     "w": 0.7029,
+     "h": 0.07
+    },
+    "frames": [
+     {
+      "chars": 0,
+      "file": "type-06-00.png",
+      "caretX": null
+     },
+     {
+      "chars": 1,
+      "file": "type-06-01.png",
+      "caretX": 0.1991
+     },
+     {
+      "chars": 2,
+      "file": "type-06-02.png",
+      "caretX": 0.2044
+     },
+     {
+      "chars": 3,
+      "file": "type-06-03.png",
+      "caretX": 0.21
+     },
+     {
+      "chars": 4,
+      "file": "type-06-04.png",
+      "caretX": 0.2155
+     },
+     {
+      "chars": 5,
+      "file": "type-06-05.png",
+      "caretX": 0.2208
+     },
+     {
+      "chars": 6,
+      "file": "type-06-06.png",
+      "caretX": 0.2264
+     }
+    ]
+   }
+  }
+ ],
+ "privacy": {
+  "freshProfile": true,
+  "autoBlur": true,
+  "redactSelectors": [],
+  "blurred": [],
+  "totals": {
+   "email": 0,
+   "phone": 0,
+   "key": 0,
+   "selector": 0
+  }
+ }
+}
