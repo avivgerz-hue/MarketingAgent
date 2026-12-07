@@ -30676,7 +30676,9 @@
                             "mask",
                             "glitch",
                             "turn",
-                            "particles"
+                            "particles",
+                            "sweep",
+                            "morph"
                           ]
                         },
                         "text": {
@@ -30734,6 +30736,14 @@
                               "type": "string",
                               "pattern": "^#[0-9a-fA-F]{6}$"
                             }
+                          ]
+                        },
+                        "colors": {
+                          "description": "ink draws the mark in the pack's ink (default); file keeps the colors in the SVG.",
+                          "type": "string",
+                          "enum": [
+                            "ink",
+                            "file"
                           ]
                         },
                         "out": {

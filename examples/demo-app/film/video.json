@@ -4,9 +4,7 @@
     "id": "fieldnotes-demo",
     "title": "Fieldnotes demo",
     "fps": 30,
-    "aspects": [
-      "16:9"
-    ],
+    "aspects": ["16:9"],
     "seed": 14,
     "genre": "app-demo"
   },
@@ -100,24 +98,7 @@
     "music": {
       "mood": "minimal-tech",
       "seed": 14,
-      "energy": [
-        [
-          0,
-          0.3
-        ],
-        [
-          8,
-          0.45
-        ],
-        [
-          20,
-          0.55
-        ],
-        [
-          30,
-          0.4
-        ]
-      ],
+      "energy": [[0, 0.3], [8, 0.45], [20, 0.55], [30, 0.4]],
       "level": 0
     },
     "sfx": {

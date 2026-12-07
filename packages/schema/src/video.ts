@@ -1004,7 +1004,7 @@ const DiagramProps = z
 
 const LogoProps = z
   .object({
-    style: z.enum(["stroke", "assemble", "mask", "glitch", "turn", "particles"]),
+    style: z.enum(["stroke", "assemble", "mask", "glitch", "turn", "particles", "sweep", "morph"]),
     text: z.string().optional().describe("The wordmark. Set in the pack's display face."),
     d: z
       .string()
@@ -1014,6 +1014,12 @@ const LogoProps = z
     tagline: z.string().optional(),
     fill: ColorRefSchema.optional(),
     stroke: ColorRefSchema.optional(),
+    colors: z
+      .enum(["ink", "file"])
+      .optional()
+      .describe(
+        "ink draws the mark in the pack's ink (default); file keeps the colors in the SVG.",
+      ),
     out: z.boolean().optional().describe("Draw the outro: the reverse of the reveal."),
   })
   .strict();

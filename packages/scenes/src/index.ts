@@ -23,6 +23,7 @@ export * from "./grade.js";
 export { KIT, kitThemes, type Prim } from "./illustrations/kit.js";
 export { POSES } from "./illustrations/people.js";
 export * from "./layout.js";
+export * from "./logo-svg.js";
 export { MeasuredFont, measureRun } from "./measure.js";
 export * from "./packs.js";
 export * from "./path.js";

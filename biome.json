@@ -16,6 +16,7 @@
       "!packages/scenes/src/icons-data.ts",
       "!schemas",
       "!examples/*/audio",
+      "!examples/*/*/audio",
       "!evals/briefs/*.json",
       "!evals/baseline.json",
       "!evals/hashes.json",

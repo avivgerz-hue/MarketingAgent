@@ -347,7 +347,7 @@ export async function extractBrand(options: BrandOptions): Promise<BrandResult> 
   );
 
   const titleName = scan.title
-    .split(/\s[|–—-]\s|:\s/)
+    .split(/\s[|\u2013\u2014-]\s|:\s/)
     .map((s) => s.trim())
     .filter(Boolean)
     .sort((a, b) => a.length - b.length)[0];

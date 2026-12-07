@@ -1,5 +1,6 @@
 import type { Animation } from "@marketingagent/schema";
 import { z } from "zod";
+import { bakeParts, parseSvgLogo } from "../logo-svg.js";
 import {
   anim,
   background,
@@ -16,10 +17,30 @@ import {
   text,
   Words,
 } from "./kit.js";
-import { defineTemplate } from "./types.js";
+import { defineTemplate, type TemplateScene } from "./types.js";
 
-const STYLES = ["stroke", "assemble", "mask", "glitch", "turn", "particles"] as const;
+const STYLES = [
+  "stroke",
+  "assemble",
+  "mask",
+  "glitch",
+  "turn",
+  "particles",
+  "sweep",
+  "morph",
+] as const;
 type LogoStyle = (typeof STYLES)[number];
+
+/** The path a morph ends on: the mark's own path data, or its parts as straight segments. */
+function morphPathFor(
+  p: { d?: string | undefined; src?: string | undefined },
+  scene: TemplateScene,
+): string | undefined {
+  if (p.d) return p.d;
+  if (!p.src || /\.(png|jpe?g|webp)$/i.test(p.src)) return undefined;
+  const parsed = parseSvgLogo(Buffer.from(scene.read(p.src)).toString("utf8"));
+  return bakeParts(parsed.parts) || undefined;
+}
 
 const MarkParams = {
   text: Words("The wordmark.", 30).optional(),
@@ -29,6 +50,12 @@ const MarkParams = {
     .optional()
     .describe("The mark as an .svg file in the project. Its paths become the mark."),
   tagline: Words("A line under the logo.", 60).optional(),
+  colors: z
+    .enum(["ink", "file"])
+    .optional()
+    .describe(
+      "ink draws the mark in the pack's ink (default); file keeps the colors in the SVG or image.",
+    ),
 };
 
 /**
@@ -40,6 +67,7 @@ function revealFor(
   at: LocalTime,
   hasText: boolean,
   hasMark: boolean,
+  morphTo?: string,
 ): { in?: Animation; out?: Animation; during: Animation[] } {
   const before = (s: number) => shift(at, -s);
   const after = (s: number) => shift(at, s);
@@ -115,6 +143,54 @@ function revealFor(
         });
       word(0.15);
       return { during };
+    case "sweep":
+      if (hasMark)
+        during.push(
+          {
+            preset: "pop",
+            unit: "items",
+            enter: true,
+            at: before(0.35),
+            duration: 0.45,
+            ease: "outExpo",
+          },
+          // The band of light crosses the mark and lands past its edge on the beat.
+          {
+            preset: "assemble",
+            unit: "labels",
+            enter: true,
+            at: before(0.1),
+            duration: 1.0,
+            ease: "inOut",
+          },
+        );
+      word(0.2);
+      return { during };
+    case "morph":
+      if (hasMark && morphTo)
+        during.push(
+          {
+            preset: "reshape",
+            unit: "paths",
+            enter: true,
+            path: morphTo,
+            at: before(0.95),
+            duration: 0.9,
+            ease: "inOut",
+          },
+          // The exact vector mark takes over from the sampled shape once it has formed.
+          {
+            preset: "fade",
+            unit: "labels",
+            enter: true,
+            scale: 0,
+            to: { opacity: 1 },
+            at: before(0.08),
+            duration: 0.12,
+          },
+        );
+      word(0.1);
+      return { during };
     case "glitch":
       during.push({
         preset: "glitch",
@@ -185,11 +261,17 @@ const logoReveal = defineTemplate({
     tagline: "Plan less. Do more.",
     at: 1.4,
   },
-  expand(p) {
+  expand(p, scene) {
     const ink = inkOn(p.tone);
     const at: LocalTime = p.at ?? 1.2;
     const hasMark = Boolean(p.d || p.src);
-    const plan = revealFor(p.style, at, Boolean(p.text), hasMark);
+    const plan = revealFor(
+      p.style,
+      at,
+      Boolean(p.text),
+      hasMark,
+      p.style === "morph" ? morphPathFor(p, scene) : undefined,
+    );
     const layers = [background(p.tone)];
     if (p.flash !== false) {
       layers.push(
@@ -202,8 +284,8 @@ const logoReveal = defineTemplate({
               frame: "full",
               overlap: true,
             }),
-            in: anim("fade", at, { duration: 0.04, unit: "block" }),
-            out: anim("fade", shift(at, 0.04), { duration: 0.4, unit: "block" }),
+            in: anim("fade", at, { duration: 0.04, unit: "block", to: { opacity: 0.16 } }),
+            out: anim("fade", shift(at, 0.04), { duration: 0.4, unit: "block", scale: 0.16 }),
           },
         ),
       );
@@ -217,6 +299,7 @@ const logoReveal = defineTemplate({
           text: p.text,
           d: p.d,
           src: p.src,
+          colors: p.colors,
           tagline: p.tagline,
           fill: p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "ink",
           stroke:
@@ -297,18 +380,20 @@ const logoOutro = defineTemplate({
                 ease: "in",
                 stagger: p.style === "particles" ? 0.001 : 0.04,
               }
-            : p.style === "glitch"
-              ? { preset: "glitch", unit: "items", at: exitAt, duration: leave }
-              : p.style === "turn"
-                ? { preset: "turn", unit: "block", at: exitAt, duration: leave, ease: "in" }
-                : {
-                    preset: "wipe",
-                    unit: "items",
-                    direction: "right",
-                    at: exitAt,
-                    duration: leave,
-                    ease: "in",
-                  };
+            : p.style === "sweep" || p.style === "morph"
+              ? { preset: "fade", unit: "block", at: exitAt, duration: leave }
+              : p.style === "glitch"
+                ? { preset: "glitch", unit: "items", at: exitAt, duration: leave }
+                : p.style === "turn"
+                  ? { preset: "turn", unit: "block", at: exitAt, duration: leave, ease: "in" }
+                  : {
+                      preset: "wipe",
+                      unit: "items",
+                      direction: "right",
+                      at: exitAt,
+                      duration: leave,
+                      ease: "in",
+                    };
     const layers = [
       background(p.tone),
       layer(
@@ -319,6 +404,7 @@ const logoOutro = defineTemplate({
           text: p.text,
           d: p.d,
           src: p.src,
+          colors: p.colors,
           tagline: p.tagline,
           fill: p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "ink",
           stroke:

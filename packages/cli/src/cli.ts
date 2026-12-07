@@ -22,6 +22,7 @@ import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
 import { genresCommand } from "./commands/genres.js";
 import { lintCommand } from "./commands/lint.js";
+import { logoCommand } from "./commands/logo.js";
 import { renderHtmlCommand } from "./commands/render-html.js";
 import { safezonesCommand } from "./commands/safezones.js";
 import { screensCommand } from "./commands/screens.js";
@@ -69,6 +70,7 @@ export const COMMANDS: readonly Command[] = [
   captureCommand,
   screensCommand,
   demoCommand,
+  logoCommand,
   safezonesCommand,
   previewCommand,
   brandCommand,

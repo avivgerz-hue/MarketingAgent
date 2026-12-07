@@ -1,6 +1,8 @@
 import { createRandom } from "@marketingagent/motion";
 import type { Layer } from "@marketingagent/schema";
+import { imageSize } from "../demo/image-size.js";
 import { anchorIn } from "../layout.js";
+import { circleIn, type LogoPart, parseSvgLogo } from "../logo-svg.js";
 import { MeasuredFont } from "../measure.js";
 import { flattenPath, pointAt } from "../path.js";
 import { layoutText } from "../text-layout.js";
@@ -14,42 +16,23 @@ type LogoLayer = Extract<Layer, { component: "logo" }>;
 interface Mark {
   /** SVG path data (or shape elements) in the viewBox. */
   parts: string[];
+  /** The parts with the look they had in the file. */
+  styled: LogoPart[];
+  /** A bitmap logo: the file, drawn as an image. It can be masked and lit, not drawn on. */
+  raster?: { src: string } | undefined;
   viewBox: [number, number, number, number];
   /** The first path as 0 to 100 data, when the mark was given as `d`, for particles. */
   flat?: string | undefined;
 }
 
-/** Paths, rectangles and circles of an SVG file, as path data, with its viewBox. */
+/** The parts of an SVG file (shapes, groups, transforms, fills), with its viewBox. */
 export function readSvgMark(svg: string): Mark | undefined {
-  const vb = /viewBox\s*=\s*["']([^"']+)["']/
-    .exec(svg)?.[1]
-    ?.trim()
-    .split(/[\s,]+/)
-    .map(Number);
-  const w = Number(/\bwidth\s*=\s*["']([\d.]+)/.exec(svg)?.[1] ?? 100);
-  const h = Number(/\bheight\s*=\s*["']([\d.]+)/.exec(svg)?.[1] ?? 100);
-  const viewBox: [number, number, number, number] =
-    vb && vb.length === 4 && vb.every(Number.isFinite)
-      ? (vb as [number, number, number, number])
-      : [0, 0, w, h];
-  const parts: string[] = [];
-  for (const m of svg.matchAll(/<path\b[^>]*\bd\s*=\s*["']([^"']+)["']/g))
-    parts.push(m[1] as string);
-  for (const m of svg.matchAll(/<rect\b([^>]*)>/g)) {
-    const a = (k: string) =>
-      Number(new RegExp(`\\b${k}\\s*=\\s*["']([-\\d.]+)`).exec(m[1] ?? "")?.[1] ?? 0);
-    const [x, y, rw, rh] = [a("x"), a("y"), a("width"), a("height")];
-    if (rw > 0 && rh > 0) parts.push(`M${x} ${y}H${x + rw}V${y + rh}H${x}Z`);
-  }
-  for (const m of svg.matchAll(/<circle\b([^>]*)>/g)) {
-    const a = (k: string) =>
-      Number(new RegExp(`\\b${k}\\s*=\\s*["']([-\\d.]+)`).exec(m[1] ?? "")?.[1] ?? 0);
-    const [cx, cy, r] = [a("cx"), a("cy"), a("r")];
-    if (r > 0)
-      parts.push(`M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`);
-  }
-  return parts.length > 0 ? { parts, viewBox } : undefined;
+  const parsed = parseSvgLogo(svg);
+  if (parsed.parts.length === 0) return undefined;
+  return { parts: parsed.parts.map((p) => p.d), styled: parsed.parts, viewBox: parsed.viewBox };
 }
+
+const RASTER = /\.(png|jpe?g|webp)$/i;
 
 /**
  * A logo lockup that can reveal itself six ways. The markup carries what each reveal needs
@@ -68,8 +51,33 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
   const rand = createRandom(`${ctx.sceneId}:${layer.id}`);
 
   let mark: Mark | undefined;
-  if (props.d) mark = { parts: [props.d], viewBox: [0, 0, 100, 100], flat: props.d };
-  else if (props.src) {
+  if (props.d)
+    mark = {
+      parts: [props.d],
+      styled: [{ d: props.d, bbox: { x: 0, y: 0, w: 100, h: 100 } }],
+      viewBox: [0, 0, 100, 100],
+      flat: props.d,
+    };
+  else if (props.src && RASTER.test(props.src)) {
+    const size = imageSize(ctx.read?.(props.src) ?? new Uint8Array());
+    if (size)
+      mark = {
+        parts: [],
+        styled: [],
+        raster: { src: props.src },
+        viewBox: [0, 0, size.width, size.height],
+      };
+    else
+      diagnostics.push(
+        diagnostic(
+          ctx,
+          "error",
+          "bad-logo",
+          `The logo image "${props.src}" could not be read.`,
+          "Use a PNG, JPEG or WebP file, or an SVG.",
+        ),
+      );
+  } else if (props.src) {
     try {
       mark = readSvgMark(Buffer.from(ctx.read?.(props.src) ?? new Uint8Array()).toString("utf8"));
     } catch {
@@ -97,7 +105,12 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
       ? Math.min(rect.w * 0.5, rect.h * 0.38)
       : Math.min(rect.h * 0.78, rect.w * 0.26)
     : 0;
-  const wordMax = portrait ? rect.w : rect.w - markSize - (mark ? gap * 1.6 : 0);
+  const aspect = mark ? mark.viewBox[2] / Math.max(1e-6, mark.viewBox[3]) : 1;
+  // A wide mark (a horizontal lockup) gets its width, up to a limit; a tall one keeps the square.
+  const markW = mark
+    ? Math.min(markSize * Math.min(3, Math.max(1, aspect)), portrait ? rect.w * 0.8 : rect.w * 0.6)
+    : 0;
+  const wordMax = portrait ? rect.w : rect.w - markW - (mark ? gap * 1.6 : 0);
   let word: ReturnType<typeof layoutText> | undefined;
   if (props.text) {
     word = layoutText({
@@ -133,9 +146,7 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
   // Lockup geometry, centred in the box.
   const wordW = word?.width ?? 0;
   const wordH = word ? word.lastBaseline - word.capTop : 0;
-  const totalW = portrait
-    ? Math.max(markSize, wordW)
-    : markSize + (mark && word ? gap * 1.6 : 0) + wordW;
+  const totalW = portrait ? Math.max(markW, wordW) : markW + (mark && word ? gap * 1.6 : 0) + wordW;
   const totalH = portrait ? markSize + (mark && word ? gap : 0) + wordH : Math.max(markSize, wordH);
   const tagH = tag ? tag.height + gap * 1.2 : 0;
   const box = anchorIn(
@@ -146,10 +157,10 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
     layout.valign === "start" ? "center" : layout.valign,
   );
   const markAt: Rect = portrait
-    ? { x: box.x + (totalW - markSize) / 2, y: box.y, w: markSize, h: markSize }
-    : { x: box.x, y: box.y + (totalH - markSize) / 2, w: markSize, h: markSize };
+    ? { x: box.x + (totalW - markW) / 2, y: box.y, w: markW, h: markSize }
+    : { x: box.x, y: box.y + (totalH - markSize) / 2, w: markW, h: markSize };
   const wordAt = {
-    x: portrait ? box.x + (totalW - wordW) / 2 : box.x + markSize + (mark ? gap * 1.6 : 0),
+    x: portrait ? box.x + (totalW - wordW) / 2 : box.x + markW + (mark ? gap * 1.6 : 0),
     y: portrait ? box.y + markSize + (mark ? gap : 0) : box.y + (totalH - wordH) / 2,
   };
 
@@ -163,18 +174,65 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
     const m = rel(markAt.x, markAt.y);
     const [vx, vy, vw, vh] = mark.viewBox;
     const svgOpen = (extra = "", clip = "") =>
-      `<svg ${extra} xmlns="http://www.w3.org/2000/svg" width="${round(markSize)}" height="${round(markSize)}" viewBox="${vx} ${vy} ${vw} ${vh}" style="position:absolute;left:${px(m.x)};top:${px(m.y)};overflow:visible;${clip}">`;
+      `<svg ${extra} xmlns="http://www.w3.org/2000/svg" width="${round(markW)}" height="${round(markSize)}" viewBox="${vx} ${vy} ${vw} ${vh}" style="position:absolute;left:${px(m.x)};top:${px(m.y)};overflow:visible;${clip}">`;
+    const keep = props.colors === "file";
+    /** The mark's parts in one color, or in the colors the file gave them. */
+    const paint = (color: string, only?: number) =>
+      mark.styled
+        .map((part, i) => {
+          if (only !== undefined && i !== only) return "";
+          const own = keep ? part.fill : undefined;
+          const lineOnly = part.fill === "none" && part.stroke;
+          const fillAttr = lineOnly ? "none" : (own ?? color);
+          const strokeAttr = part.stroke
+            ? ` stroke="${keep ? part.stroke : color}" stroke-width="${round(part.strokeWidth ?? 1)}" stroke-linecap="round" stroke-linejoin="round"`
+            : "";
+          const t = part.transform ? ` transform="${part.transform}"` : "";
+          const o = part.opacity !== undefined ? ` opacity="${part.opacity}"` : "";
+          return `<path d="${escapeHtml(part.d)}"${t}${o} fill="${fillAttr}"${strokeAttr}/>`;
+        })
+        .join("");
     const sw = (Math.max(vw, vh) / 100) * 2.6;
-    const strokeEls = mark.parts
+    const strokeEls = mark.styled
       .map(
-        (d) =>
-          `<path d="${escapeHtml(d)}" pathLength="1" data-p fill="none" stroke="${stroke}" stroke-width="${round(sw)}" stroke-linecap="round" stroke-linejoin="round"/>`,
+        (part) =>
+          `<path d="${escapeHtml(part.d)}"${part.transform ? ` transform="${part.transform}"` : ""} pathLength="1" data-p fill="none" stroke="${props.colors === "file" && part.stroke ? part.stroke : stroke}" stroke-width="${round(part.strokeWidth ?? sw)}" stroke-linecap="round" stroke-linejoin="round"/>`,
       )
       .join("");
     _paths = mark.parts.length;
-    if (props.style === "stroke") {
+    if (mark.raster) {
+      const url = escapeHtml(ctx.asset(mark.raster.src));
+      const place = `position:absolute;left:${px(m.x)};top:${px(m.y)};width:${px(markW)};height:${px(markSize)};`;
+      html += `<div data-i style="${place}background:url('${url}') center/contain no-repeat"></div>`;
+      items += 1;
+      if (props.style === "sweep") html += sweep(place, `url('${url}')`, markW);
+    } else if (props.style === "sweep") {
+      const flat = mark.styled
+        .map(
+          (part) =>
+            `<path d="${escapeHtml(part.d)}"${part.transform ? ` transform="${part.transform}"` : ""} fill="${part.fill === "none" ? "none" : "#000"}"${part.stroke ? ` stroke="#000" stroke-width="${round(part.strokeWidth ?? 1)}"` : ""}/>`,
+        )
+        .join("");
+      const silhouette =
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vx} ${vy} ${vw} ${vh}'>${flat}</svg>`.replaceAll(
+          '"',
+          "'",
+        );
+      html += `${svgOpen("data-i")}${paint(fill)}</svg>`;
+      items += 1;
+      html += sweep(
+        `position:absolute;left:${px(m.x)};top:${px(m.y)};width:${px(markW)};height:${px(markSize)};`,
+        `url('data:image/svg+xml;utf8,${encodeURIComponent(silhouette).replaceAll("'", "%27")}')`,
+        markW,
+      );
+    } else if (props.style === "morph") {
+      const first = mark.styled[0];
+      const look = keep && first?.fill && first.fill !== "none" ? first.fill : fill;
+      html += `${svgOpen()}<path data-p d="${circleIn(mark.viewBox)}" fill="${look}"/></svg>`;
+      html += `${svgOpen("data-lb")}${paint(fill)}</svg>`;
+    } else if (props.style === "stroke") {
       html += `${svgOpen()}${strokeEls}</svg>`;
-      html += `${svgOpen('data-i data-role="fill"')}${mark.parts.map((d) => `<path d="${escapeHtml(d)}" fill="${fill}"/>`).join("")}</svg>`;
+      html += `${svgOpen('data-i data-role="fill"')}${paint(fill)}</svg>`;
       items += 1;
     } else if (props.style === "assemble") {
       const pieces = mark.parts.length >= 3 ? mark.parts.length : 6;
@@ -182,13 +240,12 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
         const angle = (i / pieces) * Math.PI * 2 + rand.range(-0.4, 0.4);
         const far = rect.w * rand.range(0.35, 0.6);
         const clipId = `${id}-cl${i}`;
-        const useParts = mark.parts.length >= 3 ? [mark.parts[i] as string] : mark.parts;
         const strip = vw / pieces;
         const clip =
           mark.parts.length >= 3
             ? ""
             : `<clipPath id="${clipId}"><rect x="${round(vx + i * strip)}" y="${vy}" width="${round(strip + 0.2)}" height="${vh}"/></clipPath>`;
-        html += `${svgOpen(`data-i data-fx="${round(Math.cos(angle) * far)}" data-fy="${round(Math.sin(angle) * far)}" data-fr="${round(rand.range(-180, 180))}" data-fs="${round(rand.range(0.2, 0.7))}"`)}${clip}<g ${mark.parts.length >= 3 ? "" : `clip-path="url(#${clipId})"`}>${useParts.map((d) => `<path d="${escapeHtml(d)}" fill="${i % 3 === 0 ? accent : fill}"/>`).join("")}</g></svg>`;
+        html += `${svgOpen(`data-i data-fx="${round(Math.cos(angle) * far)}" data-fy="${round(Math.sin(angle) * far)}" data-fr="${round(rand.range(-180, 180))}" data-fs="${round(rand.range(0.2, 0.7))}"`)}${clip}<g ${mark.parts.length >= 3 ? "" : `clip-path="url(#${clipId})"`}>${mark.parts.length >= 3 ? paint(i % 3 === 0 ? accent : fill, i) : paint(i % 3 === 0 ? accent : fill)}</g></svg>`;
         items += 1;
       }
     } else if (props.style === "particles" && mark.flat) {
@@ -206,7 +263,7 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
         items += 1;
       }
       // The solid mark the particles settle into, faded in by the template.
-      html += `${svgOpen("data-lb")}${mark.parts.map((d) => `<path d="${escapeHtml(d)}" fill="${fill}"/>`).join("")}</svg>`;
+      html += `${svgOpen("data-lb")}${paint(fill)}</svg>`;
     } else if (props.style === "turn") {
       const layers = 9;
       for (let i = layers; i >= 0; i -= 1) {
@@ -215,10 +272,10 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
           i === 0
             ? fill
             : `color-mix(in srgb, ${fill} ${round(46 + (1 - i / layers) * 34)}%, #000)`;
-        html += `${svgOpen("", `transform:translateZ(${round(-depth)}px)`)}${mark.parts.map((d) => `<path d="${escapeHtml(d)}" fill="${shade}"/>`).join("")}</svg>`;
+        html += `${svgOpen("", `transform:translateZ(${round(-depth)}px)`)}${paint(shade)}</svg>`;
       }
     } else {
-      html += `${svgOpen("data-i")}${mark.parts.map((d) => `<path d="${escapeHtml(d)}" fill="${fill}"/>`).join("")}</svg>`;
+      html += `${svgOpen("data-i")}${paint(fill)}</svg>`;
       items += 1;
     }
   }
@@ -322,6 +379,17 @@ export function buildLogo(layer: LogoLayer, ctx: BuildContext): Built {
     readWords: (props.text?.split(/\s+/).length ?? 0) + (props.tagline?.split(/\s+/).length ?? 0),
     diagnostics,
   };
+}
+
+/**
+ * A band of light that travels across a mark and is clipped to its silhouette: the container is
+ * masked by the mark (an image with alpha, or a vector silhouette), the band moves through it.
+ */
+function sweep(place: string, mask: string, markW: number): string {
+  const band = markW * 0.24;
+  const rest = markW * 1.2;
+  const start = -(rest + band * 1.4);
+  return `<div style="${place}overflow:hidden;-webkit-mask:${mask} center/contain no-repeat;mask:${mask} center/contain no-repeat"><div data-lb data-fx="${round(start)}" data-fy="0" data-fr="0" data-fs="1" style="position:absolute;left:${px(rest)};top:-20%;width:${px(band)};height:140%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,0.92) 50%,rgba(255,255,255,0));transform:skewX(-16deg)"></div></div>`;
 }
 
 function particle(
