@@ -5,6 +5,7 @@ import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketing
 import { animatorsCommand } from "./commands/animators.js";
 import { AUDIO_COMMANDS } from "./commands/audio.js";
 import { captureCommand } from "./commands/capture.js";
+import { screensCommand } from "./commands/screens.js";
 import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
@@ -65,6 +66,7 @@ export const COMMANDS: readonly Command[] = [
   iconsCommand,
   copyCommand,
   captureCommand,
+  screensCommand,
   safezonesCommand,
   previewCommand,
   brandCommand,

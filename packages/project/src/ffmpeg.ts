@@ -291,7 +291,9 @@ export async function makeSheet(
     [
       ...inputs,
       "-filter_complex",
-      `${scaled};${stack}xstack=inputs=${tiles.length}:layout=${xstackLayout(tiles.length, columns)}:fill=0x1b1b1b[out]`,
+      tiles.length === 1
+        ? `${scaled};[t0]null[out]`
+        : `${scaled};${stack}xstack=inputs=${tiles.length}:layout=${xstackLayout(tiles.length, columns)}:fill=0x1b1b1b[out]`,
       "-map",
       "[out]",
       "-frames:v",

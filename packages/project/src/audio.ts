@@ -12,7 +12,7 @@ import {
 } from "@marketingagent/compiler";
 import type { AudioDeep } from "@marketingagent/critique";
 import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
-import { resolveStyle } from "@marketingagent/scenes";
+import { expandVideo, resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
 import { modeSettings } from "./modes.js";
 import { type Project, ProjectError } from "./project.js";
@@ -177,7 +177,8 @@ function need<T>(value: T | undefined, what: string, fix: string): T {
 }
 
 export function filmDuration(project: Project): number {
-  return resolveTiming(project.video, project.video.meta.fps).duration;
+  const { video } = expandVideo(project.video, project.readAsset);
+  return resolveTiming(video, video.meta.fps).duration;
 }
 
 // ---- voice ---------------------------------------------------------------------------------
@@ -573,9 +574,21 @@ export async function snapCuts(
     const scene = raw.scenes[i];
     return typeof scene?.duration === "number" && scene.end === undefined;
   };
+  // Templates that size themselves (a demo) give the scene its length; the file's own timing
+  // fields, which snap moves, are laid over the expanded scenes.
+  const expanded = expandVideo(video, project.readAsset).video;
   const timingNow = () =>
     resolveTiming(
-      { ...video, scenes: video.scenes.map((s, i) => ({ ...s, ...(raw.scenes[i] as object) })) },
+      {
+        ...expanded,
+        scenes: expanded.scenes.map((s, i) => {
+          const own = (raw.scenes[i] ?? {}) as Record<string, unknown>;
+          const timing: Record<string, unknown> = {};
+          for (const k of ["start", "end", "duration"])
+            if (own[k] !== undefined) timing[k] = own[k];
+          return { ...s, ...timing };
+        }),
+      },
       fps,
     );
   const moves: SnapMove[] = [];

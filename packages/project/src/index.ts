@@ -16,5 +16,6 @@ export * from "./preview.js";
 export * from "./probe.js";
 export * from "./project.js";
 export * from "./render.js";
+export * from "./screens.js";
 export * from "./storyboard.js";
 export * from "./variants.js";

@@ -17,6 +17,8 @@ export type Genre = (typeof GENRES)[number];
 export interface TemplateOutput {
   layers: Layer[];
   camera?: Camera | undefined;
+  /** How long the scene needs. Used when the scene gives neither `duration` nor `end`. */
+  duration?: number | undefined;
 }
 
 export interface TemplateScene {
