@@ -93,6 +93,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "chart",
   "diagram",
   "device",
+  "demo",
   "code",
   "math",
   "callout",
@@ -586,7 +587,7 @@ function isHero(layer: MotionLayer, canvas: { width: number; height: number }): 
     return headline && layer.text.sizePx >= 0.06 * Math.min(canvas.width, canvas.height);
   }
   const share = (layer.ink.w * layer.ink.h) / (canvas.width * canvas.height);
-  const media = ["device", "image", "chart", "diagram", "code", "logo", "math"].includes(
+  const media = ["device", "demo", "image", "chart", "diagram", "code", "logo", "math"].includes(
     layer.component,
   );
   return media && share >= MOTION_LIMITS.heroAreaShare;

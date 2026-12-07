@@ -1,0 +1,34 @@
+# The full tour of every step the capture knows: hover, click, type, select, scroll. Used by the tests.
+#   marketingagent capture site --flow flow-tour.yaml
+name: fieldnotes
+viewport: { width: 1600, height: 800 }
+scale: 2
+steps:
+  - goto: /
+  - hover: ".card[data-id='1']"
+    label: Every note at a glance
+    name: overview
+  - click: "#new-note"
+    label: Start a note
+    name: new
+  - type: "#title"
+    text: Launch checklist
+    name: title
+  - type: "#body"
+    text: Record the demo, write the post, send it Tuesday.
+    name: details
+  - select: "#tag"
+    value: work
+    name: folder
+  - click: "#save"
+    label: Saved in one click
+    name: save
+  - scroll: ".insights"
+    label: See your week
+    name: insights
+  - scroll: 0
+    name: back-up
+  - type: "#search"
+    text: launch
+    label: Find anything instantly
+    name: search

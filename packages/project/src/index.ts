@@ -3,6 +3,7 @@ export * from "./animatic.js";
 export * from "./audio.js";
 export * from "./cache.js";
 export * from "./capture.js";
+export * from "./capture-flow.js";
 export * from "./components-sheet.js";
 export * from "./critique.js";
 export * from "./director.js";

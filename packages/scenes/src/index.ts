@@ -1,5 +1,6 @@
 export * from "./assets.js";
 export * from "./brand.js";
+export { demoInput, planForLayer } from "./components/demo.js";
 export {
   buildLayer,
   COMPONENT_CSS,
@@ -10,6 +11,9 @@ export {
   readSvgMark,
   tokenizeCode,
 } from "./components/index.js";
+export * from "./demo/image-size.js";
+export * from "./demo/manifest.js";
+export * from "./demo/plan.js";
 export * from "./fonts.js";
 export * from "./genres.js";
 export * from "./grade.js";

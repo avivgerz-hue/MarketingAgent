@@ -67,6 +67,7 @@ export const COMPILER_VERSION = 9;
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
   "device",
+  "demo",
   "chart",
   "code",
   "math",
