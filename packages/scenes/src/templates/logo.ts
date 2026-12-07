@@ -439,4 +439,62 @@ const logoOutro = defineTemplate({
   },
 });
 
-export const LOGO_TEMPLATES = [logoReveal, logoOutro];
+const madeWith = defineTemplate({
+  id: "made-with",
+  genre: "logo-sting",
+  title: "Made with end card",
+  description:
+    "A small closing credit: Made with, and the tool's name, with where to find it. Off by default; the repo command adds it.",
+  use: "The very last scene, one to two seconds, after the call to action. Leave it out of client work unless the client agrees.",
+  params: z
+    .object({
+      label: Words("The small line above the name. Default: Made with.", 24).optional(),
+      name: Words("The tool's name.", 30),
+      url: Words("Where to find it. A short URL.", 48).optional(),
+      tone: ToneParam,
+    })
+    .strict(),
+  example: { name: "MarketingAgent", url: "github.com/you/marketingagent" },
+  expand(p) {
+    const ink = inkOn(p.tone);
+    const layers = [
+      background(p.tone),
+      text("label", p.label ?? "Made with", {
+        role: "caption",
+        color: ink.muted,
+        align: "center",
+        maxLines: 1,
+        layout: L(box(4, 6, 4, 1), box(2, 10, 5, 1), undefined, { valign: "end", social: true }),
+        in: enter(0.1),
+      }),
+      text("name", p.name, {
+        role: "headline",
+        scale: 1.5,
+        color: ink.color,
+        align: "center",
+        fit: "fill",
+        maxLines: 1,
+        layout: L(box(3, 8, 5, 2), box(1, 12, 6, 2), undefined, { valign: "center", social: true }),
+        in: enter(0.25),
+      }),
+    ];
+    if (p.url) {
+      layers.push(
+        text("url", p.url, {
+          role: "caption",
+          color: ink.muted,
+          align: "center",
+          maxLines: 1,
+          layout: L(box(3, 8, 7, 1), box(1, 12, 8, 1), undefined, {
+            valign: "start",
+            social: true,
+          }),
+          in: enter(0.45),
+        }),
+      );
+    }
+    return { layers };
+  },
+});
+
+export const LOGO_TEMPLATES = [logoReveal, logoOutro, madeWith];

@@ -24,6 +24,7 @@ import { genresCommand } from "./commands/genres.js";
 import { lintCommand } from "./commands/lint.js";
 import { logoCommand } from "./commands/logo.js";
 import { renderHtmlCommand } from "./commands/render-html.js";
+import { repoCommand } from "./commands/repo.js";
 import { safezonesCommand } from "./commands/safezones.js";
 import { screensCommand } from "./commands/screens.js";
 import { snapshotCommand } from "./commands/snapshot.js";
@@ -71,6 +72,7 @@ export const COMMANDS: readonly Command[] = [
   screensCommand,
   demoCommand,
   logoCommand,
+  repoCommand,
   safezonesCommand,
   previewCommand,
   brandCommand,

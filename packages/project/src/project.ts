@@ -24,6 +24,9 @@ export class ProjectError extends Error {
       | "gif-too-large"
       | "no-concepts"
       | "invalid-concepts"
+      | "bad-repo"
+      | "clone-failed"
+      | "help-failed"
       | "usage",
     message: string,
     readonly issues?: Issue[],
