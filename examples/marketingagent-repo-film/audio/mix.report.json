@@ -1,0 +1,49 @@
+{
+  "file": "/home/user/MarketingAgent/examples/marketingagent-repo-film/audio/mix.wav",
+  "seconds": 30.433,
+  "target": {
+    "name": "social",
+    "lufs": -14,
+    "truePeakDb": -1
+  },
+  "measured": {
+    "integratedLufs": -14,
+    "truePeakDb": -1.4,
+    "loudnessRange": 4.1,
+    "samplePeakDb": -1.4,
+    "clippedSamples": 0
+  },
+  "passes": [
+    {
+      "targetLufs": -14,
+      "targetTp": -1.4,
+      "integratedLufs": -14,
+      "loudnessRange": 4.1,
+      "truePeakDb": -1.4
+    }
+  ],
+  "gains": {
+    "voiceDb": 5.47,
+    "musicDb": 4.57,
+    "sfxDb": 0
+  },
+  "pass": true,
+  "balance": {
+    "stemSeconds": 30.43,
+    "quietSeconds": 9.2,
+    "voiceToMusicDb": 12.39,
+    "musicDuckDb": 14.57
+  },
+  "ducking": {},
+  "stemDucking": {
+    "roleDepthDb": {
+      "drums": 6,
+      "bass": 5,
+      "harmony": 11,
+      "lead": 15,
+      "fx": 10
+    },
+    "speechShare": 0.568,
+    "phrases": 6
+  }
+}

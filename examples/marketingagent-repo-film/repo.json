@@ -1,0 +1,136 @@
+{
+  "source": {
+    "kind": "local"
+  },
+  "name": "marketingagent-monorepo",
+  "title": "MarketingAgent",
+  "tagline": "An open-source Agent Skill that makes professional animated videos",
+  "description": "MarketingAgent: an open-source Agent Skill that makes professional animated videos locally and for free.",
+  "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "permissive": true
+  },
+  "languages": [
+    {
+      "name": "TypeScript",
+      "files": 199
+    },
+    {
+      "name": "Python",
+      "files": 43
+    },
+    {
+      "name": "JavaScript",
+      "files": 25
+    }
+  ],
+  "manifest": {
+    "kind": "npm",
+    "file": "package.json",
+    "name": "marketingagent-monorepo",
+    "version": "0.0.1",
+    "description": "MarketingAgent: an open-source Agent Skill that makes professional animated videos locally and for free.",
+    "bin": [],
+    "scripts": [
+      "build",
+      "lint",
+      "format",
+      "typecheck",
+      "test",
+      "test:unit",
+      "check:licenses",
+      "check:repo",
+      "check:offline",
+      "ma",
+      "doctor",
+      "smoke",
+      "check:determinism",
+      "eval",
+      "eval:accept",
+      "eval:museum"
+    ],
+    "keywords": [],
+    "license": "MIT"
+  },
+  "readme": {
+    "file": "README.md",
+    "title": "MarketingAgent",
+    "tagline": "An open-source skill that lets your AI coding agent make professional animated videos from a one-line prompt",
+    "intro": "An open-source skill that lets your AI coding agent make professional animated videos from a one-line prompt. It runs entirely on your own machine and costs nothing: no accounts, no API keys, no network calls when it renders.",
+    "sections": [
+      "MarketingAgent",
+      "Features",
+      "What it makes",
+      "Try it",
+      "For contributors and agents"
+    ],
+    "features": [
+      {
+        "title": "Free and local",
+        "body": "every model and library is permissive, and a render needs no network"
+      },
+      {
+        "title": "Deterministic",
+        "body": "the same video.json and seed give the same frames and the same audio"
+      },
+      {
+        "title": "Real material",
+        "body": "films from your own app, screenshots, logo, brand and repository"
+      },
+      {
+        "title": "One command per job",
+        "body": "each step is a CLI command with --json output, for any agent"
+      },
+      {
+        "title": "A real eye",
+        "body": "it draws strips, graphs and attention maps so the agent can look at"
+      },
+      {
+        "title": "Runs on a laptop",
+        "body": "a CPU is enough, a GPU only makes it faster"
+      }
+    ],
+    "install": "pnpm install && pnpm build",
+    "blocks": 4
+  },
+  "images": [],
+  "cli": {
+    "command": "marketingagent check",
+    "output": [
+      "16:9: ok (0 errors, 0 warnings)",
+      "9:16: ok (0 errors, 0 warnings)"
+    ],
+    "origin": "readme"
+  },
+  "history": {
+    "commits": 114,
+    "shallow": false,
+    "contributors": 2,
+    "first": "2026-11-28",
+    "last": "2026-12-07",
+    "tags": 0,
+    "recent": [
+      "feat(scenes): captions option on demo templates, device clear of the 9:16 caption band",
+      "feat(examples): phone short of the demo app, mobile layout for the sample site, 9:16 demo box clear of captions",
+      "feat(evals): baseline entries for the app demo and repo briefs, demo component expectation",
+      "fix(tests): demo template fixtures, product name literal, skill docs for demo and made-with",
+      "docs(action): measured run time of the release workflow",
+      "feat(evals): briefs from real material, pocket fixture, repo session parsing, brand logo, M9 notes",
+      "feat(action): init-action workflow and badge; docs: decisions, real material reference, skill updates, app-demo playbook defaults to capture",
+      "feat(repo): repo command reads a repository and plans a 30 second film and a 15 second short from its own material; made-with end card"
+    ]
+  },
+  "snippets": [
+    {
+      "file": "README.md",
+      "lang": "json",
+      "code": "{\n  \"meta\": { \"fps\": 30, \"aspects\": [\"16:9\"] },\n  \"style\": { \"pack\": \"swiss-minimal\" },\n  \"scenes\": [\n    { \"template\": \"hero-title\", \"duration\": 4,\n      \"params\": { \"title\": \"Meet **Orbit**\" } }\n  ]\n}",
+      "origin": "readme",
+      "heading": "Try it"
+    }
+  ],
+  "install": "pnpm install && pnpm build",
+  "url": "github.com/avivgerz-hue/MarketingAgent",
+  "warnings": []
+}

@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "marketingagent-short",
+    "title": "MarketingAgent: MarketingAgent, in its own words",
+    "fps": 30,
+    "aspects": [
+      "9:16"
+    ],
+    "seed": 7,
+    "genre": "vertical-short"
+  },
+  "style": {
+    "pack": "soft-gradient-saas"
+  },
+  "audio": {
+    "voice": {
+      "voice": "am_michael",
+      "speed": 1,
+      "leadIn": 0.25,
+      "gap": 0.4,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "MarketingAgent. open-source Agent Skill.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "terminal",
+          "text": "Real commands. Real output.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "cta",
+          "text": "Free, M I T licensed. Find MarketingAgent on GitHub.",
+          "pauseAfter": 0.4
+        }
+      ]
+    },
+    "music": {
+      "mood": "cinematic-tension",
+      "energy": [
+        [
+          0.2,
+          0.5
+        ],
+        [
+          3.8,
+          0.5
+        ],
+        [
+          5,
+          0.7
+        ],
+        [
+          11.4,
+          0.7
+        ],
+        [
+          13.3,
+          0.7
+        ],
+        [
+          19.7,
+          0.7
+        ],
+        [
+          21.6,
+          0.7
+        ],
+        [
+          25.4,
+          0.7
+        ],
+        [
+          26.6,
+          0.7
+        ],
+        [
+          29.4,
+          0.7
+        ],
+        [
+          30.1,
+          0.3
+        ]
+      ],
+      "level": 0
+    },
+    "sfx": {
+      "density": "normal"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "template": "hero-title",
+      "params": {
+        "eyebrow": "MarketingAgent · MIT",
+        "title": "An open-source **Agent Skill**",
+        "tone": "ground"
+      },
+      "start": 0,
+      "duration": 4,
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "terminal",
+      "template": "terminal-run",
+      "params": {
+        "title": "terminal",
+        "headline": "Run it, see **this**",
+        "commands": [
+          {
+            "cmd": "marketingagent check",
+            "output": [
+              "16:9: ok (0 errors, 0 warnings)",
+              "9:16: ok (0 errors, 0 warnings)"
+            ]
+          }
+        ]
+      },
+      "start": 3.5,
+      "duration": 6,
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "cta",
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Try **MarketingAgent** today",
+        "action": "Get it on GitHub",
+        "url": "github.com/avivgerz-hue/MarketingAgent",
+        "tone": "accent"
+      },
+      "start": 9,
+      "duration": 4,
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "made-with",
+      "template": "made-with",
+      "params": {
+        "name": "MarketingAgent",
+        "url": "github.com/avivgerz-hue/MarketingAgent",
+        "tone": "ground"
+      },
+      "start": 12.5,
+      "duration": 2.5
+    }
+  ]
+}

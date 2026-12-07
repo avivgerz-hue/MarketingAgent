@@ -1,0 +1,707 @@
+{
+  "schema": 1,
+  "brief": "A 30 second code walkthrough teaser for MarketingAgent, an open source command line tool. An open-source Agent Skill that makes professional animated videos. It is open source under the MIT license. Show its real code and real output for developers. Calm, precise and confident.",
+  "analysis": {
+    "brief": "A 30 second code walkthrough teaser for MarketingAgent, an open source command line tool. An open-source Agent Skill that makes professional animated videos. It is open source under the MIT license. Show its real code and real output for developers. Calm, precise and confident.",
+    "subject": {
+      "name": "MarketingAgent",
+      "category": "command line tool"
+    },
+    "genre": "code-walkthrough",
+    "duration": 30,
+    "platform": "web and social",
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
+    "tone": "serious",
+    "pack": "swiss-minimal",
+    "voice": "am_michael",
+    "mood": "minimal-tech",
+    "audience": "developers",
+    "stated": [
+      "genre",
+      "duration",
+      "tone",
+      "name",
+      "audience"
+    ]
+  },
+  "concepts": [
+    {
+      "id": "problem-first",
+      "angle": "Open on the pain the viewer feels today, then turn it with the reveal.",
+      "title": "",
+      "logline": "",
+      "hook": {
+        "pattern": "bug",
+        "text": "",
+        "seconds": 1.5
+      },
+      "metaphor": "",
+      "pack": "swiss-minimal",
+      "mood": "minimal-tech",
+      "energy": [
+        [
+          0.2,
+          0.3
+        ],
+        [
+          3.8,
+          0.3
+        ],
+        [
+          5,
+          0.55
+        ],
+        [
+          11.4,
+          0.55
+        ],
+        [
+          13.3,
+          0.55
+        ],
+        [
+          19.7,
+          0.55
+        ],
+        [
+          21.6,
+          0.55
+        ],
+        [
+          25.4,
+          0.55
+        ],
+        [
+          26.6,
+          0.55
+        ],
+        [
+          29.4,
+          0.55
+        ],
+        [
+          30.1,
+          0.3
+        ]
+      ],
+      "structure": "problem 4.8s > walkthrough 8.3s > walkthrough 8.3s > result 5s > recap 3.7s",
+      "scenes": [
+        {
+          "id": "problem",
+          "beat": "problem",
+          "template": "hero-title",
+          "seconds": 4.8,
+          "line": "",
+          "params": {
+            "eyebrow": "Introducing",
+            "title": "Meet **Orbit**",
+            "subtitle": "The calendar that plans itself.",
+            "tone": "ground"
+          },
+          "write": {
+            "keys": [
+              "eyebrow",
+              "title",
+              "subtitle"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show hero-title` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "walkthrough",
+          "beat": "walkthrough",
+          "template": "code-block",
+          "seconds": 8.3,
+          "line": "",
+          "params": {
+            "file": "greet.ts",
+            "lang": "ts",
+            "headline": "A **function** in four lines",
+            "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
+            "focus": [
+              {
+                "lines": [
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "at": 1.5,
+                "note": "Build the message"
+              },
+              {
+                "lines": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "at": 3,
+                "note": "Print it, then hand it back"
+              }
+            ]
+          },
+          "write": {
+            "keys": [
+              "file",
+              "headline",
+              "code",
+              "focus"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "walkthrough-2",
+          "beat": "walkthrough",
+          "template": "code-block",
+          "seconds": 8.3,
+          "line": "",
+          "params": {
+            "file": "greet.ts",
+            "lang": "ts",
+            "headline": "A **function** in four lines",
+            "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
+            "focus": [
+              {
+                "lines": [
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "at": 1.5,
+                "note": "Build the message"
+              },
+              {
+                "lines": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "at": 3,
+                "note": "Print it, then hand it back"
+              }
+            ]
+          },
+          "write": {
+            "keys": [
+              "file",
+              "headline",
+              "code",
+              "focus"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "result",
+          "beat": "result",
+          "template": "terminal-run",
+          "seconds": 5,
+          "line": "",
+          "params": {
+            "title": "zsh",
+            "headline": "Three commands, one **film**",
+            "commands": [
+              {
+                "cmd": "npx marketingagent init launch",
+                "output": [
+                  "Created launch/video.json"
+                ]
+              },
+              {
+                "cmd": "npx marketingagent render",
+                "output": [
+                  "Rendering 16:9",
+                  "Done: launch/out/launch.mp4"
+                ]
+              }
+            ]
+          },
+          "write": {
+            "keys": [
+              "title",
+              "headline",
+              "commands"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show terminal-run` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "recap",
+          "beat": "recap",
+          "template": "recap",
+          "seconds": 3.7,
+          "line": "",
+          "params": {
+            "title": "What to **remember**",
+            "points": [
+              "Interest earns interest",
+              "Start early",
+              "Time does the heavy lifting"
+            ]
+          },
+          "write": {
+            "keys": [
+              "title",
+              "points"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show recap` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        }
+      ],
+      "hookOptions": [
+        {
+          "id": "bug",
+          "name": "The bug",
+          "example": "This one line returns the wrong total.",
+          "why": "A concrete failure draws the viewer into the fix."
+        },
+        {
+          "id": "result",
+          "name": "The result first",
+          "example": "From 12 seconds to 80 milliseconds.",
+          "why": "Shows the prize, then earns it."
+        }
+      ]
+    },
+    {
+      "id": "transformation",
+      "angle": "Show a before and an after: the same person, the same week, changed.",
+      "title": "",
+      "logline": "",
+      "hook": {
+        "pattern": "bug",
+        "text": "",
+        "seconds": 1.5
+      },
+      "metaphor": "",
+      "pack": "cinematic-dark",
+      "mood": "warm-acoustic",
+      "energy": [
+        [
+          0.2,
+          0.4
+        ],
+        [
+          3.8,
+          0.4
+        ],
+        [
+          5,
+          0.6
+        ],
+        [
+          11.4,
+          0.6
+        ],
+        [
+          13.3,
+          0.6
+        ],
+        [
+          19.7,
+          0.6
+        ],
+        [
+          21.6,
+          0.6
+        ],
+        [
+          25.4,
+          0.6
+        ],
+        [
+          26.6,
+          0.6
+        ],
+        [
+          29.4,
+          0.6
+        ],
+        [
+          30.1,
+          0.3
+        ]
+      ],
+      "structure": "problem 4.8s > walkthrough 8.3s > walkthrough 8.3s > result 5s > recap 3.7s",
+      "scenes": [
+        {
+          "id": "problem",
+          "beat": "problem",
+          "template": "hero-title",
+          "seconds": 4.8,
+          "line": "",
+          "params": {
+            "eyebrow": "Introducing",
+            "title": "Meet **Orbit**",
+            "subtitle": "The calendar that plans itself.",
+            "tone": "ground"
+          },
+          "write": {
+            "keys": [
+              "eyebrow",
+              "title",
+              "subtitle"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show hero-title` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "walkthrough",
+          "beat": "walkthrough",
+          "template": "code-block",
+          "seconds": 8.3,
+          "line": "",
+          "params": {
+            "file": "greet.ts",
+            "lang": "ts",
+            "headline": "A **function** in four lines",
+            "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
+            "focus": [
+              {
+                "lines": [
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "at": 1.5,
+                "note": "Build the message"
+              },
+              {
+                "lines": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "at": 3,
+                "note": "Print it, then hand it back"
+              }
+            ]
+          },
+          "write": {
+            "keys": [
+              "file",
+              "headline",
+              "code",
+              "focus"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "walkthrough-2",
+          "beat": "walkthrough",
+          "template": "code-block",
+          "seconds": 8.3,
+          "line": "",
+          "params": {
+            "file": "greet.ts",
+            "lang": "ts",
+            "headline": "A **function** in four lines",
+            "code": "export function greet(name: string) {\n  const hello = `Hello, ${name}!`;\n  console.log(hello);\n  return hello;\n}",
+            "focus": [
+              {
+                "lines": [
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "at": 1.5,
+                "note": "Build the message"
+              },
+              {
+                "lines": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "at": 3,
+                "note": "Print it, then hand it back"
+              }
+            ]
+          },
+          "write": {
+            "keys": [
+              "file",
+              "headline",
+              "code",
+              "focus"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show code-block` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "result",
+          "beat": "result",
+          "template": "terminal-run",
+          "seconds": 5,
+          "line": "",
+          "params": {
+            "title": "zsh",
+            "headline": "Three commands, one **film**",
+            "commands": [
+              {
+                "cmd": "npx marketingagent init launch",
+                "output": [
+                  "Created launch/video.json"
+                ]
+              },
+              {
+                "cmd": "npx marketingagent render",
+                "output": [
+                  "Rendering 16:9",
+                  "Done: launch/out/launch.mp4"
+                ]
+              }
+            ]
+          },
+          "write": {
+            "keys": [
+              "title",
+              "headline",
+              "commands"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show terminal-run` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        },
+        {
+          "id": "recap",
+          "beat": "recap",
+          "template": "recap",
+          "seconds": 3.7,
+          "line": "",
+          "params": {
+            "title": "What to **remember**",
+            "points": [
+              "Interest earns interest",
+              "Start early",
+              "Time does the heavy lifting"
+            ]
+          },
+          "write": {
+            "keys": [
+              "title",
+              "points"
+            ],
+            "help": "Replace every one of these with this film's own words. `marketingagent templates show recap` lists each param, its limits and the valid icon names; keep a hook title to about 4 words and a body to about 8."
+          }
+        }
+      ],
+      "hookOptions": [
+        {
+          "id": "bug",
+          "name": "The bug",
+          "example": "This one line returns the wrong total.",
+          "why": "A concrete failure draws the viewer into the fix."
+        },
+        {
+          "id": "result",
+          "name": "The result first",
+          "example": "From 12 seconds to 80 milliseconds.",
+          "why": "Shows the prize, then earns it."
+        }
+      ]
+    },
+    {
+      "id": "bold-claim",
+      "angle": "Open on one number or one big claim, prove it fast, spend the time on the result.",
+      "title": "MarketingAgent, in its own words",
+      "logline": "MarketingAgent an open-source Agent Skill that makes professional animated videos, shown with its own real code and output instead of mock-ups.",
+      "hook": {
+        "pattern": "bug",
+        "text": "An open-source Agent Skill",
+        "seconds": 4
+      },
+      "metaphor": "The real repository on screen: real code, real output, nothing staged",
+      "pack": "soft-gradient-saas",
+      "mood": "cinematic-tension",
+      "energy": [
+        [
+          0.2,
+          0.5
+        ],
+        [
+          3.8,
+          0.5
+        ],
+        [
+          5,
+          0.7
+        ],
+        [
+          11.4,
+          0.7
+        ],
+        [
+          13.3,
+          0.7
+        ],
+        [
+          19.7,
+          0.7
+        ],
+        [
+          21.6,
+          0.7
+        ],
+        [
+          25.4,
+          0.7
+        ],
+        [
+          26.6,
+          0.7
+        ],
+        [
+          29.4,
+          0.7
+        ],
+        [
+          30.1,
+          0.3
+        ]
+      ],
+      "structure": "hook, does, terminal, code, cta, made-with",
+      "scenes": [
+        {
+          "id": "hook",
+          "beat": "hook",
+          "template": "hero-title",
+          "seconds": 4,
+          "line": "MarketingAgent. open-source Agent Skill.",
+          "params": {
+            "eyebrow": "MarketingAgent · MIT",
+            "title": "An open-source **Agent Skill**",
+            "tone": "ground"
+          }
+        },
+        {
+          "id": "does",
+          "beat": "reveal",
+          "template": "benefit-list",
+          "seconds": 5.5,
+          "line": "Free and local, deterministic and real material.",
+          "params": {
+            "title": "What **MarketingAgent** does",
+            "items": [
+              {
+                "title": "Free and local",
+                "body": "every model and library is permissive"
+              },
+              {
+                "title": "Deterministic"
+              },
+              {
+                "title": "Real material",
+                "body": "films from your own app"
+              }
+            ]
+          }
+        },
+        {
+          "id": "terminal",
+          "beat": "walkthrough",
+          "template": "terminal-run",
+          "seconds": 7,
+          "line": "Real commands. Real output.",
+          "params": {
+            "title": "terminal",
+            "headline": "Run it, see **this**",
+            "commands": [
+              {
+                "cmd": "marketingagent check",
+                "output": [
+                  "16:9: ok (0 errors, 0 warnings)",
+                  "9:16: ok (0 errors, 0 warnings)"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "code",
+          "beat": "walkthrough",
+          "template": "code-block",
+          "seconds": 6.5,
+          "line": "A few lines of real code do the job.",
+          "params": {
+            "file": "README.md",
+            "lang": "json",
+            "headline": "The **real** code",
+            "code": "{\n  \"meta\": { \"fps\": 30, \"aspects\": [\"16:9\"] },\n  \"style\": { \"pack\": \"swiss-minimal\" },\n  \"scenes\": [\n    { \"template\": \"hero-title\", \"duration\": 4,\n      \"params\": { \"title\": \"Meet **Orbit**\" } }\n  ]\n}",
+            "focus": [
+              {
+                "lines": [
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "at": 1.32
+              },
+              {
+                "lines": [
+                  [
+                    5,
+                    8
+                  ]
+                ],
+                "at": 3.4799999999999995
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "beat": "cta",
+          "template": "cta-end-card",
+          "seconds": 4.5,
+          "line": "Free, M I T licensed. Find MarketingAgent on GitHub.",
+          "params": {
+            "headline": "Try **MarketingAgent** today",
+            "action": "Get it on GitHub",
+            "url": "github.com/avivgerz-hue/MarketingAgent",
+            "tone": "accent"
+          }
+        },
+        {
+          "id": "made-with",
+          "beat": "cta",
+          "template": "made-with",
+          "seconds": 2.5,
+          "line": "",
+          "params": {
+            "name": "MarketingAgent",
+            "url": "github.com/avivgerz-hue/MarketingAgent",
+            "tone": "ground"
+          }
+        }
+      ],
+      "hookOptions": [
+        {
+          "id": "bug",
+          "name": "The bug",
+          "example": "This one line returns the wrong total.",
+          "why": "A concrete failure draws the viewer into the fix."
+        },
+        {
+          "id": "result",
+          "name": "The result first",
+          "example": "From 12 seconds to 80 milliseconds.",
+          "why": "Shows the prize, then earns it."
+        }
+      ]
+    }
+  ],
+  "chosen": "bold-claim"
+}

@@ -1,0 +1,291 @@
+{
+ "version": 1,
+ "material": "glass",
+ "duration": 30.433333333333334,
+ "placed": [
+  {
+   "ref": "hook/title",
+   "kind": "entrance",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 0.5,
+   "t": 0.2418,
+   "peakT": 0.5,
+   "syncMs": 0.0,
+   "gainDb": -23.76,
+   "pan": -0.054,
+   "send": 0.15,
+   "clipSeconds": 0.5
+  },
+  {
+   "ref": "hook>does",
+   "kind": "transition",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 4.583,
+   "t": 4.1395,
+   "peakT": 4.583,
+   "syncMs": 0.0,
+   "gainDb": -18.51,
+   "pan": 0.0,
+   "send": 0.3,
+   "clipSeconds": 0.95
+  },
+  {
+   "ref": "does/benefit-2",
+   "kind": "entrance",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 5.823,
+   "t": 5.5566,
+   "peakT": 5.823,
+   "syncMs": 0.0,
+   "gainDb": -26.28,
+   "pan": 0.269,
+   "send": 0.15,
+   "clipSeconds": 0.5
+  },
+  {
+   "ref": "does/benefit-3",
+   "kind": "entrance",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 6.373,
+   "t": 6.1121,
+   "peakT": 6.373,
+   "syncMs": 0.0,
+   "gainDb": -27.6,
+   "pan": 0.226,
+   "send": 0.15,
+   "clipSeconds": 0.5
+  },
+  {
+   "ref": "does>terminal",
+   "kind": "transition",
+   "sound": "whoosh",
+   "role": "move",
+   "eventT": 11.883,
+   "t": 11.3653,
+   "peakT": 11.883,
+   "syncMs": 0.0,
+   "gainDb": -16.7,
+   "pan": 0.0,
+   "send": 0.3,
+   "clipSeconds": 0.95
+  },
+  {
+   "ref": "does>terminal",
+   "kind": "transition",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 11.903,
+   "t": 11.796,
+   "peakT": 11.903,
+   "syncMs": 0.0,
+   "gainDb": -27.55,
+   "pan": 0.0,
+   "send": 0.2,
+   "clipSeconds": 0.22
+  },
+  {
+   "ref": "terminal>code",
+   "kind": "transition",
+   "sound": "sparkle",
+   "role": "move",
+   "eventT": 16.45,
+   "t": 16.1177,
+   "peakT": 16.45,
+   "syncMs": 0.0,
+   "gainDb": -23.29,
+   "pan": 0.0,
+   "send": 0.3,
+   "clipSeconds": 0.5
+  },
+  {
+   "ref": "code>cta",
+   "kind": "transition",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 22.05,
+   "t": 21.7239,
+   "peakT": 22.05,
+   "syncMs": 0.0,
+   "gainDb": -27.66,
+   "pan": 0.0,
+   "send": 0.35,
+   "clipSeconds": 0.6
+  },
+  {
+   "ref": "cta/headline",
+   "kind": "entrance",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 22.15,
+   "t": 21.8922,
+   "peakT": 22.15,
+   "syncMs": 0.0,
+   "gainDb": -24.23,
+   "pan": 0.0,
+   "send": 0.15,
+   "clipSeconds": 0.5
+  },
+  {
+   "ref": "cta>logo-sting",
+   "kind": "transition",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 27.85,
+   "t": 27.5664,
+   "peakT": 27.85,
+   "syncMs": 0.0,
+   "gainDb": -28.36,
+   "pan": 0.0,
+   "send": 0.35,
+   "clipSeconds": 0.6
+  },
+  {
+   "ref": "hit:logo",
+   "kind": "logo",
+   "sound": "sonic-logo",
+   "role": "sting",
+   "eventT": 28.531,
+   "t": 28.0647,
+   "peakT": 28.531,
+   "syncMs": 0.0,
+   "gainDb": -13.0,
+   "pan": 0.0,
+   "send": 0.0,
+   "clipSeconds": 2.4
+  },
+  {
+   "ref": "hit:logo",
+   "kind": "logo",
+   "sound": "sub-boom",
+   "role": "impact",
+   "eventT": 28.531,
+   "t": 28.5205,
+   "peakT": 28.531,
+   "syncMs": 0.0,
+   "gainDb": -16.94,
+   "pan": 0.0,
+   "send": 0.0,
+   "clipSeconds": 1.92
+  }
+ ],
+ "dropped": [
+  {
+   "ref": "does/title",
+   "t": 4.648,
+   "kind": "entrance",
+   "reason": "masked by a bigger sound at the same moment"
+  },
+  {
+   "ref": "terminal/headline",
+   "t": 11.948,
+   "kind": "entrance",
+   "reason": "masked by a bigger sound at the same moment"
+  },
+  {
+   "ref": "code/headline",
+   "t": 16.515,
+   "kind": "entrance",
+   "reason": "masked by a bigger sound at the same moment"
+  },
+  {
+   "ref": "does/benefit-1",
+   "t": 5.273,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "logo-sting/flash",
+   "t": 28.615,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "code/code",
+   "t": 16.65,
+   "kind": "entrance",
+   "reason": "under the voice and not important"
+  },
+  {
+   "ref": "terminal/terminal",
+   "t": 12.233,
+   "kind": "entrance",
+   "reason": "under the voice and not important"
+  },
+  {
+   "ref": "does/icon-1",
+   "t": 5.143,
+   "kind": "icon",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "does/icon-2",
+   "t": 5.693,
+   "kind": "icon",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "does/icon-3",
+   "t": 6.243,
+   "kind": "icon",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "cta/url",
+   "t": 23.115,
+   "kind": "entrance",
+   "reason": "under the voice and not important"
+  },
+  {
+   "ref": "does/benefit-body-1",
+   "t": 5.423,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "cta/action",
+   "t": 22.79,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "does/benefit-body-3",
+   "t": 6.523,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "cta/button",
+   "t": 22.458,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "does/icon-card-1",
+   "t": 5.023,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "does/icon-card-2",
+   "t": 5.573,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "does/icon-card-3",
+   "t": 6.123,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "logo-sting/flash",
+   "t": 28.74,
+   "kind": "exit",
+   "reason": "too minor to hear"
+  }
+ ]
+}
