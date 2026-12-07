@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   AudioPackSchema,
   CaptionPackSchema,
@@ -17,20 +17,47 @@ export class StyleError extends Error {
   override name = "StyleError";
 }
 
-/** The folder that holds every style pack, one folder per pack. */
+/** The folder that holds every built-in style pack, one folder per pack. */
 export function stylesRoot(): URL {
   return new URL("../../../styles/", import.meta.url);
 }
 
+/**
+ * Extra folders that hold custom packs (a brand's own pack lives in its project's `styles/`).
+ * They are searched before the built-in packs, so a project can carry its own look.
+ */
+const extraRoots: string[] = [];
+
+/** Makes the packs in `dir` (one folder per pack) available. Safe to call again. */
+export function addStylesRoot(dir: string): void {
+  const normalized = dir.endsWith("/") ? dir : `${dir}/`;
+  if (!extraRoots.includes(normalized)) extraRoots.push(normalized);
+}
+
 export function packDir(id: string): URL {
+  for (const root of extraRoots) {
+    if (existsSync(`${root}${id}/tokens.json`)) return pathToFileURL(`${root}${id}/`);
+  }
   return new URL(`${id}/`, stylesRoot());
 }
 
 /** The files a pack folder is made of. */
 export const PACK_FILES = ["tokens.json", "motion.json", "audio.json", "caption.json"] as const;
 
-/** Every folder under styles/ that holds a tokens.json is a pack. */
+/** Every folder under styles/ (and any extra root) that holds a tokens.json is a pack. */
 export function listStylePacks(): string[] {
+  const roots = [...extraRoots, fileURLToPath(stylesRoot())];
+  const ids = new Set<string>();
+  for (const root of roots) {
+    if (!existsSync(root)) continue;
+    for (const e of readdirSync(root, { withFileTypes: true }))
+      if (e.isDirectory() && existsSync(`${root}${e.name}/tokens.json`)) ids.add(e.name);
+  }
+  return [...ids].sort();
+}
+
+/** The ids of built-in packs only, for tests and for choosing the nearest pack to a brand. */
+export function listBuiltInPacks(): string[] {
   const root = fileURLToPath(stylesRoot());
   return readdirSync(root, { withFileTypes: true })
     .filter((e) => e.isDirectory() && existsSync(`${root}${e.name}/tokens.json`))

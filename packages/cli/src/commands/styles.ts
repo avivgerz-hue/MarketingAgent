@@ -1,9 +1,11 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PRODUCT } from "@marketingagent/engine";
 import { loadProject, type RenderMode, renderFilm } from "@marketingagent/project";
 import {
+  addStylesRoot,
   contrastChecks,
   generateCube,
   listFontFamilies,
@@ -43,6 +45,8 @@ export const stylesCommand: Command = {
   },
   async run(args, io, deps): Promise<CommandResult> {
     const [action, id] = args.positionals as [string, string | undefined];
+    // A brand's own packs (made by `brand --from`) live in the project.
+    if (existsSync(join(io.cwd, "styles"))) addStylesRoot(join(io.cwd, "styles"));
     if (!ACTIONS.includes(action as (typeof ACTIONS)[number])) {
       throw new UsageError(`Unknown styles action "${action}". Use one of: ${ACTIONS.join(", ")}.`);
     }

@@ -3,6 +3,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PRODUCT } from "@marketingagent/engine";
 import {
+  BrandError,
+  extractBrand,
   type GridCell,
   loadProject,
   makeGridVideo,
@@ -26,7 +28,9 @@ import {
   boolOption,
   type Command,
   type CommandResult,
+  type IO,
   numberOption,
+  type ParsedArgs,
   stringOption,
   UsageError,
 } from "../types.js";
@@ -312,14 +316,98 @@ async function readBrandColors(
   }
 }
 
+async function brandFrom(from: string, args: ParsedArgs, io: IO): Promise<CommandResult> {
+  const projectDir = resolve(io.cwd, stringOption(args, "project") ?? ".");
+  const colors = stringOption(args, "colors")
+    ?.split(",")
+    .map((c) => c.trim())
+    .filter(Boolean);
+  const asJson = args.values.json === true;
+  try {
+    const result = await extractBrand({
+      source: from,
+      projectDir,
+      name: stringOption(args, "name"),
+      id: stringOption(args, "id"),
+      basePack: stringOption(args, "base"),
+      colors,
+      log: asJson ? () => {} : (line) => io.stderr.write(`${line}\n`),
+    });
+    const p = result.profile;
+    let applied = false;
+    if (boolOption(args, "apply")) {
+      const project = await loadProject(projectDir).catch(() => undefined);
+      if (!project) throw new UsageError("--apply needs a project (a folder with video.json).");
+      const raw = JSON.parse(await readFile(project.paths.videoJson, "utf8"));
+      raw.style = { ...raw.style, pack: p.pack.id };
+      await writeFile(project.paths.videoJson, `${JSON.stringify(raw, null, 2)}\n`);
+      applied = true;
+    }
+    const v = result.validation;
+    const text = [
+      `Brand "${p.name}" read from ${p.source.kind === "url" ? p.source.value : `the folder ${p.source.value}`}.`,
+      `  tagline: ${p.tagline || "(none found)"}`,
+      `  voice: ${p.tone.words.join(", ")} (energy ${p.tone.energy}, weight ${p.tone.weight})`,
+      `  ${p.mode} mode. ground ${p.colors.ground}  ink ${p.colors.ink}  accent ${p.colors.accent}  accent2 ${p.colors.accent2}`,
+      `  display type ${p.fonts.display.family} ${p.fonts.display.weight}${p.fonts.display.asked ? ` (from ${p.fonts.display.asked})` : ""}; text type ${p.fonts.text.family} ${p.fonts.text.weight}${p.fonts.text.asked ? ` (from ${p.fonts.text.asked})` : ""}`,
+      `  logo: ${p.logo ? `${p.logo.file} (${p.logo.kind})` : "none found"}`,
+      "Notes:",
+      ...p.notes.map((n) => `  ${n}`),
+      `Style pack "${p.pack.id}" written to ${p.pack.dir}/, built from ${p.pack.basedOn}. ${v.ok ? "styles validate: passed" : `styles validate: ${v.errors.length} problem${v.errors.length === 1 ? "" : "s"}`}`,
+      ...v.errors.map((e) => `  ${e}`),
+      `brand.json: ${result.brandJson}`,
+      applied
+        ? `Set style.pack to "${p.pack.id}" in video.json.`
+        : `Use it: "style": { "pack": "${p.pack.id}" } in video.json (or run brand again with --apply).`,
+    ].join("\n");
+    return {
+      ok: v.ok,
+      text,
+      data: { ...p, validation: v, applied },
+      ...(v.ok ? {} : { error: { code: "pack-invalid", message: v.errors.join(" ") } }),
+    };
+  } catch (error) {
+    if (error instanceof BrandError)
+      return {
+        ok: false,
+        text: error.message,
+        error: { code: "brand-failed", message: error.message },
+      };
+    throw error;
+  }
+}
+
 export const brandCommand: Command = {
   name: "brand",
   summary:
-    "Make a brand-tinted variant of a style pack from a logo (SVG or PNG) and/or brand colors.",
-  usage: `${PRODUCT.cli} brand [logo.svg|logo.png] [--colors <#hex,#hex>] [--pack <id>] [--project <dir>] [--apply] [--out <overrides.json>] [--json]`,
+    "Read a brand from a website or a folder (palette, fonts, logo, tagline, tone) and make it a style pack, or tint a pack from a logo and colors.",
+  usage: `${PRODUCT.cli} brand --from <url|folder> [--name <name>] [--id <pack-id>] [--base <pack>] [--colors <#hex,#hex>] [--apply] [--json]
+  ${PRODUCT.cli} brand [logo.svg|logo.png] [--colors <#hex,#hex>] [--pack <id>] [--project <dir>] [--apply] [--out <overrides.json>] [--json]`,
   positionals: [0, 1],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
+    from: {
+      type: "string",
+      value: "<url|folder>",
+      description:
+        "Read a brand from a page. A URL is fetched once, now (authoring time, opt-in); a folder is read offline. Writes brand.json, assets/brand/logo.* and styles/<id>/.",
+    },
+    name: {
+      type: "string",
+      value: "<name>",
+      description: "With --from: the brand name. Default: read from the page.",
+    },
+    id: {
+      type: "string",
+      value: "<pack-id>",
+      description: "With --from: the new pack's id. Default: made from the name.",
+    },
+    base: {
+      type: "string",
+      value: "<pack>",
+      description:
+        "With --from: build the pack from this built-in pack instead of the nearest one.",
+    },
     colors: {
       type: "string",
       value: "<#hex,#hex>",
@@ -343,9 +431,12 @@ export const brandCommand: Command = {
     },
   },
   async run(args, io, deps): Promise<CommandResult> {
+    const from = stringOption(args, "from");
+    if (from) return brandFrom(from, args, io);
     const logo = args.positionals[0];
     const colorsRaw = stringOption(args, "colors");
-    if (!logo && !colorsRaw) throw new UsageError("brand needs a logo file or --colors.");
+    if (!logo && !colorsRaw)
+      throw new UsageError("brand needs --from <url|folder>, a logo file or --colors.");
     const found: { hex: string; weight: number }[] = [];
     if (colorsRaw) {
       colorsRaw.split(",").forEach((c, i, all) => {

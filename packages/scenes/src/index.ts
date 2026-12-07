@@ -1,5 +1,8 @@
 export * from "./assets.js";
 export * from "./brand.js";
+export * from "./brand-fonts.js";
+export * from "./brand-pack.js";
+export * from "./brand-palette.js";
 export { demoInput, planForLayer } from "./components/demo.js";
 export {
   buildLayer,

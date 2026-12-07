@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { PRODUCT } from "@marketingagent/engine";
+import { addStylesRoot } from "@marketingagent/scenes";
 import {
   formatIssues,
   type Issue,
@@ -98,6 +99,8 @@ export async function loadProject(dir: string, options: LoadOptions = {}): Promi
       `video.json is not valid JSON: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
+  // A brand's own pack lives in the project (styles/<id>/), made by `brand --from`.
+  if (existsSync(join(paths.root, "styles"))) addStylesRoot(join(paths.root, "styles"));
   const parsed = parseVideo(raw);
   if (!parsed.ok) {
     throw new ProjectError(
