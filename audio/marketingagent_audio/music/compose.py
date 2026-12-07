@@ -163,11 +163,21 @@ def choose_tempo_for_cuts(
         beat = 60.0 / bpm
         # how far each cut is from its beat, plus how far that beat is from a frame of the film:
         # a cut can only be placed on a frame, so a beat between frames is always a little off
+        # `snap` walks the cuts in order: each lands on the nearest frame of its beat and the scenes
+        # after it move with it, so the shifts add up and the last scene takes up the sum. Simulate
+        # that walk: a good tempo keeps both the shifts and their sum small.
         total = 0.0
+        acc = 0.0
         for c in cuts:
-            b = round(c / beat) * beat
-            total += abs(c - b) + abs(round(b * fps) / fps - b)
-        err = total / len(cuts)
+            pos = c + acc
+            b = round(pos / beat) * beat
+            if abs(b - pos) > 0.3:
+                total += abs(b - pos)
+                continue
+            shift = round((b - pos) * fps) / fps
+            acc += shift
+            total += abs(pos + shift - b)
+        err = total / len(cuts) + 0.5 * abs(acc) / len(cuts) + 0.1 * abs(acc) / max(duration, 1.0)
         span = hi - lo
         pull = abs(bpm - base) / max(10.0, span) * 0.012
         score = err + pull

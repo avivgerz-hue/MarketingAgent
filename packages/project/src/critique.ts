@@ -323,6 +323,7 @@ export async function critiqueFilm(
           mode: previewMode,
           audio: audio.present,
           finish: false,
+          overlay: false,
         });
         videoFile = rendered.output;
         renderedFrames = rendered.totalFrames;
@@ -481,7 +482,7 @@ export async function critiqueFilm(
           const hi = Math.max(lo, Math.round((scene.start + scene.duration) * fps) - 1);
           const frame = Math.min(
             hi,
-            Math.min(maxFrame, Math.max(lo, Math.round((scene.start + at) * fps))),
+            Math.min(maxFrame, Math.max(lo, Math.floor((scene.start + at) * fps + 1e-6))),
           );
           samples.push({ scene, at, frame });
         }

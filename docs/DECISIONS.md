@@ -782,3 +782,36 @@ The MA Score formula is unchanged (the ratchet would otherwise measure the formu
 brief and may not fall by more than 3 points. `MA_EVAL_LEGACY=1` runs the pipeline as it was before
 M8 (the old composer without cues or stems, classic effects, the old builder's introduction hook), so
 before and after are measured on one machine on the same briefs.
+
+### D84. A sound is "in sync" when its dry peak is within 20 ms, and a neighbour's tail is not a measurement
+
+Sync is read from the dry effects track (`sfx.dry.wav`), where the reverb send cannot move a peak. A
+sound whose window is covered by another, louder sound that is still ringing cannot be measured
+independently, so it is judged from the plan's own computed offset and not from the waveform (the
+first full eval flagged 11 films for a 55 ms "error" that was a whoosh's tail under a swish). A roll
+of counter ticks or typed characters is one sound for the density lint, not twelve. Films under
+10 seconds skip the per second rate and the loudness range (a 3 second sting is all hits and has no
+range to measure).
+
+### D85. Every mood must still be ringing when the film ends
+
+The music ending lint measures the last chord against its own peak (45 dB down). Three moods (warm
+acoustic, playful, playful pizzicato) died 0.3 to 1.2 s early because their ending instrument is
+plucked. Each now adds a sustaining string line to the last chord only, and a test composes every
+mood and requires the tail to be audible within 200 ms of the last frame.
+
+### D86. Snap puts a cut on the nearest frame of the beat, and the animatic uses every core
+
+The snap used to call a cut "on the beat" within a frame and a half (50 ms at 30 fps), so a tempo that
+did not divide the frame rate left a mean 20 ms error. It now moves the cut by whole frames to the
+frame nearest the beat (at most half a frame, 17 ms, remains). The animatic renders with every core
+and encodes its clips side by side: a 30 second 16:9 animatic dropped from 90 s to 33 s on 4 cores.
+The brief's 20 s target is not met (see PROGRESS): the browser capture costs about 70 ms a frame per
+worker and the fixed start up is 9 s.
+
+### D87. The caption safe layouts trade size for safety on 9:16
+
+A template that keeps its content out of the caption band by living in the social frame is smaller
+than one that fills the tall canvas. It is the right trade (a caption on top of a headline is an
+error), and it costs a lower measured contrast where a gradient sits behind small text, so the muted
+ink of `soft-gradient-saas` was darkened a step.

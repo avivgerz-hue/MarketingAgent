@@ -45,6 +45,8 @@ export interface RenderFilmOptions {
   force?: boolean | undefined;
   /** Where to write the film. Default: renders/<aspect>/<id>-<mode>.mp4 */
   output?: string | undefined;
+  /** An animatic draws beats, hit flashes and scene names on the picture. Off when the pixels are to be measured. Default: true. */
+  overlay?: boolean | undefined;
   /** Put the finished mix under the picture when there is one. Default: true. */
   audio?: boolean | undefined;
   /**
@@ -373,7 +375,7 @@ export async function renderFilm(
       },
       runner,
     );
-  if (options.mode === "animatic") {
+  if (options.mode === "animatic" && options.overlay !== false) {
     // beats, hit points and scene names on the picture; some FFmpeg builds cannot draw text
     await assemble(animaticGraph(film)).catch(() => assemble(animaticGraph(film, false)));
   } else {
