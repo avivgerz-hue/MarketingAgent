@@ -1,0 +1,67 @@
+1
+00:00:00,520 --> 00:00:01,855
+Every keystroke
+in a search
+
+2
+00:00:01,895 --> 00:00:04,370
+box can fire a request.
+
+3
+00:00:04,745 --> 00:00:07,495
+The fix lives in
+one small file.
+
+4
+00:00:07,995 --> 00:00:09,655
+It is a
+debounce function,
+
+5
+00:00:09,695 --> 00:00:11,845
+and it fits
+in ten lines.
+
+6
+00:00:13,960 --> 00:00:16,585
+It takes a function,
+and a delay.
+
+7
+00:00:17,015 --> 00:00:19,665
+Each call clears
+the previous timer.
+
+8
+00:00:20,010 --> 00:00:21,935
+Then it starts
+a new one.
+
+9
+00:00:22,065 --> 00:00:24,490
+Only the last
+call survives.
+
+10
+00:00:25,225 --> 00:00:26,860
+Wrap your
+handler with it,
+
+11
+00:00:26,900 --> 00:00:30,175
+and the search box waits
+for you to stop typing.
+
+12
+00:00:30,870 --> 00:00:32,280
+Type five letters,
+
+13
+00:00:32,320 --> 00:00:34,820
+and the server
+hears one request.
+
+14
+00:00:35,530 --> 00:00:38,680
+Remember: debounce
+waits, throttle paces.

@@ -1,0 +1,24 @@
+{
+  "id": "app-demo-ledgerly",
+  "brief": "A 45 second app demo for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "app-demo",
+  "subject": "ledgerly",
+  "aspect": "16:9",
+  "duration": 45,
+  "style": "swiss-minimal",
+  "audio": "music",
+  "seed": 107,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      38.3,
+      49.5
+    ],
+    "aspect": "16:9",
+    "genre": "app-demo",
+    "mustHave": [
+      "hook",
+      "device"
+    ]
+  }
+}

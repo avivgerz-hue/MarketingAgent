@@ -1,0 +1,651 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "hello",
+    "title": "Say it. Show it. Ship it.",
+    "fps": 30,
+    "aspects": ["16:9", "9:16"],
+    "seed": 7,
+    "genre": "kinetic-type"
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "say",
+      "duration": 3.0,
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 3.0,
+            "to": {
+              "zoom": 1.035
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "step",
+          "component": "text",
+          "props": {
+            "text": "01 / 03",
+            "role": "label",
+            "color": "muted",
+            "scale": 1.2
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 5,
+              "row": 1,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 8,
+                  "row": 1,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.05,
+            "duration": 0.5
+          }
+        },
+        {
+          "id": "headline",
+          "component": "title",
+          "props": {
+            "text": "Say it**.**",
+            "scale": 2.35,
+            "color": "ink",
+            "emphasis": "accent",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 2,
+              "rows": 8
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "row": 2,
+                  "rows": 7
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "chars",
+            "at": 0.1,
+            "duration": 0.7,
+            "stagger": 0.035
+          }
+        },
+        {
+          "id": "caption",
+          "component": "text",
+          "props": {
+            "text": "Plain words.",
+            "role": "subhead",
+            "scale": 0.72,
+            "color": "muted"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 9,
+              "row": 10,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 10,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.3,
+            "duration": 0.55
+          }
+        },
+        {
+          "id": "rule",
+          "component": "shape",
+          "props": {
+            "kind": "line",
+            "stroke": "ink",
+            "strokeWidth": 6
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 12,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "row": 12,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "grow",
+            "direction": "right",
+            "at": 0.35,
+            "duration": 0.9,
+            "ease": "outExpo"
+          }
+        }
+      ],
+      "transitionOut": {
+        "type": "push",
+        "direction": "left",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "show",
+      "duration": 3.0,
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 3.0,
+            "to": {
+              "zoom": 1.035
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {
+            "kind": "solid",
+            "color": "ink"
+          }
+        },
+        {
+          "id": "step",
+          "component": "text",
+          "props": {
+            "text": "02 / 03",
+            "role": "label",
+            "color": "line",
+            "scale": 1.2
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 5,
+              "row": 1,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 8,
+                  "row": 1,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.05,
+            "duration": 0.5
+          }
+        },
+        {
+          "id": "headline",
+          "component": "title",
+          "props": {
+            "text": "Show **it.**",
+            "scale": 1.8,
+            "color": "ground",
+            "emphasis": "accent",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 2,
+              "rows": 8
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "row": 2,
+                  "rows": 7
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "drop",
+            "unit": "chars",
+            "at": 0.1,
+            "duration": 0.65,
+            "stagger": 0.03,
+            "overshoot": 0.12
+          }
+        },
+        {
+          "id": "caption",
+          "component": "text",
+          "props": {
+            "text": "Real motion.",
+            "role": "subhead",
+            "scale": 0.72,
+            "color": "line"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 9,
+              "row": 10,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 10,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.3,
+            "duration": 0.55
+          }
+        },
+        {
+          "id": "rule",
+          "component": "shape",
+          "props": {
+            "kind": "line",
+            "stroke": "ground",
+            "strokeWidth": 6
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 12,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "row": 12,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "grow",
+            "direction": "right",
+            "at": 0.35,
+            "duration": 0.9,
+            "ease": "outExpo"
+          }
+        }
+      ],
+      "transitionOut": {
+        "type": "cover",
+        "direction": "left",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "ship",
+      "duration": 3.0,
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 3.0,
+            "to": {
+              "zoom": 1.035
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {
+            "kind": "solid",
+            "color": "accent"
+          }
+        },
+        {
+          "id": "step",
+          "component": "text",
+          "props": {
+            "text": "03 / 03",
+            "role": "label",
+            "color": "ground",
+            "scale": 1.2
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 5,
+              "row": 1,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 8,
+                  "row": 1,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.05,
+            "duration": 0.5
+          }
+        },
+        {
+          "id": "headline",
+          "component": "title",
+          "props": {
+            "text": "Ship it.",
+            "scale": 2.15,
+            "color": "ground",
+            "emphasis": "ink",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 2,
+              "rows": 8
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "row": 2,
+                  "rows": 7
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "direction": "left",
+            "at": 0.1,
+            "duration": 0.7,
+            "stagger": 0.12
+          }
+        },
+        {
+          "id": "caption",
+          "component": "text",
+          "props": {
+            "text": "Every shape.",
+            "role": "subhead",
+            "scale": 0.72,
+            "color": "ground"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 9,
+              "row": 10,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 10,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.3,
+            "duration": 0.55
+          }
+        },
+        {
+          "id": "rule",
+          "component": "shape",
+          "props": {
+            "kind": "line",
+            "stroke": "ground",
+            "strokeWidth": 6
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 12,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "row": 12,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "grow",
+            "direction": "right",
+            "at": 0.35,
+            "duration": 0.9,
+            "ease": "outExpo"
+          }
+        }
+      ],
+      "transitionOut": {
+        "type": "wipe",
+        "direction": "left",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "outro",
+      "duration": 2.5,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "name",
+          "component": "title",
+          "props": {
+            "text": "Marketing\nAgent",
+            "scale": 1.0,
+            "fit": "shrink",
+            "color": "ink"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 2,
+              "rows": 7
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "row": 2,
+                  "rows": 7
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "at": 0.1,
+            "duration": 0.65,
+            "stagger": 0.12
+          }
+        },
+        {
+          "id": "rule",
+          "component": "shape",
+          "props": {
+            "kind": "line",
+            "stroke": "accent",
+            "strokeWidth": 8
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 2,
+              "row": 10,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 4,
+                  "row": 10,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "grow",
+            "direction": "right",
+            "at": 0.55,
+            "duration": 0.6,
+            "ease": "outExpo"
+          }
+        },
+        {
+          "id": "credit",
+          "component": "text",
+          "props": {
+            "text": "Free forever.",
+            "role": "label",
+            "color": "muted"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 8,
+              "row": 11,
+              "rows": 1
+            },
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "frame": "social",
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 11,
+                  "rows": 1
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.5,
+            "duration": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}

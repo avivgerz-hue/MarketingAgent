@@ -1,0 +1,14 @@
+{
+  "id": "dead-air",
+  "title": "Four seconds of dead air",
+  "why": "A title lands and then nothing moves for six seconds.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "dead-air",
+      "severity": "error",
+      "scene": "wait"
+    }
+  ]
+}

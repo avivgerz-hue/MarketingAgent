@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "voice": "am_liam",
+  "voiceSpeed": 1.08,
+  "mood": "minimal-techno",
+  "bpm": 124,
+  "energy": "build",
+  "sfx": {
+    "density": "rich",
+    "set": "punchy",
+    "material": "digital"
+  }
+}

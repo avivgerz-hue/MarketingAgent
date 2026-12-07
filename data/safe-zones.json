@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "canvas": { "width": 1080, "height": 1920 },
+  "note": "Approximate areas that TikTok, Instagram Reels and YouTube Shorts cover with their own interface on a 1080 by 1920 frame, from the platforms' public creator guidance. Interfaces change; treat these as a floor, and keep important content clear of every zone. Coordinates are pixels.",
+  "platforms": {
+    "tiktok": {
+      "name": "TikTok",
+      "zones": [
+        { "id": "top-bar", "label": "search and live bar", "x": 0, "y": 0, "w": 1080, "h": 150 },
+        {
+          "id": "right-rail",
+          "label": "like, comment, share buttons",
+          "x": 920,
+          "y": 760,
+          "w": 160,
+          "h": 760
+        },
+        {
+          "id": "caption-area",
+          "label": "account name, caption and sound",
+          "x": 0,
+          "y": 1440,
+          "w": 920,
+          "h": 480
+        }
+      ]
+    },
+    "reels": {
+      "name": "Instagram Reels",
+      "zones": [
+        { "id": "top-bar", "label": "reels header", "x": 0, "y": 0, "w": 1080, "h": 220 },
+        {
+          "id": "right-rail",
+          "label": "like, comment, share buttons",
+          "x": 940,
+          "y": 880,
+          "w": 140,
+          "h": 700
+        },
+        {
+          "id": "caption-area",
+          "label": "account, caption and audio",
+          "x": 0,
+          "y": 1500,
+          "w": 940,
+          "h": 420
+        }
+      ]
+    },
+    "shorts": {
+      "name": "YouTube Shorts",
+      "zones": [
+        { "id": "top-bar", "label": "search and menu", "x": 0, "y": 0, "w": 1080, "h": 200 },
+        {
+          "id": "right-rail",
+          "label": "like, comment, share and remix",
+          "x": 930,
+          "y": 720,
+          "w": 150,
+          "h": 860
+        },
+        {
+          "id": "caption-area",
+          "label": "channel, title and subscribe",
+          "x": 0,
+          "y": 1460,
+          "w": 930,
+          "h": 460
+        }
+      ]
+    }
+  }
+}

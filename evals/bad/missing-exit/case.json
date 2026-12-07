@@ -1,0 +1,14 @@
+{
+  "id": "missing-exit",
+  "title": "Old text never leaves",
+  "why": "Three five-word lines pile up on screen and none of them exits.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "missing-exit",
+      "severity": "warning",
+      "scene": "pile"
+    }
+  ]
+}

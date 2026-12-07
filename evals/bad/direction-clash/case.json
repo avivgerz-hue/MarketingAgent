@@ -1,0 +1,14 @@
+{
+  "id": "direction-clash",
+  "title": "Entrances fight each other",
+  "why": "One line slides left while another slides right in the same scene.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "direction-inconsistency",
+      "severity": "warning",
+      "scene": "clash"
+    }
+  ]
+}

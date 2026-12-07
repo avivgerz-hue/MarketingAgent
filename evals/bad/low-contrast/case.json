@@ -1,0 +1,15 @@
+{
+  "id": "low-contrast",
+  "title": "Low contrast",
+  "why": "Mid grey text on a slightly lighter grey ground: about 1.3 to 1.",
+  "stage": "pixels",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "low-contrast",
+      "severity": "error",
+      "scene": "faint",
+      "layer": "h"
+    }
+  ]
+}

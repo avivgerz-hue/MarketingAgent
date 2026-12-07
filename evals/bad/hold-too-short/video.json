@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "hold-too-short",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "flash",
+      "duration": 2.2,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Nine words that nobody will manage to read in time",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 3,
+              "rows": 5
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ],
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1,
+            "to": {
+              "zoom": 1
+            },
+            "ease": "drift"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2976 @@
+{
+  "$id": "https://marketingagent.dev/schemas/style-pack.schema.json",
+  "title": "MarketingAgent style pack",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "number",
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "ground": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "groundLift": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "line": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent2": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "required": [
+        "ground",
+        "groundLift",
+        "surface",
+        "line",
+        "ink",
+        "muted",
+        "accent",
+        "accent2"
+      ],
+      "additionalProperties": false
+    },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "display": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Family name, as bundled in styles/fonts."
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            },
+            "axes": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Variable font axes, for example { SOFT: 50, WONK: 1 }."
+            }
+          },
+          "required": [
+            "family",
+            "weight"
+          ],
+          "additionalProperties": false
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Family name, as bundled in styles/fonts."
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            },
+            "axes": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Variable font axes, for example { SOFT: 50, WONK: 1 }."
+            }
+          },
+          "required": [
+            "family",
+            "weight"
+          ],
+          "additionalProperties": false
+        },
+        "accent": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Family name, as bundled in styles/fonts."
+            },
+            "weight": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 900
+            },
+            "axes": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Variable font axes, for example { SOFT: 50, WONK: 1 }."
+            }
+          },
+          "required": [
+            "family",
+            "weight"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "display",
+        "text",
+        "accent"
+      ],
+      "additionalProperties": false
+    },
+    "type": {
+      "type": "object",
+      "properties": {
+        "display": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text",
+                "accent"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            },
+            "axes": {
+              "description": "Variable font axes for this role, on top of the slot.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "headline": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text",
+                "accent"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            },
+            "axes": {
+              "description": "Variable font axes for this role, on top of the slot.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "subhead": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text",
+                "accent"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            },
+            "axes": {
+              "description": "Variable font axes for this role, on top of the slot.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text",
+                "accent"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            },
+            "axes": {
+              "description": "Variable font axes for this role, on top of the slot.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "label": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text",
+                "accent"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            },
+            "axes": {
+              "description": "Variable font axes for this role, on top of the slot.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        },
+        "caption": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "display",
+                "text",
+                "accent"
+              ],
+              "description": "Which font slot the role uses."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Pixels at a 1080 pixel short side. Scales with the canvas."
+            },
+            "tracking": {
+              "type": "number",
+              "minimum": -0.2,
+              "maximum": 0.5,
+              "description": "Letter spacing in em."
+            },
+            "leading": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 2.2,
+              "description": "Line height as a multiple of size."
+            },
+            "case": {
+              "type": "string",
+              "enum": [
+                "none",
+                "upper"
+              ]
+            },
+            "axes": {
+              "description": "Variable font axes for this role, on top of the slot.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{4}$"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "font",
+            "size",
+            "tracking",
+            "leading",
+            "case"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "display",
+        "headline",
+        "subhead",
+        "body",
+        "label",
+        "caption"
+      ],
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "opticalTracking": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.08,
+          "description": "Extra tightening in em that display sizes get on top of the role's tracking. Reached at 240 px and above, scaled in from 96 px."
+        },
+        "hangingPunctuation": {
+          "type": "boolean",
+          "description": "Opening quotes and brackets hang in the margin so the text edge stays clean."
+        }
+      },
+      "required": [
+        "opticalTracking",
+        "hangingPunctuation"
+      ],
+      "additionalProperties": false
+    },
+    "scale": {
+      "type": "object",
+      "properties": {
+        "16:9": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "9:16": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "1:1": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        }
+      },
+      "required": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "additionalProperties": false,
+      "description": "Type size multiplier per aspect ratio, on top of the canvas unit."
+    },
+    "grid": {
+      "type": "object",
+      "properties": {
+        "16:9": {
+          "type": "object",
+          "properties": {
+            "margin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.2,
+              "description": "Extra inset inside a frame, as a share of the short side."
+            },
+            "gutter": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Grid gutter in pixels at a 1080 pixel short side."
+            }
+          },
+          "required": [
+            "margin",
+            "gutter"
+          ],
+          "additionalProperties": false
+        },
+        "9:16": {
+          "type": "object",
+          "properties": {
+            "margin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.2,
+              "description": "Extra inset inside a frame, as a share of the short side."
+            },
+            "gutter": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Grid gutter in pixels at a 1080 pixel short side."
+            }
+          },
+          "required": [
+            "margin",
+            "gutter"
+          ],
+          "additionalProperties": false
+        },
+        "1:1": {
+          "type": "object",
+          "properties": {
+            "margin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.2,
+              "description": "Extra inset inside a frame, as a share of the short side."
+            },
+            "gutter": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Grid gutter in pixels at a 1080 pixel short side."
+            }
+          },
+          "required": [
+            "margin",
+            "gutter"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "additionalProperties": false
+    },
+    "shape": {
+      "type": "object",
+      "properties": {
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Corner radius of rectangles, 0 square, 1 pill."
+        },
+        "stroke": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Default stroke width in pixels at 1080."
+        },
+        "depth": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "soft",
+            "hard",
+            "glow"
+          ],
+          "description": "How raised surfaces look."
+        },
+        "illustration": {
+          "default": "flat",
+          "description": "How the illustration kit is drawn: flat fills, hard ink outline with an offset shadow, paper cutouts, a hand drawn sketch, or outline only.",
+          "type": "string",
+          "enum": [
+            "flat",
+            "hard",
+            "cutout",
+            "sketch",
+            "outline"
+          ]
+        }
+      },
+      "required": [
+        "radius",
+        "stroke",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "ground": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "none",
+            "grid",
+            "dots",
+            "paper",
+            "scanlines",
+            "halftone",
+            "sunburst",
+            "stripes",
+            "mesh",
+            "blueprint",
+            "horizon",
+            "chrome",
+            "orbs",
+            "hills"
+          ]
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Pattern cell size in pixels at 1080."
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How visible the pattern is."
+        }
+      },
+      "required": [
+        "pattern",
+        "scale",
+        "strength"
+      ],
+      "additionalProperties": false
+    },
+    "texture": {
+      "type": "object",
+      "properties": {
+        "grain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.3
+        },
+        "vignette": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "grain",
+        "vignette"
+      ],
+      "additionalProperties": false
+    },
+    "finish": {
+      "type": "object",
+      "properties": {
+        "grain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Film grain strength in the master finishing pass."
+        },
+        "vignette": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "aberration": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Chromatic aberration, 0 off."
+        },
+        "leaks": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Light leak strength, 0 off."
+        },
+        "depthOfField": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Blur of layers away from the focus plane."
+        },
+        "grade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How much of the pack's LUT is applied."
+        },
+        "look": {
+          "type": "object",
+          "properties": {
+            "shadows": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Tint pushed into the shadows."
+            },
+            "highlights": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Tint pushed into the highlights."
+            },
+            "split": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Strength of the two tints."
+            },
+            "contrast": {
+              "type": "number",
+              "minimum": -0.4,
+              "maximum": 0.6
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 1.6
+            },
+            "warmth": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1,
+              "description": "Negative cools, positive warms."
+            },
+            "fade": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.2,
+              "description": "Lifts the blacks for a faded print look."
+            }
+          },
+          "required": [
+            "shadows",
+            "highlights",
+            "split",
+            "contrast",
+            "saturation",
+            "warmth",
+            "fade"
+          ],
+          "additionalProperties": false,
+          "description": "The recipe the pack's grade.cube is generated from."
+        }
+      },
+      "required": [
+        "grain",
+        "vignette",
+        "aberration",
+        "leaks",
+        "depthOfField",
+        "grade",
+        "look"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "number",
+          "const": 1
+        },
+        "vector": {
+          "type": "object",
+          "properties": {
+            "energy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How fast and decisive. High: short durations and stiff springs."
+            },
+            "bounce": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How much things overshoot and settle. 0 is dead on."
+            },
+            "precision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How exact. High: straight lines and still holds. Low: arcs and a living hold."
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How heavy. High: long follow through and a slow camera."
+            },
+            "rhythm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How spaced out cascades are. Low: nearly together."
+            }
+          },
+          "required": [
+            "energy",
+            "bounce",
+            "precision",
+            "weight",
+            "rhythm"
+          ],
+          "additionalProperties": false,
+          "description": "The pack's motion personality. Every durational and physical default derives from it."
+        },
+        "duration": {
+          "type": "object",
+          "properties": {
+            "fast": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "base": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "slow": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "fast",
+            "base",
+            "slow"
+          ],
+          "additionalProperties": false
+        },
+        "ease": {
+          "type": "object",
+          "properties": {
+            "enter": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "out",
+                "outSoft",
+                "outExpo",
+                "outQuart",
+                "outCubic",
+                "in",
+                "inExpo",
+                "inOut",
+                "inOutQuart",
+                "backOut",
+                "spring",
+                "springSoft",
+                "springBouncy",
+                "drift",
+                "stepped"
+              ]
+            },
+            "exit": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "out",
+                "outSoft",
+                "outExpo",
+                "outQuart",
+                "outCubic",
+                "in",
+                "inExpo",
+                "inOut",
+                "inOutQuart",
+                "backOut",
+                "spring",
+                "springSoft",
+                "springBouncy",
+                "drift",
+                "stepped"
+              ]
+            },
+            "move": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "out",
+                "outSoft",
+                "outExpo",
+                "outQuart",
+                "outCubic",
+                "in",
+                "inExpo",
+                "inOut",
+                "inOutQuart",
+                "backOut",
+                "spring",
+                "springSoft",
+                "springBouncy",
+                "drift",
+                "stepped"
+              ]
+            }
+          },
+          "required": [
+            "enter",
+            "exit",
+            "move"
+          ],
+          "additionalProperties": false
+        },
+        "stagger": {
+          "type": "object",
+          "properties": {
+            "chars": {
+              "type": "number",
+              "minimum": 0
+            },
+            "words": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lines": {
+              "type": "number",
+              "minimum": 0
+            },
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "chars",
+            "words",
+            "lines",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        "overshoot": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6,
+          "description": "Spring overshoot for pop and drop, 0 for none."
+        },
+        "entrance": {
+          "type": "object",
+          "properties": {
+            "display": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "headline": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "subhead": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "label": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "caption": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "list": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "shape": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "icon": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "image": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "display",
+            "headline",
+            "subhead",
+            "body",
+            "label",
+            "caption",
+            "list",
+            "shape",
+            "icon",
+            "image"
+          ],
+          "additionalProperties": false,
+          "description": "What the preset auto does for each role and component."
+        },
+        "exit": {
+          "type": "object",
+          "properties": {
+            "display": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "headline": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "subhead": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "label": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "caption": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "list": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "shape": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "icon": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            },
+            "image": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "block",
+                    "lines",
+                    "words",
+                    "chars",
+                    "items"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "mask": {
+                  "type": "boolean"
+                },
+                "duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stagger": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ease": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "out",
+                    "outSoft",
+                    "outExpo",
+                    "outQuart",
+                    "outCubic",
+                    "in",
+                    "inExpo",
+                    "inOut",
+                    "inOutQuart",
+                    "backOut",
+                    "spring",
+                    "springSoft",
+                    "springBouncy",
+                    "drift",
+                    "stepped"
+                  ]
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                },
+                "distance": {
+                  "type": "number"
+                },
+                "blur": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "preset"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "display",
+            "headline",
+            "subhead",
+            "body",
+            "label",
+            "caption",
+            "list",
+            "shape",
+            "icon",
+            "image"
+          ],
+          "additionalProperties": false,
+          "description": "What an auto exit does."
+        },
+        "transitions": {
+          "minItems": 2,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The transitions this pack allows, the first is its default."
+        },
+        "transitionSec": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1.4,
+          "description": "Default transition length."
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "drift": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1,
+              "description": "Share of the frame the slow drift travels."
+            },
+            "pushIn": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.2,
+              "description": "Slow zoom over a scene, 0 for none."
+            },
+            "parallax": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Depth separation in the 2.5D camera."
+            }
+          },
+          "required": [
+            "drift",
+            "pushIn",
+            "parallax"
+          ],
+          "additionalProperties": false
+        },
+        "hold": {
+          "type": "object",
+          "properties": {
+            "beat": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Seconds a scene holds after its text has settled."
+            },
+            "wordsPerSecond": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 6
+            }
+          },
+          "required": [
+            "beat",
+            "wordsPerSecond"
+          ],
+          "additionalProperties": false
+        },
+        "shutter": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Shutter angle in degrees for master motion blur, 0 for none."
+        },
+        "lint": {
+          "default": {
+            "maxConcurrent": 4
+          },
+          "description": "How much motion this pack's feel can carry at once.",
+          "type": "object",
+          "properties": {
+            "maxConcurrent": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 12,
+              "description": "The most layers that may move at the same moment before `critique` says too busy."
+            }
+          },
+          "required": [
+            "maxConcurrent"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "vector",
+        "duration",
+        "ease",
+        "stagger",
+        "overshoot",
+        "entrance",
+        "exit",
+        "transitions",
+        "transitionSec",
+        "camera",
+        "hold",
+        "shutter"
+      ],
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "number",
+          "const": 1
+        },
+        "voice": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A voice id from `marketingagent voice --list`."
+        },
+        "voiceSpeed": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.3
+        },
+        "mood": {
+          "type": "string",
+          "enum": [
+            "corporate-uplifting",
+            "warm-acoustic",
+            "cinematic-tension",
+            "lo-fi",
+            "synthwave",
+            "playful",
+            "minimal-tech",
+            "emotional-piano",
+            "cinematic-hybrid",
+            "minimal-techno",
+            "chiptune",
+            "playful-pizzicato"
+          ]
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 160
+        },
+        "energy": {
+          "type": "string",
+          "enum": [
+            "arc",
+            "steady",
+            "build",
+            "peak-early",
+            "calm"
+          ]
+        },
+        "sfx": {
+          "type": "object",
+          "properties": {
+            "density": {
+              "type": "string",
+              "enum": [
+                "off",
+                "sparse",
+                "normal",
+                "rich"
+              ]
+            },
+            "set": {
+              "type": "string",
+              "enum": [
+                "clean",
+                "soft",
+                "punchy",
+                "paper",
+                "digital",
+                "glitch",
+                "pen"
+              ],
+              "description": "The character of the sound effects."
+            },
+            "material": {
+              "type": "string",
+              "enum": [
+                "glass",
+                "paper",
+                "synth",
+                "wood",
+                "digital"
+              ],
+              "description": "What the effects are made of: glass, paper, synth, wood or digital."
+            }
+          },
+          "required": [
+            "density",
+            "set",
+            "material"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "voice",
+        "voiceSpeed",
+        "mood",
+        "bpm",
+        "energy",
+        "sfx"
+      ],
+      "additionalProperties": false
+    },
+    "caption": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "number",
+          "const": 1
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "word-highlight",
+            "static"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "lower-third",
+            "center",
+            "upper"
+          ]
+        },
+        "font": {
+          "type": "string",
+          "enum": [
+            "display",
+            "text",
+            "accent"
+          ]
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Pixels at 1080."
+        },
+        "case": {
+          "type": "string",
+          "enum": [
+            "none",
+            "upper"
+          ]
+        },
+        "tracking": {
+          "type": "number",
+          "minimum": -0.1,
+          "maximum": 0.3
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "ink",
+            "muted",
+            "accent",
+            "accent2"
+          ]
+        },
+        "highlight": {
+          "type": "string",
+          "enum": [
+            "ink",
+            "accent",
+            "accent2"
+          ]
+        },
+        "plate": {
+          "type": "object",
+          "properties": {
+            "fill": {
+              "type": "string",
+              "enum": [
+                "none",
+                "ground",
+                "surface",
+                "accent"
+              ]
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "fill",
+            "opacity",
+            "radius"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "style",
+        "position",
+        "font",
+        "size",
+        "case",
+        "tracking",
+        "color",
+        "highlight",
+        "plate"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "description",
+    "mode",
+    "colors",
+    "fonts",
+    "type",
+    "typography",
+    "scale",
+    "grid",
+    "shape",
+    "ground",
+    "texture",
+    "finish",
+    "motion",
+    "audio",
+    "caption"
+  ],
+  "additionalProperties": false
+}

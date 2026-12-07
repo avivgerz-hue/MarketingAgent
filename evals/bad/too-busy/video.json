@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "too-busy",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "busy",
+      "duration": 4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "t0",
+          "component": "title",
+          "props": {
+            "text": "Idea 0",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 4,
+              "row": 1,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "slide",
+            "unit": "block",
+            "at": 0.5,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "i1",
+          "component": "icon",
+          "props": {
+            "name": "star"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 2,
+              "row": 1,
+              "rows": 2
+            }
+          },
+          "in": {
+            "preset": "grow",
+            "at": 0.54,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "t2",
+          "component": "title",
+          "props": {
+            "text": "Idea 2",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 4,
+              "row": 1,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "blur",
+            "unit": "block",
+            "at": 0.58,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "i3",
+          "component": "icon",
+          "props": {
+            "name": "star"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 2,
+              "row": 5,
+              "rows": 2
+            }
+          },
+          "in": {
+            "preset": "wipe",
+            "at": 0.62,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "t4",
+          "component": "title",
+          "props": {
+            "text": "Idea 4",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 4,
+              "row": 5,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "reveal",
+            "unit": "block",
+            "at": 0.66,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "i5",
+          "component": "icon",
+          "props": {
+            "name": "star"
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 2,
+              "row": 5,
+              "rows": 2
+            }
+          },
+          "in": {
+            "preset": "grow",
+            "at": 0.7,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "t6",
+          "component": "title",
+          "props": {
+            "text": "Idea 6",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 4,
+              "row": 9,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "block",
+            "at": 0.74,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "i7",
+          "component": "icon",
+          "props": {
+            "name": "star"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 2,
+              "row": 9,
+              "rows": 2
+            }
+          },
+          "in": {
+            "preset": "grow",
+            "at": 0.78,
+            "duration": 0.8
+          }
+        },
+        {
+          "id": "t8",
+          "component": "title",
+          "props": {
+            "text": "Idea 8",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 4,
+              "row": 9,
+              "rows": 2
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "pop",
+            "unit": "block",
+            "at": 0.8200000000000001,
+            "duration": 0.8
+          }
+        }
+      ]
+    }
+  ]
+}

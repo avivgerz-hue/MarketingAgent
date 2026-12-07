@@ -1,0 +1,24 @@
+{
+  "id": "data-story-northwind",
+  "brief": "A 60 second data story for Northwind Vault, encrypted backups that restore in minutes, not days.",
+  "genre": "data-story",
+  "subject": "northwind",
+  "aspect": "9:16",
+  "duration": 60,
+  "style": "swiss-minimal",
+  "audio": "music",
+  "seed": 130,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      51,
+      66
+    ],
+    "aspect": "9:16",
+    "genre": "data-story",
+    "mustHave": [
+      "hook",
+      "chart"
+    ]
+  }
+}

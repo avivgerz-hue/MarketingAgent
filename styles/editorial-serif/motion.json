@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "vector": {
+    "energy": 0.25,
+    "bounce": 0,
+    "precision": 0.75,
+    "weight": 0.55,
+    "rhythm": 0.5
+  },
+  "duration": {
+    "fast": 0.5,
+    "base": 1.0,
+    "slow": 1.6
+  },
+  "ease": {
+    "enter": "outSoft",
+    "exit": "in",
+    "move": "inOut"
+  },
+  "stagger": {
+    "chars": 0.03,
+    "words": 0.09,
+    "lines": 0.14,
+    "items": 0.14
+  },
+  "overshoot": 0,
+  "entrance": {
+    "display": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 1.2,
+      "stagger": 0.16
+    },
+    "headline": {
+      "preset": "reveal",
+      "unit": "lines",
+      "direction": "right",
+      "duration": 1.1
+    },
+    "subhead": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 1.0,
+      "blur": 18
+    },
+    "body": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 1.0,
+      "blur": 14
+    },
+    "label": {
+      "preset": "reveal",
+      "direction": "right",
+      "duration": 0.8
+    },
+    "caption": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.7,
+      "blur": 10
+    },
+    "list": {
+      "preset": "reveal",
+      "unit": "items",
+      "direction": "right",
+      "stagger": 0.18,
+      "duration": 0.9
+    },
+    "shape": {
+      "preset": "grow",
+      "direction": "right",
+      "duration": 1.1
+    },
+    "icon": {
+      "preset": "blur",
+      "duration": 0.9,
+      "blur": 14
+    },
+    "image": {
+      "preset": "blur",
+      "duration": 1.2,
+      "blur": 24
+    }
+  },
+  "exit": {
+    "display": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.6,
+      "blur": 20
+    },
+    "headline": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.6,
+      "blur": 16
+    },
+    "subhead": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.5,
+      "blur": 12
+    },
+    "body": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.5,
+      "blur": 12
+    },
+    "label": {
+      "preset": "blur",
+      "duration": 0.4,
+      "blur": 8
+    },
+    "caption": {
+      "preset": "blur",
+      "unit": "lines",
+      "duration": 0.4,
+      "blur": 8
+    },
+    "list": {
+      "preset": "blur",
+      "unit": "items",
+      "duration": 0.5,
+      "blur": 12
+    },
+    "shape": {
+      "preset": "grow",
+      "direction": "right",
+      "duration": 0.6
+    },
+    "icon": {
+      "preset": "blur",
+      "duration": 0.4,
+      "blur": 10
+    },
+    "image": {
+      "preset": "blur",
+      "duration": 0.7,
+      "blur": 20
+    }
+  },
+  "transitions": ["dissolve", "mask-wipe", "match-cut", "dip", "luma-dissolve"],
+  "transitionSec": 0.9,
+  "camera": {
+    "drift": 0.015,
+    "pushIn": 0.05,
+    "parallax": 0.35
+  },
+  "hold": {
+    "beat": 0.6,
+    "wordsPerSecond": 2.6
+  },
+  "shutter": 120,
+  "lint": {
+    "maxConcurrent": 4
+  }
+}

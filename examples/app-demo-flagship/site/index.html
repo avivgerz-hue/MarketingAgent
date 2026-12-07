@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orbit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#16181d; --muted:#6b7280; --line:#e6e8ee; --bg:#f5f6fa; --card:#fff; --accent:#5b5bf0; --accent-soft:#ecebff; --green:#12a46f; --red:#e5484d; --amber:#f5a524; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.4 "Inter", system-ui, sans-serif; color:var(--ink); background:var(--bg); display:flex; height:100vh; overflow:hidden; }
+  aside { width:230px; background:#fff; border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:6px; }
+  .logo { font-weight:800; font-size:20px; display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .logo i { width:26px; height:26px; border-radius:50%; border:6px solid var(--accent); display:block; }
+  .nav { padding:10px 12px; border-radius:10px; color:var(--muted); font-weight:600; }
+  .nav.on { background:var(--accent-soft); color:var(--accent); }
+  main { flex:1; padding:26px 32px 28px; display:flex; flex-direction:column; gap:18px; min-width:0; }
+  header { display:flex; align-items:center; justify-content:space-between; }
+  h1 { margin:0; font-size:26px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); margin-top:2px; }
+  .actions { display:flex; gap:10px; }
+  button { font:inherit; font-weight:700; border:0; border-radius:10px; padding:11px 18px; cursor:pointer; }
+  .ghost { background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .primary { background:var(--accent); color:#fff; box-shadow:0 6px 16px rgba(91,91,240,.35); }
+  .grid { flex:1; display:grid; grid-template-columns:60px repeat(5,1fr); grid-template-rows:36px repeat(8,1fr); background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; position:relative; }
+  .hd { display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--muted); border-bottom:1px solid var(--line); }
+  .hr { font-size:12px; color:var(--muted); padding:4px 8px; text-align:right; border-top:1px solid var(--line); }
+  .cell { border-top:1px solid var(--line); border-left:1px solid var(--line); }
+  .ev { position:absolute; border-radius:10px; padding:7px 10px; font-weight:700; font-size:13px; color:#fff; overflow:hidden; transition:none; }
+  .ev small { display:block; font-weight:500; opacity:.85; }
+  .stats { display:none; gap:14px; }
+  .stats.show { display:flex; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; flex:1; }
+  .stat b { font-size:26px; display:block; letter-spacing:-0.02em; }
+  .stat span { color:var(--muted); }
+  .bad { background:var(--red)!important; outline:3px dashed rgba(229,72,77,.35); }
+  .modal { position:fixed; inset:0; background:rgba(15,17,23,.45); display:none; align-items:center; justify-content:center; }
+  .modal.show { display:flex; }
+  .dialog { background:#fff; width:460px; border-radius:20px; padding:28px; box-shadow:0 30px 80px rgba(0,0,0,.3); }
+  .dialog h2 { margin:0 0 6px; font-size:22px; }
+  .link { margin:16px 0; display:flex; gap:10px; }
+  .link input { flex:1; font:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#f8f9fc; }
+  .toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:12px 20px; border-radius:12px; font-weight:600; display:none; }
+  .toast.show { display:block; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><i></i>Orbit</div>
+  <div class="nav on">Week</div><div class="nav">Team</div><div class="nav">Focus time</div><div class="nav">Settings</div>
+</aside>
+<main>
+  <header>
+    <div><h1 id="title">This week</h1><div class="sub" id="sub">11 meetings, 3 conflicts</div></div>
+    <div class="actions"><button type="button" class="ghost" id="share">Share plan</button><button type="button" class="primary" id="plan">Auto-plan</button></div>
+  </header>
+  <div class="stats" id="stats">
+    <div class="stat"><b>0</b><span>conflicts</span></div>
+    <div class="stat"><b>9 h</b><span>protected focus time</span></div>
+    <div class="stat"><b>-4 h</b><span>of meetings</span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="modal" id="modal"><div class="dialog"><h2>Share this plan</h2><div class="sub">Anyone with the link can pick a time.</div><div class="link"><input value="orbit.app/p/team-week" readonly><button type="button" class="primary" id="copy">Copy link</button></div></div></div>
+<div class="toast" id="toast">Link copied</div>
+<script>
+  const days = ["Mon","Tue","Wed","Thu","Fri"];
+  const grid = document.getElementById("grid");
+  grid.innerHTML = '<div class="hd"></div>' + days.map(d => '<div class="hd">'+d+'</div>').join("");
+  for (let r = 0; r < 8; r++) {
+    grid.insertAdjacentHTML("beforeend", '<div class="hr">'+(9+r)+':00</div>' + days.map(() => '<div class="cell"></div>').join(""));
+  }
+  const colors = ["#5b5bf0","#12a46f","#e0558a","#f5a524","#2b8cff"];
+  const messy = [
+    [0,0,2,"Standup",0],[0,1,2,"Roadmap review",1,true],[0,1,1,"1:1 with Sam",2,true],[1,0,2,"Design sync",3],[1,3,2,"Planning",4,true],[1,3,3,"Customer call",1,true],
+    [2,1,3,"Workshop",0],[3,0,1,"Standup",0],[3,2,2,"Hiring panel",2],[4,0,2,"All hands",3],[4,4,2,"Retro",4]
+  ];
+  const planned = [
+    [0,0,1,"Standup",0],[0,2,2,"Roadmap review",1],[0,6,1,"1:1 with Sam",2],[1,5,2,"Design sync",3],[1,2,2,"Planning",4],[3,5,2,"Customer call",1],
+    [2,4,3,"Workshop",0],[3,0,1,"Standup",0],[3,3,2,"Hiring panel",2],[4,1,2,"All hands",3],[4,6,1,"Retro",4],
+    [0,4,2,"Focus time",5,false,true],[1,0,2,"Focus time",5,false,true],[2,0,3,"Focus time",5,false,true],[4,3,3,"Focus time",5,false,true]
+  ];
+  function draw(list) {
+    grid.querySelectorAll(".ev").forEach((e) => { e.remove(); });
+    const g = grid.getBoundingClientRect();
+    const colW = (g.width - 60) / 5, rowH = (g.height - 36) / 8;
+    for (const [d,h,len,name,c,bad,focus] of list) {
+      const e = document.createElement("div");
+      e.className = "ev" + (bad ? " bad" : "");
+      e.style.left = (60 + d*colW + 4) + "px"; e.style.top = (36 + h*rowH + 3) + "px";
+      e.style.width = (colW - 8) + "px"; e.style.height = (len*rowH - 6) + "px";
+      e.style.background = focus ? "repeating-linear-gradient(135deg,#d9f4e8,#d9f4e8 8px,#c8eedd 8px,#c8eedd 16px)" : colors[c % 5];
+      if (focus) e.style.color = "#0b7a52";
+      e.innerHTML = name + (focus ? "<small>Protected</small>" : "<small>"+(9+h)+":00</small>");
+      grid.appendChild(e);
+    }
+  }
+  draw(messy);
+  window.addEventListener("load", () => draw(messy));
+  window.addEventListener("resize", () => draw(document.getElementById("stats").classList.contains("show") ? planned : messy));
+  document.getElementById("plan").onclick = () => {
+    draw(planned);
+    document.getElementById("stats").classList.add("show");
+    document.getElementById("title").textContent = "Your week, planned";
+    document.getElementById("sub").textContent = "11 meetings, 0 conflicts, 4 focus blocks";
+  };
+  document.getElementById("share").onclick = () => document.getElementById("modal").classList.add("show");
+  document.getElementById("copy").onclick = () => { document.getElementById("modal").classList.remove("show"); document.getElementById("toast").classList.add("show"); };
+</script>
+</body>
+</html>

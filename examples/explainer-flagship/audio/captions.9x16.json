@@ -1,0 +1,854 @@
+{
+  "version": 1,
+  "aspect": "9:16",
+  "maxCharsPerLine": 24,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.525,
+      "end": 2.26,
+      "text": "What if your money\ncould make more money,",
+      "lines": [
+        [
+          {
+            "text": "What",
+            "start": 0.525,
+            "end": 0.65
+          },
+          {
+            "text": "if",
+            "start": 0.675,
+            "end": 0.75
+          },
+          {
+            "text": "your",
+            "start": 0.775,
+            "end": 0.85
+          },
+          {
+            "text": "money",
+            "start": 0.9,
+            "end": 1.15
+          }
+        ],
+        [
+          {
+            "text": "could",
+            "start": 1.2,
+            "end": 1.275
+          },
+          {
+            "text": "make",
+            "start": 1.3,
+            "end": 1.475
+          },
+          {
+            "text": "more",
+            "start": 1.525,
+            "end": 1.7
+          },
+          {
+            "text": "money,",
+            "start": 1.75,
+            "end": 2.15
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 2.3,
+      "end": 3.725,
+      "text": "all by itself?",
+      "lines": [
+        [
+          {
+            "text": "all",
+            "start": 2.3,
+            "end": 2.425
+          },
+          {
+            "text": "by",
+            "start": 2.475,
+            "end": 2.6
+          },
+          {
+            "text": "itself?",
+            "start": 2.65,
+            "end": 3.375
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 4.295,
+      "end": 6.22,
+      "text": "That is\ncompound interest.",
+      "lines": [
+        [
+          {
+            "text": "That",
+            "start": 4.295,
+            "end": 4.445
+          },
+          {
+            "text": "is",
+            "start": 4.495,
+            "end": 4.595
+          }
+        ],
+        [
+          {
+            "text": "compound",
+            "start": 4.645,
+            "end": 5.095
+          },
+          {
+            "text": "interest.",
+            "start": 5.145,
+            "end": 5.87
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 6.355,
+      "end": 7.865,
+      "text": "Interest on\nyour savings,",
+      "lines": [
+        [
+          {
+            "text": "Interest",
+            "start": 6.355,
+            "end": 6.73
+          },
+          {
+            "text": "on",
+            "start": 6.755,
+            "end": 6.83
+          }
+        ],
+        [
+          {
+            "text": "your",
+            "start": 6.855,
+            "end": 6.955
+          },
+          {
+            "text": "savings,",
+            "start": 7.005,
+            "end": 7.73
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 7.905,
+      "end": 8.765,
+      "text": "plus interest on the",
+      "lines": [
+        [
+          {
+            "text": "plus",
+            "start": 7.905,
+            "end": 8.155
+          },
+          {
+            "text": "interest",
+            "start": 8.205,
+            "end": 8.555
+          },
+          {
+            "text": "on",
+            "start": 8.58,
+            "end": 8.655
+          },
+          {
+            "text": "the",
+            "start": 8.68,
+            "end": 8.755
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 8.805,
+      "end": 10.755,
+      "text": "interest you\nalready earned.",
+      "lines": [
+        [
+          {
+            "text": "interest",
+            "start": 8.805,
+            "end": 9.23
+          },
+          {
+            "text": "you",
+            "start": 9.28,
+            "end": 9.38
+          }
+        ],
+        [
+          {
+            "text": "already",
+            "start": 9.43,
+            "end": 9.755
+          },
+          {
+            "text": "earned.",
+            "start": 9.805,
+            "end": 10.405
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c7",
+      "start": 11.685,
+      "end": 13.335,
+      "text": "Here is how it works.",
+      "lines": [
+        [
+          {
+            "text": "Here",
+            "start": 11.685,
+            "end": 11.885
+          },
+          {
+            "text": "is",
+            "start": 11.935,
+            "end": 12.035
+          },
+          {
+            "text": "how",
+            "start": 12.085,
+            "end": 12.26
+          },
+          {
+            "text": "it",
+            "start": 12.285,
+            "end": 12.335
+          },
+          {
+            "text": "works.",
+            "start": 12.385,
+            "end": 12.985
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c8",
+      "start": 13.75,
+      "end": 15.4,
+      "text": "You deposit money.",
+      "lines": [
+        [
+          {
+            "text": "You",
+            "start": 13.75,
+            "end": 13.85
+          },
+          {
+            "text": "deposit",
+            "start": 13.9,
+            "end": 14.4
+          },
+          {
+            "text": "money.",
+            "start": 14.45,
+            "end": 15.05
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c9",
+      "start": 15.54,
+      "end": 17.49,
+      "text": "The bank pays\nyou interest.",
+      "lines": [
+        [
+          {
+            "text": "The",
+            "start": 15.54,
+            "end": 15.64
+          },
+          {
+            "text": "bank",
+            "start": 15.69,
+            "end": 15.94
+          },
+          {
+            "text": "pays",
+            "start": 16.015,
+            "end": 16.265
+          }
+        ],
+        [
+          {
+            "text": "you",
+            "start": 16.29,
+            "end": 16.365
+          },
+          {
+            "text": "interest.",
+            "start": 16.415,
+            "end": 17.14
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c10",
+      "start": 17.64,
+      "end": 20.065,
+      "text": "That interest is added\nto your balance.",
+      "lines": [
+        [
+          {
+            "text": "That",
+            "start": 17.64,
+            "end": 17.79
+          },
+          {
+            "text": "interest",
+            "start": 17.84,
+            "end": 18.215
+          },
+          {
+            "text": "is",
+            "start": 18.265,
+            "end": 18.365
+          },
+          {
+            "text": "added",
+            "start": 18.465,
+            "end": 18.74
+          }
+        ],
+        [
+          {
+            "text": "to",
+            "start": 18.79,
+            "end": 18.84
+          },
+          {
+            "text": "your",
+            "start": 18.865,
+            "end": 18.94
+          },
+          {
+            "text": "balance.",
+            "start": 18.99,
+            "end": 19.715
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c11",
+      "start": 20.205,
+      "end": 21.165,
+      "text": "And next year,",
+      "lines": [
+        [
+          {
+            "text": "And",
+            "start": 20.205,
+            "end": 20.305
+          },
+          {
+            "text": "next",
+            "start": 20.355,
+            "end": 20.605
+          },
+          {
+            "text": "year,",
+            "start": 20.655,
+            "end": 21.055
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c12",
+      "start": 21.205,
+      "end": 23.58,
+      "text": "you earn interest on\nthe bigger balance.",
+      "lines": [
+        [
+          {
+            "text": "you",
+            "start": 21.205,
+            "end": 21.305
+          },
+          {
+            "text": "earn",
+            "start": 21.355,
+            "end": 21.555
+          },
+          {
+            "text": "interest",
+            "start": 21.63,
+            "end": 21.98
+          },
+          {
+            "text": "on",
+            "start": 22.005,
+            "end": 22.08
+          }
+        ],
+        [
+          {
+            "text": "the",
+            "start": 22.105,
+            "end": 22.18
+          },
+          {
+            "text": "bigger",
+            "start": 22.23,
+            "end": 22.455
+          },
+          {
+            "text": "balance.",
+            "start": 22.505,
+            "end": 23.23
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c13",
+      "start": 24.25,
+      "end": 25.36,
+      "text": "It is a cycle,",
+      "lines": [
+        [
+          {
+            "text": "It",
+            "start": 24.25,
+            "end": 24.325
+          },
+          {
+            "text": "is",
+            "start": 24.375,
+            "end": 24.5
+          },
+          {
+            "text": "a",
+            "start": 24.55,
+            "end": 24.6
+          },
+          {
+            "text": "cycle,",
+            "start": 24.675,
+            "end": 25.275
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c14",
+      "start": 25.4,
+      "end": 27.925,
+      "text": "and every lap is\nbigger than the last.",
+      "lines": [
+        [
+          {
+            "text": "and",
+            "start": 25.4,
+            "end": 25.5
+          },
+          {
+            "text": "every",
+            "start": 25.575,
+            "end": 25.825
+          },
+          {
+            "text": "lap",
+            "start": 25.875,
+            "end": 26.125
+          },
+          {
+            "text": "is",
+            "start": 26.175,
+            "end": 26.275
+          }
+        ],
+        [
+          {
+            "text": "bigger",
+            "start": 26.35,
+            "end": 26.625
+          },
+          {
+            "text": "than",
+            "start": 26.65,
+            "end": 26.725
+          },
+          {
+            "text": "the",
+            "start": 26.75,
+            "end": 26.85
+          },
+          {
+            "text": "last.",
+            "start": 26.9,
+            "end": 27.575
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c15",
+      "start": 28.805,
+      "end": 29.915,
+      "text": "Put away one thousand",
+      "lines": [
+        [
+          {
+            "text": "Put",
+            "start": 28.805,
+            "end": 28.905
+          },
+          {
+            "text": "away",
+            "start": 28.93,
+            "end": 29.18
+          },
+          {
+            "text": "one",
+            "start": 29.255,
+            "end": 29.48
+          },
+          {
+            "text": "thousand",
+            "start": 29.555,
+            "end": 29.905
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c16",
+      "start": 29.955,
+      "end": 31.98,
+      "text": "dollars at\nseven percent.",
+      "lines": [
+        [
+          {
+            "text": "dollars",
+            "start": 29.955,
+            "end": 30.38
+          },
+          {
+            "text": "at",
+            "start": 30.455,
+            "end": 30.555
+          }
+        ],
+        [
+          {
+            "text": "seven",
+            "start": 30.63,
+            "end": 30.905
+          },
+          {
+            "text": "percent.",
+            "start": 30.955,
+            "end": 31.63
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c17",
+      "start": 32.1,
+      "end": 33.135,
+      "text": "After ten years,",
+      "lines": [
+        [
+          {
+            "text": "After",
+            "start": 32.1,
+            "end": 32.325
+          },
+          {
+            "text": "ten",
+            "start": 32.375,
+            "end": 32.55
+          },
+          {
+            "text": "years,",
+            "start": 32.6,
+            "end": 33.075
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c18",
+      "start": 33.175,
+      "end": 35.05,
+      "text": "you have almost\ntwo thousand.",
+      "lines": [
+        [
+          {
+            "text": "you",
+            "start": 33.175,
+            "end": 33.225
+          },
+          {
+            "text": "have",
+            "start": 33.25,
+            "end": 33.375
+          },
+          {
+            "text": "almost",
+            "start": 33.4,
+            "end": 33.675
+          }
+        ],
+        [
+          {
+            "text": "two",
+            "start": 33.725,
+            "end": 33.875
+          },
+          {
+            "text": "thousand.",
+            "start": 33.925,
+            "end": 34.7
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c19",
+      "start": 35.17,
+      "end": 38.045,
+      "text": "After thirty years,\nalmost eight thousand.",
+      "lines": [
+        [
+          {
+            "text": "After",
+            "start": 35.17,
+            "end": 35.42
+          },
+          {
+            "text": "thirty",
+            "start": 35.495,
+            "end": 35.72
+          },
+          {
+            "text": "years,",
+            "start": 35.77,
+            "end": 36.22
+          }
+        ],
+        [
+          {
+            "text": "almost",
+            "start": 36.345,
+            "end": 36.67
+          },
+          {
+            "text": "eight",
+            "start": 36.745,
+            "end": 36.92
+          },
+          {
+            "text": "thousand.",
+            "start": 36.97,
+            "end": 37.695
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c20",
+      "start": 38.83,
+      "end": 40.88,
+      "text": "Time does the\nheavy lifting.",
+      "lines": [
+        [
+          {
+            "text": "Time",
+            "start": 38.83,
+            "end": 39.155
+          },
+          {
+            "text": "does",
+            "start": 39.205,
+            "end": 39.355
+          },
+          {
+            "text": "the",
+            "start": 39.38,
+            "end": 39.455
+          }
+        ],
+        [
+          {
+            "text": "heavy",
+            "start": 39.505,
+            "end": 39.73
+          },
+          {
+            "text": "lifting.",
+            "start": 39.78,
+            "end": 40.53
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c21",
+      "start": 41.7,
+      "end": 43.55,
+      "text": "So remember\nthree things.",
+      "lines": [
+        [
+          {
+            "text": "So",
+            "start": 41.7,
+            "end": 41.85
+          },
+          {
+            "text": "remember",
+            "start": 41.9,
+            "end": 42.25
+          }
+        ],
+        [
+          {
+            "text": "three",
+            "start": 42.325,
+            "end": 42.525
+          },
+          {
+            "text": "things.",
+            "start": 42.575,
+            "end": 43.2
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c22",
+      "start": 43.74,
+      "end": 45.04,
+      "text": "Start early.",
+      "lines": [
+        [
+          {
+            "text": "Start",
+            "start": 43.74,
+            "end": 43.965
+          },
+          {
+            "text": "early.",
+            "start": 44.015,
+            "end": 44.69
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c23",
+      "start": 45.225,
+      "end": 46.775,
+      "text": "Add a little often.",
+      "lines": [
+        [
+          {
+            "text": "Add",
+            "start": 45.225,
+            "end": 45.4
+          },
+          {
+            "text": "a",
+            "start": 45.425,
+            "end": 45.45
+          },
+          {
+            "text": "little",
+            "start": 45.475,
+            "end": 45.675
+          },
+          {
+            "text": "often.",
+            "start": 45.75,
+            "end": 46.425
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c24",
+      "start": 46.935,
+      "end": 48.26,
+      "text": "And let it grow.",
+      "lines": [
+        [
+          {
+            "text": "And",
+            "start": 46.935,
+            "end": 47.035
+          },
+          {
+            "text": "let",
+            "start": 47.085,
+            "end": 47.185
+          },
+          {
+            "text": "it",
+            "start": 47.21,
+            "end": 47.26
+          },
+          {
+            "text": "grow.",
+            "start": 47.31,
+            "end": 47.91
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "code": "reading-speed",
+      "cue": "c1",
+      "charsPerSecond": 23.6,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    },
+    {
+      "code": "cue-too-short",
+      "cue": "c5",
+      "seconds": 0.86
+    },
+    {
+      "code": "reading-speed",
+      "cue": "c5",
+      "charsPerSecond": 23.3,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    },
+    {
+      "code": "cue-too-short",
+      "cue": "c11",
+      "seconds": 0.96
+    },
+    {
+      "code": "reading-speed",
+      "cue": "c15",
+      "charsPerSecond": 18.9,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "file": "/home/user/MarketingAgent/examples/streakly-launch/audio/mix.wav",
+  "seconds": 30.033,
+  "target": {
+    "name": "social",
+    "lufs": -14,
+    "truePeakDb": -1
+  },
+  "measured": {
+    "integratedLufs": -14,
+    "truePeakDb": -1.4,
+    "loudnessRange": 1.9,
+    "samplePeakDb": -1.4,
+    "clippedSamples": 0
+  },
+  "passes": [
+    {
+      "targetLufs": -14,
+      "targetTp": -1.4,
+      "integratedLufs": -14,
+      "loudnessRange": 1.9,
+      "truePeakDb": -1.4
+    }
+  ],
+  "gains": {
+    "voiceDb": 4.94,
+    "musicDb": 3.67,
+    "sfxDb": 0
+  },
+  "pass": true,
+  "balance": {
+    "voiceToMusicDb": 10.61,
+    "musicDuckDb": 8.78
+  },
+  "ducking": {},
+  "stemDucking": {
+    "roleDepthDb": {
+      "drums": 6,
+      "bass": 5,
+      "harmony": 11,
+      "lead": 15,
+      "fx": 10
+    },
+    "speechShare": 0.734,
+    "phrases": 12
+  }
+}

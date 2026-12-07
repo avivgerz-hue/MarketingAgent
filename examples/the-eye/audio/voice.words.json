@@ -1,0 +1,458 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.43,
+   "end": 0.58,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "agent",
+   "start": 0.655,
+   "end": 0.955,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "can't",
+   "start": 1.005,
+   "end": 1.255,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "see",
+   "start": 1.305,
+   "end": 1.455,
+   "line": "hook",
+   "index": 3
+  },
+  {
+   "text": "motion.",
+   "start": 1.505,
+   "end": 2.28,
+   "line": "hook",
+   "index": 4
+  },
+  {
+   "text": "A",
+   "start": 2.975,
+   "end": 3.1,
+   "line": "problem",
+   "index": 0
+  },
+  {
+   "text": "contact",
+   "start": 3.15,
+   "end": 3.675,
+   "line": "problem",
+   "index": 1
+  },
+  {
+   "text": "sheet",
+   "start": 3.75,
+   "end": 4.2,
+   "line": "problem",
+   "index": 2
+  },
+  {
+   "text": "is",
+   "start": 4.3,
+   "end": 4.4,
+   "line": "problem",
+   "index": 3
+  },
+  {
+   "text": "one",
+   "start": 4.45,
+   "end": 4.625,
+   "line": "problem",
+   "index": 4
+  },
+  {
+   "text": "still",
+   "start": 4.675,
+   "end": 4.925,
+   "line": "problem",
+   "index": 5
+  },
+  {
+   "text": "from",
+   "start": 4.975,
+   "end": 5.075,
+   "line": "problem",
+   "index": 6
+  },
+  {
+   "text": "a",
+   "start": 5.125,
+   "end": 5.175,
+   "line": "problem",
+   "index": 7
+  },
+  {
+   "text": "movie.",
+   "start": 5.225,
+   "end": 5.975,
+   "line": "problem",
+   "index": 8
+  },
+  {
+   "text": "So",
+   "start": 6.715,
+   "end": 6.815,
+   "line": "eyes",
+   "index": 0
+  },
+  {
+   "text": "we",
+   "start": 6.865,
+   "end": 6.965,
+   "line": "eyes",
+   "index": 1
+  },
+  {
+   "text": "gave",
+   "start": 7.015,
+   "end": 7.215,
+   "line": "eyes",
+   "index": 2
+  },
+  {
+   "text": "it",
+   "start": 7.24,
+   "end": 7.29,
+   "line": "eyes",
+   "index": 3
+  },
+  {
+   "text": "eyes.",
+   "start": 7.365,
+   "end": 8.065,
+   "line": "eyes",
+   "index": 4
+  },
+  {
+   "text": "Every",
+   "start": 9.11,
+   "end": 9.385,
+   "line": "graphs",
+   "index": 0
+  },
+  {
+   "text": "move,",
+   "start": 9.435,
+   "end": 9.785,
+   "line": "graphs",
+   "index": 1
+  },
+  {
+   "text": "drawn",
+   "start": 9.885,
+   "end": 10.16,
+   "line": "graphs",
+   "index": 2
+  },
+  {
+   "text": "as",
+   "start": 10.185,
+   "end": 10.26,
+   "line": "graphs",
+   "index": 3
+  },
+  {
+   "text": "a",
+   "start": 10.31,
+   "end": 10.36,
+   "line": "graphs",
+   "index": 4
+  },
+  {
+   "text": "curve.",
+   "start": 10.435,
+   "end": 11.185,
+   "line": "graphs",
+   "index": 5
+  },
+  {
+   "text": "Every",
+   "start": 11.675,
+   "end": 11.95,
+   "line": "graphs",
+   "index": 6
+  },
+  {
+   "text": "sound,",
+   "start": 12.025,
+   "end": 12.45,
+   "line": "graphs",
+   "index": 7
+  },
+  {
+   "text": "measured.",
+   "start": 12.525,
+   "end": 13.3,
+   "line": "graphs",
+   "index": 8
+  },
+  {
+   "text": "Motion.",
+   "start": 14.165,
+   "end": 14.965,
+   "line": "checks",
+   "index": 0
+  },
+  {
+   "text": "Pixels.",
+   "start": 15.445,
+   "end": 16.295,
+   "line": "checks",
+   "index": 1
+  },
+  {
+   "text": "Sound.",
+   "start": 16.895,
+   "end": 17.545,
+   "line": "checks",
+   "index": 2
+  },
+  {
+   "text": "Thirty",
+   "start": 18.2301,
+   "end": 18.5301,
+   "line": "ways",
+   "index": 0
+  },
+  {
+   "text": "ways",
+   "start": 18.5801,
+   "end": 18.9301,
+   "line": "ways",
+   "index": 1
+  },
+  {
+   "text": "a",
+   "start": 18.9551,
+   "end": 18.9801,
+   "line": "ways",
+   "index": 2
+  },
+  {
+   "text": "film",
+   "start": 19.0551,
+   "end": 19.2801,
+   "line": "ways",
+   "index": 3
+  },
+  {
+   "text": "goes",
+   "start": 19.3301,
+   "end": 19.5301,
+   "line": "ways",
+   "index": 4
+  },
+  {
+   "text": "wrong,",
+   "start": 19.6051,
+   "end": 20.1551,
+   "line": "ways",
+   "index": 5
+  },
+  {
+   "text": "caught",
+   "start": 20.3301,
+   "end": 20.5551,
+   "line": "ways",
+   "index": 6
+  },
+  {
+   "text": "before",
+   "start": 20.6051,
+   "end": 20.9051,
+   "line": "ways",
+   "index": 7
+  },
+  {
+   "text": "you",
+   "start": 20.9551,
+   "end": 21.0551,
+   "line": "ways",
+   "index": 8
+  },
+  {
+   "text": "see",
+   "start": 21.1551,
+   "end": 21.3301,
+   "line": "ways",
+   "index": 9
+  },
+  {
+   "text": "it.",
+   "start": 21.3801,
+   "end": 21.8301,
+   "line": "ways",
+   "index": 10
+  },
+  {
+   "text": "Thirty",
+   "start": 22.6251,
+   "end": 22.9251,
+   "line": "proof",
+   "index": 0
+  },
+  {
+   "text": "broken",
+   "start": 22.9751,
+   "end": 23.3501,
+   "line": "proof",
+   "index": 1
+  },
+  {
+   "text": "films,",
+   "start": 23.4251,
+   "end": 24.0501,
+   "line": "proof",
+   "index": 2
+  },
+  {
+   "text": "every",
+   "start": 24.2251,
+   "end": 24.5001,
+   "line": "proof",
+   "index": 3
+  },
+  {
+   "text": "one",
+   "start": 24.5501,
+   "end": 24.7001,
+   "line": "proof",
+   "index": 4
+  },
+  {
+   "text": "rejected.",
+   "start": 24.7501,
+   "end": 25.6001,
+   "line": "proof",
+   "index": 5
+  },
+  {
+   "text": "Now",
+   "start": 26.4051,
+   "end": 26.5801,
+   "line": "cta",
+   "index": 0
+  },
+  {
+   "text": "it",
+   "start": 26.6051,
+   "end": 26.6551,
+   "line": "cta",
+   "index": 1
+  },
+  {
+   "text": "can",
+   "start": 26.7051,
+   "end": 26.8551,
+   "line": "cta",
+   "index": 2
+  },
+  {
+   "text": "see.",
+   "start": 26.9551,
+   "end": 27.5051,
+   "line": "cta",
+   "index": 3
+  },
+  {
+   "text": "MarketingAgent.",
+   "start": 28.0651,
+   "end": 29.3401,
+   "line": "cta",
+   "index": 4
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your agent can't see motion.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 0.35,
+   "end": 2.455,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "problem",
+   "text": "A contact sheet is one still from a movie.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 2.905,
+   "end": 6.15,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "eyes",
+   "text": "So we gave it eyes.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 6.6,
+   "end": 8.24,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "graphs",
+   "text": "Every move, drawn as a curve. Every sound, measured.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 9.04,
+   "end": 13.475,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "checks",
+   "text": "Motion. Pixels. Sound.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 14.025,
+   "end": 17.7451,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "ways",
+   "text": "Thirty ways a film goes wrong, caught before you see it.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 18.1451,
+   "end": 22.0051,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "proof",
+   "text": "Thirty broken films, every one rejected.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 22.5051,
+   "end": 25.7751,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "cta",
+   "text": "Now it can see. MarketingAgent.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 26.2751,
+   "end": 29.5151,
+   "cached": false,
+   "unknownWords": []
+  }
+ ]
+}

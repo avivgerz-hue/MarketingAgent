@@ -1,0 +1,23 @@
+{
+  "id": "explainer-northwind",
+  "brief": "A 90 second explainer for Northwind Vault, encrypted backups that restore in minutes, not days.",
+  "genre": "explainer",
+  "subject": "northwind",
+  "aspect": "9:16",
+  "duration": 90,
+  "style": "flat-explainer",
+  "audio": "music",
+  "seed": 115,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      76.5,
+      99
+    ],
+    "aspect": "9:16",
+    "genre": "explainer",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "frozen-frames",
+  "title": "A frozen picture",
+  "why": "Eight seconds with no motion and no camera: the video looks frozen.",
+  "stage": "pixels",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "frozen-frame",
+      "severity": "error",
+      "scene": "still"
+    }
+  ]
+}

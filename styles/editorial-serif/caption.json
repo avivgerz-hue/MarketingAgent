@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "style": "word-highlight",
+  "position": "lower-third",
+  "font": "text",
+  "weight": 600,
+  "size": 42,
+  "case": "none",
+  "tracking": 0,
+  "color": "muted",
+  "highlight": "accent",
+  "plate": {
+    "fill": "none",
+    "opacity": 0,
+    "radius": 0
+  }
+}

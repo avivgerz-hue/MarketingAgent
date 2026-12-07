@@ -1,0 +1,15 @@
+{
+  "id": "slow-exit",
+  "title": "An exit slower than its entrance",
+  "why": "A line arrives in 0.4 s and leaves in 1.4 s, so the scene drags as it ends.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "exit-slower-than-entrance",
+      "severity": "warning",
+      "scene": "drag",
+      "layer": "line"
+    }
+  ]
+}

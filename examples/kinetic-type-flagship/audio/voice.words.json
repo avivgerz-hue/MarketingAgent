@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "Words",
+   "start": 0.5,
+   "end": 0.85,
+   "line": "a",
+   "index": 0
+  },
+  {
+   "text": "are",
+   "start": 0.925,
+   "end": 1.025,
+   "line": "a",
+   "index": 1
+  },
+  {
+   "text": "not",
+   "start": 1.075,
+   "end": 1.3,
+   "line": "a",
+   "index": 2
+  },
+  {
+   "text": "decoration.",
+   "start": 1.35,
+   "end": 2.325,
+   "line": "a",
+   "index": 3
+  },
+  {
+   "text": "Words",
+   "start": 3.3,
+   "end": 3.7,
+   "line": "b",
+   "index": 0
+  },
+  {
+   "text": "are",
+   "start": 3.75,
+   "end": 3.85,
+   "line": "b",
+   "index": 1
+  },
+  {
+   "text": "rhythm.",
+   "start": 3.925,
+   "end": 4.575,
+   "line": "b",
+   "index": 2
+  },
+  {
+   "text": "Fast.",
+   "start": 5.56,
+   "end": 6.185,
+   "line": "c",
+   "index": 0
+  },
+  {
+   "text": "Loud.",
+   "start": 6.725,
+   "end": 7.325,
+   "line": "c",
+   "index": 1
+  },
+  {
+   "text": "Quiet.",
+   "start": 7.8151,
+   "end": 8.4401,
+   "line": "c",
+   "index": 2
+  },
+  {
+   "text": "Fast.",
+   "start": 8.9651,
+   "end": 9.5901,
+   "line": "c",
+   "index": 3
+  },
+  {
+   "text": "Say",
+   "start": 10.7002,
+   "end": 10.8752,
+   "line": "d",
+   "index": 0
+  },
+  {
+   "text": "less.",
+   "start": 10.9252,
+   "end": 11.5252,
+   "line": "d",
+   "index": 1
+  },
+  {
+   "text": "Mean",
+   "start": 12.0702,
+   "end": 12.3202,
+   "line": "d",
+   "index": 2
+  },
+  {
+   "text": "more.",
+   "start": 12.3702,
+   "end": 12.9702,
+   "line": "d",
+   "index": 3
+  },
+  {
+   "text": "Make",
+   "start": 14.1502,
+   "end": 14.3502,
+   "line": "e",
+   "index": 0
+  },
+  {
+   "text": "it",
+   "start": 14.3752,
+   "end": 14.4752,
+   "line": "e",
+   "index": 1
+  },
+  {
+   "text": "move.",
+   "start": 14.5252,
+   "end": 15.2002,
+   "line": "e",
+   "index": 2
+  }
+ ],
+ "lines": [
+  {
+   "id": "a",
+   "text": "Words are not decoration.",
+   "voice": "am_michael",
+   "speed": 1.04,
+   "start": 0.4,
+   "end": 2.5,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "b",
+   "text": "Words are rhythm.",
+   "voice": "am_michael",
+   "speed": 1.04,
+   "start": 3.2,
+   "end": 4.75,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "c",
+   "text": "Fast. Loud. Quiet. Fast.",
+   "voice": "am_michael",
+   "speed": 1.1,
+   "start": 5.45,
+   "end": 9.7652,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "d",
+   "text": "Say less. Mean more.",
+   "voice": "am_michael",
+   "speed": 1.04,
+   "start": 10.5652,
+   "end": 13.1452,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "e",
+   "text": "Make it move.",
+   "voice": "am_michael",
+   "speed": 1.04,
+   "start": 14.0452,
+   "end": 15.3752,
+   "cached": false,
+   "unknownWords": []
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+# Progress
+
+Every session updates this file before it ends. Check boxes only for things that work and are
+tested. Put honest notes under "Known gaps".
+
+## M1 Constitution: done (2026-11-28)
+
+- [x] AGENTS.md with the rules, repo map, commands and Definition of Done. CLAUDE.md and GEMINI.md
+- [x] docs: SPEC, QUALITY_BAR, ROADMAP, PROGRESS, DECISIONS. LICENSES.md
+- [x] Monorepo skeleton: engine, motion, scenes, lint, cli, audio, styles, genres, examples, evals,
+      site, skills/marketingagent
+- [x] Engine seam: `RenderEngine` interface and the HyperFrames adapter (lint, snapshot, render)
+- [x] Browser discovery, FFmpeg based media tools (probe, frames, contact sheet, frame stats, hash)
+- [x] Motion runtime: Timeline, eases, seeded random, colour, interpolation, text splitting, browser bundle
+- [x] Scene: `title-card` (sub-composition, bundled fonts, reads in 5 s)
+- [x] Linter core with 10 rules, suppression comments, parse error reporting
+- [x] CLI: `--version`, `doctor`, `doctor --smoke-test`, `lint`, `render`, `snapshot`, `frames`,
+      `title-card` (custom title and tagline, 16:9, 9:16 and 1:1)
+- [x] Smoke test renders a real 5 second title card and verifies pixels
+- [x] Determinism test: two renders, identical decoded frames
+- [x] Offline proof: `pnpm check:offline` renders with the network removed
+- [x] CI workflow: lint, typecheck, tests on Linux, macOS, Windows. License check. Linux smoke test
+- [x] License enforcement (allowlist, bans, exact pins, LICENSES.md in sync)
+- [x] Skill: SKILL.md and references describing what works today
+- [x] Audio skeleton (Python 3.11, uv, ruff, pytest)
+
+Known gaps carried to M2:
+
+- CI on macOS and Windows has not been observed running. Only Linux was verified locally.
+- The Playwright plus FFmpeg fallback engine is designed but not built.
+- Videos have no audio track. Audio starts in M3.
+- Only one scene exists. No `video.json`, no multi scene films, no transitions.
+- 9:16 and 1:1 title cards render and were inspected at draft quality only. Dark gradients can
+  band in draft encodes; the high quality encode was checked and is clean.
+
+## M2 Render core: done (2026-11-28)
+
+- [x] Engine: `renderFrames`, `renderVideo`, `renderStill`, `audit`, `fingerprint`, JSON progress events
+- [x] `video.json` v1 in zod, JSON Schema in `schemas/`, anchors (seconds, word, beat, bar, hit, scene edge)
+- [x] Motion runtime: physics and overshoot springs, staggers, line splitting, path drawing, counters,
+      masks and wipes, 2D camera, data driven presets, transitions
+- [x] Scenes: text, title, list, shape, icon, image, background; 12 by 12 grid; safe frames incl. `social`
+- [x] Compiler: video.json to one composition per scene, hashes, segments, stitched render projects
+- [x] Scene cache and in browser transitions (push, wipe, cover, reveal, dissolve)
+- [x] Exports: mp4, webm, size limited gif (two pass palette), png, poster
+- [x] CLI: `init`, `render --draft|--master|--4k --aspect`, `still`, `sheet`, `export`, `check`, all `--json`
+- [x] Determinism check in CI (`pnpm check:determinism`) and in the e2e suite
+- [x] Skill: SKILL.md and four new references describe exactly this
+- [x] `examples/hello`: 10 second kinetic typography film in 16:9 and 9:16
+
+Acceptance checks:
+
+- Determinism: the same frame in two separate processes has identical pixel hashes (mid transition and at rest).
+- Cache: changing one scene re-rendered 2 of 6 clips (its body and the transition into it), 4 reused; a repeat render re-rendered 0.
+- Every aspect: `check` and `check --browser` pass for 16:9, 9:16 and 1:1 on the starter, and 16:9 and 9:16 on hello.
+
+Render times on this machine (4 cores, 15.7 GB, CPU only, Chrome software rendering):
+
+| Film | Mode | Size and rate | Cold | Warm (nothing changed) |
+| --- | --- | --- | --- | --- |
+| starter, 12.5 s, 6 clips | draft | 960x540, 15 fps | 15.7 s | 0.6 s |
+| hello, 10 s, 7 clips, 16:9 | draft | 960x540, 15 fps | 15.0 s | under 1 s |
+| hello, 10 s, 7 clips, 9:16 | draft | 540x960, 15 fps | 16.2 s | under 1 s |
+| hello, 10 s, 7 clips, 16:9 | master | 1920x1080, 30 fps | 45.4 s | under 1 s |
+| hello, 10 s, 7 clips, 9:16 | master | 1080x1920, 30 fps | 47.1 s | under 1 s |
+
+Test suite: 332 JavaScript tests (28 files, including real renders), 5 Python tests.
+
+Roughly 6 to 7 frames per second of 1080p capture per 4 cores. 4K was not rendered this session
+(it is supported by the mode and the layout is size independent).
+
+Known gaps carried forward:
+
+- CI on macOS and Windows still has not been observed running. The e2e suite now renders on all three.
+- No benchmark on a 2 core, 4 GB machine yet, so the fallback engine decision (D32) is still open.
+- Audio is accepted in video.json and ignored. Films are silent.
+- Latin text only (bundled fonts, compile time measurement).
+- HyperFrames reports `content_overlap` false positives for masked stacked lines (D28).
+- The clip cache never prunes itself.
+- 4K master was not rendered or timed.
+- Only two style packs exist (`paper-bold`, `editorial-warm`); style previews are M4.
+
+## M3 Audio: done (2026-11-28)
+
+- [x] Voice: Kokoro-82M on CPU with exact word times from the model's own phoneme durations (no
+      transcription), 28 voices catalogued (of the 54 the model has) with character and grade, a pronunciation lexicon
+      (`say` and `ipa`), our own text to phoneme front end, per line cache, speed, `[pause]`, a
+      fixed `at`. Chatterbox (GPU, emotion per line) written, not run on hardware
+- [x] Alignment: PocketSphinx forced alignment of the known script for providers with no timing,
+      and for the sync check on the final mix
+- [x] Captions from script plus word times: 2 lines, 42 characters (32 on 1:1, 24 on 9:16), phrase
+      breaks, no orphan word, 1 s minimum, reading speed. SRT, VTT, word timed JSON, burned in as
+      an overlay scene with a word by word highlight
+- [x] Music: procedural composer on CC0 sampled instruments and our synthesizers, 8 moods, energy
+      curve, hit points, exact length, beat grid (beats, bars, downbeats, sections), seeded and
+      identical across processes. Beat detection for music you supply. ACE-Step provider with
+      candidate scoring and bar aligned fitting (tested with a stand in model, not on a GPU)
+- [x] 15 synthesized sound effects, placement from the film's animations with a density cap,
+      importance ranking, quieter under voice
+- [x] Mix and master: speech chain, sidechain ducking measured to target, two pass loudness with a
+      measure and correct loop, JSON report, caption sync verification
+- [x] `snap` moves cuts onto beats; `markers.words`, `markers.tempo`, `markers.hits` written by the commands
+- [x] CLI: `voice`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor --audio --install-models`,
+      `render --no-audio`; every command takes `--json`
+- [x] `render` puts the mix under the picture (AAC), webm export keeps it as Opus
+- [x] Skill: SKILL.md and `references/audio.md` teach the whole path to a voiced, scored, captioned film
+- [x] `examples/launch-30s`: 30 second launch teaser for a fictional app, 16:9 and 9:16
+
+Acceptance checks (final MP4s, audio extracted from the delivered files):
+
+| Check | Result |
+| --- | --- |
+| Integrated loudness, target -14 LUFS (within 1 LU) | -14.0 LUFS in both files |
+| True peak, limit -1 dBTP | -1.3 dBTP; 0 clipped samples; loudness range 1.5 LU |
+| Caption timing, script re-aligned on the delivered audio, average drift under 80 ms | 11 ms mean, 10 ms median, 80 ms worst word; raw difference to the captions 77 ms (includes the aligner's constant 80 ms bias, see D34) |
+| Major scene cuts on beats | 5 of 5 within 17 ms (half a frame) of a beat at 120.0 bpm; the logo hit sits on beat 19 |
+| Voice on top, music ducked | voice 12.9 dB over the music while speaking; music dips 10.0 dB |
+| Spectrograms and waveforms read | voice, music and mix pictures inspected: voice harmonics clear of the bed, no clipping or broadband spikes, no flat or solid block waveform, the arrangement visible, a clean fade |
+| Browser audit | 16:9: 0 errors and 0 warnings. 9:16: 0 errors; 4 warnings, all words hidden behind a mask (see Known gaps) |
+| Mocked models in CI | the voice model is mocked; no download in CI |
+
+Tests: 383 JavaScript tests in 31 files (including real renders with audio, captions and the
+cache) and 107 Python tests, all passing, plus lint, typecheck, `check:licenses`, `check:determinism`
+and `check:offline`.
+
+Times on this machine (4 cores, 15.7 GB, CPU only), `examples/launch-30s`, 30 s, 900 frames, 11 clips:
+
+| Step | Time |
+| --- | --- |
+| `voice` (6 lines, 41 words, cold cache, 27 s of speech) | 8.2 s (model load included) |
+| `music` (30 s, 15 bars) | 13.4 s |
+| `sfx` (71 events, 36 sounds) | 1.7 s |
+| `captions` (two aspects) | 1.3 s |
+| `mix` (master, measure, sync check) | 16.9 s |
+| `render --draft` 16:9, cold | 81 s |
+| `render --draft` 9:16, cold | 87 s |
+| `render --master` 16:9, cold (1920x1080, 30 fps) | 345 s |
+| `render --master` 9:16, cold (1080x1920, 30 fps) | 396 s |
+| Any render with nothing changed (re-muxes the audio) | 13 to 17 s |
+
+The film costs about 2.7 frames per second at master size (the M2 film was 7). It is not the captions
+(measured: with and without them the draft takes 72 s), it is the scenes: 18 tiles with strokes, a
+camera push on every scene and a masked word reveal. Worth profiling in M6.
+
+Known gaps carried forward:
+
+- ACE-Step 1.5 and Chatterbox have never run on real hardware (none here, and the model hosts are not
+  reachable from the build environment). The code is covered by tests with stand in models.
+- The text to phoneme fallback for words that are in neither dictionary is crude. `voice` lists
+  them (`unknownWords`) and the lexicon fixes them. English only.
+- Five `hold-too-short` warnings remain in launch-30s in each aspect (a word that lands with the voice
+  holds 0.9 to 1.4 s instead of 1.5 s before the next cut). They are the price of cutting on the
+  beat; the compiler is right to say so.
+- `check --browser` on 9:16 reports 4 `outside_safe_zone` warnings for words that wait behind a mask
+  (a word hidden below or above its line is still measured, and a hidden caption word that shares its
+  text with the visible one cannot be told apart). Hidden caption words that are unique are filtered.
+- `check` does not see two tweens on one property that overlap (a `pop` and a `bump` close together);
+  the render fails with a clear message instead. To move into `check` (M6).
+- Rule 1 exception, to confirm: numpy and scipy wheels carry LGPL and GCC runtime libraries as separate
+  files (D36).
+- Still open from M2: macOS and Windows CI never observed, no 2 core benchmark, 4K never rendered.
+- The `audio` CI job needs FFmpeg and Python 3.12; it was written but not observed running.
+
+## M4 Design system: done (2026-11-28)
+
+- [x] Type engine: 22 bundled OFL families (display, text, serif, mono, handwritten) with a manifest
+      (`styles/fonts/fonts.json`) and real variable axes (Fraunces, Archivo, Unbounded); optical
+      tracking, minimum word gap, balanced breaks and orphan control, `fit: fill`, hanging quotes,
+      a type scale per aspect, text on a path; presets `reveal`, `punch`, `blur`, `type`, `swap`,
+      `axis` and `auto`
+- [x] Style pack format: `tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`,
+      `README.md`; `marketingagent styles list|show|validate|luts|reference`; contrast, type scale,
+      fonts, vocabulary and study all checked
+- [x] Twelve packs, each with a design study, all distinct (see `docs/STYLE_REVIEW.md`, none below 8)
+- [x] 21 transitions, pure functions of time, each pack declares its own list; `auto` takes the next
+- [x] Master finishing pass: motion blur by sub-frames only where things move, depth of field and
+      parallax from layer `depth`, the pack's own LUT, grain, vignette, chromatic aberration, light
+      leaks; capped bitrate. Cost measured in `docs/STYLE_REVIEW.md`
+- [x] Brand adaptation (`brand`) from SVG, PNG or hex colors, with contrast repaired by lightness
+- [x] Previews (`preview --styles`, `--mix`, `--motion`) and `grid`; `--style` on render, check, still, sheet, export
+- [x] Packs drive sound too: voice, music mood and tempo, and a sound effect set (7 sets)
+- [x] Skill: `references/styles.md`, `references/taste-rules.md`, SKILL.md and the other references
+- [x] Deliverables: `examples/style-showcase` (the grid video) and `examples/launch-30s` re-made in
+      Soft Gradient SaaS with the finishing pass
+- Known issues and what to watch:
+  - The reference film has little text; hold times and long copy are not stress tested per pack.
+  - Fonts: the variable families are TrueType (D45). A woff2 variable font would break measurement.
+  - Style attributes must never contain double quotes (the variation settings bug, see STYLE_REVIEW).
+  - FFmpeg `select` and `setpts` on a sub-frame image sequence give wrong frame counts (D46).
+  - `luma-dissolve` is a halftone matte, not a true luminance matte.
+  - Along-path text is laid out per character and rotated; very tight curves may overlap glyphs.
+  - Paper Cutout and Flat Explainer want illustration (M8); Terminal wants a window component.
+  - Master of long films with strong motion blur is minutes per 10 seconds; use `--no-finish` to iterate.
+  - Windows and macOS are still unobserved; 4K never rendered.
+
+## M5 First eight genres: done (2026-11-29)
+
+- [x] Scene templates: `template` + `params` on a scene, expanded before timing (`expandVideo`), 36 templates in 8 genres, every example compiles in 16:9, 9:16 and 1:1 (a test)
+- [x] Components: `device`, `chart`, `code`, `math`, `diagram`, `logo`; presets `fade`, `assemble`, `glitch`, `turn`, `race`, `track`; animation fields `only` and `enter`; units `labels`, `notes`, `paths`
+- [x] Charts: bar, hbar, line, area, donut, bar race, world map; CSV and JSON input; numbers formatted for people; highlight and callouts
+- [x] Code: Shiki highlighting in the pack's colors (16 languages), typing with a human rhythm, line focus, diffs, terminal, file tree, side by side, KaTeX math
+- [x] Devices drawn in code with screenshots, a gliding cursor, click ripples, zooms, rings and screen swaps
+- [x] `capture`: real screenshots and element positions from a URL, dev server or static folder (Playwright core and system Chrome)
+- [x] Logo reveals (stroke, assemble, mask, glitch, 3D turn as CSS 3D, particles) landing on a downbeat, plus an outro
+- [x] Vertical: hook, beat, loop and follow cards in the social frame, film wide progress bar, platform safe zones as data, `check --platform`, `safezones overlay`
+- [x] Eight playbooks (`genres/<id>/playbook.json`, schema, `genres list|show|plan|validate`) and eight reference pages
+- [x] `templates list|show|example`, JSON Schema for playbooks, skill and references updated, evals prompts (3 per genre)
+- [x] Eight flagships and a launch film for MarketingAgent itself, voiced, scored and rendered at master quality in 16:9 and 9:16 (see docs/STYLE_REVIEW.md for the scores)
+- [x] Tests: every template in every aspect and several packs, planned genres add up, safe zones, CSV, number formats, code highlighting, new presets
+
+Known gaps:
+
+- The 3D logo turn is CSS 3D, not Three.js. Video clips in devices are screenshot sequences. No characters, Lottie or repo to video (M8).
+- Desktop screenshots in 9:16 are a small landscape strip; a responsive site captured at a phone viewport reads far better.
+- Captions are placed for the caption band of the title and social frames; templates that fill the middle of a 9:16 frame collide with them, so only the vertical flagship burns captions in.
+- Platform safe zones are approximate and will drift as the apps change.
+- Map data uses English country names; unmatched names are reported as `map-unmatched`.
+- Master renders are slow on a busy machine: about 10 minutes per aspect per 30 seconds on 3 workers.
+- The compiler version moved to 5 at the end of the session (larger code and terminal text, bigger flow nodes and CTA headline, taller charts). Only the launch film and the data story (taller charts) were rendered after it. The code walkthrough, product launch, explainer, app demo and the rest were rendered just before it, so re-render them (`render --master --aspect all`) to see the final templates; the code walkthrough gains the most (larger centered code). The data story spec also drops one callout that overlapped an end label. Specs are current, masters are not.
+- The GitHub pre-release `m5-preview` could not be created: release creation is not permitted from the build session. Attach the masters from `examples/*/renders/` to a pre-release by hand (`gh release create m5-preview --prerelease`).
+- Watch for next session: run the full test suite and `pnpm check:determinism` first; a phone viewport capture for the app demo (9:16 is a small strip); an illustrated explainer (M8).
+
+## M6 The Eye: done (2026-11-29)
+
+The agent can now see and measure a film. Judge a film with `marketingagent critique`, then open
+every image it writes.
+
+- [x] `critique [--scene <id>] [--json]`: `sheet.png`, `strips/<scene>.png` (onion skin with film frame numbers), `graphs/<scene>.png` (motion graphs with keyframes, one color per element, voice words and beats on the axis), `attention.png` (per second change heat maps with the focal element outlined), `timeline.png`, `audio.png`, `critique.json` with every measurement and the rubric to fill in
+- [x] Motion lint from `motion.json` without rendering: simultaneous-starts, linear-easing, dead-air, too-busy, missing-exit, overlapping-tweens, hold-too-short (false positives fixed), direction-inconsistency, focal-conflict, off-beat-cut (40 ms), energy-curve-mismatch
+- [x] Pixel lint on rendered frames: black, frozen, flicker, real text contrast, clipped text, platform safe areas (9:16 mask false positives fixed), banding, subpixel shimmer, logo too small
+- [x] Ten dimension rubric with anchors for 4, 7 and 10 in `docs/QUALITY_BAR.md`, frame numbers cited for every score below 9, SKILL.md and `references/critique.md` teach the vision pass
+- [x] `evals/`: 40 briefs, `pnpm eval [--subset quick|full]`, MA Score (0 to 100, measurements only, weights documented), committed `evals/baseline.json`, ratchet test, `pnpm eval:accept`
+- [x] `evals/bad/`: 30 deliberately broken films, each rejected with scene, element, frame and fix, enforced by `evals/test/museum.test.ts`
+- [x] Perceptual hash regression suite for the 12 example films (`evals/hashes.json`)
+- [x] Motion score cap removed from `docs/STYLE_REVIEW.md`; all twelve packs re-scored with the new tools (round 3)
+
+Numbers:
+
+- Full eval: 40 briefs in 2663 s, mean MA Score 64.4. Quick subset (8 briefs): 345 s on 4 cores, far under the 15 minute target.
+- Examples: all twelve have zero critique errors. Warnings left: `marketingagent-launch` 4, `product-launch-flagship` 3, `data-story-flagship` 6, `code-walkthrough-flagship` 4, `vertical-short-flagship` 6, `app-demo-flagship` 1, `logo-sting-flagship` 1; `hello`, `launch-30s`, `explainer-flagship`, `kinetic-type-flagship` and `the-eye` have none.
+- The film "The Eye" (`examples/the-eye`): 30.2 s, 16:9, zero critique errors and warnings, MA Score 89.2, rubric average 8.55.
+- Tests: see the end of this section for the final run.
+
+What did not work or is not done:
+
+- The master render of a 30 s film at 120 fps on one worker takes about 27 minutes. A fixed 20 minute engine timeout killed it twice; the timeout now scales with the frame count (D71).
+- Camera push and slow scale of text: `will-change: transform` (compiler version 6) removed most shimmer, but a few shipped films still report it at 0.16 to 0.33 px. The museum has no shimmer film for that reason; the rule is covered by unit tests.
+- Template weaknesses the eye found: `icon-grid` with three tiles sits in the upper half of the frame (the Eye, scene checks, f526); accent text on an accent ground (Paper Cutout, contrast 3.0 to 1); kinetic scale punches hold below the playbook minimum; the beat card starts its number and headline together.
+- The 5 packs that allow 4 simultaneous moves report `too-busy` on the reference film's count and ship scenes. The reference film should lengthen its ship scene.
+- `too-many-fonts` can only be information while packs carry three font slots.
+- The masters of the older examples are stale; their drafts were re-critiqued, the masters were not re-rendered.
+- GitHub releases cannot be created from this environment; the MP4 is sent in chat.
+
+Next session must watch:
+
+- Run `pnpm eval` before and after any change to compiler, templates or rules; `pnpm eval:accept` only raises the baseline.
+- Never loosen a rule to remove a finding on a shipped film: fix the film or the rule and write down which and why.
+- A change that moves pixels needs `COMPILER_VERSION` bumped and `node scripts/hash-examples.mjs --update`.
+- Heavy jobs run one at a time on 4 cores; two renders at once stall each other.
+- Start long renders with `setsid nohup bash -c '...' < /dev/null &`; a plain background job is cancelled when the tool call ends (HyperFrames cancels when its parent exits).
+
+## M7 Motion craft and visual vocabulary: partly done (2026-11-30)
+
+Done and tested:
+
+- [x] Part A1: animation principles as runtime effects (anticipation, spring settle per pack, drag, idle drift, arcs, squash and stretch, seeded handheld) and a motion vector per pack (`styles/*/motion.json`), with a test that measures compiled motion against it (D73)
+- [x] Part A2: the choreographer (order by genre beat, rhythm from the vector, voice and beat alignment, grid anchor directions, reverse exits at 65 percent), decisions in `motion.json` (D74)
+- [x] Part A3: layer `key`; `magic-move`, `zoom-into` and `carry` transitions; directional flow across cuts (D75)
+- [x] Part A4: 44 kinetic typography animators with metadata, `animators list|show`, a gallery script (`scripts/animator-gallery.mjs`)
+- [x] Part A5: path morphing, liquid blobs, shape reveals
+- [x] Part A6: focus pull, whip pan blur, seeded handheld, depth parallax (existed since M4, now tested)
+- [x] Part A7: `luma-dissolve` is a real luma matte. `check` already saw overlapping tweens since M6
+- [x] Part A8: vectors drive durations, staggers, overshoot, arcs, idle, squash, anticipation
+- [x] Part B 11, 12, 13, 14, 16: illustration kit (96 objects, 12 poses, isometric builder, five looks by pack), callouts (8 kinds), marketing cards (8 kinds), CPU shader backgrounds (8 kinds, 3 quality levels), `components` and `components --sheet --pack`
+- [x] Lint: `long-straight-move`, `exit-slower-than-entrance`, `magic-*`, `key-duplicate`, `card-missing`, `unknown-illustration`
+- [x] Skill: SKILL.md, `references/animation.md`, `references/components.md`, `references/critique.md`
+
+Added after the first commit of this milestone:
+
+- [x] Part B 9: device toasts, modals, scroll, desktop and terminal windows
+- [x] Part B 10: stacked bars, progress ring, chart readability checks (colors, label size, label collisions)
+- [x] Part B 12: icon morph
+- [x] The 45 second Nest launch films (47 s) in two packs, masters rendered: `examples/budget-launch-saas` (16:9, Soft Gradient SaaS) and `examples/budget-launch-cartoon` (9:16, Playful Cartoon). Critique: 0 errors in both (72.4 and 78.6)
+- [x] Museum cases for `long-straight-move` and the slow exit; hashes refreshed (every older example is pixel identical, only the two new films were added)
+- [x] A still strip per animator, committed under `skills/marketingagent/references/animators/`
+
+Eval after the change (full, 40 briefs): every brief within tolerance except what was fixed along the way. Two real regressions were found and fixed: idle drift moved a badge circle off its number (`vertical-short-ledgerly`), and the new exit rule fired on logo outros (reveal played backwards on purpose, now exempt). Scores equal the baseline (mean 64.4); no brief improved, because the older briefs use templates that set their own times, so the choreographer and the pack principles do not touch them. The new motion and vocabulary are measured by their own tests, the museum cases and the two Nest films, not by the old briefs. `evals/baseline.json` was not raised.
+
+Not done (the next session starts here):
+
+- [ ] Part B 15: Lottie import. Rough.js for the Whiteboard pack (our own seeded wobble instead)
+- [ ] Shader cost measurements per quality level (`scripts/bench-shaders.mjs` does not exist yet)
+- [ ] A master render of a `zoom-through` transition sometimes comes out one frame short ("The clip for transition:... has 23 frames but 24 were expected"). It happened on two transitions in the Nest films (frame counts of sub-frame blending, see D46). The films use other transitions. Root cause not found; the ffmpeg filter itself is right on synthetic frames, so a frame is probably missing on disk.
+- [ ] `check:offline` was not run this session
+- [ ] Critique on every older example, the new motion rules on their shipped films
+- [ ] Voice and music for the Nest films (they are silent)
+
+Watch out next session:
+
+- The compiler version is 7. Scene pixels changed (springs settle by the pack, idle drift on shapes in the loose packs, anticipation, arcs), so every cached clip and `evals/hashes.json` need refreshing.
+- Do not run two heavy jobs at once; the baseline eval and my renders disturbed each other.
+- biome reformatting breaks scripted search and replace on multi line objects. Edit by reading first.
+
+## M8 The Director and sound: done except the items under "Not done" (2026-12-07)
+
+Done and tested:
+
+- [x] Part A 1 to 3: `intake`, `concepts` (scaffold plus `--check` that also compiles each concept), `storyboard` (one board, 6 to 9 captioned frames per concept in the real pack), `concepts --pick`, `render --animatic` (480p, 12 fps, beat square, hit flash, scene names)
+- [x] Part A 4 and 6: copy craft rules (17, with a rewrite rule each) and pacing rules (`pacing-flat`, `pacing-peak-misplaced`) in `check` and `copy`; the measured energy and loudness are plotted against the genre target in `timeline.png`
+- [x] Part A 5: `variants <scene> --n 4` with strips, objective scores and `--apply`
+- [x] Part A 7 and 8: intake and delivery rules; `SKILL.md` rewritten (about 140 lines) with a decision tree, plus `references/director.md`, `status.md`, `commands.md`; tested cold twice with a fresh headless agent (14 stumbles in round one, all fixed, fewer in round two)
+- [x] Part B 9 to 11: sound spotting from motion (`compiler/src/spot.ts`, `audio/.../sfx/auto.py`), five materials, `sfx --auto`, overrides, density and priority, seeded variation, pan, reverb send; music that follows the film (cues, drop, sting, breakdown, a tempo that puts cuts on frames, a last chord that rings to the last frame, stems, speech aware ducking); four new moods and an arrangement per pack
+- [x] Part B 12 to 14: voice chain with a room, emphasis markup (`*word*`), `lexicon` command, dictionary composed G2P fallback (no GPL); sonic logo; audio critique (masking, hit sync, density, ending, loudness range) and a `sound` sub-score
+- [x] Eval: four sub-scores (hook, message, rhythm, sound), a legacy switch (`MA_EVAL_LEGACY=1`) and a ratchet on the sub-scores
+
+Measured (Streakly, 30 s):
+
+- Mix: -14.0 LUFS integrated, -1.4 dBTP (limit -1), 1.9 LU range, 0 clipped samples; voice 10.6 dB over the music while speaking; caption drift 13 ms average. The two master MP4s measure -14.0 LUFS and -1.3 dBTP after AAC encoding.
+- Sync: every sound effect peak is placed within 20 ms of its picture event (tested on the dry track; the plan's own offsets are 0 ms for hits). The visual event is plan time, and a film frame is 33 ms at 30 fps.
+- Music: drops on the reveal at 7.51 s, stings on the logo at 23.53 s, the last chord is still audible within about 120 ms of the last frame on this film (a test requires every mood to be within 200 ms).
+- Critique: 16:9 0 errors, 3 warnings (a 1.68 s hold against 1.82 s needed on "One tap. Done.", two shimmers of 0.24 px); 9:16 0 errors, 1 warning (shimmer, 0.64 px).
+- Animatic: 30 s film in 33 s on 4 cores (was 90 s). The 20 s target is not met: capture costs about 70 ms a frame per worker and the browser start up is 9 s. At 6 fps it takes 26 s.
+- Tests: 881 TypeScript tests and the Python suite pass; `check:licenses`, `check:determinism`, `check:offline` pass; no dependencies were added.
+- Eval (full, 40 briefs): mean MA Score 64.29 before, 66.0 after; sub-scores after: hook 90.0, message 56.7, rhythm 59.6, sound 99.0 (a legacy full run was not made, so there is no before for the sub-scores; the legacy quick run is the comparison tool). The second full run had 17 ratchet failures (the first had about 39); targeted re runs of the affected briefs after further fixes left 6 to 12 failures across the briefs listed below, and `evals/baseline.json` was NOT raised. A third full run was not made.
+
+Not done (the next session starts here):
+
+- [ ] GPU paths (ACE-Step, Chatterbox) are written but untested: this machine has no GPU. The CPU path is the polished default.
+- [ ] The animatic speed target (20 s for 30 s) is not met.
+- [ ] Remaining ratchet failures on `product-launch-ledgerly` (reading margin, energy distance), `app-demo-fernly` (energy distance), `app-demo-tessera` (cut on beat 155 ms against 117 ms), the vertical-short films (warnings and lint errors) and `code-walkthrough-fernly` (contrast): none were fixed. Run the full eval, read REGRESSIONS, then decide what to accept.
+- [ ] `copy-no-number` misses a number carried in a `value` param (the Streakly film has "2 sec" and still gets the note).
+- [ ] On 9:16 the burned in caption sits just above big titles in the features scenes: a title that lives at the top of the caption band reads oddly.
+- [ ] Copy rules are not part of the MA Score.
+- [ ] `variants` was fixed after the first real run (frames at the wrong frame rate, one shared work directory) and has a unit test but has not been looked at again on the finished film.
+
+Watch out next session:
+
+- The compiler version is 9. Every cached clip and `evals/hashes.json` changed; the hashes were refreshed.
+- Shimmer on drifting titles shows at 0.2 to 0.6 px in this film. Turning the camera off per scene (`"camera": {"moves": []}`) helped 9:16 and hurt 16:9; a per aspect camera setting would remove the trade.
+- Do not run two heavy jobs at once. A full eval takes 48 minutes alone.
+
+## M9 Real material
+
+- [ ] Product demos from a URL, brand to video, repo to video
+
+## M10 Cinematic, 3D and characters
+
+- [ ] Trailers, Three.js scenes, characters, invitations
+
+## M11 Edits, speed and launch
+
+- [ ] Edit model, vocabulary maps, installers, speed work, README, docs site, release automation
+
+## Ratchet rounds
+
+- [ ] Repeating: eval, fix the lowest three, accept only if nothing regressed

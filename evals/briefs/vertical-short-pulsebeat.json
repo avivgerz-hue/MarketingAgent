@@ -1,0 +1,23 @@
+{
+  "id": "vertical-short-pulsebeat",
+  "brief": "A 60 second vertical short for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "vertical-short",
+  "subject": "pulsebeat",
+  "aspect": "9:16",
+  "duration": 60,
+  "style": "y2k-chrome",
+  "audio": "music",
+  "seed": 123,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      51,
+      66
+    ],
+    "aspect": "9:16",
+    "genre": "vertical-short",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

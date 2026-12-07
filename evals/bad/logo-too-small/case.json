@@ -1,0 +1,15 @@
+{
+  "id": "logo-too-small",
+  "title": "A logo too small to read",
+  "why": "The logo sits in a single grid cell of a 16:9 frame.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "logo-too-small",
+      "severity": "warning",
+      "scene": "mark",
+      "layer": "logo"
+    }
+  ]
+}

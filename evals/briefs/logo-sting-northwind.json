@@ -1,0 +1,23 @@
+{
+  "id": "logo-sting-northwind",
+  "brief": "A 3 second logo sting for Northwind Vault, encrypted backups that restore in minutes, not days.",
+  "genre": "logo-sting",
+  "subject": "northwind",
+  "aspect": "9:16",
+  "duration": 3,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 135,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      2.5,
+      3.3
+    ],
+    "aspect": "9:16",
+    "genre": "logo-sting",
+    "mustHave": [
+      "logo"
+    ]
+  }
+}

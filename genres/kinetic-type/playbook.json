@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "id": "kinetic-type",
+  "title": "Kinetic typography",
+  "summary": "Words as the whole picture: type that lands on the beat of the voice or the music. Few words, huge size, precise timing, one accent color. Works as a manifesto, a lyric, a quote or a title sequence.",
+  "durations": {
+    "default": 20,
+    "allowed": [10, 15, 20, 30, 45],
+    "note": "Kinetic type tires the eye. Keep it short or break it with a calmer scene every 20 seconds."
+  },
+  "pacing": {
+    "averageShotSeconds": [1.5, 3.5],
+    "minHoldSeconds": 0.9,
+    "maxSceneSeconds": 6,
+    "wordsPerSecond": 3.0,
+    "cutsOnBeat": true,
+    "deadAirSeconds": 1.6,
+    "transitions": ["whip-pan", "push", "flash", "glitch", "mask-wipe"],
+    "notes": "Cut on the beat. A word may live for under a second if it is a single big word, but it must land cleanly and be readable at its peak."
+  },
+  "beats": [
+    {
+      "id": "setup",
+      "name": "Setup",
+      "purpose": "The first line, set quietly, to establish the voice and the grid.",
+      "templates": ["statement-reveal", "kinetic-stack"],
+      "share": [0.12, 0.25],
+      "seconds": [2.5, 4.5]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "purpose": "Lines and words accelerating: stacked lines, one word per beat, swaps.",
+      "templates": ["kinetic-stack", "scale-punch", "word-swap"],
+      "share": [0.3, 0.5],
+      "seconds": [2.5, 5]
+    },
+    {
+      "id": "turn",
+      "name": "The turn",
+      "purpose": "A contrast or a curve: the idea flips or opens up.",
+      "templates": ["split-screen", "along-path"],
+      "share": [0.1, 0.25],
+      "seconds": [2.5, 4.5],
+      "optional": true
+    },
+    {
+      "id": "payoff",
+      "name": "Payoff",
+      "purpose": "The line the film exists for, as big as it can be.",
+      "templates": ["scale-punch", "kinetic-stack"],
+      "share": [0.12, 0.25],
+      "seconds": [2.5, 4.5]
+    },
+    {
+      "id": "signoff",
+      "name": "Sign off",
+      "purpose": "A name, a date or a mark. Quiet.",
+      "templates": ["hero-title", "logo-outro"],
+      "share": [0.05, 0.12],
+      "seconds": [2, 3.5],
+      "optional": true
+    }
+  ],
+  "shotTypes": [
+    {
+      "id": "stack",
+      "templates": ["kinetic-stack"],
+      "when": "Two to six short lines that fill the width."
+    },
+    {
+      "id": "punch",
+      "templates": ["scale-punch", "word-swap"],
+      "when": "Rhythm: one word per beat."
+    },
+    {
+      "id": "contrast",
+      "templates": ["split-screen"],
+      "when": "Two ideas in tension."
+    },
+    {
+      "id": "flourish",
+      "templates": ["along-path", "statement-reveal"],
+      "when": "A moment of grace between hits."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "first-word",
+      "name": "The first word",
+      "example": "STOP.",
+      "why": "A single huge word on the first beat."
+    },
+    {
+      "id": "line",
+      "name": "The line",
+      "example": "Everything you make is a moving picture.",
+      "why": "A confident first sentence set large and quick."
+    }
+  ],
+  "hookWindowSeconds": 1.5,
+  "voiceover": {
+    "use": "optional",
+    "why": "With a voice, time every word to the voice markers. Without one, time to the music's beats and let the type carry the rhythm.",
+    "voice": "am_michael",
+    "speed": 1.05
+  },
+  "music": {
+    "mood": "cinematic-tension",
+    "energy": "build",
+    "bpm": [100, 130],
+    "level": -12
+  },
+  "sfx": "rich",
+  "captions": {
+    "default": "off",
+    "style": "static",
+    "position": "center"
+  },
+  "styles": {
+    "recommended": ["neo-brutalist", "swiss-minimal", "cinematic-dark", "y2k-chrome"],
+    "avoid": ["whiteboard-sketch"],
+    "why": "Strong, heavy type with a limited palette. The pack's display face is the performer."
+  },
+  "aspects": {
+    "primary": "16:9",
+    "also": ["9:16", "1:1"]
+  },
+  "assets": {
+    "required": ["The text to perform (under 60 words)"],
+    "optional": ["A voiceover or music track", "Brand color", "Logo for the sign off"]
+  },
+  "script": {
+    "formula": "Rhythm, build, hit",
+    "steps": [
+      "Write short lines",
+      "Mark the stressed word in each line",
+      "Set the accent on one idea only",
+      "Let the last line be the biggest",
+      "Cut every word that is not pulling its weight"
+    ],
+    "wordsPerScene": [1, 8]
+  },
+  "mistakes": [
+    "Too many words per scene",
+    "Every word in accent color",
+    "Animating everything with the same preset",
+    "Text that moves while it is being read",
+    "Timing to the clock instead of the voice or the beat",
+    "Letting the type shrink to fit instead of rewriting"
+  ],
+  "checklist": [
+    "Does every word land on a beat or a spoken word?",
+    "Is exactly one idea in the accent color per scene?",
+    "Can each line be read at its peak size in a single glance?",
+    "Do 16:9 and 9:16 both fill their frames?",
+    "Does the last line feel like the biggest?"
+  ]
+}

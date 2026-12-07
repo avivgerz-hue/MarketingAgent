@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 2,
+  "shots": [
+    {
+      "name": "week",
+      "file": "captures/week.png",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#plan",
+          "target": {
+            "x": 0.9016,
+            "y": 0.0369,
+            "w": 0.0762,
+            "h": 0.05
+          },
+          "label": "Auto-plan"
+        }
+      ]
+    },
+    {
+      "name": "planned",
+      "file": "captures/planned.png",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#share",
+          "target": {
+            "x": 0.8143,
+            "y": 0.0369,
+            "w": 0.0803,
+            "h": 0.05
+          },
+          "label": "Share the plan"
+        }
+      ]
+    },
+    {
+      "name": "share",
+      "file": "captures/share.png",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#copy",
+          "target": {
+            "x": 0.5679,
+            "y": 0.506,
+            "w": 0.0724,
+            "h": 0.0522
+          },
+          "label": "Copy link"
+        }
+      ]
+    }
+  ]
+}

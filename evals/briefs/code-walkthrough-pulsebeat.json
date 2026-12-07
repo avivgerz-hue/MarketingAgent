@@ -1,0 +1,24 @@
+{
+  "id": "code-walkthrough-pulsebeat",
+  "brief": "A 120 second code walkthrough for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "code-walkthrough",
+  "subject": "pulsebeat",
+  "aspect": "1:1",
+  "duration": 120,
+  "style": "swiss-minimal",
+  "audio": "music",
+  "seed": 138,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      102,
+      132
+    ],
+    "aspect": "1:1",
+    "genre": "code-walkthrough",
+    "mustHave": [
+      "hook",
+      "code"
+    ]
+  }
+}

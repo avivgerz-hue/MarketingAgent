@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "debounce",
+    "title": "Debounce in ten lines",
+    "fps": 30,
+    "aspects": ["16:9", "9:16"],
+    "seed": 91,
+    "genre": "code-walkthrough"
+  },
+  "style": {
+    "pack": "terminal-code"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "template": "hero-title",
+      "params": {
+        "title": "Every **keystroke** hits the server",
+        "tone": "ground"
+      },
+      "start": 0,
+      "duration": 5.122,
+      "transitionOut": {
+        "type": "glitch",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "tree",
+      "template": "file-tree",
+      "params": {
+        "root": "my-app",
+        "headline": "One small **file**",
+        "paths": ["src/debounce.ts", "src/search.ts", "package.json"],
+        "highlight": ["src/debounce.ts"]
+      },
+      "start": 4.722,
+      "duration": 3.351,
+      "transitionOut": {
+        "type": "wipe",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "code",
+      "hold": true,
+      "template": "code-block",
+      "params": {
+        "src": "src/debounce.ts",
+        "lang": "ts",
+        "file": "debounce.ts",
+        "headline": "A **debounce** in ten lines",
+        "typing": {
+          "at": 0.5,
+          "cps": 60
+        },
+        "focus": [
+          {
+            "lines": [[1, 3]],
+            "at": 6.29,
+            "note": "A function and a delay"
+          },
+          {
+            "lines": [[6, 7]],
+            "at": 9.34,
+            "note": "Clear the previous timer"
+          },
+          {
+            "lines": [[8, 8]],
+            "at": 12.34,
+            "note": "Start a new one"
+          }
+        ]
+      },
+      "start": 7.673,
+      "duration": 17.516,
+      "transitionOut": {
+        "type": "blinds",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "use",
+      "template": "code-diff",
+      "params": {
+        "file": "search.ts",
+        "lang": "ts",
+        "headline": "Wrap the handler",
+        "at": 0.64,
+        "diff": "-box.oninput = search;\n+box.oninput = debounce(search, 300);"
+      },
+      "start": 24.788,
+      "duration": 6.302,
+      "transitionOut": {
+        "type": "luma-dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "run",
+      "template": "terminal-run",
+      "params": {
+        "title": "zsh",
+        "headline": "One request, not five",
+        "cps": 22,
+        "commands": [
+          {
+            "cmd": "npm test search",
+            "output": ["typed: h e l l o", "requests sent: 1", "ok  search waits for you to stop"],
+            "at": 0.48
+          }
+        ]
+      },
+      "start": 30.69,
+      "duration": 5.122,
+      "transitionOut": {
+        "type": "flash",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "rule",
+      "template": "recap",
+      "params": {
+        "title": "Remember",
+        "points": ["Debounce waits", "Throttle paces"]
+      },
+      "start": 35.412,
+      "duration": 4.718
+    }
+  ],
+  "audio": {
+    "voice": {
+      "voice": "am_michael",
+      "speed": 0.97,
+      "leadIn": 0.45,
+      "gap": 0.3,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "Every keystroke in a search box can fire a request.",
+          "pauseAfter": 0.5
+        },
+        {
+          "id": "where",
+          "text": "The fix lives in one small file.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "fix",
+          "text": "It is a debounce function, and it fits in ten lines.",
+          "pauseAfter": 2.2
+        },
+        {
+          "id": "sig",
+          "text": "It takes a function, and a delay.",
+          "pauseAfter": 0.5
+        },
+        {
+          "id": "clear",
+          "text": "Each call clears the previous timer.",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "set",
+          "text": "Then it starts a new one. Only the last call survives.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "use",
+          "text": "Wrap your handler with it, and the search box waits for you to stop typing.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "run",
+          "text": "Type five letters, and the server hears one request.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "rule",
+          "text": "Remember: debounce waits, throttle paces.",
+          "pauseAfter": 0.3
+        }
+      ]
+    },
+    "music": {
+      "mood": "lo-fi",
+      "seed": 8,
+      "energy": [[0, 0.2], [15, 0.3], [40, 0.4], [60, 0.25]],
+      "level": 0
+    },
+    "sfx": {
+      "density": "sparse"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "captions": {
+    "enabled": false
+  },
+  "markers": {
+    "words": [
+      {
+        "text": "Every",
+        "start": 0.52,
+        "end": 0.795
+      },
+      {
+        "text": "keystroke",
+        "start": 0.87,
+        "end": 1.345
+      },
+      {
+        "text": "in",
+        "start": 1.37,
+        "end": 1.42
+      },
+      {
+        "text": "a",
+        "start": 1.445,
+        "end": 1.495
+      },
+      {
+        "text": "search",
+        "start": 1.57,
+        "end": 1.845
+      },
+      {
+        "text": "box",
+        "start": 1.895,
+        "end": 2.295
+      },
+      {
+        "text": "can",
+        "start": 2.345,
+        "end": 2.495
+      },
+      {
+        "text": "fire",
+        "start": 2.595,
+        "end": 2.945
+      },
+      {
+        "text": "a",
+        "start": 2.995,
+        "end": 3.045
+      },
+      {
+        "text": "request.",
+        "start": 3.095,
+        "end": 4.02
+      },
+      {
+        "text": "The",
+        "start": 4.745,
+        "end": 4.845
+      },
+      {
+        "text": "fix",
+        "start": 4.92,
+        "end": 5.17
+      },
+      {
+        "text": "lives",
+        "start": 5.245,
+        "end": 5.595
+      },
+      {
+        "text": "in",
+        "start": 5.62,
+        "end": 5.695
+      },
+      {
+        "text": "one",
+        "start": 5.745,
+        "end": 5.92
+      },
+      {
+        "text": "small",
+        "start": 5.995,
+        "end": 6.32
+      },
+      {
+        "text": "file.",
+        "start": 6.42,
+        "end": 7.145
+      },
+      {
+        "text": "It",
+        "start": 7.995,
+        "end": 8.07
+      },
+      {
+        "text": "is",
+        "start": 8.12,
+        "end": 8.22
+      },
+      {
+        "text": "a",
+        "start": 8.295,
+        "end": 8.37
+      },
+      {
+        "text": "debounce",
+        "start": 8.445,
+        "end": 8.795
+      },
+      {
+        "text": "function,",
+        "start": 8.845,
+        "end": 9.57
+      },
+      {
+        "text": "and",
+        "start": 9.695,
+        "end": 9.77
+      },
+      {
+        "text": "it",
+        "start": 9.795,
+        "end": 9.87
+      },
+      {
+        "text": "fits",
+        "start": 9.945,
+        "end": 10.195
+      },
+      {
+        "text": "in",
+        "start": 10.245,
+        "end": 10.345
+      },
+      {
+        "text": "ten",
+        "start": 10.42,
+        "end": 10.62
+      },
+      {
+        "text": "lines.",
+        "start": 10.67,
+        "end": 11.495
+      },
+      {
+        "text": "It",
+        "start": 13.96,
+        "end": 14.035
+      },
+      {
+        "text": "takes",
+        "start": 14.085,
+        "end": 14.31
+      },
+      {
+        "text": "a",
+        "start": 14.36,
+        "end": 14.41
+      },
+      {
+        "text": "function,",
+        "start": 14.485,
+        "end": 15.035
+      },
+      {
+        "text": "and",
+        "start": 15.16,
+        "end": 15.235
+      },
+      {
+        "text": "a",
+        "start": 15.31,
+        "end": 15.36
+      },
+      {
+        "text": "delay.",
+        "start": 15.41,
+        "end": 16.235
+      },
+      {
+        "text": "Each",
+        "start": 17.015,
+        "end": 17.19
+      },
+      {
+        "text": "call",
+        "start": 17.24,
+        "end": 17.49
+      },
+      {
+        "text": "clears",
+        "start": 17.565,
+        "end": 17.94
+      },
+      {
+        "text": "the",
+        "start": 17.965,
+        "end": 18.04
+      },
+      {
+        "text": "previous",
+        "start": 18.09,
+        "end": 18.465
+      },
+      {
+        "text": "timer.",
+        "start": 18.54,
+        "end": 19.315
+      },
+      {
+        "text": "Then",
+        "start": 20.01,
+        "end": 20.11
+      },
+      {
+        "text": "it",
+        "start": 20.135,
+        "end": 20.21
+      },
+      {
+        "text": "starts",
+        "start": 20.26,
+        "end": 20.66
+      },
+      {
+        "text": "a",
+        "start": 20.71,
+        "end": 20.735
+      },
+      {
+        "text": "new",
+        "start": 20.785,
+        "end": 20.985
+      },
+      {
+        "text": "one.",
+        "start": 21.035,
+        "end": 21.585
+      },
+      {
+        "text": "Only",
+        "start": 22.065,
+        "end": 22.34
+      },
+      {
+        "text": "the",
+        "start": 22.39,
+        "end": 22.49
+      },
+      {
+        "text": "last",
+        "start": 22.54,
+        "end": 22.815
+      },
+      {
+        "text": "call",
+        "start": 22.865,
+        "end": 23.115
+      },
+      {
+        "text": "survives.",
+        "start": 23.165,
+        "end": 24.14
+      },
+      {
+        "text": "Wrap",
+        "start": 25.225,
+        "end": 25.45
+      },
+      {
+        "text": "your",
+        "start": 25.5,
+        "end": 25.575
+      },
+      {
+        "text": "handler",
+        "start": 25.625,
+        "end": 26.125
+      },
+      {
+        "text": "with",
+        "start": 26.175,
+        "end": 26.325
+      },
+      {
+        "text": "it,",
+        "start": 26.375,
+        "end": 26.775
+      },
+      {
+        "text": "and",
+        "start": 26.9,
+        "end": 26.975
+      },
+      {
+        "text": "the",
+        "start": 27,
+        "end": 27.075
+      },
+      {
+        "text": "search",
+        "start": 27.175,
+        "end": 27.475
+      },
+      {
+        "text": "box",
+        "start": 27.55,
+        "end": 27.875
+      },
+      {
+        "text": "waits",
+        "start": 27.95,
+        "end": 28.225
+      },
+      {
+        "text": "for",
+        "start": 28.275,
+        "end": 28.35
+      },
+      {
+        "text": "you",
+        "start": 28.4,
+        "end": 28.5
+      },
+      {
+        "text": "to",
+        "start": 28.55,
+        "end": 28.625
+      },
+      {
+        "text": "stop",
+        "start": 28.675,
+        "end": 28.95
+      },
+      {
+        "text": "typing.",
+        "start": 29,
+        "end": 29.825
+      },
+      {
+        "text": "Type",
+        "start": 30.87,
+        "end": 31.12
+      },
+      {
+        "text": "five",
+        "start": 31.195,
+        "end": 31.495
+      },
+      {
+        "text": "letters,",
+        "start": 31.545,
+        "end": 32.195
+      },
+      {
+        "text": "and",
+        "start": 32.32,
+        "end": 32.395
+      },
+      {
+        "text": "the",
+        "start": 32.42,
+        "end": 32.495
+      },
+      {
+        "text": "server",
+        "start": 32.595,
+        "end": 32.945
+      },
+      {
+        "text": "hears",
+        "start": 32.995,
+        "end": 33.245
+      },
+      {
+        "text": "one",
+        "start": 33.32,
+        "end": 33.52
+      },
+      {
+        "text": "request.",
+        "start": 33.57,
+        "end": 34.47
+      },
+      {
+        "text": "Remember:",
+        "start": 35.53,
+        "end": 36.03
+      },
+      {
+        "text": "debounce",
+        "start": 36.105,
+        "end": 36.48
+      },
+      {
+        "text": "waits,",
+        "start": 36.555,
+        "end": 36.905
+      },
+      {
+        "text": "throttle",
+        "start": 37.03,
+        "end": 37.405
+      },
+      {
+        "text": "paces.",
+        "start": 37.455,
+        "end": 38.33
+      }
+    ],
+    "tempo": {
+      "bpm": 101.6611,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  }
+}

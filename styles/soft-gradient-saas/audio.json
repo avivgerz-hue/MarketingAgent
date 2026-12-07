@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "voice": "af_heart",
+  "voiceSpeed": 1.0,
+  "mood": "corporate-uplifting",
+  "bpm": 118,
+  "energy": "arc",
+  "sfx": {
+    "density": "normal",
+    "set": "soft",
+    "material": "glass"
+  }
+}

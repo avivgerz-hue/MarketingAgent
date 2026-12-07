@@ -1,0 +1,15 @@
+{
+  "id": "too-fast",
+  "title": "Too fast to read",
+  "why": "Nine words flash for two seconds each. The reading time rule needs twice as long.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "hold-too-short",
+      "severity": "warning",
+      "scene": "one",
+      "layer": "h"
+    }
+  ]
+}

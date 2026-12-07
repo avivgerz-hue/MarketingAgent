@@ -1,0 +1,24 @@
+{
+  "id": "app-demo-northwind",
+  "brief": "A 60 second app demo for Northwind Vault, encrypted backups that restore in minutes, not days.",
+  "genre": "app-demo",
+  "subject": "northwind",
+  "aspect": "9:16",
+  "duration": 60,
+  "style": "soft-gradient-saas",
+  "audio": "music",
+  "seed": 110,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      51,
+      66
+    ],
+    "aspect": "9:16",
+    "genre": "app-demo",
+    "mustHave": [
+      "hook",
+      "device"
+    ]
+  }
+}

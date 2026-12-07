@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "id": "data-story",
+  "title": "Data and chart story",
+  "summary": "One insight per scene. Each chart is typeset like a good newspaper graphic: the story in the headline, the proof in the highlighted mark, numbers formatted for people, a source underneath.",
+  "durations": {
+    "default": 45,
+    "allowed": [20, 30, 45, 60, 90],
+    "note": "Three insights is plenty. A fourth belongs in a second film."
+  },
+  "pacing": {
+    "averageShotSeconds": [5, 8],
+    "minHoldSeconds": 2.5,
+    "maxSceneSeconds": 12,
+    "wordsPerSecond": 2.3,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 3.2,
+    "transitions": ["dissolve", "push", "luma-dissolve"],
+    "notes": "Give a chart time to draw (about 1.5 seconds), time to read (three seconds), then move on. Races and maps need up to six seconds."
+  },
+  "beats": [
+    {
+      "id": "frame",
+      "name": "Frame",
+      "purpose": "Say what the data is about and why anyone should care.",
+      "templates": ["hero-title", "big-number"],
+      "share": [0.08, 0.15],
+      "seconds": [3, 5]
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence",
+      "purpose": "The main chart, with the one thing to see highlighted.",
+      "templates": ["chart"],
+      "share": [0.25, 0.4],
+      "seconds": [6, 10]
+    },
+    {
+      "id": "turn",
+      "name": "The turn",
+      "purpose": "A second chart or callout that complicates or deepens the first.",
+      "templates": ["chart", "insight-callout"],
+      "share": [0.2, 0.35],
+      "seconds": [5, 9]
+    },
+    {
+      "id": "implication",
+      "name": "So what",
+      "purpose": "What the numbers mean for the viewer.",
+      "templates": ["insight-callout", "comparison", "big-number"],
+      "share": [0.12, 0.22],
+      "seconds": [4, 7]
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "purpose": "Source and a final line.",
+      "templates": ["cta-end-card", "hero-title"],
+      "share": [0.05, 0.1],
+      "seconds": [3, 4.5],
+      "optional": true
+    }
+  ],
+  "shotTypes": [
+    {
+      "id": "chart",
+      "templates": ["chart"],
+      "when": "Every chart: choose the form from the question (comparison: bar, change over time: line or area, share: donut, ranking over time: race, geography: map)."
+    },
+    {
+      "id": "number",
+      "templates": ["big-number", "stat-proof"],
+      "when": "One figure carries the whole point."
+    },
+    {
+      "id": "reading",
+      "templates": ["insight-callout"],
+      "when": "Between charts, to say what they mean."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "surprise",
+      "name": "The surprising number",
+      "example": "Revenue grew 3x in two years.",
+      "why": "Lead with the finding; the chart is the proof."
+    },
+    {
+      "id": "contrast",
+      "name": "The contrast",
+      "example": "Everyone is growing. Only one is profitable.",
+      "why": "Sets up a chart that separates them."
+    }
+  ],
+  "hookWindowSeconds": 4,
+  "voiceover": {
+    "use": "usually",
+    "why": "Narration reads the chart for the viewer: what to look at, then what it means.",
+    "voice": "am_michael",
+    "speed": 0.98
+  },
+  "music": {
+    "mood": "minimal-tech",
+    "energy": "calm",
+    "bpm": [88, 108],
+    "level": -18
+  },
+  "sfx": "sparse",
+  "captions": {
+    "default": "optional",
+    "style": "static",
+    "position": "lower-third"
+  },
+  "styles": {
+    "recommended": ["swiss-minimal", "soft-gradient-saas", "editorial-serif", "flat-explainer"],
+    "avoid": ["retro-synthwave", "y2k-chrome"],
+    "why": "Clean, neutral grounds keep color for meaning. Editorial serif gives data a newspaper authority."
+  },
+  "aspects": {
+    "primary": "16:9",
+    "also": ["1:1", "9:16"]
+  },
+  "assets": {
+    "required": [
+      "Data as CSV or JSON, or the numbers inline",
+      "What the data is and where it came from"
+    ],
+    "optional": ["Brand colors", "Logo"]
+  },
+  "script": {
+    "formula": "Finding, evidence, complication, meaning",
+    "steps": [
+      "State the finding first",
+      "Show the chart and name the mark to look at",
+      "Add the complication",
+      "Say what it means",
+      "Cite the source"
+    ],
+    "wordsPerScene": [12, 30]
+  },
+  "mistakes": [
+    "Two insights on one chart",
+    "Highlighting nothing, so the eye wanders",
+    "Axes that start somewhere misleading for bars",
+    "Pie charts with more than five slices",
+    "Raw numbers (4813200) instead of formatted ones (4.8M)",
+    "No source"
+  ],
+  "checklist": [
+    "Is the headline a sentence that is true of the chart?",
+    "Is exactly the mark that proves it highlighted?",
+    "Do bars start at zero?",
+    "Are numbers formatted for people, with units?",
+    "Is the source named?"
+  ]
+}

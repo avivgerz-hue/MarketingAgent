@@ -1,0 +1,39 @@
+{
+  "file": "/home/user/MarketingAgent/examples/app-demo-flagship/audio/mix.wav",
+  "seconds": 36.133,
+  "target": {
+    "name": "social",
+    "lufs": -14,
+    "truePeakDb": -1
+  },
+  "measured": {
+    "integratedLufs": -14.1,
+    "truePeakDb": -1.4,
+    "loudnessRange": 1.6,
+    "samplePeakDb": -1.38,
+    "clippedSamples": 0
+  },
+  "passes": [
+    {
+      "targetLufs": -14,
+      "targetTp": -1.4,
+      "integratedLufs": -14.1,
+      "loudnessRange": 1.6,
+      "truePeakDb": -1.4
+    }
+  ],
+  "gains": {
+    "voiceDb": 5.28,
+    "musicDb": 0.98,
+    "sfxDb": 0
+  },
+  "pass": true,
+  "balance": {
+    "voiceToMusicDb": 11.58,
+    "musicDuckDb": 6.89
+  },
+  "ducking": {
+    "ratio": 20,
+    "measuredDb": 6.89
+  }
+}

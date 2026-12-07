@@ -1,0 +1,3 @@
+Make a 45 second demo of our web dashboard at http://localhost:3000 showing how to create a project and invite a teammate.
+Show the checkout flow of our shop app in 30 seconds, from cart to receipt, for the App Store preview.
+Record a 60 second walkthrough of our admin panel: log in, filter orders, export a CSV.

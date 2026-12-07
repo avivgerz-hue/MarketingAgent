@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "voice": "af_nova",
+  "voiceSpeed": 1.0,
+  "mood": "synthwave",
+  "bpm": 104,
+  "energy": "arc",
+  "sfx": {
+    "density": "normal",
+    "set": "digital",
+    "material": "synth"
+  }
+}

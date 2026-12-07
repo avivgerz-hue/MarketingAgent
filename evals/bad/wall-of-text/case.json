@@ -1,0 +1,15 @@
+{
+  "id": "wall-of-text",
+  "title": "A wall of text",
+  "why": "Forty words in one block. Nobody reads a paragraph in eight seconds.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "wall-of-text",
+      "severity": "error",
+      "scene": "wall",
+      "layer": "para"
+    }
+  ]
+}

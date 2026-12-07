@@ -1,0 +1,24 @@
+{
+  "id": "product-launch-fernly",
+  "brief": "A 30 second product launch for Fernly, a plant care app that tells you exactly when each plant needs water.",
+  "genre": "product-launch",
+  "subject": "fernly",
+  "aspect": "1:1",
+  "duration": 30,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 104,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      25.5,
+      33
+    ],
+    "aspect": "1:1",
+    "genre": "product-launch",
+    "mustHave": [
+      "hook",
+      "cta"
+    ]
+  }
+}

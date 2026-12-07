@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "voice": "bf_alice",
+  "voiceSpeed": 0.96,
+  "mood": "emotional-piano",
+  "bpm": 84,
+  "energy": "calm",
+  "sfx": {
+    "density": "sparse",
+    "set": "paper",
+    "material": "paper"
+  }
+}

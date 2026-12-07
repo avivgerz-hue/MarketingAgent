@@ -1,0 +1,178 @@
+{
+ "version": 1,
+ "mood": "corporate-uplifting",
+ "key": "F major",
+ "bpm": 73.695,
+ "requestedBpm": 72,
+ "bpmAdjusted": true,
+ "beatsPerBar": 4,
+ "duration": 32.56666666666667,
+ "offset": 0.0,
+ "beats": [
+  0.0,
+  0.8142,
+  1.6283,
+  2.4425,
+  3.2567,
+  4.0708,
+  4.885,
+  5.6992,
+  6.5133,
+  7.3275,
+  8.1417,
+  8.9558,
+  9.77,
+  10.5842,
+  11.3983,
+  12.2125,
+  13.0267,
+  13.8408,
+  14.655,
+  15.4692,
+  16.2833,
+  17.0975,
+  17.9117,
+  18.7258,
+  19.54,
+  20.3542,
+  21.1683,
+  21.9825,
+  22.7967,
+  23.6108,
+  24.425,
+  25.2392,
+  26.0533,
+  26.8675,
+  27.6817,
+  28.4958,
+  29.31,
+  30.1242,
+  30.9383,
+  31.7525
+ ],
+ "downbeats": [
+  0.0,
+  3.2567,
+  6.5133,
+  9.77,
+  13.0267,
+  16.2833,
+  19.54,
+  22.7967,
+  26.0533,
+  29.31
+ ],
+ "bars": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 3.2567,
+   "chord": "vi",
+   "energy": 0.299
+  },
+  {
+   "index": 1,
+   "start": 3.2567,
+   "end": 6.5133,
+   "chord": "IV",
+   "energy": 0.401
+  },
+  {
+   "index": 2,
+   "start": 6.5133,
+   "end": 9.77,
+   "chord": "I",
+   "energy": 0.526
+  },
+  {
+   "index": 3,
+   "start": 9.77,
+   "end": 13.0267,
+   "chord": "V",
+   "energy": 0.626
+  },
+  {
+   "index": 4,
+   "start": 13.0267,
+   "end": 16.2833,
+   "chord": "vi",
+   "energy": 0.687
+  },
+  {
+   "index": 5,
+   "start": 16.2833,
+   "end": 19.54,
+   "chord": "vi",
+   "energy": 0.747
+  },
+  {
+   "index": 6,
+   "start": 19.54,
+   "end": 22.7967,
+   "chord": "IV",
+   "energy": 0.795
+  },
+  {
+   "index": 7,
+   "start": 22.7967,
+   "end": 26.0533,
+   "chord": "V",
+   "energy": 0.82
+  },
+  {
+   "index": 8,
+   "start": 26.0533,
+   "end": 29.31,
+   "chord": "vi",
+   "energy": 0.649
+  },
+  {
+   "index": 9,
+   "start": 29.31,
+   "end": 32.5667,
+   "chord": "I",
+   "energy": 0.436
+  }
+ ],
+ "sections": [
+  {
+   "label": "intro",
+   "startBar": 0,
+   "endBar": 0,
+   "start": 0.0,
+   "end": 3.2567,
+   "energy": 0.299
+  },
+  {
+   "label": "build",
+   "startBar": 1,
+   "endBar": 3,
+   "start": 3.2567,
+   "end": 13.0267,
+   "energy": 0.517
+  },
+  {
+   "label": "payoff",
+   "startBar": 4,
+   "endBar": 7,
+   "start": 13.0267,
+   "end": 26.0533,
+   "energy": 0.762
+  },
+  {
+   "label": "outro",
+   "startBar": 8,
+   "endBar": 9,
+   "start": 26.0533,
+   "end": 32.5667,
+   "energy": 0.542
+  }
+ ],
+ "hits": [],
+ "progression": [
+  "vi",
+  "IV",
+  "I",
+  "V"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "banding",
+  "title": "Gradient banding",
+  "why": "A dark background image is a gradient with only 16 levels and no dithering, so it shows steps.",
+  "stage": "pixels",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "banding",
+      "severity": "warning",
+      "scene": "ramp"
+    }
+  ],
+  "setupArgs": ["ramp"]
+}

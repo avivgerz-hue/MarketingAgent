@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "unsafe-9x16",
+    "fps": 30,
+    "aspects": ["9:16"],
+    "seed": 1,
+    "genre": "vertical-short"
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "edge",
+      "duration": 4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Look right",
+            "fit": "shrink"
+          },
+          "layout": {
+            "frame": "full",
+            "box": {
+              "col": 9,
+              "span": 4,
+              "row": 8,
+              "rows": 2
+            },
+            "valign": "center",
+            "align": "end"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.1,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

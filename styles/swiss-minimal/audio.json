@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "voice": "af_alloy",
+  "voiceSpeed": 1.0,
+  "mood": "minimal-tech",
+  "bpm": 112,
+  "energy": "steady",
+  "sfx": {
+    "density": "sparse",
+    "set": "clean",
+    "material": "digital"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "data-story-ledgerly",
+  "brief": "A 45 second data story for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "data-story",
+  "subject": "ledgerly",
+  "aspect": "16:9",
+  "duration": 45,
+  "style": "soft-gradient-saas",
+  "audio": "music",
+  "seed": 127,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      38.3,
+      49.5
+    ],
+    "aspect": "16:9",
+    "genre": "data-story",
+    "mustHave": [
+      "hook",
+      "chart"
+    ]
+  }
+}

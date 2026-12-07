@@ -1,0 +1,24 @@
+{
+  "id": "code-walkthrough-northwind",
+  "brief": "A 90 second code walkthrough for Northwind Vault, encrypted backups that restore in minutes, not days.",
+  "genre": "code-walkthrough",
+  "subject": "northwind",
+  "aspect": "1:1",
+  "duration": 90,
+  "style": "terminal-code",
+  "audio": "music",
+  "seed": 140,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      76.5,
+      99
+    ],
+    "aspect": "1:1",
+    "genre": "code-walkthrough",
+    "mustHave": [
+      "hook",
+      "code"
+    ]
+  }
+}

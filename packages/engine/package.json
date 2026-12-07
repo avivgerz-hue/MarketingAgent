@@ -1,0 +1,26 @@
+{
+  "name": "@marketingagent/engine",
+  "version": "0.0.1",
+  "description": "Render engine interface, HyperFrames adapter, media tools and system doctor.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "hyperframes": "0.9.104"
+  }
+}

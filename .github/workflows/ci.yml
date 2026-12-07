@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, typecheck, test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    env:
+      MARKETINGAGENT_REQUIRE_TOOLS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the repo check reads commit messages
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install FFmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: Install FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Doctor
+        run: node packages/cli/bin/marketingagent.mjs doctor
+        continue-on-error: true # informational here; the tests below are the gate
+
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: License check
+        run: pnpm check:licenses
+
+  render-linux:
+    name: Smoke test and offline proof (Linux)
+    runs-on: ubuntu-latest
+    needs: checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Smoke test
+        run: node packages/cli/bin/marketingagent.mjs doctor --smoke-test
+      - name: "Determinism (rule 2): the same frame in two processes has identical pixels"
+        run: pnpm check:determinism
+      - name: Allow network namespaces for the offline proof
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Offline render proof (rule 1)
+        run: pnpm check:offline
+
+  audio:
+    name: Python audio (3.12)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: audio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.11.32
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        working-directory: .
+      - run: uv sync --frozen
+      # FFmpeg is required here: the mix, loudness and spectrogram tests must run, not skip.
+      # The voice model is not downloaded in CI; those tests use the mock voice instead.
+      - run: uv run pytest
+        env:
+          MARKETINGAGENT_REQUIRE_TOOLS: "1"
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+
+  evals:
+    name: Evals (quick subset), ratchet and the bad film museum
+    runs-on: ubuntu-latest
+    needs: checks
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.11.32
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: cd audio && uv sync --frozen
+      - name: The bad film museum
+        run: npx vitest run evals/test/museum.test.ts
+        env:
+          MARKETINGAGENT_REQUIRE_TOOLS: "1"
+      - name: Quick eval against the baseline (fails on a regression)
+        run: pnpm eval --subset quick
+      - name: The ratchet test sees the run
+        run: npx vitest run evals/test/ratchet.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/latest.json

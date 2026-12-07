@@ -1,0 +1,24 @@
+{
+  "id": "product-launch-pulsebeat",
+  "brief": "A 90 second product launch for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "product-launch",
+  "subject": "pulsebeat",
+  "aspect": "9:16",
+  "duration": 90,
+  "style": "editorial-serif",
+  "audio": "music",
+  "seed": 103,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      76.5,
+      99
+    ],
+    "aspect": "9:16",
+    "genre": "product-launch",
+    "mustHave": [
+      "hook",
+      "cta"
+    ]
+  }
+}

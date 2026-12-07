@@ -1,0 +1,24 @@
+{
+  "id": "code-walkthrough-ledgerly",
+  "brief": "A 60 second code walkthrough for Ledgerly, invoicing software for freelancers who hate chasing payments.",
+  "genre": "code-walkthrough",
+  "subject": "ledgerly",
+  "aspect": "16:9",
+  "duration": 60,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 137,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      51,
+      66
+    ],
+    "aspect": "16:9",
+    "genre": "code-walkthrough",
+    "mustHave": [
+      "hook",
+      "code"
+    ]
+  }
+}

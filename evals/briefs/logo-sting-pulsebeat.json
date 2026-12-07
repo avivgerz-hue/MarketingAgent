@@ -1,0 +1,23 @@
+{
+  "id": "logo-sting-pulsebeat",
+  "brief": "A 3 second logo sting for Pulsebeat, an observability tool that finds the slow query before your users do.",
+  "genre": "logo-sting",
+  "subject": "pulsebeat",
+  "aspect": "1:1",
+  "duration": 3,
+  "style": "y2k-chrome",
+  "audio": "music",
+  "seed": 133,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      2.5,
+      3.3
+    ],
+    "aspect": "1:1",
+    "genre": "logo-sting",
+    "mustHave": [
+      "logo"
+    ]
+  }
+}

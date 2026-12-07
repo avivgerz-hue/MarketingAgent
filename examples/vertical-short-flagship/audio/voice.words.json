@@ -1,0 +1,497 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.25,
+   "end": 0.35,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "videos",
+   "start": 0.4,
+   "end": 0.75,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "are",
+   "start": 0.775,
+   "end": 0.85,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "too",
+   "start": 0.9,
+   "end": 1.05,
+   "line": "hook",
+   "index": 3
+  },
+  {
+   "text": "slow.",
+   "start": 1.1,
+   "end": 1.575,
+   "line": "hook",
+   "index": 4
+  },
+  {
+   "text": "Here",
+   "start": 2.135,
+   "end": 2.285,
+   "line": "intro",
+   "index": 0
+  },
+  {
+   "text": "are",
+   "start": 2.31,
+   "end": 2.385,
+   "line": "intro",
+   "index": 1
+  },
+  {
+   "text": "three",
+   "start": 2.485,
+   "end": 2.66,
+   "line": "intro",
+   "index": 2
+  },
+  {
+   "text": "mistakes",
+   "start": 2.685,
+   "end": 3.085,
+   "line": "intro",
+   "index": 3
+  },
+  {
+   "text": "killing",
+   "start": 3.135,
+   "end": 3.385,
+   "line": "intro",
+   "index": 4
+  },
+  {
+   "text": "your",
+   "start": 3.41,
+   "end": 3.485,
+   "line": "intro",
+   "index": 5
+  },
+  {
+   "text": "reach.",
+   "start": 3.535,
+   "end": 4.06,
+   "line": "intro",
+   "index": 6
+  },
+  {
+   "text": "One.",
+   "start": 4.595,
+   "end": 5.12,
+   "line": "one",
+   "index": 0
+  },
+  {
+   "text": "You",
+   "start": 5.59,
+   "end": 5.69,
+   "line": "one",
+   "index": 1
+  },
+  {
+   "text": "start",
+   "start": 5.74,
+   "end": 5.99,
+   "line": "one",
+   "index": 2
+  },
+  {
+   "text": "with",
+   "start": 6.015,
+   "end": 6.115,
+   "line": "one",
+   "index": 3
+  },
+  {
+   "text": "an",
+   "start": 6.14,
+   "end": 6.19,
+   "line": "one",
+   "index": 4
+  },
+  {
+   "text": "intro.",
+   "start": 6.24,
+   "end": 6.84,
+   "line": "one",
+   "index": 5
+  },
+  {
+   "text": "Nobody",
+   "start": 7.335,
+   "end": 7.66,
+   "line": "one",
+   "index": 6
+  },
+  {
+   "text": "waits",
+   "start": 7.71,
+   "end": 7.935,
+   "line": "one",
+   "index": 7
+  },
+  {
+   "text": "for",
+   "start": 7.985,
+   "end": 8.06,
+   "line": "one",
+   "index": 8
+  },
+  {
+   "text": "your",
+   "start": 8.085,
+   "end": 8.16,
+   "line": "one",
+   "index": 9
+  },
+  {
+   "text": "logo.",
+   "start": 8.21,
+   "end": 8.76,
+   "line": "one",
+   "index": 10
+  },
+  {
+   "text": "Two.",
+   "start": 9.29,
+   "end": 9.765,
+   "line": "two",
+   "index": 0
+  },
+  {
+   "text": "Your",
+   "start": 10.285,
+   "end": 10.385,
+   "line": "two",
+   "index": 1
+  },
+  {
+   "text": "captions",
+   "start": 10.435,
+   "end": 10.86,
+   "line": "two",
+   "index": 2
+  },
+  {
+   "text": "are",
+   "start": 10.885,
+   "end": 10.935,
+   "line": "two",
+   "index": 3
+  },
+  {
+   "text": "tiny.",
+   "start": 10.985,
+   "end": 11.56,
+   "line": "two",
+   "index": 4
+  },
+  {
+   "text": "Most",
+   "start": 12.03,
+   "end": 12.255,
+   "line": "two",
+   "index": 5
+  },
+  {
+   "text": "people",
+   "start": 12.305,
+   "end": 12.555,
+   "line": "two",
+   "index": 6
+  },
+  {
+   "text": "watch",
+   "start": 12.605,
+   "end": 12.805,
+   "line": "two",
+   "index": 7
+  },
+  {
+   "text": "on",
+   "start": 12.83,
+   "end": 12.93,
+   "line": "two",
+   "index": 8
+  },
+  {
+   "text": "mute.",
+   "start": 12.98,
+   "end": 13.48,
+   "line": "two",
+   "index": 9
+  },
+  {
+   "text": "Three.",
+   "start": 14.0351,
+   "end": 14.6101,
+   "line": "three",
+   "index": 0
+  },
+  {
+   "text": "Every",
+   "start": 15.0851,
+   "end": 15.3351,
+   "line": "three",
+   "index": 1
+  },
+  {
+   "text": "scene",
+   "start": 15.3851,
+   "end": 15.5601,
+   "line": "three",
+   "index": 2
+  },
+  {
+   "text": "lasts",
+   "start": 15.5851,
+   "end": 15.8351,
+   "line": "three",
+   "index": 3
+  },
+  {
+   "text": "too",
+   "start": 15.8851,
+   "end": 16.0351,
+   "line": "three",
+   "index": 4
+  },
+  {
+   "text": "long.",
+   "start": 16.0851,
+   "end": 16.5851,
+   "line": "three",
+   "index": 5
+  },
+  {
+   "text": "Cut",
+   "start": 17.0401,
+   "end": 17.2401,
+   "line": "three",
+   "index": 6
+  },
+  {
+   "text": "every",
+   "start": 17.2901,
+   "end": 17.5401,
+   "line": "three",
+   "index": 7
+  },
+  {
+   "text": "two",
+   "start": 17.5901,
+   "end": 17.7401,
+   "line": "three",
+   "index": 8
+  },
+  {
+   "text": "seconds.",
+   "start": 17.7901,
+   "end": 18.4401,
+   "line": "three",
+   "index": 9
+  },
+  {
+   "text": "Fix",
+   "start": 18.9551,
+   "end": 19.1801,
+   "line": "fix",
+   "index": 0
+  },
+  {
+   "text": "these,",
+   "start": 19.2301,
+   "end": 19.5301,
+   "line": "fix",
+   "index": 1
+  },
+  {
+   "text": "and",
+   "start": 19.6051,
+   "end": 19.6801,
+   "line": "fix",
+   "index": 2
+  },
+  {
+   "text": "watch",
+   "start": 19.7301,
+   "end": 19.9551,
+   "line": "fix",
+   "index": 3
+  },
+  {
+   "text": "your",
+   "start": 19.9801,
+   "end": 20.0551,
+   "line": "fix",
+   "index": 4
+  },
+  {
+   "text": "views",
+   "start": 20.1051,
+   "end": 20.3551,
+   "line": "fix",
+   "index": 5
+  },
+  {
+   "text": "climb.",
+   "start": 20.4051,
+   "end": 20.9051,
+   "line": "fix",
+   "index": 6
+  },
+  {
+   "text": "And",
+   "start": 21.4651,
+   "end": 21.5401,
+   "line": "loop",
+   "index": 0
+  },
+  {
+   "text": "that",
+   "start": 21.5901,
+   "end": 21.8651,
+   "line": "loop",
+   "index": 1
+  },
+  {
+   "text": "is",
+   "start": 21.9151,
+   "end": 21.9901,
+   "line": "loop",
+   "index": 2
+  },
+  {
+   "text": "exactly",
+   "start": 22.0401,
+   "end": 22.5401,
+   "line": "loop",
+   "index": 3
+  },
+  {
+   "text": "why",
+   "start": 22.5901,
+   "end": 22.7151,
+   "line": "loop",
+   "index": 4
+  },
+  {
+   "text": "your",
+   "start": 22.7401,
+   "end": 22.8151,
+   "line": "loop",
+   "index": 5
+  },
+  {
+   "text": "videos",
+   "start": 22.8651,
+   "end": 23.2151,
+   "line": "loop",
+   "index": 6
+  },
+  {
+   "text": "are",
+   "start": 23.2401,
+   "end": 23.2901,
+   "line": "loop",
+   "index": 7
+  },
+  {
+   "text": "too",
+   "start": 23.3401,
+   "end": 23.4901,
+   "line": "loop",
+   "index": 8
+  },
+  {
+   "text": "slow.",
+   "start": 23.5651,
+   "end": 24.0901,
+   "line": "loop",
+   "index": 9
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your videos are too slow.",
+   "voice": "af_heart",
+   "speed": 1.12,
+   "start": 0.2,
+   "end": 1.725,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "intro",
+   "text": "Here are three mistakes killing your reach.",
+   "voice": "af_heart",
+   "speed": 1.12,
+   "start": 2.075,
+   "end": 4.21,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "one",
+   "text": "One. You start with an intro. Nobody waits for your logo.",
+   "voice": "af_heart",
+   "speed": 1.12,
+   "start": 4.51,
+   "end": 8.91,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "two",
+   "text": "Two. Your captions are tiny. Most people watch on mute.",
+   "voice": "af_heart",
+   "speed": 1.12,
+   "start": 9.21,
+   "end": 13.6301,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "three",
+   "text": "Three. Every scene lasts too long. Cut every two seconds.",
+   "voice": "af_heart",
+   "speed": 1.12,
+   "start": 13.9301,
+   "end": 18.5901,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "fix",
+   "text": "Fix these, and watch your views climb.",
+   "voice": "af_heart",
+   "speed": 1.12,
+   "start": 18.8901,
+   "end": 21.0551,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "loop",
+   "text": "And that is exactly why your videos are too slow.",
+   "voice": "af_heart",
+   "speed": 1.12,
+   "start": 21.4051,
+   "end": 24.2401,
+   "cached": false,
+   "unknownWords": []
+  }
+ ]
+}

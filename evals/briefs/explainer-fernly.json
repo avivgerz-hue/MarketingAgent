@@ -1,0 +1,23 @@
+{
+  "id": "explainer-fernly",
+  "brief": "A 45 second explainer for Fernly, a plant care app that tells you exactly when each plant needs water.",
+  "genre": "explainer",
+  "subject": "fernly",
+  "aspect": "9:16",
+  "duration": 45,
+  "style": "playful-cartoon",
+  "audio": "music",
+  "seed": 114,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      38.3,
+      49.5
+    ],
+    "aspect": "9:16",
+    "genre": "explainer",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

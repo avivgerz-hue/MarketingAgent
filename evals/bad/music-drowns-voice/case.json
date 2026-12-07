@@ -1,0 +1,16 @@
+{
+  "id": "music-drowns-voice",
+  "title": "Music drowns the voice",
+  "why": "The voice stem is 18 dB under the music while it speaks.",
+  "stage": "audio",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "music-drowns-voice",
+      "severity": "error",
+      "scene": "a",
+      "layer": "music"
+    }
+  ],
+  "setupArgs": ["drowns"]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "kinetic-type-fernly",
+  "brief": "A 15 second kinetic type for Fernly, a plant care app that tells you exactly when each plant needs water.",
+  "genre": "kinetic-type",
+  "subject": "fernly",
+  "aspect": "1:1",
+  "duration": 15,
+  "style": "y2k-chrome",
+  "audio": "music",
+  "seed": 119,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      12.8,
+      16.5
+    ],
+    "aspect": "1:1",
+    "genre": "kinetic-type",
+    "mustHave": [
+      "hook"
+    ]
+  }
+}

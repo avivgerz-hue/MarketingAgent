@@ -1,0 +1,15 @@
+{
+  "id": "text-in-caption-band",
+  "title": "Text in the caption band",
+  "why": "A headline sits on rows 10 to 12, where the burned in captions appear.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "caption-collision",
+      "severity": "error",
+      "scene": "low",
+      "layer": "h"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Every command
+
+The short list is in `SKILL.md`. This is all of them, with the options that matter. `marketingagent <command> --help` lists every option.
+
+```bash
+marketingagent intake "<brief>"
+marketingagent concepts "<brief>" [--n 3] [--out concepts.json]
+marketingagent concepts --check [concepts.json]
+marketingagent concepts --pick <id> [concepts.json] --dir my-film [--force]
+marketingagent storyboard [concepts.json] [--concept id,id] [--aspect 16:9|9:16|1:1] [--out storyboard.png]
+marketingagent variants [scene] [--n 4] [--seed 1] [--out variants.png] [--apply v3]
+marketingagent retime [--lead 0.3] [--hold 2.6] [--to 30] [--dry-run]
+marketingagent copy [--aspect 16:9]
+marketingagent icons [word]
+marketingagent lexicon [--add Streakly --say "streak lee"] [--remove word] [--check]
+marketingagent sfx [--auto|--classic] [--density sparse|normal|rich|off]
+marketingagent init "My Film" --dir my-film
+marketingagent animators list
+marketingagent animators show scramble
+marketingagent components
+marketingagent components --sheet [--pack soft-gradient-saas] [--aspect 16:9|9:16|1:1] [--master] [--out sheet.png]
+marketingagent genres list
+marketingagent genres show product-launch
+marketingagent genres plan vertical-short --duration 30
+marketingagent genres validate
+marketingagent templates list [--genre explainer]
+marketingagent templates show chart
+marketingagent templates example hero-title
+marketingagent capture capture.json [--out captures]
+marketingagent safezones list
+marketingagent safezones overlay frame.png --platform tiktok [--out frame.safe.png]
+marketingagent voice [--list] [--voice af_heart] [--speed 1]
+marketingagent music [--list] [--mood lo-fi] [--bpm 100] [--seed 3] [--provider auto|procedural|acestep]
+marketingagent snap [--tolerance 0.15] [--dry-run]
+marketingagent captions [--aspect 16:9|9:16|all]
+marketingagent mix [--target social|streaming|broadcast|podcast] [--no-verify]
+marketingagent inspect audio/mix.wav --out review/mix.png
+marketingagent doctor --audio [--install-models]
+marketingagent styles list [--fonts]
+marketingagent styles validate [pack]
+marketingagent preview --styles swiss-minimal,cinematic-dark [--scene hook] [--at 2.5] [--master] [--motion 3] [--out sheet.png]
+marketingagent brand logo.svg [--colors "#ff5a2c,#1f6feb"] [--pack swiss-minimal] [--apply]
+marketingagent grid a.mp4 b.mp4 --labels A,B [--columns 2] [--title "One prompt"] [--size 1920x1080] [--out grid.mp4]
+marketingagent check [--style cinematic-dark] [--aspect 9:16|all] [--browser] [--platform tiktok|reels|shorts|all]
+marketingagent render [--style cinematic-dark] [--animatic|--draft|--master|--4k] [--no-finish] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--no-audio] [--output out.mp4]
+marketingagent critique [--scene hook] [--aspect 16:9|9:16|1:1|all] [--no-render] [--no-images] [--animatic] [--platform tiktok|reels|shorts|all] [--verify]
+marketingagent sheet [--aspect all] [--at 1.5,4,7] [--out sheet.png]
+marketingagent still --at 3.2 [--aspect 9:16] [--master] [--out frame.png]
+marketingagent export --format gif --aspect 16:9 [--max-mb 8] [--gif-width 640] [--gif-fps 15]
+marketingagent frames out.mp4 --at 1,2,3 --sheet frames.png
+marketingagent lint ./some-html-project
+marketingagent render-html ./some-html-project -o out.mp4
+marketingagent title-card --title "Acme" --tagline "Invoices without the chase" --render card.mp4
+marketingagent snapshot ./some-html-project --at 0.5,2
+```
+
+- Run project commands inside the project folder, or pass the folder as the first argument.
+- `render` defaults to `--draft`. Use `--master` for delivery and `--workers 1` on weak machines.
+- Render output is `renders/<aspect>/<id>-<mode>.mp4`. Exports go to `exports/`. If `audio/mix.wav`
+  exists, every render has it as AAC sound and the burned in captions; `--no-audio` leaves it out.
+- Draft renders are for iterating; judge grain and blur at `--master`. `--animatic` (480p, 12 fps, beats and hit points burned in) is
+  the fastest look, for timing and structure.
+  `--style <pack>` on `render`, `check`, `sheet`, `still` and `export` tries a pack without editing the file.
+- `render-html`, `lint`, `snapshot` and `title-card` work on raw HTML compositions. Prefer
+  `video.json` for anything with more than one scene.

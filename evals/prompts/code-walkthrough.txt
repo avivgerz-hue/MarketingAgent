@@ -1,0 +1,3 @@
+Make a 60 second video explaining this debounce function line by line, then showing the diff that uses it.
+Create a walkthrough of how to set up a Python virtual environment and install requirements, with the terminal.
+Explain Big O notation in 90 seconds with the formula for a nested loop and a short code example.

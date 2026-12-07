@@ -1,0 +1,634 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "Remote",
+   "start": 0.545,
+   "end": 0.92,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "work",
+   "start": 0.97,
+   "end": 1.195,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "did",
+   "start": 1.245,
+   "end": 1.345,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "not",
+   "start": 1.395,
+   "end": 1.595,
+   "line": "hook",
+   "index": 3
+  },
+  {
+   "text": "disappear.",
+   "start": 1.645,
+   "end": 2.57,
+   "line": "hook",
+   "index": 4
+  },
+  {
+   "text": "It",
+   "start": 3.09,
+   "end": 3.19,
+   "line": "hook",
+   "index": 5
+  },
+  {
+   "text": "settled.",
+   "start": 3.265,
+   "end": 4.04,
+   "line": "hook",
+   "index": 6
+  },
+  {
+   "text": "Before",
+   "start": 5.09,
+   "end": 5.44,
+   "line": "rise",
+   "index": 0
+  },
+  {
+   "text": "2020,",
+   "start": 5.49,
+   "end": 6.515,
+   "line": "rise",
+   "index": 1
+  },
+  {
+   "text": "five",
+   "start": 6.74,
+   "end": 7.04,
+   "line": "rise",
+   "index": 2
+  },
+  {
+   "text": "percent",
+   "start": 7.09,
+   "end": 7.39,
+   "line": "rise",
+   "index": 3
+  },
+  {
+   "text": "of",
+   "start": 7.415,
+   "end": 7.49,
+   "line": "rise",
+   "index": 4
+  },
+  {
+   "text": "workdays",
+   "start": 7.54,
+   "end": 8.09,
+   "line": "rise",
+   "index": 5
+  },
+  {
+   "text": "were",
+   "start": 8.14,
+   "end": 8.215,
+   "line": "rise",
+   "index": 6
+  },
+  {
+   "text": "at",
+   "start": 8.265,
+   "end": 8.315,
+   "line": "rise",
+   "index": 7
+  },
+  {
+   "text": "home.",
+   "start": 8.39,
+   "end": 9.14,
+   "line": "rise",
+   "index": 8
+  },
+  {
+   "text": "By",
+   "start": 9.605,
+   "end": 9.73,
+   "line": "rise",
+   "index": 9
+  },
+  {
+   "text": "2021,",
+   "start": 9.78,
+   "end": 10.73,
+   "line": "rise",
+   "index": 10
+  },
+  {
+   "text": "forty",
+   "start": 10.88,
+   "end": 11.205,
+   "line": "rise",
+   "index": 11
+  },
+  {
+   "text": "two.",
+   "start": 11.28,
+   "end": 11.88,
+   "line": "rise",
+   "index": 12
+  },
+  {
+   "text": "Then",
+   "start": 12.78,
+   "end": 12.955,
+   "line": "hold",
+   "index": 0
+  },
+  {
+   "text": "it",
+   "start": 13.005,
+   "end": 13.105,
+   "line": "hold",
+   "index": 1
+  },
+  {
+   "text": "eased,",
+   "start": 13.18,
+   "end": 13.88,
+   "line": "hold",
+   "index": 2
+  },
+  {
+   "text": "and",
+   "start": 14.005,
+   "end": 14.08,
+   "line": "hold",
+   "index": 3
+  },
+  {
+   "text": "has",
+   "start": 14.105,
+   "end": 14.255,
+   "line": "hold",
+   "index": 4
+  },
+  {
+   "text": "held",
+   "start": 14.305,
+   "end": 14.53,
+   "line": "hold",
+   "index": 5
+  },
+  {
+   "text": "near",
+   "start": 14.58,
+   "end": 14.755,
+   "line": "hold",
+   "index": 6
+  },
+  {
+   "text": "twenty",
+   "start": 14.83,
+   "end": 15.105,
+   "line": "hold",
+   "index": 7
+  },
+  {
+   "text": "seven",
+   "start": 15.18,
+   "end": 15.455,
+   "line": "hold",
+   "index": 8
+  },
+  {
+   "text": "percent",
+   "start": 15.505,
+   "end": 15.88,
+   "line": "hold",
+   "index": 9
+  },
+  {
+   "text": "ever",
+   "start": 15.93,
+   "end": 16.155,
+   "line": "hold",
+   "index": 10
+  },
+  {
+   "text": "since.",
+   "start": 16.255,
+   "end": 17.005,
+   "line": "hold",
+   "index": 11
+  },
+  {
+   "text": "But",
+   "start": 18.225,
+   "end": 18.325,
+   "line": "split",
+   "index": 0
+  },
+  {
+   "text": "the",
+   "start": 18.35,
+   "end": 18.45,
+   "line": "split",
+   "index": 1
+  },
+  {
+   "text": "average",
+   "start": 18.55,
+   "end": 18.925,
+   "line": "split",
+   "index": 2
+  },
+  {
+   "text": "hides",
+   "start": 19.0,
+   "end": 19.325,
+   "line": "split",
+   "index": 3
+  },
+  {
+   "text": "a",
+   "start": 19.375,
+   "end": 19.425,
+   "line": "split",
+   "index": 4
+  },
+  {
+   "text": "split.",
+   "start": 19.5,
+   "end": 20.225,
+   "line": "split",
+   "index": 5
+  },
+  {
+   "text": "In",
+   "start": 20.735,
+   "end": 20.835,
+   "line": "split",
+   "index": 6
+  },
+  {
+   "text": "tech,",
+   "start": 20.91,
+   "end": 21.21,
+   "line": "split",
+   "index": 7
+  },
+  {
+   "text": "six",
+   "start": 21.335,
+   "end": 21.585,
+   "line": "split",
+   "index": 8
+  },
+  {
+   "text": "in",
+   "start": 21.635,
+   "end": 21.735,
+   "line": "split",
+   "index": 9
+  },
+  {
+   "text": "ten",
+   "start": 21.81,
+   "end": 22.035,
+   "line": "split",
+   "index": 10
+  },
+  {
+   "text": "days",
+   "start": 22.085,
+   "end": 22.435,
+   "line": "split",
+   "index": 11
+  },
+  {
+   "text": "are",
+   "start": 22.485,
+   "end": 22.535,
+   "line": "split",
+   "index": 12
+  },
+  {
+   "text": "remote.",
+   "start": 22.585,
+   "end": 23.335,
+   "line": "split",
+   "index": 13
+  },
+  {
+   "text": "In",
+   "start": 23.845,
+   "end": 23.945,
+   "line": "split",
+   "index": 14
+  },
+  {
+   "text": "retail,",
+   "start": 23.995,
+   "end": 24.42,
+   "line": "split",
+   "index": 15
+  },
+  {
+   "text": "five",
+   "start": 24.52,
+   "end": 24.82,
+   "line": "split",
+   "index": 16
+  },
+  {
+   "text": "percent.",
+   "start": 24.87,
+   "end": 25.67,
+   "line": "split",
+   "index": 17
+  },
+  {
+   "text": "Across",
+   "start": 26.92,
+   "end": 27.27,
+   "line": "mix",
+   "index": 0
+  },
+  {
+   "text": "all",
+   "start": 27.345,
+   "end": 27.545,
+   "line": "mix",
+   "index": 1
+  },
+  {
+   "text": "workers,",
+   "start": 27.595,
+   "end": 28.22,
+   "line": "mix",
+   "index": 2
+  },
+  {
+   "text": "half",
+   "start": 28.37,
+   "end": 28.62,
+   "line": "mix",
+   "index": 3
+  },
+  {
+   "text": "are",
+   "start": 28.645,
+   "end": 28.695,
+   "line": "mix",
+   "index": 4
+  },
+  {
+   "text": "on",
+   "start": 28.745,
+   "end": 28.895,
+   "line": "mix",
+   "index": 5
+  },
+  {
+   "text": "site,",
+   "start": 28.995,
+   "end": 29.345,
+   "line": "mix",
+   "index": 6
+  },
+  {
+   "text": "three",
+   "start": 29.47,
+   "end": 29.67,
+   "line": "mix",
+   "index": 7
+  },
+  {
+   "text": "in",
+   "start": 29.72,
+   "end": 29.82,
+   "line": "mix",
+   "index": 8
+  },
+  {
+   "text": "ten",
+   "start": 29.87,
+   "end": 30.095,
+   "line": "mix",
+   "index": 9
+  },
+  {
+   "text": "hybrid,",
+   "start": 30.145,
+   "end": 30.82,
+   "line": "mix",
+   "index": 10
+  },
+  {
+   "text": "and",
+   "start": 30.92,
+   "end": 30.995,
+   "line": "mix",
+   "index": 11
+  },
+  {
+   "text": "one",
+   "start": 31.07,
+   "end": 31.27,
+   "line": "mix",
+   "index": 12
+  },
+  {
+   "text": "in",
+   "start": 31.32,
+   "end": 31.42,
+   "line": "mix",
+   "index": 13
+  },
+  {
+   "text": "five",
+   "start": 31.495,
+   "end": 31.82,
+   "line": "mix",
+   "index": 14
+  },
+  {
+   "text": "fully",
+   "start": 31.895,
+   "end": 32.12,
+   "line": "mix",
+   "index": 15
+  },
+  {
+   "text": "remote.",
+   "start": 32.17,
+   "end": 32.945,
+   "line": "mix",
+   "index": 16
+  },
+  {
+   "text": "The",
+   "start": 34.18,
+   "end": 34.28,
+   "line": "close",
+   "index": 0
+  },
+  {
+   "text": "office",
+   "start": 34.38,
+   "end": 34.78,
+   "line": "close",
+   "index": 1
+  },
+  {
+   "text": "is",
+   "start": 34.83,
+   "end": 34.93,
+   "line": "close",
+   "index": 2
+  },
+  {
+   "text": "not",
+   "start": 34.98,
+   "end": 35.205,
+   "line": "close",
+   "index": 3
+  },
+  {
+   "text": "dead.",
+   "start": 35.28,
+   "end": 35.905,
+   "line": "close",
+   "index": 4
+  },
+  {
+   "text": "It",
+   "start": 36.42,
+   "end": 36.495,
+   "line": "close",
+   "index": 5
+  },
+  {
+   "text": "is",
+   "start": 36.545,
+   "end": 36.645,
+   "line": "close",
+   "index": 6
+  },
+  {
+   "text": "optional",
+   "start": 36.745,
+   "end": 37.17,
+   "line": "close",
+   "index": 7
+  },
+  {
+   "text": "for",
+   "start": 37.22,
+   "end": 37.32,
+   "line": "close",
+   "index": 8
+  },
+  {
+   "text": "some,",
+   "start": 37.395,
+   "end": 37.845,
+   "line": "close",
+   "index": 9
+  },
+  {
+   "text": "and",
+   "start": 37.995,
+   "end": 38.07,
+   "line": "close",
+   "index": 10
+  },
+  {
+   "text": "essential",
+   "start": 38.095,
+   "end": 38.57,
+   "line": "close",
+   "index": 11
+  },
+  {
+   "text": "for",
+   "start": 38.62,
+   "end": 38.695,
+   "line": "close",
+   "index": 12
+  },
+  {
+   "text": "others.",
+   "start": 38.745,
+   "end": 39.495,
+   "line": "close",
+   "index": 13
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Remote work did not disappear. It settled.",
+   "voice": "am_michael",
+   "speed": 0.98,
+   "start": 0.45,
+   "end": 4.24,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "rise",
+   "text": "Before 2020, five percent of workdays were at home. By 2021, forty two.",
+   "voice": "am_michael",
+   "speed": 0.98,
+   "start": 5.04,
+   "end": 12.08,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "hold",
+   "text": "Then it eased, and has held near twenty seven percent ever since.",
+   "voice": "am_michael",
+   "speed": 0.98,
+   "start": 12.68,
+   "end": 17.18,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "split",
+   "text": "But the average hides a split. In tech, six in ten days are remote. In retail, five percent.",
+   "voice": "am_michael",
+   "speed": 0.98,
+   "start": 18.18,
+   "end": 25.845,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "mix",
+   "text": "Across all workers, half are on site, three in ten hybrid, and one in five fully remote.",
+   "voice": "am_michael",
+   "speed": 0.98,
+   "start": 26.845,
+   "end": 33.12,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "close",
+   "text": "The office is not dead. It is optional for some, and essential for others.",
+   "voice": "am_michael",
+   "speed": 0.98,
+   "start": 34.12,
+   "end": 39.67,
+   "cached": false,
+   "unknownWords": []
+  }
+ ]
+}

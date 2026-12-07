@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "vector": {
+    "energy": 0.65,
+    "bounce": 0.64,
+    "precision": 0.5,
+    "weight": 0.55,
+    "rhythm": 0.4
+  },
+  "duration": {
+    "fast": 0.35,
+    "base": 0.75,
+    "slow": 1.2
+  },
+  "ease": {
+    "enter": "out",
+    "exit": "in",
+    "move": "inOut"
+  },
+  "stagger": {
+    "chars": 0.025,
+    "words": 0.08,
+    "lines": 0.1,
+    "items": 0.1
+  },
+  "overshoot": 0.35,
+  "entrance": {
+    "display": {
+      "preset": "pop",
+      "unit": "words",
+      "scale": 0.2,
+      "duration": 0.8,
+      "stagger": 0.09
+    },
+    "headline": {
+      "preset": "pop",
+      "unit": "lines",
+      "scale": 0.3,
+      "duration": 0.7
+    },
+    "subhead": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.6
+    },
+    "body": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.6
+    },
+    "label": {
+      "preset": "blur",
+      "duration": 0.5,
+      "blur": 10
+    },
+    "caption": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.45
+    },
+    "list": {
+      "preset": "pop",
+      "unit": "items",
+      "scale": 0.4,
+      "stagger": 0.1,
+      "duration": 0.7
+    },
+    "shape": {
+      "preset": "pop",
+      "duration": 0.8
+    },
+    "icon": {
+      "preset": "pop",
+      "duration": 0.7
+    },
+    "image": {
+      "preset": "pop",
+      "scale": 0.6,
+      "duration": 0.8
+    }
+  },
+  "exit": {
+    "display": {
+      "preset": "pop",
+      "unit": "words",
+      "scale": 0.2,
+      "duration": 0.4,
+      "stagger": 0.03
+    },
+    "headline": {
+      "preset": "pop",
+      "unit": "lines",
+      "scale": 0.3,
+      "duration": 0.4
+    },
+    "subhead": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.35
+    },
+    "body": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.35
+    },
+    "label": {
+      "preset": "blur",
+      "duration": 0.3,
+      "blur": 8
+    },
+    "caption": {
+      "preset": "rise",
+      "unit": "lines",
+      "duration": 0.3
+    },
+    "list": {
+      "preset": "pop",
+      "unit": "items",
+      "scale": 0.4,
+      "stagger": 0.03,
+      "duration": 0.4
+    },
+    "shape": {
+      "preset": "pop",
+      "duration": 0.4
+    },
+    "icon": {
+      "preset": "pop",
+      "duration": 0.35
+    },
+    "image": {
+      "preset": "pop",
+      "scale": 0.6,
+      "duration": 0.45
+    }
+  },
+  "transitions": ["flip", "iris", "shape-morph", "light-sweep", "zoom-through"],
+  "transitionSec": 0.7,
+  "camera": {
+    "drift": 0.02,
+    "pushIn": 0.03,
+    "parallax": 0.5
+  },
+  "hold": {
+    "beat": 0.45,
+    "wordsPerSecond": 3.0
+  },
+  "shutter": 160,
+  "lint": {
+    "maxConcurrent": 6
+  }
+}

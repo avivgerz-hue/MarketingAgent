@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "voice": "af_bella",
+  "voiceSpeed": 1.0,
+  "mood": "warm-acoustic",
+  "bpm": 96,
+  "energy": "steady",
+  "sfx": {
+    "density": "normal",
+    "set": "paper",
+    "material": "paper"
+  }
+}

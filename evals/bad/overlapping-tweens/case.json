@@ -1,0 +1,15 @@
+{
+  "id": "overlapping-tweens",
+  "title": "Two animations fight over one property",
+  "why": "A pop and a bump both scale the same circle at 0.5 s. The render would fail; check says so first.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "overlapping-tweens",
+      "severity": "error",
+      "scene": "clash",
+      "layer": "pulse"
+    }
+  ]
+}

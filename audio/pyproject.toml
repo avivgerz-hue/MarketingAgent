@@ -1,0 +1,46 @@
+[project]
+name = "marketingagent-audio"
+version = "0.0.1"
+description = "Local voice, music, sound effects and loudness tools for MarketingAgent."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "onnxruntime==1.32.0",
+    "pocketsphinx==5.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+# A set of scripts run in place, not an installable package.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# IPA phonemes and typographic quotes are the point of several modules.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Data tables read better as one entry per line, even when the line is long.
+"marketingagent_audio/voice/catalog.py" = ["E501"]
+"marketingagent_audio/music/moods.py" = ["E501"]
+"marketingagent_audio/music/provider.py" = ["E501"]
+"marketingagent_audio/voice/lts.py" = ["E501"]
+"tests/*" = ["E501", "SIM117", "B018"]
+"tools/*" = ["E501"]

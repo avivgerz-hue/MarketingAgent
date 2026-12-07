@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.520 --> 00:00:04.370
+Every keystroke in a search
+box can fire a request.
+
+00:00:04.745 --> 00:00:07.495
+The fix lives in one small file.
+
+00:00:07.995 --> 00:00:11.845
+It is a debounce function,
+and it fits in ten lines.
+
+00:00:13.960 --> 00:00:16.585
+It takes a function, and a delay.
+
+00:00:17.015 --> 00:00:19.665
+Each call clears the previous timer.
+
+00:00:20.010 --> 00:00:21.935
+Then it starts a new one.
+
+00:00:22.065 --> 00:00:24.490
+Only the last call survives.
+
+00:00:25.225 --> 00:00:30.175
+Wrap your handler with it, and the
+search box waits for you to stop typing.
+
+00:00:30.870 --> 00:00:34.820
+Type five letters, and the
+server hears one request.
+
+00:00:35.530 --> 00:00:38.680
+Remember: debounce waits, throttle paces.

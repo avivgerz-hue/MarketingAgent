@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "id": "explainer",
+  "title": "Flat explainer",
+  "summary": "Teach one idea clearly: a question, a metaphor, a diagram that builds in step with the narration, a recap. Friendly, flat, and paced for understanding rather than excitement.",
+  "durations": {
+    "default": 60,
+    "allowed": [30, 45, 60, 90, 120],
+    "note": "One idea per film. Two ideas is two films."
+  },
+  "pacing": {
+    "averageShotSeconds": [4, 7],
+    "minHoldSeconds": 2,
+    "maxSceneSeconds": 12,
+    "wordsPerSecond": 2.2,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 4.0,
+    "transitions": ["push", "dissolve", "paper-reveal", "shape-morph"],
+    "notes": "Let each diagram step land on the word that names it. Leave a beat of stillness after each idea."
+  },
+  "beats": [
+    {
+      "id": "question",
+      "name": "The question",
+      "purpose": "Pose the thing the viewer wants to understand, as a question or a surprise.",
+      "templates": ["hero-title", "concept-card"],
+      "share": [0.07, 0.14],
+      "seconds": [3, 5],
+      "copy": "'How does a bank make money from your money?'"
+    },
+    {
+      "id": "concept",
+      "name": "The concept",
+      "purpose": "Name the idea and define it in one plain sentence.",
+      "templates": ["concept-card", "metaphor"],
+      "share": [0.12, 0.2],
+      "seconds": [4, 7],
+      "copy": "A ten year old could repeat it."
+    },
+    {
+      "id": "mechanism",
+      "name": "How it works",
+      "purpose": "The steps, parts or cycle, built one at a time while they are spoken.",
+      "templates": ["diagram", "icon-grid"],
+      "share": [0.3, 0.45],
+      "seconds": [6, 12],
+      "copy": "Three to five steps. Each label two to four words."
+    },
+    {
+      "id": "example",
+      "name": "Example",
+      "purpose": "One concrete case with real numbers or a familiar object.",
+      "templates": ["comparison", "chart", "metaphor"],
+      "share": [0.1, 0.2],
+      "seconds": [4, 8],
+      "optional": true
+    },
+    {
+      "id": "recap",
+      "name": "Recap",
+      "purpose": "The takeaways in the same words used earlier.",
+      "templates": ["recap"],
+      "share": [0.08, 0.15],
+      "seconds": [4, 7]
+    },
+    {
+      "id": "next",
+      "name": "What next",
+      "purpose": "One thing the viewer can do.",
+      "templates": ["cta-end-card"],
+      "share": [0.05, 0.1],
+      "seconds": [3, 4],
+      "optional": true
+    }
+  ],
+  "shotTypes": [
+    {
+      "id": "card",
+      "templates": ["concept-card", "metaphor"],
+      "when": "Introducing an idea."
+    },
+    {
+      "id": "build",
+      "templates": ["diagram", "icon-grid"],
+      "when": "Explaining structure or process; give each step an `at` from the voice markers."
+    },
+    {
+      "id": "evidence",
+      "templates": ["chart", "comparison", "big-number"],
+      "when": "Backing the idea with a number."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "question",
+      "name": "The question",
+      "example": "Why does ice float?",
+      "why": "A question the viewer wants answered keeps them to the end."
+    },
+    {
+      "id": "myth",
+      "name": "The myth",
+      "example": "You were taught this wrong.",
+      "why": "Creates a gap between what they believe and what is true."
+    }
+  ],
+  "hookWindowSeconds": 4,
+  "voiceover": {
+    "use": "always",
+    "why": "An explainer is a narrated lesson. Time every diagram step to the word that names it.",
+    "voice": "af_heart",
+    "speed": 0.96
+  },
+  "music": {
+    "mood": "warm-acoustic",
+    "energy": "calm",
+    "bpm": [80, 100],
+    "level": -18
+  },
+  "sfx": "sparse",
+  "captions": {
+    "default": "on",
+    "style": "word-highlight",
+    "position": "lower-third"
+  },
+  "styles": {
+    "recommended": ["flat-explainer", "whiteboard-sketch", "paper-cutout", "playful-cartoon"],
+    "why": "Flat, friendly shapes and plain colors keep attention on the idea. Whiteboard suits process; paper suits stories."
+  },
+  "aspects": {
+    "primary": "16:9",
+    "also": ["1:1", "9:16"]
+  },
+  "assets": {
+    "required": ["The idea to explain", "The audience (age, background)"],
+    "optional": ["Real numbers for the example", "Brand color", "Logo"]
+  },
+  "script": {
+    "formula": "Question, concept, mechanism, example, recap",
+    "steps": [
+      "Ask the question",
+      "Define the concept in one sentence",
+      "Walk the mechanism step by step",
+      "Give one concrete example",
+      "Repeat the takeaways"
+    ],
+    "wordsPerScene": [10, 28]
+  },
+  "mistakes": [
+    "Two ideas in one film",
+    "Jargon without a plain definition",
+    "Diagram steps that appear before they are spoken",
+    "Walls of on screen text beside a narrator",
+    "No recap",
+    "Decorative icons that mean nothing"
+  ],
+  "checklist": [
+    "Can you state the single idea in one sentence?",
+    "Does each diagram step land on the word that names it?",
+    "Does the recap use the same words as the explanation?",
+    "Is every on screen label two to four words?",
+    "Does the film pass with the sound off (captions on)?"
+  ]
+}

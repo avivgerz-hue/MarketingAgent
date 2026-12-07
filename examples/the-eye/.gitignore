@@ -1,0 +1,5 @@
+renders/
+exports/
+.marketingagent/
+audio/*.wav
+audio/.cache/

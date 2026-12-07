@@ -1,0 +1,15 @@
+{
+  "id": "everything-linear",
+  "title": "Everything moves at constant speed",
+  "why": "Three entrances use linear easing, so they glide like a conveyor belt.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "linear-easing",
+      "severity": "error",
+      "scene": "belt",
+      "layer": "a"
+    }
+  ]
+}

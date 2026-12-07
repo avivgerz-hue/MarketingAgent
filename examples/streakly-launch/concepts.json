@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "brief": "a 30 second launch video for Streakly, a habit tracker app",
+  "analysis": {
+    "brief": "a 30 second launch video for Streakly, a habit tracker app",
+    "subject": {
+      "name": "Streakly",
+      "category": "habit tracker app"
+    },
+    "genre": "product-launch",
+    "duration": 30,
+    "platform": "web and social",
+    "aspects": ["16:9", "9:16"],
+    "tone": "neutral",
+    "pack": "soft-gradient-saas",
+    "voice": "af_heart",
+    "mood": "corporate-uplifting",
+    "audience": "people who would use Streakly",
+    "stated": ["genre", "duration", "name"]
+  },
+  "concepts": [
+    {
+      "id": "problem-first",
+      "angle": "Open on the pain the viewer feels today, then turn it with the reveal.",
+      "title": "The broken chain",
+      "logline": "Everyone starts a habit on Monday and loses it by Thursday; Streakly turns one tap a day into a chain you can see and will not want to break.",
+      "hook": {
+        "pattern": "sting",
+        "text": "You broke your streak. Again.",
+        "seconds": 1.5
+      },
+      "metaphor": "A chain of lit links that snaps in two, then re-forms longer than before.",
+      "pack": "soft-gradient-saas",
+      "mood": "corporate-uplifting",
+      "energy": [
+        [0.2, 0.4],
+        [2.7, 0.4],
+        [3.6, 0.3],
+        [6.9, 0.3],
+        [8, 0.92],
+        [11.6, 0.92],
+        [12.7, 0.7],
+        [16.3, 0.7],
+        [17.5, 0.7],
+        [21.1, 0.7],
+        [22.3, 0.78],
+        [25.1, 0.78],
+        [26.1, 0.62],
+        [29.2, 0.62],
+        [30, 0.3]
+      ],
+      "structure": "hook 3.4s > problem 4.4s > reveal 4.7s > features 4.8s > features 4.8s > proof 3.8s > cta 4.1s",
+      "scenes": [
+        {
+          "id": "hook",
+          "beat": "hook",
+          "template": "problem-statement",
+          "seconds": 3.3,
+          "line": "You broke your streak. Again.",
+          "params": {
+            "statement": "You broke your **streak**. Again."
+          }
+        },
+        {
+          "id": "problem",
+          "beat": "problem",
+          "template": "problem-statement",
+          "seconds": 4.4,
+          "line": "Day one is easy. Day four disappears.",
+          "params": {
+            "statement": "Day one is easy. **Day four** is gone.",
+            "points": [
+              "Forgot to check in",
+              "A reminder you swiped away",
+              "No idea how far you got"
+            ]
+          }
+        },
+        {
+          "id": "reveal",
+          "beat": "reveal",
+          "template": "product-reveal",
+          "seconds": 5,
+          "line": "Meet Streakly. One tap keeps the chain alive.",
+          "params": {
+            "headline": "Meet **Streakly**",
+            "subhead": "One tap a day. Your streak, always in sight.",
+            "device": "phone",
+            "screen": "list"
+          }
+        },
+        {
+          "id": "features",
+          "beat": "features",
+          "template": "feature-callout",
+          "seconds": 4.8,
+          "line": "Check in with one tap, right from your lock screen.",
+          "params": {
+            "variant": "split",
+            "eyebrow": "Check in",
+            "title": "One tap, **two seconds**",
+            "body": "Tick today off from your lock screen. No app to open, no form to fill.",
+            "icon": "zap"
+          }
+        },
+        {
+          "id": "features-2",
+          "beat": "features",
+          "template": "feature-callout",
+          "seconds": 4.8,
+          "line": "Watch the chain grow, and celebrate every seventh day.",
+          "params": {
+            "variant": "reverse",
+            "eyebrow": "Your chain",
+            "title": "A link for **every day**",
+            "body": "Each check in adds a link. Every seventh day lights a milestone.",
+            "icon": "trending-up"
+          }
+        },
+        {
+          "id": "proof",
+          "beat": "proof",
+          "template": "stat-proof",
+          "seconds": 3.7,
+          "line": "Two seconds a day. That is the whole habit.",
+          "params": {
+            "value": 2,
+            "suffix": "s",
+            "decimals": 0,
+            "label": "a day is the whole habit",
+            "source": "The time one check in takes",
+            "tone": "ground"
+          }
+        },
+        {
+          "id": "cta",
+          "beat": "cta",
+          "template": "cta-end-card",
+          "seconds": 4,
+          "line": "Start your streak today. Try Streakly free.",
+          "params": {
+            "headline": "Start your **streak**",
+            "action": "Try Streakly free",
+            "url": "streakly.app",
+            "tone": "accent"
+          }
+        }
+      ],
+      "hookOptions": [
+        {
+          "id": "sting",
+          "name": "The sting",
+          "example": "Your week is a puzzle nobody asked you to solve.",
+          "why": "Names a pain the viewer feels today. Works when the audience knows the problem better than the solution."
+        },
+        {
+          "id": "promise",
+          "name": "The promise",
+          "example": "Plan your week in one click.",
+          "why": "States the result, not the product. Works when the benefit is strong and obvious."
+        },
+        {
+          "id": "number",
+          "name": "The number",
+          "example": "3.2x faster scheduling.",
+          "why": "Specific and checkable. Works when you have a real figure."
+        }
+      ]
+    },
+    {
+      "id": "transformation",
+      "angle": "Show a before and an after: the same person, the same week, changed.",
+      "title": "Day one, day one hundred",
+      "logline": "A habit is a calendar that slowly fills with color; Streakly shows the empty week becoming a hundred lit days.",
+      "hook": {
+        "pattern": "promise",
+        "text": "Day 1. Day 100.",
+        "seconds": 1.5
+      },
+      "metaphor": "A calendar grid that lights up square by square until the whole page glows.",
+      "pack": "editorial-serif",
+      "mood": "emotional-piano",
+      "energy": [
+        [0.2, 0.5],
+        [2.7, 0.5],
+        [3.6, 0.4],
+        [6.9, 0.4],
+        [8, 0.82],
+        [11.6, 0.82],
+        [12.7, 0.7],
+        [16.3, 0.7],
+        [17.5, 0.7],
+        [21.1, 0.7],
+        [22.3, 0.85],
+        [25.1, 0.85],
+        [26.1, 0.7],
+        [29.2, 0.7],
+        [30, 0.3]
+      ],
+      "structure": "hook 3.4s > problem 4.4s > reveal 4.7s > features 4.8s > features 4.8s > proof 3.8s > cta 4.1s",
+      "scenes": [
+        {
+          "id": "hook",
+          "beat": "hook",
+          "template": "hero-title",
+          "seconds": 3.3,
+          "line": "Day one. Day one hundred.",
+          "params": {
+            "eyebrow": "A habit, in two dates",
+            "title": "Day 1. **Day 100.**",
+            "tone": "ground"
+          }
+        },
+        {
+          "id": "problem",
+          "beat": "problem",
+          "template": "comparison",
+          "seconds": 4.6,
+          "line": "What changes in between is one small thing.",
+          "params": {
+            "title": "Same person, **one tap** apart",
+            "leftLabel": "Day 1",
+            "rightLabel": "Day 100",
+            "left": ["A plan in your head", "Nothing written down", "Hope it sticks"],
+            "right": ["A tap that takes two seconds", "A chain you can see", "A habit that sticks"]
+          }
+        },
+        {
+          "id": "reveal",
+          "beat": "reveal",
+          "template": "product-reveal",
+          "seconds": 4.8,
+          "line": "Streakly shows you the way there.",
+          "params": {
+            "headline": "The way there, **lit up**",
+            "subhead": "Streakly, a habit tracker for people who mean it.",
+            "device": "tablet",
+            "screen": "dashboard"
+          }
+        },
+        {
+          "id": "features",
+          "beat": "features",
+          "template": "feature-callout",
+          "seconds": 4.7,
+          "line": "Every day you tap, a square fills in.",
+          "params": {
+            "variant": "split",
+            "eyebrow": "The calendar",
+            "title": "Every tap **fills a square**",
+            "body": "Your month turns from blank to bright, one day at a time.",
+            "icon": "calendar"
+          }
+        },
+        {
+          "id": "features-2",
+          "beat": "features",
+          "template": "feature-callout",
+          "seconds": 4.7,
+          "line": "Miss a day, and Streakly helps you restart.",
+          "params": {
+            "variant": "reverse",
+            "eyebrow": "The restart",
+            "title": "A miss is a **pause**, not an end",
+            "body": "Streakly saves one freeze a week, so one bad day never erases a month.",
+            "icon": "infinity"
+          }
+        },
+        {
+          "id": "proof",
+          "beat": "proof",
+          "template": "stat-proof",
+          "seconds": 3.6,
+          "line": "A hundred days starts with two.",
+          "params": {
+            "value": 100,
+            "suffix": " days",
+            "decimals": 0,
+            "label": "the longest chain you can lose in one miss, with a freeze",
+            "source": "One streak freeze a week",
+            "tone": "ground"
+          }
+        },
+        {
+          "id": "cta",
+          "beat": "cta",
+          "template": "cta-end-card",
+          "seconds": 4.3,
+          "line": "Begin your day one. Try Streakly free.",
+          "params": {
+            "headline": "Begin your **day one**",
+            "action": "Try Streakly free",
+            "url": "streakly.app",
+            "tone": "accent"
+          }
+        }
+      ],
+      "hookOptions": [
+        {
+          "id": "promise",
+          "name": "The promise",
+          "example": "Plan your week in one click.",
+          "why": "States the result, not the product. Works when the benefit is strong and obvious."
+        },
+        {
+          "id": "sting",
+          "name": "The sting",
+          "example": "Your week is a puzzle nobody asked you to solve.",
+          "why": "Names a pain the viewer feels today. Works when the audience knows the problem better than the solution."
+        },
+        {
+          "id": "number",
+          "name": "The number",
+          "example": "3.2x faster scheduling.",
+          "why": "Specific and checkable. Works when you have a real figure."
+        }
+      ]
+    },
+    {
+      "id": "bold-claim",
+      "angle": "Open on one number or one big claim, prove it fast, spend the time on the result.",
+      "title": "Twenty one days",
+      "logline": "One bold number, one tap and one app that gets a person from zero to a habit in twenty one days.",
+      "hook": {
+        "pattern": "number",
+        "text": "21 days. One tap.",
+        "seconds": 1.5
+      },
+      "metaphor": "A giant counter that ticks from 1 to 21 and a hand that never lifts from one button.",
+      "pack": "neo-brutalist",
+      "mood": "minimal-techno",
+      "energy": [
+        [0.2, 0.8],
+        [2.7, 0.8],
+        [3.6, 0.88],
+        [8, 0.88],
+        [9.4, 0.78],
+        [13.9, 0.78],
+        [15.3, 0.78],
+        [19.8, 0.78],
+        [21.2, 0.9],
+        [24.9, 0.9],
+        [26.1, 0.7],
+        [29.2, 0.7],
+        [30, 0.3]
+      ],
+      "structure": "hook 3.4s > reveal 5.8s > features 5.9s > features 5.9s > proof 4.9s > cta 4.1s",
+      "scenes": [
+        {
+          "id": "hook",
+          "beat": "hook",
+          "template": "hero-title",
+          "seconds": 3.4,
+          "line": "Twenty one days. One tap a day.",
+          "params": {
+            "eyebrow": "The whole plan",
+            "title": "**21 days.** One tap.",
+            "tone": "ink"
+          }
+        },
+        {
+          "id": "reveal",
+          "beat": "reveal",
+          "template": "product-reveal",
+          "seconds": 5.8,
+          "line": "Streakly counts every day for you.",
+          "params": {
+            "headline": "**Streakly** counts it for you",
+            "subhead": "A habit tracker that turns one tap into 21 days.",
+            "device": "phone",
+            "screen": "list"
+          }
+        },
+        {
+          "id": "features",
+          "beat": "features",
+          "template": "feature-callout",
+          "seconds": 5.9,
+          "line": "One tap, and today is done.",
+          "params": {
+            "variant": "split",
+            "eyebrow": "Tap",
+            "title": "Tap once. **Done.**",
+            "body": "The only thing you do all day is one tap.",
+            "icon": "zap"
+          }
+        },
+        {
+          "id": "features-2",
+          "beat": "features",
+          "template": "feature-callout",
+          "seconds": 5.9,
+          "line": "Reach day twenty one and the chain turns gold.",
+          "params": {
+            "variant": "reverse",
+            "eyebrow": "Day 21",
+            "title": "Day **21**, lit up",
+            "body": "On day 21 your chain turns gold and your habit has a name.",
+            "icon": "trending-up"
+          }
+        },
+        {
+          "id": "proof",
+          "beat": "proof",
+          "template": "stat-proof",
+          "seconds": 4.9,
+          "line": "Twenty one days from now, it is yours.",
+          "params": {
+            "value": 21,
+            "suffix": " days",
+            "decimals": 0,
+            "label": "from your first tap to a habit",
+            "source": "The chain turns gold on day 21",
+            "tone": "ground"
+          }
+        },
+        {
+          "id": "cta",
+          "beat": "cta",
+          "template": "cta-end-card",
+          "seconds": 4.1,
+          "line": "Start day one. Try Streakly free.",
+          "params": {
+            "headline": "Start day **one**",
+            "action": "Try Streakly free",
+            "url": "streakly.app",
+            "tone": "accent"
+          }
+        }
+      ],
+      "hookOptions": [
+        {
+          "id": "promise",
+          "name": "The promise",
+          "example": "Plan your week in one click.",
+          "why": "States the result, not the product. Works when the benefit is strong and obvious."
+        },
+        {
+          "id": "number",
+          "name": "The number",
+          "example": "3.2x faster scheduling.",
+          "why": "Specific and checkable. Works when you have a real figure."
+        },
+        {
+          "id": "sting",
+          "name": "The sting",
+          "example": "Your week is a puzzle nobody asked you to solve.",
+          "why": "Names a pain the viewer feels today. Works when the audience knows the problem better than the solution."
+        }
+      ]
+    }
+  ],
+  "chosen": "problem-first"
+}

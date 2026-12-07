@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "orbit-logo-sting",
+    "title": "Orbit logo sting",
+    "fps": 30,
+    "aspects": ["16:9", "9:16"],
+    "seed": 81,
+    "genre": "logo-sting"
+  },
+  "style": {
+    "pack": "cinematic-dark"
+  },
+  "scenes": [
+    {
+      "id": "stroke",
+      "start": 0,
+      "duration": 4.3333,
+      "template": "logo-reveal",
+      "params": {
+        "style": "stroke",
+        "text": "Orbit",
+        "d": "M 50 6 C 74.3 6 94 25.7 94 50 C 94 74.3 74.3 94 50 94 C 25.7 94 6 74.3 6 50 C 6 25.7 25.7 6 50 6 Z M 50 22 C 33.43 22 22 33.43 22 50 C 22 66.57 33.43 78 50 78 C 66.57 78 78 66.57 78 50 C 78 33.43 66.57 22 50 22 Z M 50 40 C 44.5 40 40 44.5 40 50 C 40 55.5 44.5 60 50 60 C 55.5 60 60 55.5 60 50 C 60 44.5 55.5 40 50 40 Z",
+        "tagline": "Plan less. Do more.",
+        "at": 1.5,
+        "tone": "ground"
+      },
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "assemble",
+      "start": 3.8333,
+      "duration": 4.5667,
+      "template": "logo-reveal",
+      "params": {
+        "style": "assemble",
+        "text": "Orbit",
+        "d": "M 50 6 C 74.3 6 94 25.7 94 50 C 94 74.3 74.3 94 50 94 C 25.7 94 6 74.3 6 50 C 6 25.7 25.7 6 50 6 Z M 50 22 C 33.43 22 22 33.43 22 50 C 22 66.57 33.43 78 50 78 C 66.57 78 78 66.57 78 50 C 78 33.43 66.57 22 50 22 Z M 50 40 C 44.5 40 40 44.5 40 50 C 40 55.5 44.5 60 50 60 C 55.5 60 60 55.5 60 50 C 60 44.5 55.5 40 50 40 Z",
+        "tagline": "Plan less. Do more.",
+        "at": 1.5,
+        "tone": "lift"
+      },
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "mask",
+      "start": 7.9,
+      "duration": 4.6,
+      "template": "logo-reveal",
+      "params": {
+        "style": "mask",
+        "text": "Orbit",
+        "d": "M 50 6 C 74.3 6 94 25.7 94 50 C 94 74.3 74.3 94 50 94 C 25.7 94 6 74.3 6 50 C 6 25.7 25.7 6 50 6 Z M 50 22 C 33.43 22 22 33.43 22 50 C 22 66.57 33.43 78 50 78 C 66.57 78 78 66.57 78 50 C 78 33.43 66.57 22 50 22 Z M 50 40 C 44.5 40 40 44.5 40 50 C 40 55.5 44.5 60 50 60 C 55.5 60 60 55.5 60 50 C 60 44.5 55.5 40 50 40 Z",
+        "tagline": "Plan less. Do more.",
+        "at": 1.5,
+        "tone": "ground"
+      },
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "glitch",
+      "start": 12,
+      "duration": 4.5,
+      "template": "logo-reveal",
+      "params": {
+        "style": "glitch",
+        "text": "Orbit",
+        "d": "M 50 6 C 74.3 6 94 25.7 94 50 C 94 74.3 74.3 94 50 94 C 25.7 94 6 74.3 6 50 C 6 25.7 25.7 6 50 6 Z M 50 22 C 33.43 22 22 33.43 22 50 C 22 66.57 33.43 78 50 78 C 66.57 78 78 66.57 78 50 C 78 33.43 66.57 22 50 22 Z M 50 40 C 44.5 40 40 44.5 40 50 C 40 55.5 44.5 60 50 60 C 55.5 60 60 55.5 60 50 C 60 44.5 55.5 40 50 40 Z",
+        "tagline": "Plan less. Do more.",
+        "at": 1.5,
+        "tone": "ink"
+      },
+      "transitionOut": {
+        "type": "dip",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "turn",
+      "start": 16,
+      "duration": 4.6,
+      "template": "logo-reveal",
+      "params": {
+        "style": "turn",
+        "text": "Orbit",
+        "d": "M 50 6 C 74.3 6 94 25.7 94 50 C 94 74.3 74.3 94 50 94 C 25.7 94 6 74.3 6 50 C 6 25.7 25.7 6 50 6 Z M 50 22 C 33.43 22 22 33.43 22 50 C 22 66.57 33.43 78 50 78 C 66.57 78 78 66.57 78 50 C 78 33.43 66.57 22 50 22 Z M 50 40 C 44.5 40 40 44.5 40 50 C 40 55.5 44.5 60 50 60 C 55.5 60 60 55.5 60 50 C 60 44.5 55.5 40 50 40 Z",
+        "tagline": "Plan less. Do more.",
+        "at": 1.5,
+        "tone": "ground"
+      },
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "particles",
+      "start": 20.1,
+      "duration": 4.5667,
+      "template": "logo-reveal",
+      "params": {
+        "style": "particles",
+        "text": "Orbit",
+        "d": "M 50 6 C 74.3 6 94 25.7 94 50 C 94 74.3 74.3 94 50 94 C 25.7 94 6 74.3 6 50 C 6 25.7 25.7 6 50 6 Z M 50 22 C 33.43 22 22 33.43 22 50 C 22 66.57 33.43 78 50 78 C 66.57 78 78 66.57 78 50 C 78 33.43 66.57 22 50 22 Z M 50 40 C 44.5 40 40 44.5 40 50 C 40 55.5 44.5 60 50 60 C 55.5 60 60 55.5 60 50 C 60 44.5 55.5 40 50 40 Z",
+        "at": 2,
+        "tone": "ink"
+      },
+      "transitionOut": {
+        "type": "dip",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "outro",
+      "start": 24.1667,
+      "duration": 4.3333,
+      "template": "logo-outro",
+      "params": {
+        "style": "stroke",
+        "text": "Orbit",
+        "d": "M 50 6 C 74.3 6 94 25.7 94 50 C 94 74.3 74.3 94 50 94 C 25.7 94 6 74.3 6 50 C 6 25.7 25.7 6 50 6 Z M 50 22 C 33.43 22 22 33.43 22 50 C 22 66.57 33.43 78 50 78 C 66.57 78 78 66.57 78 50 C 78 33.43 66.57 22 50 22 Z M 50 40 C 44.5 40 40 44.5 40 50 C 40 55.5 44.5 60 50 60 C 55.5 60 60 55.5 60 50 C 60 44.5 55.5 40 50 40 Z",
+        "url": "orbit.app",
+        "tone": "ground",
+        "leave": 0.9
+      }
+    }
+  ],
+  "markers": {
+    "tempo": {
+      "bpm": 117.8947,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  },
+  "audio": {
+    "music": {
+      "mood": "cinematic-tension",
+      "bpm": 120,
+      "seed": 4,
+      "energy": [[0, 0.3], [8, 0.6], [16, 0.85], [26, 0.4]],
+      "level": 0
+    },
+    "sfx": {
+      "density": "rich"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "captions": {
+    "enabled": false
+  }
+}

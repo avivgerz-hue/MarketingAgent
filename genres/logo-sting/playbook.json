@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "id": "logo-sting",
+  "title": "Logo intro and outro",
+  "summary": "A two to ten second sting that makes a mark feel inevitable: one reveal style, landing exactly on a musical downbeat, with a matching outro for the end of a film.",
+  "durations": {
+    "default": 5,
+    "allowed": [3, 5, 8, 10],
+    "note": "Intros under five seconds; outros of five to eight with a URL."
+  },
+  "pacing": {
+    "averageShotSeconds": [2, 5],
+    "minHoldSeconds": 1,
+    "maxSceneSeconds": 10,
+    "wordsPerSecond": 2.0,
+    "cutsOnBeat": true,
+    "deadAirSeconds": 2.0,
+    "transitions": ["flash", "dissolve", "light-sweep"],
+    "notes": "The reveal lands on the downbeat, the logo holds for at least a second and a half, and the exit is quick."
+  },
+  "beats": [
+    {
+      "id": "anticipation",
+      "name": "Anticipation",
+      "purpose": "A beat of nothing or a rising whoosh, so the hit means something.",
+      "templates": ["logo-reveal"],
+      "share": [0.15, 0.3],
+      "seconds": [0.6, 1.5],
+      "optional": true
+    },
+    {
+      "id": "hit",
+      "name": "The hit",
+      "purpose": "The reveal, landing on the downbeat with a soft flash and a sound.",
+      "templates": ["logo-reveal"],
+      "share": [0.2, 0.4],
+      "seconds": [0.8, 1.8]
+    },
+    {
+      "id": "hold",
+      "name": "Hold",
+      "purpose": "The finished lockup, with a tagline if there is one.",
+      "templates": ["logo-reveal", "logo-outro"],
+      "share": [0.3, 0.5],
+      "seconds": [1.5, 4]
+    },
+    {
+      "id": "exit",
+      "name": "Exit",
+      "purpose": "A quick reverse of the reveal, or a cut to the film.",
+      "templates": ["logo-outro"],
+      "share": [0.08, 0.2],
+      "seconds": [0.5, 1],
+      "optional": true
+    }
+  ],
+  "shotTypes": [
+    {
+      "id": "intro",
+      "templates": ["logo-reveal"],
+      "when": "The opening of a film or a channel."
+    },
+    {
+      "id": "outro",
+      "templates": ["logo-outro"],
+      "when": "The end of a film, with a URL."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hit",
+      "name": "Silence, then the hit",
+      "example": "A beat of nothing, then the mark lands.",
+      "why": "The contrast makes the reveal feel earned."
+    },
+    {
+      "id": "build",
+      "name": "The build",
+      "example": "Shapes gather and snap into the mark.",
+      "why": "Motion that promises a payoff on the downbeat."
+    }
+  ],
+  "hookWindowSeconds": 1.5,
+  "voiceover": {
+    "use": "never",
+    "why": "A sting is image and sound design. Add a tagline as type, not speech.",
+    "voice": "af_heart"
+  },
+  "music": {
+    "mood": "cinematic-tension",
+    "energy": "peak-early",
+    "bpm": [96, 124],
+    "level": -8
+  },
+  "sfx": "rich",
+  "captions": {
+    "default": "off"
+  },
+  "styles": {
+    "recommended": ["cinematic-dark", "swiss-minimal", "y2k-chrome", "retro-synthwave"],
+    "why": "A dark, quiet ground makes the mark glow; match the pack to the brand's own personality."
+  },
+  "aspects": {
+    "primary": "16:9",
+    "also": ["1:1", "9:16"]
+  },
+  "assets": {
+    "required": ["The logo as SVG path data or an SVG file, or the brand name as a wordmark"],
+    "optional": ["A tagline", "Brand color", "A URL for the outro"]
+  },
+  "script": {
+    "formula": "Anticipate, hit, hold",
+    "steps": [
+      "Choose the reveal style that matches the brand's character",
+      "Put the reveal on the downbeat",
+      "Hold the lockup for a second and a half",
+      "Exit quickly or cut away"
+    ],
+    "wordsPerScene": [1, 6]
+  },
+  "mistakes": [
+    "The reveal finishing before or after the downbeat",
+    "Too long: a sting that outstays its welcome",
+    "A different style for the intro and outro",
+    "Effects that fight the logo's own shape",
+    "A logo too small to read on a phone"
+  ],
+  "checklist": [
+    "Does the mark complete exactly on the beat?",
+    "Is the lockup readable for at least a second and a half?",
+    "Do intro and outro use the same style?",
+    "Is the mark legible at 540 pixels?",
+    "Does the silence before the hit feel right?"
+  ]
+}

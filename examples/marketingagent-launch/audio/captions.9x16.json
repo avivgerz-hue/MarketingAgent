@@ -1,0 +1,556 @@
+{
+  "version": 1,
+  "aspect": "9:16",
+  "maxCharsPerLine": 24,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.495,
+      "end": 3.07,
+      "text": "Your coding agent can\nbuild the whole app.",
+      "lines": [
+        [
+          {
+            "text": "Your",
+            "start": 0.495,
+            "end": 0.595
+          },
+          {
+            "text": "coding",
+            "start": 0.645,
+            "end": 0.945
+          },
+          {
+            "text": "agent",
+            "start": 0.995,
+            "end": 1.445
+          },
+          {
+            "text": "can",
+            "start": 1.52,
+            "end": 1.67
+          }
+        ],
+        [
+          {
+            "text": "build",
+            "start": 1.72,
+            "end": 1.92
+          },
+          {
+            "text": "the",
+            "start": 1.945,
+            "end": 2.02
+          },
+          {
+            "text": "whole",
+            "start": 2.07,
+            "end": 2.245
+          },
+          {
+            "text": "app.",
+            "start": 2.295,
+            "end": 2.72
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 3.19,
+      "end": 5.615,
+      "text": "Ask for a video,\nand you get a slideshow.",
+      "lines": [
+        [
+          {
+            "text": "Ask",
+            "start": 3.19,
+            "end": 3.415
+          },
+          {
+            "text": "for",
+            "start": 3.465,
+            "end": 3.54
+          },
+          {
+            "text": "a",
+            "start": 3.565,
+            "end": 3.59
+          },
+          {
+            "text": "video,",
+            "start": 3.615,
+            "end": 4.065
+          }
+        ],
+        [
+          {
+            "text": "and",
+            "start": 4.19,
+            "end": 4.265
+          },
+          {
+            "text": "you",
+            "start": 4.29,
+            "end": 4.34
+          },
+          {
+            "text": "get",
+            "start": 4.39,
+            "end": 4.49
+          },
+          {
+            "text": "a",
+            "start": 4.515,
+            "end": 4.54
+          },
+          {
+            "text": "slideshow.",
+            "start": 4.59,
+            "end": 5.265
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 5.91,
+      "end": 7.535,
+      "text": "Meet MarketingAgent.",
+      "lines": [
+        [
+          {
+            "text": "Meet",
+            "start": 5.91,
+            "end": 6.11
+          },
+          {
+            "text": "MarketingAgent.",
+            "start": 6.16,
+            "end": 7.185
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 7.62,
+      "end": 9.53,
+      "text": "An open source skill\nthat gives any",
+      "lines": [
+        [
+          {
+            "text": "An",
+            "start": 7.62,
+            "end": 7.72
+          },
+          {
+            "text": "open",
+            "start": 7.795,
+            "end": 8.07
+          },
+          {
+            "text": "source",
+            "start": 8.145,
+            "end": 8.37
+          },
+          {
+            "text": "skill",
+            "start": 8.42,
+            "end": 8.945
+          }
+        ],
+        [
+          {
+            "text": "that",
+            "start": 9.02,
+            "end": 9.12
+          },
+          {
+            "text": "gives",
+            "start": 9.145,
+            "end": 9.32
+          },
+          {
+            "text": "any",
+            "start": 9.37,
+            "end": 9.52
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 9.57,
+      "end": 12.195,
+      "text": "coding agent a motion\ndesigner's eye.",
+      "lines": [
+        [
+          {
+            "text": "coding",
+            "start": 9.57,
+            "end": 9.92
+          },
+          {
+            "text": "agent",
+            "start": 9.995,
+            "end": 10.37
+          },
+          {
+            "text": "a",
+            "start": 10.42,
+            "end": 10.445
+          },
+          {
+            "text": "motion",
+            "start": 10.495,
+            "end": 10.82
+          }
+        ],
+        [
+          {
+            "text": "designer's",
+            "start": 10.87,
+            "end": 11.32
+          },
+          {
+            "text": "eye.",
+            "start": 11.37,
+            "end": 11.845
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 12.475,
+      "end": 13.925,
+      "text": "One sentence in.",
+      "lines": [
+        [
+          {
+            "text": "One",
+            "start": 12.475,
+            "end": 12.675
+          },
+          {
+            "text": "sentence",
+            "start": 12.725,
+            "end": 13.125
+          },
+          {
+            "text": "in.",
+            "start": 13.2,
+            "end": 13.575
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c7",
+      "start": 14.03,
+      "end": 15.74,
+      "text": "A finished film out,\nwith voice,",
+      "lines": [
+        [
+          {
+            "text": "A",
+            "start": 14.03,
+            "end": 14.155
+          },
+          {
+            "text": "finished",
+            "start": 14.205,
+            "end": 14.455
+          },
+          {
+            "text": "film",
+            "start": 14.505,
+            "end": 14.705
+          },
+          {
+            "text": "out,",
+            "start": 14.755,
+            "end": 15.08
+          }
+        ],
+        [
+          {
+            "text": "with",
+            "start": 15.18,
+            "end": 15.305
+          },
+          {
+            "text": "voice,",
+            "start": 15.355,
+            "end": 15.705
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c8",
+      "start": 15.78,
+      "end": 17.33,
+      "text": "music and captions.",
+      "lines": [
+        [
+          {
+            "text": "music",
+            "start": 15.78,
+            "end": 16.055
+          },
+          {
+            "text": "and",
+            "start": 16.08,
+            "end": 16.155
+          },
+          {
+            "text": "captions.",
+            "start": 16.205,
+            "end": 16.98
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c9",
+      "start": 17.525,
+      "end": 18.95,
+      "text": "All on your machine.",
+      "lines": [
+        [
+          {
+            "text": "All",
+            "start": 17.525,
+            "end": 17.675
+          },
+          {
+            "text": "on",
+            "start": 17.7,
+            "end": 17.8
+          },
+          {
+            "text": "your",
+            "start": 17.825,
+            "end": 17.9
+          },
+          {
+            "text": "machine.",
+            "start": 17.925,
+            "end": 18.6
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c10",
+      "start": 19.08,
+      "end": 20.33,
+      "text": "No accounts.",
+      "lines": [
+        [
+          {
+            "text": "No",
+            "start": 19.08,
+            "end": 19.23
+          },
+          {
+            "text": "accounts.",
+            "start": 19.28,
+            "end": 19.98
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c11",
+      "start": 20.45,
+      "end": 22.025,
+      "text": "No API keys.",
+      "lines": [
+        [
+          {
+            "text": "No",
+            "start": 20.45,
+            "end": 20.6
+          },
+          {
+            "text": "API",
+            "start": 20.65,
+            "end": 21.05
+          },
+          {
+            "text": "keys.",
+            "start": 21.1,
+            "end": 21.675
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c12",
+      "start": 22.165,
+      "end": 23.415,
+      "text": "Free forever.",
+      "lines": [
+        [
+          {
+            "text": "Free",
+            "start": 22.165,
+            "end": 22.34
+          },
+          {
+            "text": "forever.",
+            "start": 22.39,
+            "end": 23.065
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c13",
+      "start": 23.7,
+      "end": 25.0,
+      "text": "Eight genres.",
+      "lines": [
+        [
+          {
+            "text": "Eight",
+            "start": 23.7,
+            "end": 23.875
+          },
+          {
+            "text": "genres.",
+            "start": 23.925,
+            "end": 24.65
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c14",
+      "start": 25.13,
+      "end": 26.53,
+      "text": "Twelve styles.",
+      "lines": [
+        [
+          {
+            "text": "Twelve",
+            "start": 25.13,
+            "end": 25.43
+          },
+          {
+            "text": "styles.",
+            "start": 25.48,
+            "end": 26.18
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c15",
+      "start": 26.625,
+      "end": 28.475,
+      "text": "Thirty six\nscene templates.",
+      "lines": [
+        [
+          {
+            "text": "Thirty",
+            "start": 26.625,
+            "end": 26.825
+          },
+          {
+            "text": "six",
+            "start": 26.875,
+            "end": 27.1
+          }
+        ],
+        [
+          {
+            "text": "scene",
+            "start": 27.15,
+            "end": 27.35
+          },
+          {
+            "text": "templates.",
+            "start": 27.4,
+            "end": 28.125
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c16",
+      "start": 28.72,
+      "end": 31.132,
+      "text": "Install it, and say\nwhat you want to see.",
+      "lines": [
+        [
+          {
+            "text": "Install",
+            "start": 28.72,
+            "end": 29.145
+          },
+          {
+            "text": "it,",
+            "start": 29.195,
+            "end": 29.37
+          },
+          {
+            "text": "and",
+            "start": 29.47,
+            "end": 29.545
+          },
+          {
+            "text": "say",
+            "start": 29.62,
+            "end": 29.77
+          }
+        ],
+        [
+          {
+            "text": "what",
+            "start": 29.795,
+            "end": 29.895
+          },
+          {
+            "text": "you",
+            "start": 29.92,
+            "end": 29.97
+          },
+          {
+            "text": "want",
+            "start": 30.02,
+            "end": 30.17
+          },
+          {
+            "text": "to",
+            "start": 30.195,
+            "end": 30.245
+          },
+          {
+            "text": "see.",
+            "start": 30.32,
+            "end": 30.77
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "code": "reading-speed",
+      "cue": "c4",
+      "charsPerSecond": 18.3,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    },
+    {
+      "code": "reading-speed",
+      "cue": "c7",
+      "charsPerSecond": 18.7,
+      "message": "Too fast to read. Slow the voice line or use fewer words."
+    }
+  ]
+}
