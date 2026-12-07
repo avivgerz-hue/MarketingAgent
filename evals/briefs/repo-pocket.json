@@ -1,0 +1,28 @@
+{
+  "id": "repo-pocket",
+  "brief": "A 30 second film for Pocket, a tiny key value store, made from its repository.",
+  "genre": "code-walkthrough",
+  "subject": "pocket",
+  "aspect": "16:9",
+  "duration": 30,
+  "style": "swiss-minimal",
+  "audio": "music",
+  "seed": 142,
+  "quick": false,
+  "source": {
+    "kind": "repo",
+    "dir": "evals/fixtures/pocket"
+  },
+  "expect": {
+    "durationSec": [
+      25.5,
+      33
+    ],
+    "aspect": "16:9",
+    "genre": "code-walkthrough",
+    "mustHave": [
+      "hook",
+      "cta"
+    ]
+  }
+}

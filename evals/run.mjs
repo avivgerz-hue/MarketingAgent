@@ -30,6 +30,7 @@ import {
 import { loadGenre } from "@marketingagent/scenes";
 import { buildVideo } from "./lib/build.mjs";
 import { compareRun } from "./lib/ratchet.mjs";
+import { buildFromSource } from "./lib/source.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -110,7 +111,9 @@ async function runBrief(brief) {
   const dir = join(work, brief.id);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  const video = buildVideo(brief, undefined, { legacy });
+  const video = brief.source
+    ? await buildFromSource(brief, dir)
+    : buildVideo(brief, undefined, { legacy });
   writeFileSync(join(dir, "video.json"), `${JSON.stringify(video, null, 2)}\n`);
   let project = await loadProject(dir);
   const stages = {};

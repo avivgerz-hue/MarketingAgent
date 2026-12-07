@@ -1,0 +1,31 @@
+{
+  "id": "app-demo-fieldnotes",
+  "brief": "A 30 second app demo for Fieldnotes, a notes app, captured from the real running app.",
+  "genre": "app-demo",
+  "subject": "fieldnotes",
+  "aspect": "16:9",
+  "duration": 30,
+  "style": "soft-gradient-saas",
+  "audio": "music",
+  "seed": 141,
+  "quick": false,
+  "source": {
+    "kind": "capture-demo",
+    "dir": "examples/demo-app",
+    "video": "film/video.json",
+    "flow": "flow.yaml",
+    "target": "site"
+  },
+  "expect": {
+    "durationSec": [
+      25.5,
+      33
+    ],
+    "aspect": "16:9",
+    "genre": "app-demo",
+    "mustHave": [
+      "hook",
+      "device"
+    ]
+  }
+}

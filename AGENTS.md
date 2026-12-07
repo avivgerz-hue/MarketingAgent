@@ -46,7 +46,7 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 | `packages/project` | Project folders, `init`, render modes, the clip cache, rendering, stills, contact sheets, exports |
 | `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
 | `packages/critique` | The eye: motion lint (from `motion.json`), structure lint, pixel lint, audio measurements, the charts (strips, graphs, attention, timeline), the rubric, the MA Score, perceptual hashes |
-| `packages/cli` | The `marketingagent` command (`init`, `intake`, `concepts`, `storyboard`, `variants`, `retime`, `copy`, `render`, `still`, `sheet`, `export`, `check`, `critique`, `styles`, `preview`, `brand`, `grid`, `voice`, `lexicon`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
+| `packages/cli` | The `marketingagent` command (`init`, `intake`, `concepts`, `storyboard`, `variants`, `retime`, `copy`, `capture`, `screens`, `demo`, `logo`, `repo`, `init-action`, `badge`, `render`, `still`, `sheet`, `export`, `check`, `critique`, `styles`, `preview`, `brand`, `grid`, `voice`, `lexicon`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
 | `schemas/` | Generated JSON Schemas. A test fails when they drift from the zod source |
 | `audio/` | Python 3.12 project (uv): voice (Kokoro, lexicon, G2P, alignment), captions, the music composer and beat tools, the SFX synthesizer and placement, the FFmpeg mix and measurements, and the CC0 sample pack. Called by the Node CLI as `python -m marketingagent_audio <command> --json` |
 | `styles/` | One folder per style pack (`tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`, `README.md`), the reference film (`reference/`), bundled fonts (`fonts/`, with `fonts.json`), icon license (`icons/`) |
@@ -158,7 +158,7 @@ Learned by reading its docs and source and by experiment. Keep this list current
   9 to 12 in the social frame) free in scenes. A segment's cache key includes only the cues near it.
 - The audio tools may only use permissive licenses. `kokoro-onnx`, `phonemizer`, `espeak-ng` and
   `num2words` are GPL or LGPL: do not add them. numpy and scipy are a recorded exception (D36).
-- Bump `COMPILER_VERSION` when scene pixels change (it is 9). Masks hide units by travelling
+- Bump `COMPILER_VERSION` when scene pixels change (it is 10). Masks hide units by travelling
   165 percent down or 135 percent up because the mask is padded.
 - Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
   excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0
@@ -237,3 +237,24 @@ Learned by reading its docs and source and by experiment. Keep this list current
   sub-scores with a normal run. Never accept a legacy run.
 - The baseline eval of a session runs in a copy of the repository (`tar` it out), so edits do not disturb it.
   Heavy jobs share 4 cores: renders, evals and pytest slow each other badly.
+
+## Lessons from M9 (real material)
+
+- `capture`, `brand --from <url>` and `repo <github url>` are authoring time and opt in; nothing at render
+  time reaches the network (D88). A capture is a fresh profile and blurs what looks like an email, phone
+  number or key; the command reports the count. Never turn that off for the user without saying so.
+- The demo scene is a plan (`packages/scenes/src/demo`): cursor, camera, typing and scroll come from one
+  planner that the component, `demo plan`, the demo lint and the sound spotting all read. Add behavior to the
+  planner, not to one consumer. The planner's seed label is `${sceneId}/${layerId}` everywhere.
+- A template may return `duration` (`TemplateOutput`); `expandVideo` applies it when the scene gives neither
+  `duration` nor `end`. Anything that calls `resolveTiming` on a raw video must expand it first.
+- Inline `style` attributes must not contain double quotes (CSS `url('...')` with `%27` in data URIs).
+- A fade animation ends at opacity 1 unless `to.opacity` says otherwise: a layer with its own `opacity` needs
+  `to: { opacity }` on its fade in and `scale` (the start opacity) on its fade out, or it goes opaque.
+- `repo` never invents. A fact it cannot read from the repository is left out, and the generated copy is cut
+  to what the screen can hold (`brief()` in `repo-film.ts`). When you add a template to the repo film, give
+  it a copy budget and run `check` on a real repository before trusting it.
+- Real repositories to try after any change to `repo`: sindresorhus/is, chalk/chalk, sharkdp/fd (all
+  permissive). Clone with `--filter=blob:none`. Look at the sheet, not only `check`.
+- Biome formats every file you write: re-read a file before patching it from a script (a Python replace
+  against text from before the format silently does nothing; assert the old string is present).

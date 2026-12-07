@@ -788,16 +788,19 @@ function readmeSession(readme: RepoFacts["readme"]): RepoFacts["cli"] {
   for (const b of readme?.blocks ?? []) {
     if (!["bash", "sh", "shell", "console", "zsh", ""].includes(b.lang)) continue;
     const lines = b.code.split("\n");
-    const at = lines.findIndex((l) => /^\s*\$\s+\S/.test(l));
-    if (at < 0) continue;
-    const command = (lines[at] as string).replace(/^\s*\$\s+/, "").trim();
-    if (/^(npm|pnpm|yarn|pip|cargo|brew|sudo|git clone|cd )\b/.test(command)) continue;
-    const output = lines
-      .slice(at + 1)
-      .filter((l) => !/^\s*\$\s/.test(l) && l.trim())
-      .map((l) => l.trimEnd().slice(0, 88))
-      .slice(0, 8);
-    if (output.length >= 1 && command.length <= 88) return { command, output, origin: "readme" };
+    // Each `$ command` owns the lines under it up to the next command; take the first that printed something.
+    for (let at = 0; at < lines.length; at++) {
+      if (!/^\s*\$\s+\S/.test(lines[at] as string)) continue;
+      const command = (lines[at] as string).replace(/^\s*\$\s+/, "").trim();
+      if (/^(npm|pnpm|yarn|pip|cargo|brew|sudo|git clone|cd )\b/.test(command)) continue;
+      const output: string[] = [];
+      for (let k = at + 1; k < lines.length && !/^\s*\$\s/.test(lines[k] as string); k++) {
+        const l = (lines[k] as string).trimEnd();
+        if (l.trim()) output.push(l.slice(0, 88));
+      }
+      if (output.length >= 1 && command.length <= 88)
+        return { command, output: output.slice(0, 8), origin: "readme" };
+    }
   }
   return undefined;
 }

@@ -1,0 +1,28 @@
+{
+  "id": "repo-fieldnotes",
+  "brief": "A 30 second film for Fieldnotes, a notes app, made from its repository and its page.",
+  "genre": "code-walkthrough",
+  "subject": "fieldnotes-repo",
+  "aspect": "16:9",
+  "duration": 30,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 143,
+  "quick": false,
+  "source": {
+    "kind": "repo",
+    "dir": "examples/demo-app"
+  },
+  "expect": {
+    "durationSec": [
+      25.5,
+      33
+    ],
+    "aspect": "16:9",
+    "genre": "code-walkthrough",
+    "mustHave": [
+      "hook",
+      "cta"
+    ]
+  }
+}
