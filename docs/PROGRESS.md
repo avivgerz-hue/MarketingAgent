@@ -356,6 +356,7 @@ Measured:
 - Tests: 1016 TypeScript tests pass (76 files); `check:licenses`, `check:determinism` and `check:offline` pass; no dependency was added.
 - Eval before (full, 40 briefs, start of the session): mean MA Score 67.3; sub-scores hook 90.0, message 56.6, rhythm 59.5, sound 98.9; 19 ratchet failures already existed against `evals/baseline.json`. The three new briefs: `app-demo-fieldnotes` 76.3, `repo-pocket` 78.4, `repo-fieldnotes` 85.0 (hook 100, message 87 to 93, rhythm 59 to 65, sound 80 to 100). They are in the baseline now. A full run after the last compiler change was not made (see below).
 - Session films, all made with the skill and CLI only: `examples/demo-app/film` (30 s 16:9 app demo, -14.1 LUFS, -1.1 dBTP, MA Score 79.8, no findings), `examples/demo-app/short` (15.6 s 9:16 screens mode film, -14.0 LUFS, -1.2 dBTP, MA Score 80.6, no findings), `examples/marketingagent-repo-film` (30 s launch film for this repository from `repo`, with a 3 s logo sting, MA Score 80.2, no findings).
+- Delivery: the three MP4s were sent in the chat. Creating the `m9-preview` GitHub pre-release was refused by this session type (HTTP 403, "not permitted for this session type"), so there is no release.
 - `init-action`: the workflow's renders took 416 s on 4 cores in total, about 10 minutes with the install.
 
 Not done (the next session starts here):
