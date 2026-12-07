@@ -19,8 +19,7 @@
       "duration": 3.3,
       "template": "hero-title",
       "params": {
-        "title": "One tap. **Noted.**",
-        "eyebrow": "Fieldnotes"
+        "title": "**Noted.**"
       },
       "transitionOut": {
         "type": "auto",
@@ -80,7 +79,8 @@
           }
         ],
         "intro": 0.2,
-        "outro": 0.1
+        "outro": 0.1,
+        "captions": "upper"
       },
       "transitionOut": {
         "type": "auto",
@@ -137,19 +137,19 @@
       "energy": [
         [
           0,
-          0.3
+          0.18
         ],
         [
           3,
-          0.45
+          0.28
         ],
         [
           10,
-          0.55
+          0.34
         ],
         [
           15,
-          0.4
+          0.26
         ]
       ],
       "level": 0
@@ -158,7 +158,8 @@
       "density": "sparse"
     },
     "master": {
-      "target": "social"
+      "target": "social",
+      "duckDb": 14
     }
   },
   "markers": {
@@ -264,5 +265,9 @@
       "offset": 0,
       "beatsPerBar": 4
     }
+  },
+  "captions": {
+    "style": "word-highlight",
+    "position": "upper"
   }
 }

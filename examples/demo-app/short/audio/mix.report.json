@@ -7,9 +7,9 @@
     "truePeakDb": -1
   },
   "measured": {
-    "integratedLufs": -14,
+    "integratedLufs": -13.9,
     "truePeakDb": -1.4,
-    "loudnessRange": 3.5,
+    "loudnessRange": 2.7,
     "samplePeakDb": -1.4,
     "clippedSamples": 0
   },
@@ -17,22 +17,22 @@
     {
       "targetLufs": -14,
       "targetTp": -1.4,
-      "integratedLufs": -14,
-      "loudnessRange": 3.5,
+      "integratedLufs": -13.9,
+      "loudnessRange": 2.7,
       "truePeakDb": -1.4
     }
   ],
   "gains": {
     "voiceDb": 5.5,
-    "musicDb": 4.28,
+    "musicDb": 5.78,
     "sfxDb": 0
   },
   "pass": true,
   "balance": {
     "stemSeconds": 15.6,
     "quietSeconds": 2.88,
-    "voiceToMusicDb": 10,
-    "musicDuckDb": 9.98
+    "voiceToMusicDb": 9.94,
+    "musicDuckDb": 9.81
   },
   "ducking": {},
   "stemDucking": {

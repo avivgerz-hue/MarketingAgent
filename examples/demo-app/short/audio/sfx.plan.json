@@ -12,8 +12,8 @@
    "t": 0.2458,
    "peakT": 0.5,
    "syncMs": 0.0,
-   "gainDb": -24.74,
-   "pan": -0.134,
+   "gainDb": -25.28,
+   "pan": -0.151,
    "send": 0.15,
    "clipSeconds": 0.5
   },
@@ -149,7 +149,7 @@
    "ref": "cta/headline",
    "t": 11.75,
    "kind": "entrance",
-   "reason": "over the density budget"
+   "reason": "too many sounds in one second"
   },
   {
    "ref": "app/demo",
@@ -166,12 +166,6 @@
   {
    "ref": "cta/action",
    "t": 12.39,
-   "kind": "entrance",
-   "reason": "over the density budget"
-  },
-  {
-   "ref": "hook/eyebrow",
-   "t": 0.21,
    "kind": "entrance",
    "reason": "over the density budget"
   },

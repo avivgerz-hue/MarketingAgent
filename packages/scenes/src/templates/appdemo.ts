@@ -243,7 +243,7 @@ const appShot = defineTemplate({
             valign: "center",
             ...(hasHead ? { overlap: true } : {}),
             at: {
-              "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 6 : 8) },
+              "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 1, hasHead ? 3 : 6) },
               "1:1": { frame: "title", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
             },
           },
@@ -278,6 +278,7 @@ type DemoParams = {
   transition?: "dissolve" | "slide" | undefined;
   outro?: number | undefined;
   intro?: number | undefined;
+  captions?: "lower" | "upper" | undefined;
 };
 
 /** The layers of a demo scene: an optional headline and the demo layer, sized to the plan. */
@@ -351,7 +352,13 @@ function demoScene(
         valign: "center",
         ...(hasHead ? { overlap: true } : {}),
         at: {
-          "9:16": { frame: "action", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 6 : 8) },
+          "9:16": {
+            frame: "action",
+            box:
+              p.captions === "upper"
+                ? box(1, 12, hasHead ? 6 : 4, hasHead ? 6 : 8)
+                : box(1, 12, hasHead ? 4 : 1, hasHead ? 3 : 6),
+          },
           "1:1": { frame: "title", box: box(1, 12, hasHead ? 4 : 2, hasHead ? 8 : 10) },
         },
       },
@@ -372,6 +379,12 @@ const demoCommon = {
   transition: z.enum(["dissolve", "slide"]).optional(),
   intro: z.number().min(0).max(4).optional(),
   outro: z.number().min(0).max(6).optional(),
+  captions: z
+    .enum(["lower", "upper"])
+    .optional()
+    .describe(
+      "Where burned in captions will be on 9:16. `lower` (default) keeps the device above them; `upper` sets the device low for a film with `captions.position` set to `upper`.",
+    ),
 };
 
 const demo = defineTemplate({
