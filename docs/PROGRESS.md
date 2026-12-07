@@ -301,9 +301,43 @@ Watch out next session:
 - Do not run two heavy jobs at once; the baseline eval and my renders disturbed each other.
 - biome reformatting breaks scripted search and replace on multi line objects. Edit by reading first.
 
-## M8 The Director and sound
+## M8 The Director and sound: done except the items under "Not done" (2026-12-07)
 
-- [ ] Shot lists from the genre playbooks, sound design, script to word budget, storyboard keyframes
+Done and tested:
+
+- [x] Part A 1 to 3: `intake`, `concepts` (scaffold plus `--check` that also compiles each concept), `storyboard` (one board, 6 to 9 captioned frames per concept in the real pack), `concepts --pick`, `render --animatic` (480p, 12 fps, beat square, hit flash, scene names)
+- [x] Part A 4 and 6: copy craft rules (17, with a rewrite rule each) and pacing rules (`pacing-flat`, `pacing-peak-misplaced`) in `check` and `copy`; the measured energy and loudness are plotted against the genre target in `timeline.png`
+- [x] Part A 5: `variants <scene> --n 4` with strips, objective scores and `--apply`
+- [x] Part A 7 and 8: intake and delivery rules; `SKILL.md` rewritten (about 140 lines) with a decision tree, plus `references/director.md`, `status.md`, `commands.md`; tested cold twice with a fresh headless agent (14 stumbles in round one, all fixed, fewer in round two)
+- [x] Part B 9 to 11: sound spotting from motion (`compiler/src/spot.ts`, `audio/.../sfx/auto.py`), five materials, `sfx --auto`, overrides, density and priority, seeded variation, pan, reverb send; music that follows the film (cues, drop, sting, breakdown, a tempo that puts cuts on frames, a last chord that rings to the last frame, stems, speech aware ducking); four new moods and an arrangement per pack
+- [x] Part B 12 to 14: voice chain with a room, emphasis markup (`*word*`), `lexicon` command, dictionary composed G2P fallback (no GPL); sonic logo; audio critique (masking, hit sync, density, ending, loudness range) and a `sound` sub-score
+- [x] Eval: four sub-scores (hook, message, rhythm, sound), a legacy switch (`MA_EVAL_LEGACY=1`) and a ratchet on the sub-scores
+
+Measured (Streakly, 30 s):
+
+- Mix: -14.0 LUFS integrated, -1.4 dBTP (limit -1), 1.9 LU range, 0 clipped samples; voice 10.6 dB over the music while speaking; caption drift 13 ms average. The two master MP4s measure -14.0 LUFS and -1.3 dBTP after AAC encoding.
+- Sync: every sound effect peak is placed within 20 ms of its picture event (tested on the dry track; the plan's own offsets are 0 ms for hits). The visual event is plan time, and a film frame is 33 ms at 30 fps.
+- Music: drops on the reveal at 7.51 s, stings on the logo at 23.53 s, the last chord is still audible within about 120 ms of the last frame on this film (a test requires every mood to be within 200 ms).
+- Critique: 16:9 0 errors, 3 warnings (a 1.68 s hold against 1.82 s needed on "One tap. Done.", two shimmers of 0.24 px); 9:16 0 errors, 1 warning (shimmer, 0.64 px).
+- Animatic: 30 s film in 33 s on 4 cores (was 90 s). The 20 s target is not met: capture costs about 70 ms a frame per worker and the browser start up is 9 s. At 6 fps it takes 26 s.
+- Tests: 881 TypeScript tests and the Python suite pass; `check:licenses`, `check:determinism`, `check:offline` pass; no dependencies were added.
+- Eval (full, 40 briefs): mean MA Score 64.29 before, 66.0 after; sub-scores after: hook 90.0, message 56.7, rhythm 59.6, sound 99.0 (a legacy full run was not made, so there is no before for the sub-scores; the legacy quick run is the comparison tool). The second full run had 17 ratchet failures (the first had about 39); targeted re runs of the affected briefs after further fixes left 6 to 12 failures across the briefs listed below, and `evals/baseline.json` was NOT raised. A third full run was not made.
+
+Not done (the next session starts here):
+
+- [ ] GPU paths (ACE-Step, Chatterbox) are written but untested: this machine has no GPU. The CPU path is the polished default.
+- [ ] The animatic speed target (20 s for 30 s) is not met.
+- [ ] Remaining ratchet failures on `product-launch-ledgerly` (reading margin, energy distance), `app-demo-fernly` (energy distance), `app-demo-tessera` (cut on beat 155 ms against 117 ms), the vertical-short films (warnings and lint errors) and `code-walkthrough-fernly` (contrast): none were fixed. Run the full eval, read REGRESSIONS, then decide what to accept.
+- [ ] `copy-no-number` misses a number carried in a `value` param (the Streakly film has "2 sec" and still gets the note).
+- [ ] On 9:16 the burned in caption sits just above big titles in the features scenes: a title that lives at the top of the caption band reads oddly.
+- [ ] Copy rules are not part of the MA Score.
+- [ ] `variants` was fixed after the first real run (frames at the wrong frame rate, one shared work directory) and has a unit test but has not been looked at again on the finished film.
+
+Watch out next session:
+
+- The compiler version is 9. Every cached clip and `evals/hashes.json` changed; the hashes were refreshed.
+- Shimmer on drifting titles shows at 0.2 to 0.6 px in this film. Turning the camera off per scene (`"camera": {"moves": []}`) helped 9:16 and hurt 16:9; a per aspect camera setting would remove the trade.
+- Do not run two heavy jobs at once. A full eval takes 48 minutes alone.
 
 ## M9 Real material
 

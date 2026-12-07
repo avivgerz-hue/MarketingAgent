@@ -157,7 +157,7 @@
      "label": "problem",
      "frame": 92,
      "dhash": "8080c4c4ccc0e0e0",
-     "color": "ea9da9cbabcbc98976a87a99ba9987a87b99dcbba9ca9dba"
+     "color": "ea9da9cbabcbc98976987a98ba9987a87b99dcbba9ca9dba"
     },
     {
      "label": "meet",
@@ -577,7 +577,7 @@
      "label": "tap",
      "frame": 350,
      "dhash": "00c121e082821100",
-     "color": "eddeddffefeeeededdffeffeeddedcfeefedfeefeefeefee"
+     "color": "eddeddffefeeeededcffeffeeddedcfeefedfeefeefeefee"
     },
     {
      "label": "close",
@@ -884,8 +884,8 @@
     {
      "label": "reveal",
      "frame": 139,
-     "dhash": "84929292c070f0f0",
-     "color": "fdcfdceeddedecbdcbddddedfddecbeddfeeffefddedcfee"
+     "dhash": "84888a88c878e8f0",
+     "color": "fdcfddeeddedecbedcddddddfddfdcdddeeeffefededcfee"
     },
     {
      "label": "features",
@@ -896,8 +896,8 @@
     {
      "label": "features-2",
      "frame": 249,
-     "dhash": "848e8e8e6070f0f0",
-     "color": "fdcfedeeededfdcfedeeededffeedcfdcfeeffefddfddfee"
+     "dhash": "848e8e8e4060f0f0",
+     "color": "fdcfedeeededfdcfeeeeededffeedcfdcfeeffefddfddfee"
     },
     {
      "label": "proof",
@@ -908,8 +908,8 @@
     {
      "label": "cta",
      "frame": 371,
-     "dhash": "00002c2c16040000",
-     "color": "d42d42d42d42d43d65c43c42d42e86e86d42d42d42d42d42"
+     "dhash": "0000282c16040000",
+     "color": "d42d42d42d42d53d65c43d42d42e87e86d42d42d42d42d42"
     },
     {
      "label": "hook>problem",
@@ -920,14 +920,14 @@
     {
      "label": "problem>reveal",
      "frame": 113,
-     "dhash": "04869290b0f0f0f0",
-     "color": "fdcfddeeededfdceccddddddfeeeddeddeeeffefddedcfee"
+     "dhash": "0484888888f8f8f8",
+     "color": "fdcfddeeededfdcfdcddcdddfeefedddceeeffefededcfee"
     },
     {
      "label": "reveal>features",
      "frame": 180,
-     "dhash": "00109090e0301000",
-     "color": "fffffffffffffffffeffffffffffeeffffffffffffffffff"
+     "dhash": "00088888e8080800",
+     "color": "ffffffffffffffffffeeeffffffffeeeefffffffffffffff"
     },
     {
      "label": "features>features-2",
@@ -938,8 +938,8 @@
     {
      "label": "features-2>proof",
      "frame": 285,
-     "dhash": "88878ece6460e0f0",
-     "color": "fdcfddeeededfdcfdceeddddffeeddfedfeeffefedfedfee"
+     "dhash": "88878ece4460e0f0",
+     "color": "fdcfddeeededfdcfdceeddddffeedcfeefeeffefedfedfee"
     },
     {
      "label": "proof>cta",
