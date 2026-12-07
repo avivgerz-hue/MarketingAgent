@@ -175,7 +175,7 @@ describe("concepts", () => {
     expect(video.style.pack).toBe(concept.pack);
     // each scene begins a half second before the last one ends
     const second = video.scenes[1];
-    expect(second?.start ?? 0).toBeCloseTo((video.scenes[0]?.duration ?? 0) - 0.5, 2);
+    expect(Number(second?.start ?? 0)).toBeCloseTo(Number(video.scenes[0]?.duration ?? 0) - 0.5, 2);
   });
 });
 
@@ -204,7 +204,7 @@ describe("retiming to the voice", () => {
     const { scenes } = retimeToVoice(video.video, lines, { lead: 0.3, overlap: 0.5, hold: 3 });
     expect(scenes.map((s) => s.start)).toEqual([0, 3.5, 7.5]);
     expect(scenes[0]?.duration).toBeCloseTo(4.0, 3);
-    expect(scenes[2]?.start + (scenes[2]?.duration ?? 0)).toBeCloseTo(13.5, 3);
+    expect(Number(scenes[2]?.start ?? 0) + Number(scenes[2]?.duration ?? 0)).toBeCloseTo(13.5, 3);
   });
 });
 
