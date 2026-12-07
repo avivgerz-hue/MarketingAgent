@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
+import { cpus } from "node:os";
 import { join, resolve } from "node:path";
 import {
   buildStitchedProject,
@@ -277,13 +278,19 @@ export async function renderFilm(
         startSec: 0,
         endSec: stitched.totalFrames / rate,
         fps: rate,
-        workers: options.workers,
+        // An animatic is rendered alone and for speed: every core, since a browser worker costs far less than the wait.
+        workers:
+          options.workers ?? (options.mode === "animatic" ? Math.min(6, cpus().length) : undefined),
         onProgress: services.onProgress,
       });
       renderMs += Date.now() - renderStart;
 
       const encodeStart = Date.now();
-      for (const [i, { segment, key }] of group.entries()) {
+      const encodeOne = async (
+        i: number,
+        segment: (typeof group)[number]["segment"],
+        key: string,
+      ) => {
         encoded += 1;
         emit({
           type: "stage",
@@ -315,7 +322,21 @@ export async function renderFilm(
           frames: segment.frames,
           createdFor: fingerprint,
         });
-      }
+      };
+      // Small clips encode side by side; a master clip already uses every core on its own.
+      const lanes =
+        options.mode === "animatic" || options.mode === "draft" ? Math.min(4, cpus().length) : 1;
+      let next = 0;
+      await Promise.all(
+        Array.from({ length: lanes }, async () => {
+          while (next < group.length) {
+            const i = next;
+            next += 1;
+            const item = group[i];
+            if (item) await encodeOne(i, item.segment, item.key);
+          }
+        }),
+      );
       encodeMs += Date.now() - encodeStart;
     }
     await rm(work, { recursive: true, force: true });
