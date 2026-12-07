@@ -192,6 +192,7 @@ def test_mix_meets_the_loudness_target_and_ducks_the_music(tmp_path):
     assert measured["truePeakDb"] <= -1.0
     assert measured["clippedSamples"] == 0
     assert report["pass"] is True
+    assert "musicDuckDb" in report["balance"], report
     assert report["balance"]["musicDuckDb"] == pytest.approx(10.0, abs=2.5)
     assert report["balance"]["voiceToMusicDb"] > 8.0
     final = load_audio(tmp_path / "mix.wav", SR)

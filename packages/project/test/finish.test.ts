@@ -1,3 +1,5 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { RunResult } from "@marketingagent/engine";
 import { loadStylePack } from "@marketingagent/scenes";
 import type { StylePack } from "@marketingagent/schema";
@@ -87,7 +89,7 @@ describe("finishing graph", () => {
 describe("encoding", () => {
   it("encodes plain frames without any blending", async () => {
     const { calls, runner } = recorder();
-    await encodeClip("/f", 5, 30, 30, "/o.mp4", runner);
+    await encodeClip("/f", 5, 30, 30, join(tmpdir(), "ma-finish-test", "o.mp4"), runner);
     const args = calls[0] ?? [];
     expect(args).toContain("-framerate");
     expect(args[args.indexOf("-framerate") + 1]).toBe("30");
@@ -97,7 +99,10 @@ describe("encoding", () => {
 
   it("blends sub-frames into numbered images first, then encodes them at the real rate", async () => {
     const { calls, runner } = recorder();
-    await encodeClip("/f", 10, 24, 30, "/o.mp4", runner, { subframes: 4, window: 2 });
+    await encodeClip("/f", 10, 24, 30, join(tmpdir(), "ma-finish-test", "o.mp4"), runner, {
+      subframes: 4,
+      window: 2,
+    });
     expect(calls).toHaveLength(2);
     const [blend, encode] = [calls[0] ?? [], calls[1] ?? []];
     expect(blend[blend.indexOf("-framerate") + 1]).toBe("120");
@@ -129,7 +134,7 @@ describe("grid video", () => {
         labelBackground: "#112233",
         labelColor: "#ffffff",
       })),
-      "/out/grid.mp4",
+      join(tmpdir(), "ma-finish-test", "grid.mp4"),
       {
         columns: 4,
         cellWidth: 464,
