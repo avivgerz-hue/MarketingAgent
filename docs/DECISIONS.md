@@ -895,3 +895,12 @@ else. A test parses the YAML and fails on any `secrets.` reference or any expres
 `badge` writes a static SVG badge (nothing is fetched when a README shows it) and prints the Markdown.
 `badge --end-card` appends a 2.5 second "Made with" scene to a project; `repo` adds it by default because
 a repository film is the project's own. Client work never gets it unless the agent adds it.
+
+### D97. A 9:16 device stays above the caption band unless the scene says captions go up
+
+The caption band on 9:16 starts at row 8, and the lint measures the real caption ink, so a phone in
+rows 2 to 11 collided with it. The demo templates now keep the device in rows 1 to 6, about half the
+frame. That wastes the lower half, so `demo` and `screens-demo` take `captions: "upper"`: the device
+moves low and large, and the film sets `captions.position` to `upper`. The two settings are separate
+on purpose (the template cannot see the film's captions); `check` reports `caption-collision` when
+they disagree. Scene pixels changed, so the compiler version is 11.
