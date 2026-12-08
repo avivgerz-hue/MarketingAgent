@@ -315,7 +315,11 @@ export const trailerStinger = defineTemplate({
         }),
       );
     }
-    return { layers, duration };
+    return {
+      layers,
+      duration,
+      camera: { moves: [{ at: 0, duration, to: { zoom: 1.03 }, ease: "out" }] },
+    };
   },
 });
 
