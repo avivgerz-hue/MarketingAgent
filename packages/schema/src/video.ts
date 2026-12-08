@@ -6,6 +6,10 @@ import {
   ASPECTS,
   CAPTION_POSITIONS,
   CAPTION_STYLES,
+  CHARACTER_EXPRESSIONS,
+  CHARACTER_GESTURES,
+  CHARACTER_IDS,
+  CHARACTER_POSES,
   COLOR_TOKENS,
   DIRECTIONS,
   EASE_NAMES,
@@ -99,6 +103,15 @@ export const MarkersSchema = z
       .record(z.string().min(1), nonNegative)
       .optional()
       .describe("Named hit points in seconds."),
+    speech: z
+      .record(
+        z.string().min(1),
+        z.array(z.tuple([z.string(), nonNegative, nonNegative])),
+      )
+      .optional()
+      .describe(
+        "Phonemes per speaker as [phoneme, start, end] in film seconds, written by the voice step. Characters lip sync to them.",
+      ),
   })
   .strict();
 export type Markers = z.infer<typeof MarkersSchema>;
@@ -130,6 +143,9 @@ export const VoiceLineSchema = z
       .min(1)
       .describe("Exactly what is said and shown in captions. [pause 0.5] adds a pause."),
     voice: z.string().optional().describe("Overrides the default voice for this line."),
+    speaker: id
+      .optional()
+      .describe("Who says it. A character layer with speaks set to this id moves its mouth to it."),
     speed: z.number().min(0.5).max(2).optional(),
     pauseAfter: nonNegative.optional().describe("Seconds of silence after this line."),
     at: nonNegative.optional().describe("Start this line at a fixed time in the film."),
@@ -1323,6 +1339,67 @@ const Scene3DProps = z
   .strict();
 export type Scene3DLayerProps = z.infer<typeof Scene3DProps>;
 
+const CharacterAction = z.union([
+  z
+    .object({
+      at: nonNegative,
+      pose: z.enum(CHARACTER_POSES),
+      reach: z.number().positive().optional(),
+    })
+    .strict(),
+  z.object({ at: nonNegative, gesture: z.enum(CHARACTER_GESTURES) }).strict(),
+  z
+    .object({
+      at: nonNegative,
+      expression: z.enum(CHARACTER_EXPRESSIONS),
+      reach: z.number().positive().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      at: nonNegative,
+      walk: z
+        .object({ to: z.number(), seconds: z.number().positive() })
+        .strict()
+        .describe("Walk to this x (rig units, about 150 to a character's height) over these seconds."),
+    })
+    .strict(),
+  z
+    .object({
+      at: nonNegative,
+      look: z.tuple([z.number().min(-1).max(1), z.number().min(-1).max(1)]),
+    })
+    .strict(),
+]);
+
+const CharacterProps = z
+  .object({
+    character: z.enum(CHARACTER_IDS).describe("One of the six original base characters."),
+    expression: z.enum(CHARACTER_EXPRESSIONS).optional().describe("Where the face starts."),
+    pose: z
+      .enum(CHARACTER_POSES)
+      .optional()
+      .describe("The pose held from the start, before any action."),
+    actions: z
+      .array(CharacterAction)
+      .max(64)
+      .optional()
+      .describe(
+        "What it does, in seconds from the scene start: poses, gestures (point, wave, shrug, facepalm, thumbs-up, think, cheer, recoil), expressions, a walk, where it looks.",
+      ),
+    speaks: id
+      .optional()
+      .describe("The speaker id (voice line speaker). The mouth follows that speaker's phonemes."),
+    flip: z.boolean().optional().describe("Mirror the character, so it faces the other way."),
+    idle: z
+      .boolean()
+      .optional()
+      .describe("Breathe and blink on its own (seeded). Default true."),
+    seed: z.number().int().optional().describe("Seeds the blinks."),
+  })
+  .strict();
+export type CharacterLayerProps = z.infer<typeof CharacterProps>;
+
 const layerBase = {
   id,
   key: z
@@ -1391,6 +1468,7 @@ export const LayerSchema = z.discriminatedUnion("component", [
     .strict(),
   z.object({ ...layerBase, component: z.literal("card"), props: CardProps }).strict(),
   z.object({ ...layerBase, component: z.literal("scene3d"), props: Scene3DProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("character"), props: CharacterProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 

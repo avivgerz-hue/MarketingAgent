@@ -79,6 +79,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "illustration",
   "card",
   "scene3d",
+  "character",
 ]);
 
 /** Ambient presets that move their units one by one, so they keep the unit they were given. */
@@ -299,6 +300,16 @@ function compileScene(
           unit: "block",
         });
       }
+      // A character is posed from the clock for the whole scene.
+      if (layer.component === "character") {
+        during.push({
+          preset: "rig",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
       // A 3D scene is redrawn from the clock for the whole scene.
       if (layer.component === "scene3d") {
         during.push({
@@ -398,6 +409,9 @@ function compileScene(
         layout,
         needs,
         counterText,
+        filmStart: timing.start,
+        fps: film.timing.fps,
+        speech: video.markers?.speech,
         read: (src) => film.opts.readAsset(src),
         asset: (src) => {
           try {

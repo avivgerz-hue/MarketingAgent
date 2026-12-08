@@ -43,8 +43,64 @@ export const COMPONENTS = [
   "illustration",
   "card",
   "scene3d",
+  "character",
 ] as const;
 export type ComponentName = (typeof COMPONENTS)[number];
+
+/** The original base characters. Every style pack restyles them through its own colors. */
+export const CHARACTER_IDS = ["mo", "juno", "pip", "otto", "ada", "bix"] as const;
+export type CharacterId = (typeof CHARACTER_IDS)[number];
+
+export const CHARACTER_POSES = [
+  "idle",
+  "relaxed",
+  "tall",
+  "arms-crossed",
+  "hands-on-hips",
+  "point-out",
+  "point-up",
+  "wave-a",
+  "wave-b",
+  "shrug-up",
+  "shrug-down",
+  "facepalm",
+  "thumbs-up",
+  "think-chin",
+  "think-scratch",
+  "surprised",
+  "cheer",
+  "recoil",
+  "lean-in",
+  "talk-open",
+  "talk-count",
+  "offer",
+  "shy",
+  "slump",
+  "walk-contact",
+  "walk-passing",
+] as const;
+
+export const CHARACTER_GESTURES = [
+  "point",
+  "wave",
+  "shrug",
+  "facepalm",
+  "thumbs-up",
+  "think",
+  "cheer",
+  "recoil",
+] as const;
+
+export const CHARACTER_EXPRESSIONS = [
+  "neutral",
+  "happy",
+  "sad",
+  "angry",
+  "surprised",
+  "smug",
+  "worried",
+  "thinking",
+] as const;
 
 export const EASE_NAMES = [
   "standard",

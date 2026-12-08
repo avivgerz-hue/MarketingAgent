@@ -235,11 +235,21 @@ export async function buildVoice(
   const result = await callAudio<VoiceResult>(project, "voice", request, services);
   const words = JSON.parse(await readFile(result.words, "utf8")) as {
     words: { text: string; start: number; end: number }[];
+    phonemes?: { p: string; start: number; end: number; line: string }[];
   };
+  const speakerOf = new Map(voice.lines.map((l) => [l.id, l.speaker]));
   // The word times become markers that scenes can anchor to: {"word": 12}.
   const next = await editVideoJson(project, (raw) => {
     const markers = (raw.markers as Record<string, unknown> | undefined) ?? {};
     markers.words = words.words.map((w) => ({ text: w.text, start: w.start, end: w.end }));
+    // Phonemes per speaker, so a character can lip sync to its own lines.
+    const speech: Record<string, [string, number, number][]> = {};
+    for (const ph of words.phonemes ?? []) {
+      const who = speakerOf.get(ph.line);
+      if (who) (speech[who] ??= []).push([ph.p, ph.start, ph.end]);
+    }
+    if (Object.keys(speech).length > 0) markers.speech = speech;
+    else delete markers.speech;
     raw.markers = markers;
   });
   return {

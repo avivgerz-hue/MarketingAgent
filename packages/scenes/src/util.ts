@@ -41,6 +41,11 @@ export interface BuildContext {
   asset: (src: string) => string;
   /** Reads a project file (data, code), refusing paths outside the project. */
   read?: ((src: string) => Uint8Array) | undefined;
+  /** Where the scene starts in the film, in seconds, and the film's frame rate. */
+  filmStart?: number | undefined;
+  fps?: number | undefined;
+  /** Phonemes per speaker in film seconds, from the voice step. */
+  speech?: Record<string, [string, number, number][]> | undefined;
   /** Fonts used by text a component sets itself; filled in by buildLayer. */
   usedFonts?: FontFile[] | undefined;
 }

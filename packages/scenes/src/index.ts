@@ -6,7 +6,11 @@ export * from "./brand-palette.js";
 export { demoInput, planForLayer } from "./components/demo.js";
 export {
   buildLayer,
+  CHARACTER_ORDER,
+  CHARACTERS,
   COMPONENT_CSS,
+  characterArt,
+  speechVisemes,
   iconNames,
   iconPathData,
   makeFormatter,

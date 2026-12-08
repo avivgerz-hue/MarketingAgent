@@ -14,6 +14,7 @@ import type { Value } from "./interpolate.js";
 import { blobPath, morphPaths } from "./morph.js";
 import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
 import { createRandom } from "./random.js";
+import { drawRig, type RigRoot } from "./rig-dom.js";
 import { type Context2D, drawShader, type ShaderKind, type ShaderQuality } from "./shaders.js";
 import { staggerDelays } from "./stagger.js";
 import { Timeline } from "./timeline.js";
@@ -62,7 +63,8 @@ export interface PlanAnimation {
     | "liquid"
     | "shape-reveal"
     | "shader"
-    | "scene3d";
+    | "scene3d"
+    | "rig";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -909,6 +911,20 @@ function apply(
             const context = canvas.getContext("2d");
             const spec = canvas.getAttribute("data-scene3d");
             if (context && spec) runtime.draw(context, JSON.parse(spec), Math.max(0, time));
+          }
+        }
+      });
+      break;
+    }
+    case "rig": {
+      // A character: its skeleton, face and mouth are posed from the clock on every seek.
+      tl.addApplier((time) => {
+        for (const target of layerEls) {
+          const root = target as {
+            querySelectorAll?: (s: string) => ArrayLike<RigRoot>;
+          };
+          for (const svg of Array.from(root.querySelectorAll?.("[data-rig]") ?? [])) {
+            drawRig(svg, time);
           }
         }
       });

@@ -496,11 +496,11 @@ export function forwardKinematics(angles: Record<Bone, number>): Record<string, 
   const hipR = { x: S.hipX, y: 0 };
   const [kneeL, footL] = chain(hipL, 0, [
     [S.thigh, angles.thighL],
-    [S.shin, -angles.kneeL],
+    [S.shin, angles.kneeL],
   ]) as [Joint, Joint];
   const [kneeR, footR] = chain(hipR, 0, [
     [S.thigh, angles.thighR],
-    [S.shin, -angles.kneeR],
+    [S.shin, angles.kneeR],
   ]) as [Joint, Joint];
   return { neck, shoulderL, elbowL, handL, shoulderR, elbowR, handR, hipL, kneeL, footL, hipR, kneeR, footR };
 }

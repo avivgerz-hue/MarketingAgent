@@ -16,6 +16,7 @@ import { buildImage } from "./image.js";
 import { buildList } from "./list.js";
 import { buildLogo } from "./logo.js";
 import { buildMath } from "./math.js";
+import { buildCharacter } from "./character.js";
 import { buildScene3d } from "./scene3d.js";
 import { buildShape } from "./shape.js";
 import { buildText } from "./text.js";
@@ -24,6 +25,7 @@ export { makeFormatter, parseCsv } from "./chart.js";
 export { tokenize as tokenizeCode } from "./code.js";
 export { iconNames, iconPathData } from "./icon.js";
 export { readSvgMark } from "./logo.js";
+export { CHARACTER_ORDER, CHARACTERS, characterArt, speechVisemes } from "./character.js";
 export { sceneSpec, THREE_ASSET } from "./scene3d.js";
 
 /** Builds one layer into markup and geometry. */
@@ -86,6 +88,8 @@ function buildOne(layer: Layer, ctx: BuildContext): Built {
       return buildIllustration(layer, ctx);
     case "scene3d":
       return buildScene3d(layer, ctx);
+    case "character":
+      return buildCharacter(layer, ctx);
   }
 }
 
