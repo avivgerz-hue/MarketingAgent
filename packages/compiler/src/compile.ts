@@ -64,7 +64,7 @@ import type {
 } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 11;
+export const COMPILER_VERSION = 12;
 
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
@@ -550,6 +550,21 @@ function compileScene(
                 fix: 'Keep it inside the social frame ("layout.at" for 9:16 with "frame": "social"), or move it away from that edge.',
               });
             }
+          }
+        }
+        const window = canvas.letterbox ? letterboxWindow(canvas) : undefined;
+        const isText = layer.component === "text" || layer.component === "title";
+        if (window && isText && !overlay) {
+          // text behind a letterbox bar is cut off, whatever frame it asked for
+          if (!contains(window, built.ink, 1.5)) {
+            diagnostics.push({
+              severity: "error",
+              code: "outside-safe",
+              scene: scene.id,
+              layer: layer.id,
+              message: `"${layer.id}" reaches into the letterbox bar: the picture is only ${window.h} px tall here.`,
+              fix: "Move it into the window (rows 2 to 11) or turn the letterbox off.",
+            });
           }
         }
         if (layout.frame !== "full" && !contains(action, built.ink, 1.5)) {
@@ -1042,6 +1057,15 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   }
   const captions = compileCaptions(context, opts.captions, scenes.length);
   if (captions) diagnostics.push(...captions.diagnostics);
+  // Grain is the one finishing effect with a hard ceiling: a pack says how much it can take.
+  if (style.finish.grain > style.finish.grainMax + 1e-9) {
+    diagnostics.push({
+      severity: "error",
+      code: "grain-over-limit",
+      message: `Film grain is ${style.finish.grain}, and ${style.name} allows at most ${style.finish.grainMax}.`,
+      fix: `Set style.overrides.finish.grain to ${style.finish.grainMax} or less, or take a pack that allows more grain.`,
+    });
+  }
   const fingerprint = hashOf({
     compiler: COMPILER_VERSION,
     runtime: hashOf(runtime),
