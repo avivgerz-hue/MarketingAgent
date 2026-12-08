@@ -783,6 +783,77 @@
     }
    ]
   },
+  "marketingagent-repo-film": {
+   "aspect": "16:9",
+   "frames": [
+    {
+     "label": "hook",
+     "frame": 26,
+     "dhash": "848686a89490f0f0",
+     "color": "fdcfddeeededdcbcbacbbcdcfdcfcbfddfeeffefddfddfee"
+    },
+    {
+     "label": "does",
+     "frame": 112,
+     "dhash": "8488888c8878e0f0",
+     "color": "fdcfddeeddedecbfdcddddddfeefeeeedeeeffefedfddfee"
+    },
+    {
+     "label": "terminal",
+     "frame": 196,
+     "dhash": "84a2c4e8f0c0e0f0",
+     "color": "fdcedcedddedcba555555bbbbaa112111bbaeedbaabaaeed"
+    },
+    {
+     "label": "code",
+     "frame": 265,
+     "dhash": "8486e8c0c4c0e0f0",
+     "color": "eccedceeededcba222222bbbcbb111122ccbfeebaabaafed"
+    },
+    {
+     "label": "cta",
+     "frame": 359,
+     "dhash": "00222e0c06060000",
+     "color": "222321321211222433532211221766665211211211211211"
+    },
+    {
+     "label": "logo-sting",
+     "frame": 443,
+     "dhash": "848686c8dc60e0f0",
+     "color": "fdcfddeeededeccdcbdccdddfeefededdeeeffefedfedfee"
+    },
+    {
+     "label": "hook>does",
+     "frame": 70,
+     "dhash": "8787878d8d61e1f1",
+     "color": "fdcfddeeedddeccfdceedcdcfeefeefeeeedffefedfededd"
+    },
+    {
+     "label": "does>terminal",
+     "frame": 179,
+     "dhash": "04a0cce8c0c0e0e0",
+     "color": "fdcfdceeddedecb877777cccddc334333dccfeeecceccfee"
+    },
+    {
+     "label": "terminal>code",
+     "frame": 249,
+     "dhash": "0060c0c0c4c4c400",
+     "color": "ffffffffffffccb777ccceeeaaa555bbbeeeeeeccceeefff"
+    },
+    {
+     "label": "code>cta",
+     "frame": 332,
+     "dhash": "0587e8c8c0c0c060",
+     "color": "a88a99aaaaa9877222222998877211212999a99877877ba9"
+    },
+    {
+     "label": "cta>logo-sting",
+     "frame": 421,
+     "dhash": "8486c6cecc40e0f0",
+     "color": "fdcfddeeededfdcedceeddedfeefedfeefeeffefedfedfee"
+    }
+   ]
+  },
   "product-launch-flagship": {
    "aspect": "16:9",
    "frames": [

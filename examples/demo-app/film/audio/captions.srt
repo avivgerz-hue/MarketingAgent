@@ -1,0 +1,35 @@
+1
+00:00:00,580 --> 00:00:02,455
+Notes that keep up with you.
+
+2
+00:00:03,435 --> 00:00:05,535
+Start a note with one click.
+
+3
+00:00:06,925 --> 00:00:08,475
+Give it a title.
+
+4
+00:00:09,295 --> 00:00:10,920
+Add the details.
+
+5
+00:00:12,755 --> 00:00:14,655
+Save it, and it is kept.
+
+6
+00:00:15,195 --> 00:00:17,445
+Scroll down to see your week.
+
+7
+00:00:19,460 --> 00:00:21,885
+Then find anything, instantly.
+
+8
+00:00:24,690 --> 00:00:26,015
+Fieldnotes.
+
+9
+00:00:26,205 --> 00:00:28,755
+Free, and it runs on your machine.

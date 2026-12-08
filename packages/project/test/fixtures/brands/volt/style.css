@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  background: #0b0d10;
+  color: #e8ecef;
+  font-family: "Fira Code", "JetBrains Mono", Menlo, monospace;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+}
+nav a {
+  margin-left: 24px;
+  color: #9aa4ad;
+  text-decoration: none;
+}
+.btn,
+nav a.btn {
+  background: #c6ff3d;
+  color: #0b0d10;
+  padding: 10px 20px;
+  border-radius: 3px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+}
+main {
+  padding: 110px 48px;
+  max-width: 860px;
+}
+h1 {
+  font-family: "Fira Code", monospace;
+  font-size: 60px;
+  line-height: 1.1;
+  margin: 0 0 24px;
+  color: #ffffff;
+  font-weight: 700;
+}
+p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0 0 32px;
+  color: #cfd6dc;
+}

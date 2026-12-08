@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "fieldnotes-short",
+    "title": "Fieldnotes short",
+    "fps": 30,
+    "aspects": ["9:16"],
+    "seed": 21,
+    "genre": "app-demo"
+  },
+  "style": {
+    "pack": "soft-gradient-saas"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "duration": 3.3,
+      "template": "hero-title",
+      "params": {
+        "title": "**Noted.**"
+      },
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "app",
+      "template": "screens-demo",
+      "params": {
+        "device": "phone",
+        "pace": "brisk",
+        "screens": [
+          {
+            "src": "assets/screens/screen-00.png",
+            "hotspots": [
+              {
+                "x": 0.7,
+                "y": 0.085,
+                "w": 0.26,
+                "h": 0.055,
+                "label": "Start a note",
+                "action": "tap"
+              }
+            ]
+          },
+          {
+            "src": "assets/screens/screen-02.png",
+            "hotspots": [
+              {
+                "x": 0.61,
+                "y": 0.535,
+                "w": 0.29,
+                "h": 0.05,
+                "label": "Save it",
+                "action": "tap"
+              }
+            ]
+          },
+          {
+            "src": "assets/screens/screen-03.png",
+            "hold": 1
+          },
+          {
+            "src": "assets/screens/screen-04.png",
+            "hotspots": [
+              {
+                "x": 0.04,
+                "y": 0.52,
+                "w": 0.92,
+                "h": 0.34,
+                "label": "12 day streak",
+                "action": "tap",
+                "callout": "box"
+              }
+            ]
+          }
+        ],
+        "intro": 0.2,
+        "outro": 0.1,
+        "captions": "upper"
+      },
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "cta",
+      "duration": 4.2,
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Find it in **one second.**",
+        "action": "Try Fieldnotes",
+        "url": "fieldnotes.test"
+      }
+    }
+  ],
+  "audio": {
+    "voice": {
+      "voice": "am_michael",
+      "speed": 1,
+      "leadIn": 0.35,
+      "gap": 0.15,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "One tap. Noted.",
+          "pauseAfter": 0.85
+        },
+        {
+          "id": "new",
+          "text": "Start a note.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "save",
+          "text": "Save it.",
+          "pauseAfter": 2
+        },
+        {
+          "id": "week",
+          "text": "See your week at a glance.",
+          "pauseAfter": 0.7
+        },
+        {
+          "id": "cta",
+          "text": "Find it in one second."
+        }
+      ]
+    },
+    "music": {
+      "mood": "minimal-tech",
+      "seed": 21,
+      "energy": [[0, 0.18], [3, 0.28], [10, 0.34], [15, 0.26]],
+      "level": 0
+    },
+    "sfx": {
+      "density": "sparse"
+    },
+    "master": {
+      "target": "social",
+      "duckDb": 14
+    }
+  },
+  "markers": {
+    "words": [
+      {
+        "text": "One",
+        "start": 0.475,
+        "end": 0.7
+      },
+      {
+        "text": "tap.",
+        "start": 0.775,
+        "end": 1.35
+      },
+      {
+        "text": "Noted.",
+        "start": 1.945,
+        "end": 2.695
+      },
+      {
+        "text": "Start",
+        "start": 3.885,
+        "end": 4.16
+      },
+      {
+        "text": "a",
+        "start": 4.185,
+        "end": 4.21
+      },
+      {
+        "text": "note.",
+        "start": 4.235,
+        "end": 4.86
+      },
+      {
+        "text": "Save",
+        "start": 6.19,
+        "end": 6.49
+      },
+      {
+        "text": "it.",
+        "start": 6.54,
+        "end": 6.94
+      },
+      {
+        "text": "See",
+        "start": 9.23,
+        "end": 9.33
+      },
+      {
+        "text": "your",
+        "start": 9.38,
+        "end": 9.505
+      },
+      {
+        "text": "week",
+        "start": 9.58,
+        "end": 9.805
+      },
+      {
+        "text": "at",
+        "start": 9.83,
+        "end": 9.88
+      },
+      {
+        "text": "a",
+        "start": 9.905,
+        "end": 9.93
+      },
+      {
+        "text": "glance.",
+        "start": 9.98,
+        "end": 10.78
+      },
+      {
+        "text": "Find",
+        "start": 11.765,
+        "end": 12.04
+      },
+      {
+        "text": "it",
+        "start": 12.065,
+        "end": 12.115
+      },
+      {
+        "text": "in",
+        "start": 12.165,
+        "end": 12.265
+      },
+      {
+        "text": "one",
+        "start": 12.315,
+        "end": 12.54
+      },
+      {
+        "text": "second.",
+        "start": 12.615,
+        "end": 13.34
+      }
+    ],
+    "tempo": {
+      "bpm": 107.6923,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  },
+  "captions": {
+    "style": "word-highlight",
+    "position": "upper"
+  }
+}

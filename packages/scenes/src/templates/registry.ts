@@ -138,6 +138,9 @@ export function expandVideo(video: VideoJson, read?: (path: string) => Uint8Arra
       return {
         ...rest,
         ...((rest.camera ?? out.camera) ? { camera: rest.camera ?? out.camera } : {}),
+        ...(out.duration !== undefined && rest.duration === undefined && rest.end === undefined
+          ? { duration: out.duration }
+          : {}),
         layers: out.layers,
       };
     } catch (error) {

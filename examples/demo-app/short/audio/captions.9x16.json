@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "aspect": "9:16",
+  "maxCharsPerLine": 24,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.475,
+      "end": 1.7,
+      "text": "One tap.",
+      "lines": [
+        [
+          {
+            "text": "One",
+            "start": 0.475,
+            "end": 0.7
+          },
+          {
+            "text": "tap.",
+            "start": 0.775,
+            "end": 1.35
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 1.945,
+      "end": 3.045,
+      "text": "Noted.",
+      "lines": [
+        [
+          {
+            "text": "Noted.",
+            "start": 1.945,
+            "end": 2.695
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 3.885,
+      "end": 5.21,
+      "text": "Start a note.",
+      "lines": [
+        [
+          {
+            "text": "Start",
+            "start": 3.885,
+            "end": 4.16
+          },
+          {
+            "text": "a",
+            "start": 4.185,
+            "end": 4.21
+          },
+          {
+            "text": "note.",
+            "start": 4.235,
+            "end": 4.86
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 6.19,
+      "end": 7.29,
+      "text": "Save it.",
+      "lines": [
+        [
+          {
+            "text": "Save",
+            "start": 6.19,
+            "end": 6.49
+          },
+          {
+            "text": "it.",
+            "start": 6.54,
+            "end": 6.94
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 9.23,
+      "end": 11.13,
+      "text": "See your week\nat a glance.",
+      "lines": [
+        [
+          {
+            "text": "See",
+            "start": 9.23,
+            "end": 9.33
+          },
+          {
+            "text": "your",
+            "start": 9.38,
+            "end": 9.505
+          },
+          {
+            "text": "week",
+            "start": 9.58,
+            "end": 9.805
+          }
+        ],
+        [
+          {
+            "text": "at",
+            "start": 9.83,
+            "end": 9.88
+          },
+          {
+            "text": "a",
+            "start": 9.905,
+            "end": 9.93
+          },
+          {
+            "text": "glance.",
+            "start": 9.98,
+            "end": 10.78
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 11.765,
+      "end": 13.69,
+      "text": "Find it in one second.",
+      "lines": [
+        [
+          {
+            "text": "Find",
+            "start": 11.765,
+            "end": 12.04
+          },
+          {
+            "text": "it",
+            "start": 12.065,
+            "end": 12.115
+          },
+          {
+            "text": "in",
+            "start": 12.165,
+            "end": 12.265
+          },
+          {
+            "text": "one",
+            "start": 12.315,
+            "end": 12.54
+          },
+          {
+            "text": "second.",
+            "start": 12.615,
+            "end": 13.34
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": []
+}

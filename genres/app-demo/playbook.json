@@ -16,7 +16,7 @@
     "cutsOnBeat": false,
     "deadAirSeconds": 3.6,
     "transitions": ["push", "dissolve", "mask-wipe"],
-    "notes": "Zoom in before the click, ring what changed after it. Cut away as soon as the point lands."
+    "notes": "Capture first, then plan: `capture` writes the shots and boxes, `demo plan` shows when every step lands, and the voice follows the cursor, one beat ahead of it. Zoom in before the click, ring what changed after it. Cut away as soon as the point lands."
   },
   "beats": [
     {
@@ -32,7 +32,7 @@
       "id": "first-look",
       "name": "First look",
       "purpose": "The whole interface, so the viewer knows where they are before anything moves.",
-      "templates": ["app-shot", "product-reveal"],
+      "templates": ["demo", "app-shot", "product-reveal"],
       "share": [0.1, 0.18],
       "seconds": [3.5, 5.5]
     },
@@ -40,7 +40,7 @@
       "id": "flow",
       "name": "The flow",
       "purpose": "The real steps, in order, each on its own screen with a cursor, a zoom and a ring.",
-      "templates": ["app-shot"],
+      "templates": ["demo", "screens-demo", "app-shot"],
       "share": [0.4, 0.6],
       "seconds": [4, 8],
       "copy": "Name each step as a verb: Pick a time. Invite the team. Done."
@@ -65,13 +65,13 @@
   "shotTypes": [
     {
       "id": "overview",
-      "templates": ["app-shot", "product-reveal"],
-      "when": "Before the flow starts. No cursor, no zoom."
+      "templates": ["demo", "app-shot", "product-reveal"],
+      "when": "Before the flow starts. A capture's first screen, no cursor, no zoom."
     },
     {
       "id": "interaction",
-      "templates": ["app-shot"],
-      "when": "Each step: cursor to the target, click, zoom, ring."
+      "templates": ["demo", "screens-demo", "app-shot"],
+      "when": "Each step: the cursor travels to the target, clicks, the camera zooms in and a callout names what changed. `demo` plays a capture, `screens-demo` plays screenshots with hotspots."
     },
     {
       "id": "result",
@@ -123,7 +123,7 @@
   },
   "assets": {
     "required": [
-      "A URL or local dev server to capture, or screenshots",
+      "A web app to capture (marketingagent capture <url|folder> --flow flow.yaml) or screenshots (marketingagent screens ./shots/*.png)",
       "The steps to show, in order"
     ],
     "optional": ["Logo (SVG)", "Login or demo data", "Brand color"]

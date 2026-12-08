@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { listTemplates } from "@marketingagent/scenes";
 import type { VideoJson } from "@marketingagent/schema";
 import { describe, expect, it } from "vitest";
@@ -10,7 +12,11 @@ const PNG = Uint8Array.from(
     "base64",
   ),
 );
+const demoManifest = readFileSync(
+  fileURLToPath(new URL("../../scenes/test/fixtures/demo-manifest.json", import.meta.url)),
+);
 const read = (path: string): Uint8Array => {
+  if (path.endsWith("manifest.json")) return demoManifest;
   if (path.endsWith(".svg")) {
     return new TextEncoder().encode(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/></svg>',

@@ -6,6 +6,8 @@ export const PRODUCT = {
   name: "MarketingAgent",
   cli: "marketingagent",
   npmScope: "@marketingagent",
+  /** Where people find it, shown on the Made with end card. */
+  home: "github.com/avivgerz-hue/MarketingAgent",
   version: "0.0.1",
   /** Directory, relative to the repo root, that holds the installable Agent Skill. */
   skillDir: "skills/marketingagent",

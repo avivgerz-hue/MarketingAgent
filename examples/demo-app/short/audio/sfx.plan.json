@@ -1,0 +1,197 @@
+{
+ "version": 1,
+ "material": "glass",
+ "duration": 15.6,
+ "placed": [
+  {
+   "ref": "hook/title",
+   "kind": "entrance",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 0.5,
+   "t": 0.2458,
+   "peakT": 0.5,
+   "syncMs": 0.0,
+   "gainDb": -25.28,
+   "pan": -0.151,
+   "send": 0.15,
+   "clipSeconds": 0.5
+  },
+  {
+   "ref": "hook>app",
+   "kind": "transition",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 3.083,
+   "t": 2.6365,
+   "peakT": 3.083,
+   "syncMs": 0.0,
+   "gainDb": -19.09,
+   "pan": 0.0,
+   "send": 0.3,
+   "clipSeconds": 0.823
+  },
+  {
+   "ref": "app/demo:click@1.54",
+   "kind": "click",
+   "sound": "click",
+   "role": "tap",
+   "eventT": 4.403,
+   "t": 4.4015,
+   "peakT": 4.403,
+   "syncMs": 0.0,
+   "gainDb": -27.78,
+   "pan": 0.0,
+   "send": 0.1,
+   "clipSeconds": 0.06
+  },
+  {
+   "ref": "app/demo:click@1.54",
+   "kind": "click",
+   "sound": "pop",
+   "role": "tap",
+   "eventT": 4.403,
+   "t": 4.3997,
+   "peakT": 4.403,
+   "syncMs": 0.0,
+   "gainDb": -32.02,
+   "pan": 0.0,
+   "send": 0.1,
+   "clipSeconds": 0.22
+  },
+  {
+   "ref": "app/demo:click@3.89",
+   "kind": "click",
+   "sound": "click",
+   "role": "tap",
+   "eventT": 6.755,
+   "t": 6.7535,
+   "peakT": 6.755,
+   "syncMs": 0.0,
+   "gainDb": -27.24,
+   "pan": 0.0,
+   "send": 0.1,
+   "clipSeconds": 0.06
+  },
+  {
+   "ref": "app/demo:click@3.89",
+   "kind": "click",
+   "sound": "pop",
+   "role": "tap",
+   "eventT": 6.755,
+   "t": 6.7523,
+   "peakT": 6.755,
+   "syncMs": 0.0,
+   "gainDb": -31.35,
+   "pan": 0.0,
+   "send": 0.1,
+   "clipSeconds": 0.22
+  },
+  {
+   "ref": "app/demo:click@7.47",
+   "kind": "click",
+   "sound": "click",
+   "role": "tap",
+   "eventT": 10.339,
+   "t": 10.3375,
+   "peakT": 10.339,
+   "syncMs": 0.0,
+   "gainDb": -27.28,
+   "pan": 0.0,
+   "send": 0.1,
+   "clipSeconds": 0.06
+  },
+  {
+   "ref": "app/demo:click@7.47",
+   "kind": "click",
+   "sound": "pop",
+   "role": "tap",
+   "eventT": 10.339,
+   "t": 10.3363,
+   "peakT": 10.339,
+   "syncMs": 0.0,
+   "gainDb": -30.85,
+   "pan": 0.0,
+   "send": 0.1,
+   "clipSeconds": 0.22
+  },
+  {
+   "ref": "app>cta",
+   "kind": "transition",
+   "sound": "whoosh",
+   "role": "move",
+   "eventT": 11.617,
+   "t": 11.1327,
+   "peakT": 11.617,
+   "syncMs": 0.0,
+   "gainDb": -13.96,
+   "pan": 0.0,
+   "send": 0.3,
+   "clipSeconds": 0.823
+  },
+  {
+   "ref": "app>cta",
+   "kind": "transition",
+   "sound": "swish",
+   "role": "move",
+   "eventT": 11.637,
+   "t": 11.5241,
+   "peakT": 11.637,
+   "syncMs": 0.0,
+   "gainDb": -25.31,
+   "pan": 0.0,
+   "send": 0.2,
+   "clipSeconds": 0.22
+  }
+ ],
+ "dropped": [
+  {
+   "ref": "cta/headline",
+   "t": 11.75,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "app/demo",
+   "t": 5.552,
+   "kind": "entrance",
+   "reason": "over the density budget"
+  },
+  {
+   "ref": "cta/url",
+   "t": 12.715,
+   "kind": "entrance",
+   "reason": "over the density budget"
+  },
+  {
+   "ref": "cta/action",
+   "t": 12.39,
+   "kind": "entrance",
+   "reason": "over the density budget"
+  },
+  {
+   "ref": "app/demo:swap@1.61",
+   "t": 4.473,
+   "kind": "swap",
+   "reason": "over the density budget"
+  },
+  {
+   "ref": "app/demo:swap@3.96",
+   "t": 6.825,
+   "kind": "swap",
+   "reason": "over the density budget"
+  },
+  {
+   "ref": "app/demo:swap@5.24",
+   "t": 8.107,
+   "kind": "swap",
+   "reason": "over the density budget"
+  },
+  {
+   "ref": "cta/button",
+   "t": 12.058,
+   "kind": "entrance",
+   "reason": "over the density budget"
+  }
+ ]
+}

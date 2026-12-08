@@ -42,6 +42,37 @@
    },
    "durationSec": 30
   },
+  "app-demo-fieldnotes": {
+   "score": 76.3,
+   "subscores": {
+    "hook": 100,
+    "message": 92.8,
+    "rhythm": 59.5,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 1.06,
+    "minContrast": 4.53,
+    "linearShare": 0,
+    "maxSimultaneous": 85,
+    "peakConcurrent": 3,
+    "concurrentLimit": 4,
+    "stillShare": 0.192,
+    "energyDistance": 0.307,
+    "lufsOff": 0,
+    "truePeakDb": -1.4,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 176,
+    "renderSecPerFilmSec": 0.535
+   },
+   "expectFailures": 0,
+   "findings": {},
+   "durationSec": 29.5
+  },
   "app-demo-ledgerly": {
    "score": 76.2,
    "metrics": {
@@ -1014,6 +1045,74 @@
    "expectFailures": 0,
    "findings": {
     "low-contrast:warning": 4,
+    "dead-air:warning": 1
+   },
+   "durationSec": 30
+  },
+  "repo-fieldnotes": {
+   "score": 85,
+   "subscores": {
+    "hook": 100,
+    "message": 87,
+    "rhythm": 65,
+    "sound": 80.5
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 2,
+    "readingMargin": 1.133,
+    "minContrast": 6.74,
+    "linearShare": 0,
+    "maxSimultaneous": 4,
+    "peakConcurrent": 6,
+    "concurrentLimit": 4,
+    "stillShare": 0.597,
+    "energyDistance": null,
+    "lufsOff": null,
+    "truePeakDb": null,
+    "captionDriftMs": null,
+    "cutOnBeatMs": null,
+    "renderSecPerFilmSec": 0.71
+   },
+   "expectFailures": 0,
+   "findings": {
+    "too-busy:warning": 2
+   },
+   "durationSec": 30
+  },
+  "repo-pocket": {
+   "score": 78.4,
+   "subscores": {
+    "hook": 100,
+    "message": 87.9,
+    "rhythm": 65,
+    "sound": 80.5
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 1,
+    "lintErrors": 0,
+    "lintWarnings": 3,
+    "readingMargin": 0.896,
+    "minContrast": 6.74,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 6,
+    "concurrentLimit": 4,
+    "stillShare": 0.627,
+    "energyDistance": null,
+    "lufsOff": null,
+    "truePeakDb": null,
+    "captionDriftMs": null,
+    "cutOnBeatMs": null,
+    "renderSecPerFilmSec": 0.699
+   },
+   "expectFailures": 0,
+   "findings": {
+    "too-busy:warning": 2,
+    "hold-too-short:warning": 1,
     "dead-air:warning": 1
    },
    "durationSec": 30

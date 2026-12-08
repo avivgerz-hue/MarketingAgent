@@ -26,7 +26,15 @@ marketingagent genres validate
 marketingagent templates list [--genre explainer]
 marketingagent templates show chart
 marketingagent templates example hero-title
-marketingagent capture capture.json [--out captures]
+marketingagent capture <url|folder> --flow flow.yaml [--name n] [--out dir]
+marketingagent capture capture.json [--out captures]      # the older shot list, for app-shot
+marketingagent screens <image...> [--device phone|tablet|browser|laptop|bleed] [--scene id] [--name title]
+marketingagent demo plan [scene]
+marketingagent brand --from <url|folder> [--name n] [--id pack] [--base pack]
+marketingagent logo <logo.svg|png|jpg|webp> [--text n] [--tagline t] [--url u] [--style auto|stroke|assemble|mask|morph|sweep] [--sting 5] [--outro 2] [--colors file|ink]
+marketingagent repo <folder|github-url> [--dir p] [--length 30] [--short-length 15] [--no-made-with] [--no-voice] [--pack id] [--help-cmd "cmd"] [--no-capture]
+marketingagent init-action [--dir repo] [--ref tag] [--length 30] [--no-made-with] [--force]
+marketingagent badge [--out file.svg] | badge --end-card | badge --remove-end-card
 marketingagent safezones list
 marketingagent safezones overlay frame.png --platform tiktok [--out frame.safe.png]
 marketingagent voice [--list] [--voice af_heart] [--speed 1]

@@ -1,5 +1,9 @@
 export * from "./assets.js";
 export * from "./brand.js";
+export * from "./brand-fonts.js";
+export * from "./brand-pack.js";
+export * from "./brand-palette.js";
+export { demoInput, planForLayer } from "./components/demo.js";
 export {
   buildLayer,
   COMPONENT_CSS,
@@ -10,12 +14,16 @@ export {
   readSvgMark,
   tokenizeCode,
 } from "./components/index.js";
+export * from "./demo/image-size.js";
+export * from "./demo/manifest.js";
+export * from "./demo/plan.js";
 export * from "./fonts.js";
 export * from "./genres.js";
 export * from "./grade.js";
 export { KIT, kitThemes, type Prim } from "./illustrations/kit.js";
 export { POSES } from "./illustrations/people.js";
 export * from "./layout.js";
+export * from "./logo-svg.js";
 export { MeasuredFont, measureRun } from "./measure.js";
 export * from "./packs.js";
 export * from "./path.js";

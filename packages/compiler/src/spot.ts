@@ -1,5 +1,5 @@
 import { easeFromName } from "@marketingagent/motion";
-import { expandVideo } from "@marketingagent/scenes";
+import { expandVideo, planForLayer } from "@marketingagent/scenes";
 import type { MotionAnimation, MotionFilm, MotionLayer } from "./motion.js";
 import type { CompiledFilm } from "./types.js";
 
@@ -212,6 +212,67 @@ export function spotEvents(
         ev.importance = r3(importance);
         events.push(ev);
       }
+    }
+    // a demo scene: its own plan says when every click, key press and screen change lands
+    for (const layer of authored?.layers ?? []) {
+      if (layer.component !== "demo") continue;
+      const placed = scene.layers.find((l) => l.id === layer.id);
+      const ink = placed?.ink ?? { x: 0, y: 0, w: motion.canvas.width, h: motion.canvas.height };
+      const pan = r3(clamp(((ink.x + ink.w / 2) / motion.canvas.width) * 2 - 1, -1, 1));
+      const plan = planForLayer(
+        layer.props as Parameters<typeof planForLayer>[0],
+        `${scene.id}/${layer.id}`,
+        { energy: 0.5, weight: 0.4 },
+      );
+      const base = (t: number) => scene.start + t;
+      const simple = (
+        t: number,
+        kind: SpotEvent["kind"],
+        style: string,
+        importance: number,
+        extra: Partial<SpotEvent> = {},
+      ): SpotEvent => ({
+        t: r3(base(t)),
+        kind,
+        style,
+        component: "demo",
+        ref: `${scene.id}/${layer.id}:${style}@${t.toFixed(2)}`,
+        importance,
+        duration: 0.12,
+        velocity: 0,
+        distance: 0,
+        size: 0.03,
+        x: pan,
+        y: 0,
+        pieces: 1,
+        scene: scene.id,
+        ...extra,
+      });
+      for (const e of plan.events) {
+        if (e.kind === "click") events.push(simple(e.t, "click", "click", 0.7));
+        else if (e.kind === "swap" || e.kind === "scroll")
+          events.push(
+            simple(e.t, "swap", e.kind, e.kind === "swap" ? 0.38 : 0.3, {
+              duration: 0.35,
+              velocity: 0.5,
+              distance: 0.1,
+            }),
+          );
+      }
+      // one typing event per field, so the sound is a burst and not a hundred sounds
+      plan.typings.forEach((typing, n) => {
+        const times = typing.frames.slice(1).map((f) => r3(base(f.t)));
+        const first = times[0];
+        if (first === undefined) return;
+        events.push(
+          simple(first - scene.start, "typing", "type", 0.5, {
+            ref: `${scene.id}/${layer.id}:type${n}`,
+            times,
+            duration: r3((times[times.length - 1] ?? first) - first),
+            pieces: times.length,
+          }),
+        );
+      });
     }
     // device cursors, toasts and modals come from the authored props, on the scene clock
     for (const layer of authored?.layers ?? []) {

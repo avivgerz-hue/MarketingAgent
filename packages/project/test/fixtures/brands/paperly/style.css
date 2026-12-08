@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  background: #fbf4ea;
+  color: #33281f;
+  font-family: "Lora", Georgia, serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b4532a;
+  text-decoration: none;
+  font-size: 24px;
+  font-family: "Playfair Display", Georgia, serif;
+}
+nav a {
+  margin-left: 24px;
+  color: #33281f;
+  text-decoration: none;
+}
+.btn,
+nav a.btn {
+  background: #b4532a;
+  color: #fbf4ea;
+  padding: 10px 22px;
+  text-decoration: none;
+  display: inline-block;
+}
+main {
+  padding: 110px 48px;
+  max-width: 780px;
+}
+h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 62px;
+  line-height: 1.08;
+  margin: 0 0 24px;
+  color: #33281f;
+  font-weight: 700;
+}
+p {
+  font-size: 20px;
+  line-height: 1.65;
+  margin: 0 0 32px;
+}

@@ -4,9 +4,11 @@ import { EngineError, HyperFramesEngine, MediaError, PRODUCT, run } from "@marke
 import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketingagent/project";
 import { animatorsCommand } from "./commands/animators.js";
 import { AUDIO_COMMANDS } from "./commands/audio.js";
+import { badgeCommand } from "./commands/badge.js";
 import { captureCommand } from "./commands/capture.js";
 import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
+import { demoCommand } from "./commands/demo.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
 import {
   conceptsCommand,
@@ -20,9 +22,13 @@ import {
 import { doctorCommand } from "./commands/doctor.js";
 import { framesCommand } from "./commands/frames.js";
 import { genresCommand } from "./commands/genres.js";
+import { initActionCommand } from "./commands/initaction.js";
 import { lintCommand } from "./commands/lint.js";
+import { logoCommand } from "./commands/logo.js";
 import { renderHtmlCommand } from "./commands/render-html.js";
+import { repoCommand } from "./commands/repo.js";
 import { safezonesCommand } from "./commands/safezones.js";
+import { screensCommand } from "./commands/screens.js";
 import { snapshotCommand } from "./commands/snapshot.js";
 import { stylesCommand } from "./commands/styles.js";
 import { templatesCommand } from "./commands/templates.js";
@@ -65,6 +71,12 @@ export const COMMANDS: readonly Command[] = [
   iconsCommand,
   copyCommand,
   captureCommand,
+  screensCommand,
+  demoCommand,
+  logoCommand,
+  repoCommand,
+  initActionCommand,
+  badgeCommand,
   safezonesCommand,
   previewCommand,
   brandCommand,

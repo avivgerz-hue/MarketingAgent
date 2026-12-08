@@ -1,5 +1,6 @@
 import type { Layer } from "@marketingagent/schema";
 import { anchorIn } from "../layout.js";
+import type { Diagnostic } from "../types.js";
 import { type Built, px, type Rect, round } from "../types.js";
 import { type BuildContext, elementId, escapeHtml, resolveColor } from "../util.js";
 import { mix, roundedRect } from "./kit.js";
@@ -33,7 +34,39 @@ const SPECS = {
   browser: { ratio: 1.45, screen: { x: 0, y: 0.065, w: 1, h: 0 }, bezel: 0, radius: 0.012 },
   desktop: { ratio: 1.5, screen: { x: 0, y: 0.055, w: 1, h: 0 }, bezel: 0, radius: 0.014 },
   terminal: { ratio: 1.55, screen: { x: 0, y: 0.055, w: 1, h: 0 }, bezel: 0, radius: 0.014 },
+  bleed: { ratio: 1.6, screen: { x: 0, y: 0, w: 1, h: 0 }, bezel: 0, radius: 0.012 },
 } as const;
+
+/** What a component that drives a device (the demo) adds once the screen's size is known. */
+export type DeviceHook = (g: { sw: number; sh: number; w: number; kind: string }) => {
+  /** HTML placed inside the zoomable screen, above the screenshot. */
+  html: string;
+  /** How many `data-kf` elements it holds. */
+  count: number;
+  /** The camera, if the demo has one. */
+  zoom?: Keyframe[] | undefined;
+  diagnostics?: Diagnostic[] | undefined;
+};
+
+/** Width over height of a whole device that has a screen of the given shape. */
+export function deviceRatio(kind: keyof typeof SPECS, screenAspect: number): number {
+  // screenAspect is the screen's height over its width.
+  switch (kind) {
+    case "phone":
+      return 1 / (0.92 * screenAspect + 0.08);
+    case "tablet":
+      return 1 / (0.91 * screenAspect + 0.09);
+    case "laptop":
+      return 1 / (0.95 * screenAspect + 0.105);
+    case "bleed":
+      return 1 / screenAspect;
+    case "desktop":
+    case "terminal":
+      return 1 / (0.055 + screenAspect);
+    default:
+      return 1 / (0.065 + screenAspect);
+  }
+}
 
 const BEZEL = "#15171c";
 
@@ -42,18 +75,19 @@ const BEZEL = "#15171c";
  * browser window. They have no brand's industrial design. The screen shows the project's
  * screenshot, or a generic interface drawn from the pack's own colors when there is none.
  */
-export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
+export function buildDevice(layer: DeviceLayer, ctx: BuildContext, hook?: DeviceHook): Built {
   const { style, canvas, layout } = ctx;
   const props = layer.props;
   const rect = layout.rect;
   const id = elementId(ctx);
   const spec = SPECS[props.kind];
   // The device fits its box, as large as it can be, centred unless the layer is anchored.
+  const ratio = props.ratio ?? spec.ratio;
   let w = rect.w;
-  let h = w / spec.ratio;
+  let h = w / ratio;
   if (h > rect.h) {
     h = rect.h;
-    w = h * spec.ratio;
+    w = h * ratio;
   }
   const anchor = anchorIn(rect, w, h, layout.align, layout.valign);
   const radius = spec.radius * w;
@@ -76,6 +110,9 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
         `background:${frame};box-shadow:inset 0 0 0 ${round(w * 0.006)}px rgba(255,255,255,0.14)`,
       ) +
       `<div style="position:absolute;left:${px(w / 2 - w * 0.022)};top:${px(bezel + w * 0.03)};width:${px(w * 0.044)};height:${px(w * 0.044)};border-radius:50%;background:#050608;z-index:3"></div>`;
+  } else if (props.kind === "bleed") {
+    screen = { x: 0, y: 0, w, h };
+    body = "";
   } else if (props.kind === "tablet") {
     screen = { x: bezel, y: bezel, w: w - 2 * bezel, h: h - 2 * bezel };
     body =
@@ -249,7 +286,14 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
       CURSOR_SVG(w * 0.03, "#ffffff", "#111318") +
       "</div>";
   }
-  const zoomed = props.zooms && props.zooms.length > 0;
+  // A component that drives the device (the demo) adds its own overlays and camera.
+  const hosted = hook?.({ sw, sh, w, kind: props.kind });
+  if (hosted) {
+    overlays += hosted.html;
+    overlayCount += hosted.count;
+  }
+  const diagnostics: Diagnostic[] = hosted?.diagnostics ?? [];
+  const zoomed = hosted?.zoom ? true : props.zooms && props.zooms.length > 0;
   let scrolled = inside;
   if (props.scroll && props.scroll.length > 0) {
     // The screenshot is taller than the screen and scrolls: eased moves between offsets.
@@ -264,7 +308,7 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
     scrolled = `<div ${kfAttr(track)} style="position:absolute;left:0;top:0;width:${px(sw)};height:${px(sh * (1 + Math.max(...props.scroll.map((m) => m.to))))};">${inside.replace(/inset:0/, "left:0;top:0;width:100%;height:100%").replace(/background-size:[a-z]+;background-position:[^;"]+/, "background-size:100% auto;background-position:top center")}</div>`;
   }
   const content = zoomed
-    ? `<div ${kfAttr(zoomTrack(props.zooms ?? [], sw, sh))} style="position:absolute;left:0;top:0;width:${px(sw)};height:${px(sh)};transform-origin:0 0">${scrolled}${overlays}</div>`
+    ? `<div ${kfAttr(hosted?.zoom ?? zoomTrack(props.zooms ?? [], sw, sh), Boolean(hosted?.zoom))} style="position:absolute;left:0;top:0;width:${px(sw)};height:${px(sh)};transform-origin:0 0">${scrolled}${overlays}</div>`
     : `${scrolled}${overlays}`;
   if (zoomed) overlayCount += 1;
   const screenRadius =
@@ -295,7 +339,7 @@ export function buildDevice(layer: DeviceLayer, ctx: BuildContext): Built {
     counts: { items: overlayCount },
     fonts: [],
     readWords: 0,
-    diagnostics: [],
+    diagnostics,
     meta: { screen: screenAbs },
   };
 }

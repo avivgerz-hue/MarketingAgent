@@ -1,0 +1,390 @@
+{
+ "version": 1,
+ "words": [
+  {
+   "text": "Notes",
+   "start": 0.58,
+   "end": 0.88,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "that",
+   "start": 0.93,
+   "end": 1.055,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "keep",
+   "start": 1.105,
+   "end": 1.28,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "up",
+   "start": 1.305,
+   "end": 1.455,
+   "line": "hook",
+   "index": 3
+  },
+  {
+   "text": "with",
+   "start": 1.48,
+   "end": 1.605,
+   "line": "hook",
+   "index": 4
+  },
+  {
+   "text": "you.",
+   "start": 1.655,
+   "end": 2.105,
+   "line": "hook",
+   "index": 5
+  },
+  {
+   "text": "Start",
+   "start": 3.435,
+   "end": 3.71,
+   "line": "new",
+   "index": 0
+  },
+  {
+   "text": "a",
+   "start": 3.735,
+   "end": 3.76,
+   "line": "new",
+   "index": 1
+  },
+  {
+   "text": "note",
+   "start": 3.81,
+   "end": 4.085,
+   "line": "new",
+   "index": 2
+  },
+  {
+   "text": "with",
+   "start": 4.11,
+   "end": 4.235,
+   "line": "new",
+   "index": 3
+  },
+  {
+   "text": "one",
+   "start": 4.285,
+   "end": 4.46,
+   "line": "new",
+   "index": 4
+  },
+  {
+   "text": "click.",
+   "start": 4.535,
+   "end": 5.185,
+   "line": "new",
+   "index": 5
+  },
+  {
+   "text": "Give",
+   "start": 6.925,
+   "end": 7.075,
+   "line": "title",
+   "index": 0
+  },
+  {
+   "text": "it",
+   "start": 7.125,
+   "end": 7.2,
+   "line": "title",
+   "index": 1
+  },
+  {
+   "text": "a",
+   "start": 7.25,
+   "end": 7.3,
+   "line": "title",
+   "index": 2
+  },
+  {
+   "text": "title.",
+   "start": 7.375,
+   "end": 8.125,
+   "line": "title",
+   "index": 3
+  },
+  {
+   "text": "Add",
+   "start": 9.2951,
+   "end": 9.4701,
+   "line": "body",
+   "index": 0
+  },
+  {
+   "text": "the",
+   "start": 9.4951,
+   "end": 9.5951,
+   "line": "body",
+   "index": 1
+  },
+  {
+   "text": "details.",
+   "start": 9.6451,
+   "end": 10.5701,
+   "line": "body",
+   "index": 2
+  },
+  {
+   "text": "Save",
+   "start": 12.7551,
+   "end": 13.0801,
+   "line": "save",
+   "index": 0
+  },
+  {
+   "text": "it,",
+   "start": 13.1301,
+   "end": 13.2051,
+   "line": "save",
+   "index": 1
+  },
+  {
+   "text": "and",
+   "start": 13.2801,
+   "end": 13.3551,
+   "line": "save",
+   "index": 2
+  },
+  {
+   "text": "it",
+   "start": 13.3801,
+   "end": 13.4301,
+   "line": "save",
+   "index": 3
+  },
+  {
+   "text": "is",
+   "start": 13.4551,
+   "end": 13.5551,
+   "line": "save",
+   "index": 4
+  },
+  {
+   "text": "kept.",
+   "start": 13.6301,
+   "end": 14.3051,
+   "line": "save",
+   "index": 5
+  },
+  {
+   "text": "Scroll",
+   "start": 15.1951,
+   "end": 15.5701,
+   "line": "week",
+   "index": 0
+  },
+  {
+   "text": "down",
+   "start": 15.6201,
+   "end": 15.8951,
+   "line": "week",
+   "index": 1
+  },
+  {
+   "text": "to",
+   "start": 15.9451,
+   "end": 16.0201,
+   "line": "week",
+   "index": 2
+  },
+  {
+   "text": "see",
+   "start": 16.0951,
+   "end": 16.2451,
+   "line": "week",
+   "index": 3
+  },
+  {
+   "text": "your",
+   "start": 16.2951,
+   "end": 16.4201,
+   "line": "week",
+   "index": 4
+  },
+  {
+   "text": "week.",
+   "start": 16.4701,
+   "end": 17.0951,
+   "line": "week",
+   "index": 5
+  },
+  {
+   "text": "Then",
+   "start": 19.4602,
+   "end": 19.6602,
+   "line": "search",
+   "index": 0
+  },
+  {
+   "text": "find",
+   "start": 19.7352,
+   "end": 19.9602,
+   "line": "search",
+   "index": 1
+  },
+  {
+   "text": "anything,",
+   "start": 20.0102,
+   "end": 20.4852,
+   "line": "search",
+   "index": 2
+  },
+  {
+   "text": "instantly.",
+   "start": 20.5852,
+   "end": 21.5352,
+   "line": "search",
+   "index": 3
+  },
+  {
+   "text": "Fieldnotes.",
+   "start": 24.6902,
+   "end": 25.6652,
+   "line": "cta",
+   "index": 0
+  },
+  {
+   "text": "Free,",
+   "start": 26.2052,
+   "end": 26.6052,
+   "line": "cta",
+   "index": 1
+  },
+  {
+   "text": "and",
+   "start": 26.7052,
+   "end": 26.7802,
+   "line": "cta",
+   "index": 2
+  },
+  {
+   "text": "it",
+   "start": 26.8052,
+   "end": 26.8802,
+   "line": "cta",
+   "index": 3
+  },
+  {
+   "text": "runs",
+   "start": 26.9552,
+   "end": 27.2552,
+   "line": "cta",
+   "index": 4
+  },
+  {
+   "text": "on",
+   "start": 27.2802,
+   "end": 27.3802,
+   "line": "cta",
+   "index": 5
+  },
+  {
+   "text": "your",
+   "start": 27.4052,
+   "end": 27.4802,
+   "line": "cta",
+   "index": 6
+  },
+  {
+   "text": "machine.",
+   "start": 27.5052,
+   "end": 28.4052,
+   "line": "cta",
+   "index": 7
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Notes that keep up with you.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 0.45,
+   "end": 2.305,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "new",
+   "text": "Start a note with one click.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 3.305,
+   "end": 5.36,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "title",
+   "text": "Give it a title.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 6.81,
+   "end": 8.3001,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "body",
+   "text": "Add the details.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 9.2001,
+   "end": 10.7451,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "save",
+   "text": "Save it, and it is kept.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 12.5951,
+   "end": 14.4801,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "week",
+   "text": "Scroll down to see your week.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 15.0801,
+   "end": 17.2702,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "search",
+   "text": "Then find anything, instantly.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 19.3702,
+   "end": 21.7102,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "cta",
+   "text": "Fieldnotes. Free, and it runs on your machine.",
+   "voice": "am_michael",
+   "speed": 1.0,
+   "start": 24.5602,
+   "end": 28.5802,
+   "cached": true,
+   "unknownWords": [
+    "Fieldnotes"
+   ]
+  }
+ ]
+}

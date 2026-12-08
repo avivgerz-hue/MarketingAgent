@@ -1,0 +1,11 @@
+{
+  "words": 41,
+  "aligned": 41,
+  "rawMeanAbsMs": 89,
+  "rawMedianMs": -90,
+  "driftMeanAbsMs": 11.2,
+  "driftMedianMs": 10,
+  "driftMaxMs": 50,
+  "alignerBiasMs": -100,
+  "pass": true
+}

@@ -14,6 +14,14 @@ A real screenshot in a device frame. A cursor glides to each target and clicks, 
 
 Example params: `{"src":"assets/shots/dashboard.png","device":"browser","url":"app.orbit.com","headline":"Plan the week in **one click**","steps":[{"target":{"x":0.62,"y":0.2,"w":0.3,"h":0.1},"label":"Auto-plan","click":true}]}`
 
+### `demo`
+
+A real product on a device: a cursor on curved paths with human timing, clicks, typing in the app's own pixels, smooth scrolls, an auto zoom camera that eases toward each action and back out, and callouts that mark the elements you named.
+
+**Use:** Run `capture <url|folder> --flow flow.yaml` first, then point `capture` at its manifest.json. One scene can show the whole flow, or use `range` to split it over several scenes. Labels in the flow become callouts. Tell the agent how long the scene must be with `demo plan`; the scene needs at least the plan's duration. On 9:16, `captions: "upper"` (with `captions.position: "upper"`) puts the device low and big under the captions.
+
+Example params: `{"capture":"assets/capture/fieldnotes/manifest.json","device":"browser","url":"fieldnotes.app","headline":"Capture a thought in **seconds**","overrides":{"new":{"label":"Start a note"}}}`
+
 ## code-walkthrough
 
 ### `code-block`
@@ -199,6 +207,14 @@ A logo revealed six possible ways (stroke draw, shape assemble, mask, glitch, 3D
 **Use:** The whole sting, or the last scene of a longer film. Give `at` the downbeat of the music (for example { bar: 1 }) so the reveal lands on the hit. `stroke` is elegant, `assemble` is playful, `mask` is corporate, `glitch` is tech, `turn` is solid, `particles` is magical. Give a mark (`d` or `src`), a wordmark (`text`) or both.
 
 Example params: `{"style":"stroke","text":"Orbit","d":"M 50 8 A 42 42 0 1 1 49.9 8 M 50 30 A 20 20 0 1 0 50.1 30","tagline":"Plan less. Do more.","at":1.4}`
+
+### `made-with`
+
+A small closing credit: Made with, and the tool's name, with where to find it. Off by default; the repo command adds it.
+
+**Use:** The very last scene, one to two seconds, after the call to action. Leave it out of client work unless the client agrees.
+
+Example params: `{"name":"Orbit","url":"github.com/you/orbit"}`
 
 ## product-launch
 

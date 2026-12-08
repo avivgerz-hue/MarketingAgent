@@ -93,7 +93,7 @@ every scene. It is never moved by the camera.
 
 ## Composite components
 
-Five components are built of many parts. Templates use them for you; write them by hand when a
+Six components are built of many parts. Templates use them for you; write them by hand when a
 scene needs something a template does not do. Each exposes units (see `animation.md`) so presets
 can move its parts one at a time.
 
@@ -158,6 +158,16 @@ become the mark. Units: `items`, `paths`, `lines` (the wordmark), `chars`, `note
 and, for `particles`, `labels` (the solid logo the particles settle into). The `logo-reveal`
 template times each style to land on a downbeat. Never draw someone else's logo: use the files
 the user gives you.
+
+### demo
+
+`{ "kind": "browser", "url": "app.example", "viewport": { "width": 1440, "height": 900 }, "screens": [{ "id": "home", "src": "assets/capture/x/screen-00.png" }], "steps": [{ "action": "click", "target": { "x": 0.9, "y": 0.03, "w": 0.07, "h": 0.06 }, "label": "Start a note", "next": "editor" }] }`.
+A captured product played as a plan: a cursor on curved paths with human timing, clicks, typing in
+the app's own pixels, scrolls, an auto zoom camera and callouts. `action` is `click`, `tap`, `hover`,
+`type`, `select`, `press`, `scroll`, `wait` or `look`; `target` and `context` are shares of the screen
+(0 to 1). `kind` is `browser`, `laptop`, `phone`, `tablet`, `desktop` or `bleed` (the screen alone).
+The `demo` template builds all of this from a capture manifest, so write the component by hand only
+when the steps come from somewhere else. `marketingagent demo plan` prints the duration the plan needs.
 
 ## Seeing every component
 

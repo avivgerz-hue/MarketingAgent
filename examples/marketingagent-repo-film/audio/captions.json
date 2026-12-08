@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "aspect": "16:9",
+  "maxCharsPerLine": 42,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.31,
+      "end": 3.885,
+      "text": "Your coding agent can now\nmake animated videos.",
+      "lines": [
+        [
+          {
+            "text": "Your",
+            "start": 0.31,
+            "end": 0.435
+          },
+          {
+            "text": "coding",
+            "start": 0.485,
+            "end": 0.835
+          },
+          {
+            "text": "agent",
+            "start": 0.91,
+            "end": 1.335
+          },
+          {
+            "text": "can",
+            "start": 1.385,
+            "end": 1.51
+          },
+          {
+            "text": "now",
+            "start": 1.56,
+            "end": 1.735
+          }
+        ],
+        [
+          {
+            "text": "make",
+            "start": 1.785,
+            "end": 1.985
+          },
+          {
+            "text": "animated",
+            "start": 2.085,
+            "end": 2.61
+          },
+          {
+            "text": "videos.",
+            "start": 2.66,
+            "end": 3.535
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 4.745,
+      "end": 7.72,
+      "text": "Free, local, and it films your real app.",
+      "lines": [
+        [
+          {
+            "text": "Free,",
+            "start": 4.745,
+            "end": 4.995
+          },
+          {
+            "text": "local,",
+            "start": 5.07,
+            "end": 5.645
+          },
+          {
+            "text": "and",
+            "start": 5.77,
+            "end": 5.845
+          },
+          {
+            "text": "it",
+            "start": 5.87,
+            "end": 5.92
+          },
+          {
+            "text": "films",
+            "start": 5.995,
+            "end": 6.27
+          },
+          {
+            "text": "your",
+            "start": 6.32,
+            "end": 6.42
+          },
+          {
+            "text": "real",
+            "start": 6.47,
+            "end": 6.72
+          },
+          {
+            "text": "app.",
+            "start": 6.795,
+            "end": 7.37
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 11.915,
+      "end": 14.74,
+      "text": "Every step is a command you can run.",
+      "lines": [
+        [
+          {
+            "text": "Every",
+            "start": 11.915,
+            "end": 12.19
+          },
+          {
+            "text": "step",
+            "start": 12.265,
+            "end": 12.565
+          },
+          {
+            "text": "is",
+            "start": 12.615,
+            "end": 12.84
+          },
+          {
+            "text": "a",
+            "start": 12.89,
+            "end": 12.915
+          },
+          {
+            "text": "command",
+            "start": 12.965,
+            "end": 13.365
+          },
+          {
+            "text": "you",
+            "start": 13.415,
+            "end": 13.465
+          },
+          {
+            "text": "can",
+            "start": 13.515,
+            "end": 13.665
+          },
+          {
+            "text": "run.",
+            "start": 13.74,
+            "end": 14.39
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 16.53,
+      "end": 19.48,
+      "text": "A video is one small file of scenes.",
+      "lines": [
+        [
+          {
+            "text": "A",
+            "start": 16.53,
+            "end": 16.655
+          },
+          {
+            "text": "video",
+            "start": 16.705,
+            "end": 17.08
+          },
+          {
+            "text": "is",
+            "start": 17.13,
+            "end": 17.23
+          },
+          {
+            "text": "one",
+            "start": 17.28,
+            "end": 17.455
+          },
+          {
+            "text": "small",
+            "start": 17.53,
+            "end": 17.805
+          },
+          {
+            "text": "file",
+            "start": 17.88,
+            "end": 18.155
+          },
+          {
+            "text": "of",
+            "start": 18.18,
+            "end": 18.255
+          },
+          {
+            "text": "scenes.",
+            "start": 18.33,
+            "end": 19.13
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 22.12,
+      "end": 24.27,
+      "text": "Free, M I T licensed.",
+      "lines": [
+        [
+          {
+            "text": "Free,",
+            "start": 22.12,
+            "end": 22.37
+          },
+          {
+            "text": "M",
+            "start": 22.445,
+            "end": 22.595
+          },
+          {
+            "text": "I",
+            "start": 22.645,
+            "end": 22.745
+          },
+          {
+            "text": "T",
+            "start": 22.82,
+            "end": 22.97
+          },
+          {
+            "text": "licensed.",
+            "start": 23.02,
+            "end": 23.92
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 24.445,
+      "end": 27.07,
+      "text": "Find MarketingAgent on GitHub.",
+      "lines": [
+        [
+          {
+            "text": "Find",
+            "start": 24.445,
+            "end": 24.67
+          },
+          {
+            "text": "MarketingAgent",
+            "start": 24.72,
+            "end": 25.595
+          },
+          {
+            "text": "on",
+            "start": 25.645,
+            "end": 25.795
+          },
+          {
+            "text": "GitHub.",
+            "start": 25.87,
+            "end": 26.72
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": []
+}

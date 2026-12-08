@@ -339,9 +339,41 @@ Watch out next session:
 - Shimmer on drifting titles shows at 0.2 to 0.6 px in this film. Turning the camera off per scene (`"camera": {"moves": []}`) helped 9:16 and hurt 16:9; a per aspect camera setting would remove the trade.
 - Do not run two heavy jobs at once. A full eval takes 48 minutes alone.
 
-## M9 Real material
+## M9 Real material: done except the items under "Not done" (2026-12-07)
 
-- [ ] Product demos from a URL, brand to video, repo to video
+Done and tested:
+
+- [x] Part A: `capture --flow` (a list of steps drives the app in a fresh profile: shots at twice the resolution, element boxes, typing frames, scroll pages, a manifest, automatic blur of emails, phone numbers and keys, with the count printed), the `demo` scene (one planner for the cursor on curved paths, clicks, typing in the app's own pixels, scrolls, an auto zoom camera and callouts; `demo plan` prints film times for the voice), `screens` mode for screenshots you already have, the `app-demo` playbook, the demo lint, and `examples/demo-app` (a small web app, captured and rendered offline in CI)
+- [x] Part B 6: `brand --from <url|folder>` (colors, fonts, logo, tagline, tone to `brand.json` and a style pack with every contrast pair fixed), tested on six fixture brands
+- [x] Part B 7: `logo` (reveal chosen from the logo's shape: stroke, assemble, morph, sweep, mask; a bitmap is never traced), a sting with the sonic logo on the hit, an outro; nine of our own SVG logos in `examples/logos`
+- [x] Part B 8: `repo <folder|github url>` (reads README, manifest, license, release notes, history and pictures; writes only facts it can read; a 30 s film and a 15 s vertical short; `--help-cmd` runs the repository's own command and is opt in), tried on sindresorhus/is, chalk/chalk, sharkdp/fd and this repository
+- [x] Part B 9 and 10: `init-action` (a release workflow with no secrets that attaches a film to each release), the "Made with" end card (on for repository films, off for client work) and `badge`
+- [x] Eval: three new briefs (`app-demo-fieldnotes`, `repo-pocket`, `repo-fieldnotes`), built from real material by `evals/lib/source.mjs`; 43 briefs in all
+- [x] 9:16 demo scenes keep the device out of the caption band; the `demo` and `screens-demo` templates take `captions: "upper"` for a device low in the frame under upper captions. Compiler version 11.
+
+Measured:
+
+- Tests: 1016 TypeScript tests pass (76 files); `check:licenses`, `check:determinism` and `check:offline` pass; no dependency was added.
+- Eval before (full, 40 briefs, start of the session): mean MA Score 67.3; sub-scores hook 90.0, message 56.6, rhythm 59.5, sound 98.9; 19 ratchet failures already existed against `evals/baseline.json`. The three new briefs: `app-demo-fieldnotes` 76.3, `repo-pocket` 78.4, `repo-fieldnotes` 85.0 (hook 100, message 87 to 93, rhythm 59 to 65, sound 80 to 100). They are in the baseline now.
+- Eval after (full, 43 briefs, after compiler 11, run from a copy of the repository): mean MA Score 68.14; sub-scores hook 90.7, message 59.2, rhythm 60.0, sound 98.1. On the 40 briefs that existed before: 67.35 before, 67.37 after, and no brief scored lower than before. The ratchet still reports the 19 failures that already existed against `evals/baseline.json` (cut on beat, lint warnings and lint errors on the vertical shorts, contrast on `code-walkthrough-fernly`, `product-launch-ledgerly`, `app-demo-fernly`); `evals/baseline.json` was not raised for them. The copy had no `.git`, which changes what `repo` reads, so `repo-fieldnotes` scored 80.4 there; run in the repository it scores 85.0 as in the baseline. Run repository briefs in the repository, not in a copy without history.
+- Session films, all made with the skill and CLI only: `examples/demo-app/film` (30 s 16:9 app demo, -14.1 LUFS, -1.1 dBTP, MA Score 79.8, no findings), `examples/demo-app/short` (15.6 s 9:16 screens mode film, -14.0 LUFS, -1.2 dBTP, MA Score 80.6, no findings), `examples/marketingagent-repo-film` (30 s launch film for this repository from `repo`, with a 3 s logo sting, MA Score 80.2, no findings).
+- Delivery: the three MP4s were sent in the chat. Creating the `m9-preview` GitHub pre-release was refused by this session type (HTTP 403, "not permitted for this session type"), so there is no release.
+- `init-action`: the workflow's renders took 416 s on 4 cores in total, about 10 minutes with the install.
+
+Not done (the next session starts here):
+
+- [ ] The 19 ratchet failures that were there at the start of the session (see Measured) are not fixed. Run `pnpm eval --subset full` alone, read REGRESSIONS, then fix or accept each.
+- [ ] `init-action` was only simulated (the workflow text is tested; no real GitHub run was made).
+- [ ] The demo scene scrolls a page with sticky chrome by moving the chrome too; a live filtered list updates only at the swap after typing; callout chips can land on a field (move them with `overrides`).
+- [ ] `badge` and `init-action` have unit tests but no end to end CLI test.
+- [ ] The 9:16 version of the repository film (the `short` folder) was generated and checked but not mastered or critiqued by eye.
+
+Watch out next session:
+
+- Compiler version is 11 (9:16 demo scenes changed). `evals/hashes.json` was refreshed for the examples.
+- `repo` never invents: a fact it cannot read is left out. Run `check` on a real repository after any change and look at the sheet.
+- The voice lines of a generated repository film are a starting point: rewrite them by hand, then give each scene `duration` from the word times (a scene needs its reading time too) and remove the generator's explicit `start` values.
+- Do not run two heavy jobs at once: renders, evals and pytest slow each other on 4 cores.
 
 ## M10 Cinematic, 3D and characters
 

@@ -4,7 +4,7 @@ Two things live here: a suite that scores films, and a museum of films that must
 
 ```bash
 pnpm eval                       # the quick subset: 8 briefs, about 10 minutes on 4 cores
-pnpm eval --subset full         # all 40 briefs
+pnpm eval --subset full         # all 43 briefs
 pnpm eval --only tessera-ids    # named briefs, comma separated
 pnpm eval:accept                # raise the baseline to this run (never over a regression)
 pnpm eval:museum                # the bad film museum, as a test
@@ -12,8 +12,8 @@ pnpm eval:museum                # the bad film museum, as a test
 
 ## Briefs (`evals/briefs/`)
 
-40 one line briefs: eight genres by five fictional campaigns, each with its own shape, length and
-style. A brief says what a finished film must have: its duration range, its aspect, its genre, and
+43 briefs: 40 one line briefs (eight genres by five fictional campaigns, each with its own shape, length and
+style) and 3 that start from real material (see below). A brief says what a finished film must have: its duration range, its aspect, its genre, and
 `mustHave` (a hook, a call to action, a chart, a device, code, a logo). `evals/briefs/make.mjs`
 writes them from the playbooks; the campaigns' copy is in `evals/lib/subjects.mjs`. The 8 briefs
 with `"quick": true` are the CI subset.
@@ -22,6 +22,15 @@ There is no model in the loop. `evals/lib/build.mjs` stands in for an agent that
 the genre's playbook plans the scenes, each beat takes the first template the builder knows, and
 the campaign fills it. If a template or a playbook gets worse, the films it builds get worse, and
 the score says so.
+
+### Briefs from real material
+
+`app-demo-fieldnotes` captures the sample app in `examples/demo-app` with its flow file and plays the
+film in `examples/demo-app/film/video.json` (a `demo` scene). `repo-pocket` runs `repo` on the fixture
+in `evals/fixtures/pocket` (our own small library, with a README, a license, a screenshot and a terminal
+session). `repo-fieldnotes` runs `repo` on `examples/demo-app`, which also captures its page. They belong
+to the full subset only: they open a browser before the animatic. The voice is dropped (the model is not
+used here), so these briefs measure picture, copy, cuts and music, like the others.
 
 ## What a run does
 

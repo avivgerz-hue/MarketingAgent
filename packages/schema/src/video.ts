@@ -669,7 +669,15 @@ const BackgroundProps = z
 
 const DeviceProps = z
   .object({
-    kind: z.enum(["laptop", "phone", "tablet", "browser", "desktop", "terminal"]),
+    kind: z.enum(["laptop", "phone", "tablet", "browser", "desktop", "terminal", "bleed"]),
+    ratio: z
+      .number()
+      .min(0.3)
+      .max(4)
+      .optional()
+      .describe(
+        "Width over height of the whole device, to match a screenshot that is not the usual shape.",
+      ),
     src: z
       .string()
       .optional()
@@ -784,6 +792,122 @@ const DeviceProps = z
   })
   .strict();
 
+const DemoRect = z
+  .object({
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    w: z.number().min(0.002).max(1),
+    h: z.number().min(0.002).max(1),
+  })
+  .strict()
+  .describe("A region of the screen as shares of its width and height.");
+
+const DemoStep = z
+  .object({
+    action: z.enum(["click", "tap", "hover", "type", "select", "press", "scroll", "wait", "look"]),
+    screen: z
+      .string()
+      .optional()
+      .describe("Id of the screen shown before the action. Default: where the last step ended."),
+    next: z.string().optional().describe("Id of the screen that appears once the action lands."),
+    target: DemoRect.optional().describe("What the action is about: the cursor goes here."),
+    label: z.string().max(80).optional().describe("A short callout on the target."),
+    callout: z.enum(["box", "underline", "spotlight", "pointer"]).optional(),
+    zoom: z
+      .union([z.number().min(1).max(4), z.literal("none")])
+      .optional()
+      .describe("Zoom for this step. Default: chosen from the target's size. `none` stays wide."),
+    hold: z
+      .number()
+      .min(0)
+      .max(8)
+      .optional()
+      .describe("Seconds the result stays. Never less than the label's reading time."),
+    text: z.string().optional().describe("For type: the text. For press: use `key`."),
+    key: z.string().optional(),
+    typing: z
+      .object({
+        rect: DemoRect,
+        frames: z
+          .array(
+            z
+              .object({
+                chars: z.number().int().min(0),
+                src: z.string().min(1),
+                caretX: z.number().min(0).max(1).nullable(),
+              })
+              .strict(),
+          )
+          .min(1),
+      })
+      .strict()
+      .optional()
+      .describe("Photographs of the field after each few characters, from `capture`."),
+    scroll: z
+      .object({ from: z.number().min(0), to: z.number().min(0) })
+      .strict()
+      .optional()
+      .describe("For scroll: from and to, in screen heights from the top of the page."),
+    fontPx: z
+      .number()
+      .positive()
+      .optional()
+      .describe("CSS pixel size of the text in the target, to judge readability."),
+    context: DemoRect.optional().describe(
+      "The panel the target sits in. The camera frames it together with the target.",
+    ),
+  })
+  .strict();
+
+const DemoProps = z
+  .object({
+    kind: z
+      .enum(["browser", "laptop", "phone", "tablet", "desktop", "bleed"])
+      .optional()
+      .describe("The frame. `bleed` is the screen alone, with no device. Default: browser."),
+    url: z.string().optional().describe("Address shown in a browser frame."),
+    title: z.string().optional(),
+    viewport: z
+      .object({
+        width: z.number().int().min(200).max(4000),
+        height: z.number().int().min(200).max(4000),
+      })
+      .strict()
+      .optional()
+      .describe("The size the app was captured at, in CSS pixels. Default 1440 by 900."),
+    screens: z
+      .array(
+        z
+          .object({
+            id: z.string().min(1),
+            src: z.string().min(1),
+            page: z
+              .object({ src: z.string().min(1), height: z.number().min(1.02).max(12) })
+              .strict()
+              .optional()
+              .describe("The whole page as one image, with its height in screen heights."),
+          })
+          .strict(),
+      )
+      .min(1),
+    steps: z.array(DemoStep).min(1).max(40),
+    seed: z.number().int().min(0).optional().describe("Seeds the cursor paths and typing rhythm."),
+    pace: z.enum(["calm", "normal", "brisk"]).optional(),
+    transition: z
+      .enum(["dissolve", "slide"])
+      .optional()
+      .describe("How one screen replaces another: a quick dissolve, or a push from the right."),
+    maxZoom: z
+      .number()
+      .min(1)
+      .max(4)
+      .optional()
+      .describe("The deepest zoom. Default: the pack's limit, 1.7 to 2.6."),
+    intro: z.number().min(0).max(4).optional().describe("Seconds before the first move."),
+    outro: z.number().min(0).max(6).optional().describe("Seconds of rest after the last action."),
+  })
+  .strict();
+
 const ChartProps = z
   .object({
     kind: z.enum(["bar", "hbar", "line", "area", "donut", "race", "map", "stacked", "ring"]),
@@ -880,7 +1004,7 @@ const DiagramProps = z
 
 const LogoProps = z
   .object({
-    style: z.enum(["stroke", "assemble", "mask", "glitch", "turn", "particles"]),
+    style: z.enum(["stroke", "assemble", "mask", "glitch", "turn", "particles", "sweep", "morph"]),
     text: z.string().optional().describe("The wordmark. Set in the pack's display face."),
     d: z
       .string()
@@ -890,6 +1014,12 @@ const LogoProps = z
     tagline: z.string().optional(),
     fill: ColorRefSchema.optional(),
     stroke: ColorRefSchema.optional(),
+    colors: z
+      .enum(["ink", "file"])
+      .optional()
+      .describe(
+        "ink draws the mark in the pack's ink (default); file keeps the colors in the SVG.",
+      ),
     out: z.boolean().optional().describe("Draw the outro: the reverse of the reveal."),
   })
   .strict();
@@ -1070,6 +1200,7 @@ export const LayerSchema = z.discriminatedUnion("component", [
     })
     .strict(),
   z.object({ ...layerBase, component: z.literal("device"), props: DeviceProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("demo"), props: DemoProps }).strict(),
   z.object({ ...layerBase, component: z.literal("chart"), props: ChartProps }).strict(),
   z.object({ ...layerBase, component: z.literal("code"), props: CodeProps }).strict(),
   z.object({ ...layerBase, component: z.literal("math"), props: MathProps }).strict(),

@@ -1,0 +1,28 @@
+# The flow the capture performs on the sample app. Run it from this folder:
+#   marketingagent capture site --flow flow.yaml
+name: fieldnotes
+viewport: { width: 1600, height: 800 }
+scale: 2
+steps:
+  - goto: /
+  - click: "#new-note"
+    label: Start a note
+    name: new
+  - type: "#title"
+    text: Launch checklist
+    name: title
+  - type: "#body"
+    text: Record the demo, send it Tuesday.
+    name: details
+  - click: "#save"
+    label: Saved in one click
+    name: save
+  - scroll: ".insights"
+    label: See your week
+    name: insights
+  - scroll: 0
+    name: back-up
+  - type: "#search"
+    text: launch
+    label: Find anything instantly
+    name: search

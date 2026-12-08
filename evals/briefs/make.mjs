@@ -78,6 +78,65 @@ for (const genre of GENRES) {
     });
   });
 }
+// Briefs that start from real material. They run in the full subset only: the capture and the repo
+// read need a browser, and their copy comes from the material, not from a campaign.
+const REAL = [
+  {
+    id: "app-demo-fieldnotes",
+    brief: "A 30 second app demo for Fieldnotes, a notes app, captured from the real running app.",
+    genre: "app-demo",
+    subject: "fieldnotes",
+    style: "soft-gradient-saas",
+    mustHave: ["hook", "demo"],
+    source: {
+      kind: "capture-demo",
+      dir: "examples/demo-app",
+      video: "film/video.json",
+      flow: "flow.yaml",
+      target: "site",
+    },
+  },
+  {
+    id: "repo-pocket",
+    brief: "A 30 second film for Pocket, a tiny key value store, made from its repository.",
+    genre: "code-walkthrough",
+    subject: "pocket",
+    style: "swiss-minimal",
+    mustHave: ["hook", "cta"],
+    source: { kind: "repo", dir: "evals/fixtures/pocket" },
+  },
+  {
+    id: "repo-fieldnotes",
+    brief: "A 30 second film for Fieldnotes, a notes app, made from its repository and its page.",
+    genre: "code-walkthrough",
+    subject: "fieldnotes-repo",
+    style: "cinematic-dark",
+    mustHave: ["hook", "cta"],
+    source: { kind: "repo", dir: "examples/demo-app" },
+  },
+];
+for (const r of REAL) {
+  seed += 1;
+  briefs.push({
+    id: r.id,
+    brief: r.brief,
+    genre: r.genre,
+    subject: r.subject,
+    aspect: "16:9",
+    duration: 30,
+    style: r.style,
+    audio: "music",
+    seed,
+    quick: false,
+    source: r.source,
+    expect: {
+      durationSec: [25.5, 33],
+      aspect: "16:9",
+      genre: r.genre,
+      mustHave: r.mustHave,
+    },
+  });
+}
 for (const b of briefs)
   writeFileSync(join(root, `${b.id}.json`), `${JSON.stringify(b, null, 2)}\n`);
 console.log(`wrote ${briefs.length} briefs (${briefs.filter((b) => b.quick).length} quick)`);

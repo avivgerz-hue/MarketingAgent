@@ -1,0 +1,32 @@
+1
+00:00:00,310 --> 00:00:01,520
+Your coding agent can
+
+2
+00:00:01,560 --> 00:00:03,885
+now make
+animated videos.
+
+3
+00:00:04,745 --> 00:00:07,720
+Free, local, and it
+films your real app.
+
+4
+00:00:11,915 --> 00:00:14,740
+Every step is a
+command you can run.
+
+5
+00:00:16,530 --> 00:00:19,480
+A video is one small
+file of scenes.
+
+6
+00:00:22,120 --> 00:00:24,270
+Free, M I T licensed.
+
+7
+00:00:24,445 --> 00:00:27,070
+Find MarketingAgent
+on GitHub.

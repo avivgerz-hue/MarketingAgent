@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "mood": "minimal-tech",
+ "key": "D dorian",
+ "bpm": 107.6923,
+ "requestedBpm": 118,
+ "bpmAdjusted": true,
+ "beatsPerBar": 4,
+ "duration": 15.6,
+ "offset": 0.0,
+ "beats": [
+  0.0,
+  0.5571,
+  1.1143,
+  1.6714,
+  2.2286,
+  2.7857,
+  3.3429,
+  3.9,
+  4.4571,
+  5.0143,
+  5.5714,
+  6.1286,
+  6.6857,
+  7.2429,
+  7.8,
+  8.3571,
+  8.9143,
+  9.4714,
+  10.0286,
+  10.5857,
+  11.1429,
+  11.7,
+  12.2571,
+  12.8143,
+  13.3714,
+  13.9286,
+  14.4857,
+  15.0429
+ ],
+ "downbeats": [
+  0.0,
+  2.2286,
+  4.4571,
+  6.6857,
+  8.9143,
+  11.1429,
+  13.3714
+ ],
+ "bars": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 2.2286,
+   "chord": "i",
+   "energy": 0.217
+  },
+  {
+   "index": 1,
+   "start": 2.2286,
+   "end": 4.4571,
+   "chord": "i",
+   "energy": 0.278
+  },
+  {
+   "index": 2,
+   "start": 4.4571,
+   "end": 6.6857,
+   "chord": "VI",
+   "energy": 0.302
+  },
+  {
+   "index": 3,
+   "start": 6.6857,
+   "end": 8.9143,
+   "chord": "VI",
+   "energy": 0.321
+  },
+  {
+   "index": 4,
+   "start": 8.9143,
+   "end": 11.1429,
+   "chord": "i",
+   "energy": 0.332
+  },
+  {
+   "index": 5,
+   "start": 11.1429,
+   "end": 13.3714,
+   "chord": "i",
+   "energy": 0.304
+  },
+  {
+   "index": 6,
+   "start": 13.3714,
+   "end": 15.6,
+   "chord": "i",
+   "energy": 0.27
+  }
+ ],
+ "sections": [
+  {
+   "label": "intro",
+   "startBar": 0,
+   "endBar": 6,
+   "start": 0.0,
+   "end": 15.6,
+   "energy": 0.289
+  }
+ ],
+ "hits": [],
+ "cues": [],
+ "lastChordAt": 13.3714,
+ "progression": [
+  "i",
+  "VI",
+  "i",
+  "VII"
+ ]
+}

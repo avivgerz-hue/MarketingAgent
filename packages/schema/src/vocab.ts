@@ -33,6 +33,7 @@ export const COMPONENTS = [
   "image",
   "background",
   "device",
+  "demo",
   "chart",
   "code",
   "math",

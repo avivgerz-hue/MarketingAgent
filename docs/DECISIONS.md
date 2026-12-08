@@ -815,3 +815,92 @@ A template that keeps its content out of the caption band by living in the socia
 than one that fills the tall canvas. It is the right trade (a caption on top of a headline is an
 error), and it costs a lower measured contrast where a gradient sits behind small text, so the muted
 ink of `soft-gradient-saas` was darkened a step.
+
+## M9 Real material
+
+### D88. Capture, brand fetch and repo clone are authoring time and opt in
+
+Three commands touch the network or run a browser against something that is not ours: `capture <url>`,
+`brand --from <url>` and `repo <github url>`. They run only when the agent calls them with an address
+(or a folder, which needs no network at all), and they never run as part of `render`, `check` or any
+other command. `render` stays offline: `pnpm check:offline` still passes. A local folder or a static
+site is served from a loopback port and the capture is allowed to visit that origin only (more with
+`allowOrigins`). The repo clone is a read only, blobless, hook free `git clone` of a public address
+with `GIT_TERMINAL_PROMPT=0`, into a temp folder that is removed after the scan. `repo` never runs the
+repository's code unless `--help-cmd` is given, and the help command's output is the only output shown.
+
+### D89. A capture is a fresh, redacted browser profile
+
+Every capture opens a new browser context: no cookies, no storage, no cache, no logins, service
+workers blocked, reduced motion on. Elements matching `redact` selectors are blurred in every shot, and
+emails, phone numbers and API key shaped strings in the visible text are blurred automatically unless
+`blur.auto: false` or the string is in `blur.allow`. The command prints a report of how many were
+blurred in which shot, so the agent can say so to the user. Nothing in the capture is sent anywhere.
+
+### D90. The demo scene is a plan, not a recording
+
+The cursor, camera, typing and scroll are computed from the capture manifest by a pure planner
+(`packages/scenes/src/demo`): Fitts law timing along a curved path with a seeded overshoot, a critically
+damped spring camera with a minimum hold and a pack maximum zoom, typing with a seeded human rhythm,
+and scroll from a full page screenshot. The same plan feeds the component, `demo plan`, the demo lint
+and sound spotting (click, typing and swap events), so they cannot disagree. A scene that gives neither
+`duration` nor `end` takes its length from the template (`TemplateOutput.duration`), so a demo is as long
+as its plan.
+
+### D91. Screens mode puts hotspots in video.json
+
+`screens` copies stills in, guesses the device from the aspect ratio and writes a `screens-demo` scene.
+Where to tap is judged by the agent looking at the image, so the coordinates live in `video.json` as
+shares of the image (`x, y, w, h`), where the agent can write and the linter can check them. The tool
+does no image recognition.
+
+### D92. Brand extraction clusters, then fixes contrast
+
+`brand --from` reads a page or a folder and clusters its colors in a perceptual space into a palette
+whose roles (ground, ink, accent, muted) are then adjusted until the contrast pairs pass the same
+thresholds the style packs are validated against. Fonts map to the nearest bundled OFL family by class
+and weight, not by name. The result is a custom style pack made from the nearest built-in pack, written
+into the project's `styles/` folder and checked with `styles validate`. Brand data is written to
+`brand.json` so later commands (logo, repo) read tone and energy from it.
+
+### D93. Logo reveals are chosen from what the file is
+
+`logo` parses an SVG into parts (paths with their fill, stroke, bounding box and transform baked) and
+picks the reveal from facts about them: line art draws on; three or more separate pieces assemble; one
+or two simple solid shapes morph out of a circle; a gradient or an intricate mark takes a light sweep;
+overlapping shapes and wordmarks mask in. A bitmap logo gets only the mask or sweep reveal: tracing a
+bitmap needs potrace or similar, which are GPL, so it is not done. A 5 second sting lands the logo on a
+downbeat with the sonic logo on the hit (`markers.hits.logo`), and a 2 second outro reverses the reveal.
+
+### D94. `repo` writes the draft, the agent writes the film
+
+`repo` reads the README, manifest, license, changelog, tags, git history, pictures and code and writes a
+brief, three scaffolded concepts (the M8 tools), the concept it picked and why, and a 30 second film
+and a 15 second vertical short whose scenes are filled with the repository's own words, code and
+terminal output. Copy is cut to what the screen can hold (a hook of at most 7 spoken words, bodies of at
+most 6) and never invented: a fact that is not in the repository (a star count, a download count,
+terminal output the repository never printed) is left out. The result passes `check`, and is a first
+draft: the skill tells the agent to rewrite the voice lines and look at every frame.
+
+### D95. The release workflow reads no secrets and renders silent
+
+`init-action` writes one workflow file. It builds this tool on the runner from a pinned ref, makes the
+film with `repo --no-voice` (the voice model is a 350 MB download), renders both aspects and attaches
+the files to the release with the run's own `GITHUB_TOKEN`. It declares `contents: write` and nothing
+else. A test parses the YAML and fails on any `secrets.` reference or any expression other than
+`github.token`.
+
+### D96. The Made with card and the badge are off unless asked for
+
+`badge` writes a static SVG badge (nothing is fetched when a README shows it) and prints the Markdown.
+`badge --end-card` appends a 2.5 second "Made with" scene to a project; `repo` adds it by default because
+a repository film is the project's own. Client work never gets it unless the agent adds it.
+
+### D97. A 9:16 device stays above the caption band unless the scene says captions go up
+
+The caption band on 9:16 starts at row 8, and the lint measures the real caption ink, so a phone in
+rows 2 to 11 collided with it. The demo templates now keep the device in rows 1 to 6, about half the
+frame. That wastes the lower half, so `demo` and `screens-demo` take `captions: "upper"`: the device
+moves low and large, and the film sets `captions.position` to `upper`. The two settings are separate
+on purpose (the template cannot see the film's captions); `check` reports `caption-collision` when
+they disagree. Scene pixels changed, so the compiler version is 11.

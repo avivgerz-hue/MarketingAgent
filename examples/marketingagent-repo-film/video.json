@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "marketingagent",
+    "title": "MarketingAgent: MarketingAgent, in its own words",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 7,
+    "genre": "code-walkthrough"
+  },
+  "style": {
+    "pack": "soft-gradient-saas"
+  },
+  "audio": {
+    "voice": {
+      "voice": "am_michael",
+      "speed": 1,
+      "gap": 0.4,
+      "leadIn": 0.25,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "Your coding agent can now make animated videos.",
+          "pauseAfter": 0.9
+        },
+        {
+          "id": "does",
+          "text": "Free, local, and it films your real app.",
+          "pauseAfter": 4.3
+        },
+        {
+          "id": "terminal",
+          "text": "Every step is a command you can run.",
+          "pauseAfter": 1.9
+        },
+        {
+          "id": "code",
+          "text": "A video is one small file of scenes.",
+          "pauseAfter": 2.7
+        },
+        {
+          "id": "cta",
+          "text": "Free, M I T licensed. Find MarketingAgent on GitHub.",
+          "pauseAfter": 0.4
+        }
+      ]
+    },
+    "music": {
+      "mood": "cinematic-tension",
+      "energy": [[0, 0.4], [4, 0.55], [12, 0.6], [20, 0.65], [25, 0.7], [29, 0.3]],
+      "level": 0
+    },
+    "sfx": {
+      "density": "normal"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "duration": 4.84,
+      "template": "hero-title",
+      "params": {
+        "title": "An open-source **Agent Skill**",
+        "tone": "ground"
+      },
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "does",
+      "duration": 7.8033,
+      "template": "benefit-list",
+      "params": {
+        "title": "What **MarketingAgent** does",
+        "items": [
+          {
+            "title": "Free and local",
+            "body": "every model and library is permissive"
+          },
+          {
+            "title": "Deterministic"
+          },
+          {
+            "title": "Real material",
+            "body": "films from your own app"
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "terminal",
+      "duration": 5.0533,
+      "template": "terminal-run",
+      "params": {
+        "title": "terminal",
+        "headline": "Run it, see **this**",
+        "commands": [
+          {
+            "cmd": "marketingagent check",
+            "output": ["16:9: ok (0 errors, 0 warnings)", "9:16: ok (0 errors, 0 warnings)"]
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "code",
+      "duration": 6.09,
+      "template": "code-block",
+      "params": {
+        "file": "README.md",
+        "lang": "json",
+        "headline": "The **real** code",
+        "code": "{\n  \"meta\": { \"fps\": 30, \"aspects\": [\"16:9\"] },\n  \"style\": { \"pack\": \"swiss-minimal\" },\n  \"scenes\": [\n    { \"template\": \"hero-title\", \"duration\": 4,\n      \"params\": { \"title\": \"Meet **Orbit**\" } }\n  ]\n}",
+        "focus": [
+          {
+            "lines": [[1, 4]],
+            "at": 1.32
+          },
+          {
+            "lines": [[5, 8]],
+            "at": 3.4799999999999995
+          }
+        ]
+      },
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "cta",
+      "duration": 6.3,
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Try **MarketingAgent** today",
+        "action": "Get it on GitHub",
+        "url": "github.com/avivgerz-hue/MarketingAgent",
+        "tone": "ink"
+      },
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "logo-sting",
+      "duration": 2.8334,
+      "template": "logo-reveal",
+      "params": {
+        "style": "assemble",
+        "src": "assets/brand/logo.svg",
+        "text": "MarketingAgent",
+        "colors": "file",
+        "at": 1
+      }
+    }
+  ],
+  "markers": {
+    "hits": {
+      "logo": 28.5312
+    },
+    "words": [
+      {
+        "text": "Your",
+        "start": 0.31,
+        "end": 0.435
+      },
+      {
+        "text": "coding",
+        "start": 0.485,
+        "end": 0.835
+      },
+      {
+        "text": "agent",
+        "start": 0.91,
+        "end": 1.335
+      },
+      {
+        "text": "can",
+        "start": 1.385,
+        "end": 1.51
+      },
+      {
+        "text": "now",
+        "start": 1.56,
+        "end": 1.735
+      },
+      {
+        "text": "make",
+        "start": 1.785,
+        "end": 1.985
+      },
+      {
+        "text": "animated",
+        "start": 2.085,
+        "end": 2.61
+      },
+      {
+        "text": "videos.",
+        "start": 2.66,
+        "end": 3.535
+      },
+      {
+        "text": "Free,",
+        "start": 4.745,
+        "end": 4.995
+      },
+      {
+        "text": "local,",
+        "start": 5.07,
+        "end": 5.645
+      },
+      {
+        "text": "and",
+        "start": 5.77,
+        "end": 5.845
+      },
+      {
+        "text": "it",
+        "start": 5.87,
+        "end": 5.92
+      },
+      {
+        "text": "films",
+        "start": 5.995,
+        "end": 6.27
+      },
+      {
+        "text": "your",
+        "start": 6.32,
+        "end": 6.42
+      },
+      {
+        "text": "real",
+        "start": 6.47,
+        "end": 6.72
+      },
+      {
+        "text": "app.",
+        "start": 6.795,
+        "end": 7.37
+      },
+      {
+        "text": "Every",
+        "start": 11.915,
+        "end": 12.19
+      },
+      {
+        "text": "step",
+        "start": 12.265,
+        "end": 12.565
+      },
+      {
+        "text": "is",
+        "start": 12.615,
+        "end": 12.84
+      },
+      {
+        "text": "a",
+        "start": 12.89,
+        "end": 12.915
+      },
+      {
+        "text": "command",
+        "start": 12.965,
+        "end": 13.365
+      },
+      {
+        "text": "you",
+        "start": 13.415,
+        "end": 13.465
+      },
+      {
+        "text": "can",
+        "start": 13.515,
+        "end": 13.665
+      },
+      {
+        "text": "run.",
+        "start": 13.74,
+        "end": 14.39
+      },
+      {
+        "text": "A",
+        "start": 16.53,
+        "end": 16.655
+      },
+      {
+        "text": "video",
+        "start": 16.705,
+        "end": 17.08
+      },
+      {
+        "text": "is",
+        "start": 17.13,
+        "end": 17.23
+      },
+      {
+        "text": "one",
+        "start": 17.28,
+        "end": 17.455
+      },
+      {
+        "text": "small",
+        "start": 17.53,
+        "end": 17.805
+      },
+      {
+        "text": "file",
+        "start": 17.88,
+        "end": 18.155
+      },
+      {
+        "text": "of",
+        "start": 18.18,
+        "end": 18.255
+      },
+      {
+        "text": "scenes.",
+        "start": 18.33,
+        "end": 19.13
+      },
+      {
+        "text": "Free,",
+        "start": 22.12,
+        "end": 22.37
+      },
+      {
+        "text": "M",
+        "start": 22.445,
+        "end": 22.595
+      },
+      {
+        "text": "I",
+        "start": 22.645,
+        "end": 22.745
+      },
+      {
+        "text": "T",
+        "start": 22.82,
+        "end": 22.97
+      },
+      {
+        "text": "licensed.",
+        "start": 23.02,
+        "end": 23.92
+      },
+      {
+        "text": "Find",
+        "start": 24.445,
+        "end": 24.67
+      },
+      {
+        "text": "MarketingAgent",
+        "start": 24.72,
+        "end": 25.595
+      },
+      {
+        "text": "on",
+        "start": 25.645,
+        "end": 25.795
+      },
+      {
+        "text": "GitHub.",
+        "start": 25.87,
+        "end": 26.72
+      }
+    ],
+    "tempo": {
+      "bpm": 126.1774,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  }
+}
