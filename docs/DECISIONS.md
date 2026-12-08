@@ -904,3 +904,53 @@ frame. That wastes the lower half, so `demo` and `screens-demo` take `captions: 
 moves low and large, and the film sets `captions.position` to `upper`. The two settings are separate
 on purpose (the template cannot see the film's captions); `check` reports `caption-collision` when
 they disagree. Scene pixels changed, so the compiler version is 11.
+
+## M10 decisions
+
+### D98. Three.js 0.170 is bundled, rendered by Chrome's software GL, with generated environments
+
+`scene3d` is one layer: Three.js is bundled into `assets/ma-three.js` (MIT, pinned in LICENSES.md) and drawn by
+Chrome's SwiftShader, so a CPU only laptop renders it. Reflection maps are generated in code (five
+environments), never loaded from files, so nothing is fetched and nothing needs a licence. Everything is a
+pure function of the clock and a seed. `pnpm check:determinism-3d` renders 30 frames in two processes and
+compares every hash. Quality levels (`low`, `medium`, `high`) trade pixels, shadows and the reflection map for
+time. The camera takes its own ease names (`smooth`, `in`, `out`, `inout`), not the layer easings.
+
+### D99. Finishing effects are master only, except the letterbox bars
+
+Bloom, flare, gate weave and the pack's grade stay in the FFmpeg finishing pass. The letterbox (a ratio such
+as 2.39 inside any aspect) is drawn in every render, because the layout has to stay inside its window and the
+draft must show the same framing. `grain-over-limit` is an error: a pack says how much grain it can take.
+
+### D100. A character is nested SVG groups on a forward kinematic skeleton
+
+Six original characters, 26 poses, 8 gestures, 8 expressions, walk and seeded blinks. Poses are data; a test
+measures limb lengths in every pose so no pose can break a joint. Packs restyle the same art with their palette
+and stroke. Characters face the camera: there is no side view, and walks are a front facing shuffle.
+
+### D101. Lip sync is read from the phonemes the voice step already has
+
+`voice.words.json` v2 keeps every phoneme with its line. Visemes lead the sound by about 0.06 s, hold at least
+two frames, and are quantised to frames. `markers.speech` carries them per speaker, so two characters in one film
+each follow their own voice. The planned mouth is tested against the phoneme times (mean error under one
+frame); nobody listened to it.
+
+### D102. Comedy timing is data and the voice step applies it
+
+A genre playbook can carry a `timing` block. For comedy: 0.5 s of silence before a line marked `punchline`, a
+hold of 0.6 to 1 s after it, a sting on it (a named hit `punchline-<id>`). The agent marks the line; it never
+adds the pause by hand. `critique` checks the result (`punchline-no-beat`, `punchline-no-hold`,
+`punchline-no-sting`). Trailers carry `silenceBeforeHit` and `slam-no-silence` measures the mix before each hit.
+
+### D103. A pen is one schedule that the ink and the hand both read
+
+The `pen` entrance computes stroke times at a steady speed from the geometry the browser reports; the `hand`
+layer follows the same schedule, so the marker is always where the ink is, with a seeded wobble. Text is
+written line by line with a clip, shapes stroke by stroke with a dash offset.
+
+### D104. The genre sets the shortest scene, and 3D or a character counts as motion
+
+A comedy beat of silence is half a second by design, so `scene-too-short` takes the shortest beat of the
+film's genre when it is under 1.2 s. `no-hook` counts a 3D scene as moving from frame 0 (it is redrawn from
+the clock) and a character on screen as the hook. Slow pushes on trailer cards and the stinger are one
+camera move that eases out, not a constant speed crawl on the text, which the shimmer rule flags in a draft.
