@@ -35,3 +35,5 @@ export function motionBundlePath(): string {
 export function readMotionBundle(): string {
   return readFileSync(motionBundlePath(), "utf8");
 }
+export * from "./lipsync.js";
+export * from "./rig.js";
