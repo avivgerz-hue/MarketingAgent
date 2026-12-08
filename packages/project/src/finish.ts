@@ -81,6 +81,58 @@ export function buildFinishGraph(input: FinishInput): FinishGraph | undefined {
     stages.push(`grade ${f(fin.grade * 100, 0)}%`);
   }
 
+  // 1b. Bloom: the bright parts are cut out, blurred twice at a quarter of the size (cheap and
+  //     soft) and screened back over the picture, so lights glow instead of just being white.
+  if (fin.bloom > 0) {
+    const a = next();
+    const b = next();
+    const bright = next();
+    const tight = next();
+    const wide = next();
+    const one = next();
+    const out = next();
+    const qw = Math.max(16, Math.round(width / 4 / 2) * 2);
+    const qh = Math.max(16, Math.round(height / 4 / 2) * 2);
+    chain.push(`[${label}]split=2[${a}][${b}]`);
+    chain.push(
+      `[${b}]scale=${qw}:${qh}:flags=bilinear,lutrgb=r='clip((val-176)*3.2,0,255)':g='clip((val-176)*3.2,0,255)':b='clip((val-176)*3.2,0,255)',split=2[${bright}][${tight}]`,
+    );
+    chain.push(
+      `[${tight}]gblur=sigma=${f(qw * 0.012, 2)},scale=${width}:${height}:flags=bilinear[${one}]`,
+    );
+    chain.push(
+      `[${bright}]gblur=sigma=${f(qw * 0.04, 2)},scale=${width}:${height}:flags=bilinear[${wide}]`,
+    );
+    chain.push(
+      `[${a}][${one}]blend=all_mode=screen:all_opacity=${f(Math.min(1, fin.bloom * 0.9))}[${out}b]`,
+    );
+    chain.push(
+      `[${out}b][${wide}]blend=all_mode=screen:all_opacity=${f(Math.min(1, fin.bloom * 0.7))}[${out}]`,
+    );
+    label = out;
+    stages.push(`bloom ${f(fin.bloom * 100, 0)}%`);
+  }
+
+  // 1c. Anamorphic flare: only the brightest points, smeared very wide and very thin, tinted
+  //     blue, the streak a cinema lens draws across a light.
+  if (fin.flare > 0) {
+    const a = next();
+    const b = next();
+    const streak = next();
+    const out = next();
+    const qw = Math.max(16, Math.round(width / 4 / 2) * 2);
+    const qh = Math.max(16, Math.round(height / 4 / 2) * 2);
+    chain.push(`[${label}]split=2[${a}][${b}]`);
+    chain.push(
+      `[${b}]scale=${qw}:${qh}:flags=bilinear,lutrgb=r='clip((val-228)*9,0,255)':g='clip((val-228)*9,0,255)':b='clip((val-228)*9,0,255)',gblur=sigma=${f(qw * 0.16, 2)}:sigmaV=0.8,colorchannelmixer=rr=0.35:gg=0.62:bb=1.3,scale=${width}:${height}:flags=bilinear[${streak}]`,
+    );
+    chain.push(
+      `[${a}][${streak}]blend=all_mode=screen:all_opacity=${f(Math.min(1, fin.flare * 1.4))}[${out}]`,
+    );
+    label = out;
+    stages.push(`flare ${f(fin.flare * 100, 0)}%`);
+  }
+
   // 2. Chromatic aberration: the red image is a little larger than the others, so color
   //    fringes grow toward the edges, as in a real lens. The shift is a share of the width.
   if (fin.aberration > 0) {
@@ -137,6 +189,22 @@ export function buildFinishGraph(input: FinishInput): FinishGraph | undefined {
     const angle = 0.05 + fin.vignette * 0.75;
     step(`vignette=angle=${f(angle)}:eval=init`);
     stages.push(`vignette ${f(fin.vignette * 100, 0)}%`);
+  }
+
+  // 4b. Gate weave: the whole frame drifts a pixel or two, slowly and never the same way twice
+  //     in a row, from sine waves with seeded phases. The picture is enlarged just enough to hide the edges.
+  if (fin.weave > 0) {
+    const lt = t0 > 0 ? `(t+${f(t0, 3)})` : "t";
+    const amp = f(fin.weave * 0.0022 * width, 3);
+    const grow = f(1 + (2 * amp * 1.5) / width, 5);
+    const sw = Math.round((width * grow) / 2) * 2;
+    const sh = Math.round((height * grow) / 2) * 2;
+    const p1 = f((seed % 13) * 0.7, 2);
+    const p2 = f((seed % 7) * 1.3, 2);
+    step(
+      `scale=${sw}:${sh}:flags=bicubic,crop=${width}:${height}:x='(iw-${width})/2+${amp}*(0.65*sin(${lt}*7.3+${p1})+0.35*sin(${lt}*2.1+${p2}))':y='(ih-${height})/2+${amp}*(0.6*sin(${lt}*5.9+${p2})+0.4*sin(${lt}*1.7+${p1}))'`,
+    );
+    stages.push(`gate weave ${f(fin.weave * 100, 0)}%`);
   }
 
   // 5. Film grain on luma, a new pattern every frame from a fixed seed.

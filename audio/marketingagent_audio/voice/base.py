@@ -20,6 +20,8 @@ class Utterance:
     audio: np.ndarray
     sample_rate: int
     token_spans: list[tuple[float, float]] | None = None
+    # The phoneme of each span, in order (characters the model has no id for are left out).
+    tokens: list[str] | None = None
 
 
 @dataclass(frozen=True)

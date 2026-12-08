@@ -6,6 +6,10 @@ import {
   ASPECTS,
   CAPTION_POSITIONS,
   CAPTION_STYLES,
+  CHARACTER_EXPRESSIONS,
+  CHARACTER_GESTURES,
+  CHARACTER_IDS,
+  CHARACTER_POSES,
   COLOR_TOKENS,
   DIRECTIONS,
   EASE_NAMES,
@@ -99,6 +103,12 @@ export const MarkersSchema = z
       .record(z.string().min(1), nonNegative)
       .optional()
       .describe("Named hit points in seconds."),
+    speech: z
+      .record(z.string().min(1), z.array(z.tuple([z.string(), nonNegative, nonNegative])))
+      .optional()
+      .describe(
+        "Phonemes per speaker as [phoneme, start, end] in film seconds, written by the voice step. Characters lip sync to them.",
+      ),
   })
   .strict();
 export type Markers = z.infer<typeof MarkersSchema>;
@@ -130,8 +140,17 @@ export const VoiceLineSchema = z
       .min(1)
       .describe("Exactly what is said and shown in captions. [pause 0.5] adds a pause."),
     voice: z.string().optional().describe("Overrides the default voice for this line."),
+    speaker: id
+      .optional()
+      .describe("Who says it. A character layer with speaks set to this id moves its mouth to it."),
     speed: z.number().min(0.5).max(2).optional(),
     pauseAfter: nonNegative.optional().describe("Seconds of silence after this line."),
+    punchline: z
+      .boolean()
+      .optional()
+      .describe(
+        "The joke lands on this line. The voice step puts the genre's beat of silence in front of it and its hold behind it, and marks the moment as a named hit so a sting lands on it.",
+      ),
     at: nonNegative.optional().describe("Start this line at a fixed time in the film."),
     emotion: z
       .number()
@@ -380,9 +399,11 @@ export const AnimationSchema = z
     distance: z
       .number()
       .min(0)
-      .max(2)
+      .max(12)
       .optional()
-      .describe("How far it travels, as a share of the layer's own size."),
+      .describe(
+        "How far it travels, as a share of the layer's own size. Up to 2 for a nudge, more for a crawl across the frame.",
+      ),
     mask: z
       .boolean()
       .optional()
@@ -1144,6 +1165,304 @@ const CardProps = z
   })
   .strict();
 
+// ---- 3D scenes -------------------------------------------------------------------------------
+
+const Vec3Schema = z.tuple([z.number(), z.number(), z.number()]);
+
+const Scene3DMove = z
+  .object({
+    kind: z.enum(["dolly", "orbit", "crane", "truck", "pan", "zoom", "roll"]),
+    at: nonNegative.describe("Seconds from the start of the scene."),
+    duration: z.number().positive(),
+    ease: z.enum(["linear", "smooth", "in", "out", "inout"]).optional().describe("Default smooth."),
+    distance: z
+      .number()
+      .optional()
+      .describe(
+        "dolly: units toward the target (negative backs away). truck: sideways. crane: up.",
+      ),
+    degrees: z.number().optional().describe("orbit, pan and roll."),
+    fov: z.number().min(10).max(90).optional().describe("zoom: the field of view to reach."),
+    tilt: z.number().optional().describe("crane: also move the target up by this much."),
+  })
+  .strict();
+
+const Scene3DEntrance = z
+  .object({
+    kind: z.enum(["rise", "drop", "scale", "fade", "spin", "slide"]),
+    at: nonNegative,
+    duration: z.number().positive(),
+    distance: z.number().optional(),
+    degrees: z.number().optional(),
+  })
+  .strict();
+
+const Scene3DObject = z
+  .object({
+    id,
+    kind: z.enum([
+      "text",
+      "logo",
+      "box",
+      "slab",
+      "sphere",
+      "cylinder",
+      "cone",
+      "torus",
+      "capsule",
+      "phone",
+      "dust",
+    ]),
+    text: z
+      .string()
+      .max(60)
+      .optional()
+      .describe("For text: the words. A line feed starts a new line."),
+    size: z
+      .number()
+      .positive()
+      .optional()
+      .describe(
+        "text: height of one line in world units (default 1). logo: its widest side (default 1.6). box, slab, phone: use `dimensions`.",
+      ),
+    maxWidth: z
+      .number()
+      .positive()
+      .optional()
+      .describe("For text: the widest it may be in world units. The size shrinks to fit."),
+    dimensions: z
+      .tuple([z.number().positive(), z.number().positive(), z.number().positive()])
+      .optional()
+      .describe("box, slab, phone: width, height and thickness."),
+    radii: z
+      .tuple([z.number().positive(), z.number().positive()])
+      .optional()
+      .describe(
+        "sphere: radius. cylinder and cone: radius, height. torus: radius, tube. capsule: radius, length.",
+      ),
+    d: z.string().optional().describe("For logo: SVG path data in a 0 to 100 box (y down)."),
+    font: z
+      .enum(["display", "headline", "body"])
+      .optional()
+      .describe("For text: the pack's type role."),
+    tracking: z.number().min(-0.2).max(1).optional().describe("For text: letter spacing in em."),
+    depth: z.number().positive().max(3).optional().describe("Extrusion depth. Default 0.3."),
+    bevel: z.number().min(0).max(0.3).optional().describe("Edge rounding. Default 0.03."),
+    radius: z.number().min(0).max(1).optional().describe("slab and phone corner radius."),
+    material: z
+      .enum([
+        "chrome",
+        "gold",
+        "copper",
+        "brushed",
+        "plastic",
+        "matte",
+        "glass",
+        "emissive",
+        "screen",
+      ])
+      .optional()
+      .describe("Default plastic."),
+    color: ColorRefSchema.optional().describe("Default: the pack's ink."),
+    glow: z.number().min(0).max(8).optional().describe("emissive: how bright. Default 1.6."),
+    position: Vec3Schema.optional(),
+    rotation: Vec3Schema.optional().describe("Degrees."),
+    scale: z.number().positive().optional(),
+    spin: z.number().optional().describe("Degrees per second about the vertical axis."),
+    float: z
+      .object({ amount: z.number().min(0).max(2), period: z.number().min(0.5).max(20) })
+      .strict()
+      .optional()
+      .describe("A slow bob up and down."),
+    in: Scene3DEntrance.optional(),
+    out: z.object({ at: nonNegative, duration: z.number().positive() }).strict().optional(),
+    reflect: z.boolean().optional().describe("Show in the floor's reflection. Default true."),
+    sweep: z
+      .array(nonNegative)
+      .max(6)
+      .optional()
+      .describe("Seconds at which a bar of light sweeps across the surface."),
+    count: z.number().int().min(8).max(600).optional().describe("dust: how many motes."),
+    spread: Vec3Schema.optional().describe("dust: the size of the box they float in."),
+  })
+  .strict();
+
+const Scene3DProps = z
+  .object({
+    quality: z
+      .enum(["low", "medium", "high"])
+      .optional()
+      .describe(
+        "The CPU level: low draws 480 pixels wide with no shadows or reflections map, medium 960 with both, high up to 1920. Default medium; masters use high.",
+      ),
+    seed: z.number().int().optional().describe("The same seed makes the same dust and shake."),
+    environment: z
+      .enum(["studio", "noir", "neon", "sunset", "daylight"])
+      .optional()
+      .describe(
+        "The generated reflection map and the light rig that goes with it. Default studio.",
+      ),
+    background: z
+      .union([ColorRefSchema, z.literal("transparent")])
+      .optional()
+      .describe("Default transparent: the pack's ground shows behind the objects."),
+    exposure: z.number().min(0.3).max(3).optional(),
+    camera: z
+      .object({
+        fov: z.number().min(10).max(90).optional().describe("Vertical, degrees. Default 35."),
+        from: Vec3Schema.optional().describe("Default [0, 0.4, 7]."),
+        to: Vec3Schema.optional().describe("What it looks at. Default [0, 0, 0]."),
+        moves: z.array(Scene3DMove).max(12).optional(),
+        shake: z
+          .number()
+          .min(0)
+          .max(0.2)
+          .optional()
+          .describe("Seeded handheld shake in world units. Default 0."),
+      })
+      .strict()
+      .optional(),
+    floor: z
+      .object({
+        kind: z.enum(["none", "mirror", "matte"]).optional(),
+        color: ColorRefSchema.optional(),
+        reflection: z.number().min(0).max(1).optional(),
+        y: z.number().optional().describe("Height of the floor. Default -1."),
+      })
+      .strict()
+      .optional(),
+    fog: z
+      .object({
+        color: ColorRefSchema.optional(),
+        near: z.number().positive(),
+        far: z.number().positive(),
+      })
+      .strict()
+      .optional(),
+    objects: z.array(Scene3DObject).min(1).max(24),
+  })
+  .strict();
+export type Scene3DLayerProps = z.infer<typeof Scene3DProps>;
+
+const CharacterAction = z.union([
+  z
+    .object({
+      at: nonNegative,
+      pose: z.enum(CHARACTER_POSES),
+      reach: z.number().positive().optional(),
+    })
+    .strict(),
+  z.object({ at: nonNegative, gesture: z.enum(CHARACTER_GESTURES) }).strict(),
+  z
+    .object({
+      at: nonNegative,
+      expression: z.enum(CHARACTER_EXPRESSIONS),
+      reach: z.number().positive().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      at: nonNegative,
+      walk: z
+        .object({ to: z.number(), seconds: z.number().positive() })
+        .strict()
+        .describe(
+          "Walk to this x (rig units, about 150 to a character's height) over these seconds.",
+        ),
+    })
+    .strict(),
+  z
+    .object({
+      at: nonNegative,
+      look: z.tuple([z.number().min(-1).max(1), z.number().min(-1).max(1)]),
+    })
+    .strict(),
+]);
+
+const CharacterProps = z
+  .object({
+    character: z.enum(CHARACTER_IDS).describe("One of the six original base characters."),
+    expression: z.enum(CHARACTER_EXPRESSIONS).optional().describe("Where the face starts."),
+    pose: z
+      .enum(CHARACTER_POSES)
+      .optional()
+      .describe("The pose held from the start, before any action."),
+    actions: z
+      .array(CharacterAction)
+      .max(64)
+      .optional()
+      .describe(
+        "What it does, in seconds from the scene start: poses, gestures (point, wave, shrug, facepalm, thumbs-up, think, cheer, recoil), expressions, a walk, where it looks.",
+      ),
+    speaks: id
+      .optional()
+      .describe("The speaker id (voice line speaker). The mouth follows that speaker's phonemes."),
+    flip: z.boolean().optional().describe("Mirror the character, so it faces the other way."),
+    idle: z.boolean().optional().describe("Breathe and blink on its own (seeded). Default true."),
+    seed: z.number().int().optional().describe("Seeds the blinks."),
+  })
+  .strict();
+export type CharacterLayerProps = z.infer<typeof CharacterProps>;
+
+const HandProps = z
+  .object({
+    follows: z
+      .array(id)
+      .min(1)
+      .max(24)
+      .describe(
+        'The layers the hand draws, in order. Each must have an `in` animation with preset "pen" (text lines or strokes). The hand follows the pen tip of each at its own time.',
+      ),
+    tool: z.enum(["marker", "pen"]).optional().describe("Default marker."),
+    color: ColorRefSchema.optional().describe("The marker's colour. Default ink."),
+    skin: ColorRefSchema.optional().describe("The hand's colour. Default: a warm tone."),
+    sleeve: ColorRefSchema.optional().describe("The cuff's colour. Default accent."),
+    scale: z.number().min(0.4).max(2).optional().describe("Default 1.25."),
+    wobble: z
+      .number()
+      .min(0)
+      .max(12)
+      .optional()
+      .describe("Pixels of seeded hand shake. Default 3."),
+    seed: z.number().int().optional(),
+    rest: z
+      .tuple([z.number(), z.number()])
+      .optional()
+      .describe(
+        "Where the hand waits, as a share of the frame [x, y]. Default [1.05, 1.1]: off the corner.",
+      ),
+  })
+  .strict();
+export type HandLayerProps = z.infer<typeof HandProps>;
+
+const PartyProps = z
+  .object({
+    kind: z.enum(["confetti", "balloons", "sparkles"]),
+    count: z
+      .number()
+      .int()
+      .min(4)
+      .max(160)
+      .optional()
+      .describe("How many pieces. Default 60 (balloons 14, sparkles 24)."),
+    colors: z
+      .array(ColorRefSchema)
+      .min(1)
+      .max(6)
+      .optional()
+      .describe("The palette. Default: the pack's accents."),
+    size: z.number().min(0.4).max(3).optional().describe("Size multiplier. Default 1."),
+    burst: z
+      .number()
+      .min(0)
+      .max(8)
+      .optional()
+      .describe("Seconds over which the pieces are released. Default 1.2."),
+    seed: z.number().int().optional(),
+  })
+  .strict();
+export type PartyLayerProps = z.infer<typeof PartyProps>;
+
 const layerBase = {
   id,
   key: z
@@ -1211,6 +1530,10 @@ export const LayerSchema = z.discriminatedUnion("component", [
     .object({ ...layerBase, component: z.literal("illustration"), props: IllustrationProps })
     .strict(),
   z.object({ ...layerBase, component: z.literal("card"), props: CardProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("scene3d"), props: Scene3DProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("character"), props: CharacterProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("hand"), props: HandProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("party"), props: PartyProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 

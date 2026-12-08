@@ -6,12 +6,16 @@ export * from "./brand-palette.js";
 export { demoInput, planForLayer } from "./components/demo.js";
 export {
   buildLayer,
+  CHARACTER_ORDER,
+  CHARACTERS,
   COMPONENT_CSS,
+  characterArt,
   iconNames,
   iconPathData,
   makeFormatter,
   parseCsv,
   readSvgMark,
+  speechVisemes,
   tokenizeCode,
 } from "./components/index.js";
 export * from "./demo/image-size.js";

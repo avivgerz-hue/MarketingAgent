@@ -31,8 +31,26 @@ export function canvasFor(aspect: Aspect, shortSide: number): Canvas {
 
 /** The safe frame, inset by the pack's margin. Everything laid out on the grid lives inside it. */
 export function frameRect(canvas: Canvas, frame: FrameName, style: StylePack): Rect {
+  const rect = frameRectInFrame(canvas, frame, style);
+  const window = letterboxWindow(canvas);
+  if (!window || frame === "full") return rect;
+  // Inside a letterbox, the safe frame is the part of the window that is left after the margin.
+  const margin = style.grid[canvas.aspect].margin * Math.min(canvas.width, canvas.height);
+  const top = Math.max(rect.y, window.y + margin);
+  const bottom = Math.min(rect.y + rect.h, window.y + window.h - margin);
+  return { ...rect, y: top, h: Math.max(1, bottom - top) };
+}
+
+/** The visible band of a letterboxed frame, or undefined when the film has no letterbox. */
+export function letterboxWindow(canvas: Canvas): Rect | undefined {
+  if (!canvas.letterbox || canvas.width / canvas.height >= canvas.letterbox) return undefined;
+  const h = Math.round(canvas.width / canvas.letterbox / 2) * 2;
+  return { x: 0, y: (canvas.height - h) / 2, w: canvas.width, h };
+}
+
+function frameRectInFrame(canvas: Canvas, frame: FrameName, style: StylePack): Rect {
   if (frame === "social") {
-    if (canvas.aspect !== "9:16") return frameRect(canvas, "title", style);
+    if (canvas.aspect !== "9:16") return frameRectInFrame(canvas, "title", style);
     // A hair inside the zone, so text that sits on the grid edge never touches the platform's.
     const pad = SOCIAL_PAD * canvas.width;
     return {

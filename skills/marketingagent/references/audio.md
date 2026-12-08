@@ -92,6 +92,21 @@ Re-run only the steps whose inputs changed: voice lines are cached per line, sce
 - **Finishing.** The mix runs the voice through a high pass, a gentle compressor, a de-esser, a presence
   boost and two early reflections (a subtle room), so it sits in a space and not in a vacuum.
 
+## Several voices, lip sync and punchlines
+
+- A voice line may carry `speaker` (an id such as `mo`) and its own `voice` (`af_heart`, `am_eric`). `voice`
+  writes `markers.speech`: for every speaker, the phonemes with start and end times. A `character` layer
+  with `speaks: "mo"` moves its mouth to those times (visemes smoothed, leading the sound by about 0.06 s,
+  at least two frames per shape). The planned mouth is checked against the phoneme times and agrees to
+  within a frame on average; see the lip sync test in `packages/motion/test/lipsync.test.ts`.
+- `"punchline": true` on a line marks the joke. In a genre with a `timing` block (comedy) the voice step adds the
+  genre's beat of silence before it and a hold after it, and names a hit `punchline-<lineId>`, which `sfx`
+  turns into a sting. Never add the pause by hand on top of it.
+- Dialogue is shot and reverse shot: one `comedy-single` per speaker, `comedy-reaction` for the listener,
+  `comedy-two-shot` for the room. The scene length is the line length plus the hold.
+- The unknown word list still applies: a made up name (a character called Bix) is listed in
+  `unknownWords`; add it to the lexicon with `say`.
+
 ## Building scenes around the voice
 
 `voice` writes every word to `markers.words`. Anchor animations to words and set scene lengths from

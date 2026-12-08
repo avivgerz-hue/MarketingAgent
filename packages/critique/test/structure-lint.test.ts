@@ -44,6 +44,17 @@ describe("structure lint", () => {
     ).toBeUndefined();
   });
 
+  it("scene-too-short: a genre whose beats are shorter allows them", () => {
+    const s = (id: string, d: number) => ({
+      id,
+      duration: d,
+      layers: [bg, title("h", "Go", { at: 0.05 })],
+    });
+    const v = video([s("a", 3), s("b", 0.6), s("c", 3)]);
+    expect(find(lint(v), "scene-too-short")?.scene).toBe("b");
+    expect(find(lint(v, { minSceneSeconds: 0.5 }), "scene-too-short")).toBeUndefined();
+  });
+
   it("missing-cta only when the genre needs one", () => {
     const v = video([
       { id: "a", duration: 4, layers: [bg, title("h", "Plan your week", { at: 0.1 })] },
@@ -69,6 +80,30 @@ describe("structure lint", () => {
       { id: "a", duration: 4, layers: [bg, title("h", "Hello there", { at: 0.1 })] },
     ]);
     expect(find(lint(fine), "no-hook")).toBeUndefined();
+  });
+
+  it("no-hook: a 3D scene moves from frame 0, so a quiet cold open is not a dead start", () => {
+    const world = {
+      id: "world",
+      component: "scene3d",
+      props: { objects: [{ id: "s", kind: "sphere", radius: 1 }] },
+      layout: { default: { x: 1, y: 1, w: 12, h: 12 } },
+    } as never;
+    const v = video([
+      { id: "a", duration: 5, layers: [bg, world, title("h", "Hello there", { at: 1.4 })] },
+    ]);
+    expect(find(lint(v), "no-hook")).toBeUndefined();
+  });
+
+  it("no-hook: a character on screen from the start is the hook", () => {
+    const who = {
+      id: "who",
+      component: "character",
+      props: { character: "mo" },
+      layout: { default: { x: 4, y: 2, w: 4, h: 9 } },
+    } as never;
+    const v = video([{ id: "a", duration: 5, layers: [bg, who] }]);
+    expect(find(lint(v), "no-hook")).toBeUndefined();
   });
 
   it("transition-speed-mismatch", () => {

@@ -107,7 +107,8 @@ class KokoroProvider(VoiceProvider):
                 "unknown-voice",
                 "Run: marketingagent voice --list to see the voices.",
             )
-        ids = [vocab[c] for c in request.phonemes if c in vocab]
+        kept = [c for c in request.phonemes if c in vocab]
+        ids = [vocab[c] for c in kept]
         if not ids:
             raise AudioError(f"Nothing to say in: {request.text!r}", "empty-speech")
         if len(ids) > MAX_TOKENS:
@@ -128,4 +129,4 @@ class KokoroProvider(VoiceProvider):
         edges = np.concatenate([[0], np.cumsum(frames)]) * SAMPLES_PER_FRAME / self.sample_rate
         # frames[0] and frames[-1] belong to the padding tokens
         spans = [(float(edges[i + 1]), float(edges[i + 2])) for i in range(len(ids))]
-        return Utterance(audio, self.sample_rate, spans)
+        return Utterance(audio, self.sample_rate, spans, kept)

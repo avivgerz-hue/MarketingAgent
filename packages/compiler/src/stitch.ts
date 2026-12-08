@@ -154,6 +154,7 @@ export function buildStitchedProject(
       ${hosts.join("\n      ")}
     </div>
     <script src="assets/ma-motion.js"></script>
+    ${files.has("assets/ma-three.js") ? '<script src="assets/ma-three.js"></script>' : ""}
     <script>
       (function () {
         var tl = new MA.Timeline({ duration: ${duration} });

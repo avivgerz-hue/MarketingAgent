@@ -129,7 +129,7 @@ def line_key(
             emotion,
             text,
             lexicon_hash,
-            "line-v4-clean-words",
+            "line-v5-phonemes",
         ],
         ensure_ascii=False,
     )
@@ -180,6 +180,9 @@ def synthesize_text(
             audio = dsp.resample(audio24, utt.sample_rate, SAMPLE_RATE)
             for w, (a, b) in _word_times(pz, utt.token_spans, first).items():
                 timings[word_base + w] = (cursor + a, cursor + b)
+            kept = utt.tokens if utt.tokens is not None else list(pz.phonemes)
+            for ch, (a, b) in zip(kept, utt.token_spans, strict=False):
+                merged.phoneme_spans.append((ch, cursor + a - first, cursor + b - first))
             for w in pz.silent_words:
                 prev = [timings[k][1] for k in sorted(timings) if k < word_base + w]
                 at = prev[-1] if prev else cursor
@@ -242,6 +245,7 @@ class VoiceBuild:
     unknown: list[str]
     skipped: list[str]
     duration: float
+    phonemes: list[dict[str, object]] = field(default_factory=list)
 
 
 def build_voice_track(
@@ -266,6 +270,7 @@ def build_voice_track(
     cursor = lead_in
     track = np.zeros(int((lead_in + 1) * SAMPLE_RATE), dtype=np.float32)
     flat_words: list[dict[str, object]] = []
+    flat_phonemes: list[dict[str, object]] = []
     summaries: list[dict[str, object]] = []
     unknown: set[str] = set()
     skipped: set[str] = set()
@@ -282,6 +287,7 @@ def build_voice_track(
             meta = json.loads(json_path.read_text("utf8"))
             words = [WordTiming(**w) for w in meta["words"]]
             line_unknown, line_skipped = meta["unknown"], meta["skipped"]
+            line_phonemes = [tuple(p) for p in meta.get("phonemes", [])]
         else:
             if provider.native_timing:
                 audio, words, pz = synthesize_text(
@@ -292,6 +298,9 @@ def build_voice_track(
                     provider, lexicon, spec.text, voice, speed, spec.emotion, aligner
                 )
             line_unknown, line_skipped = pz.unknown, pz.skipped
+            line_phonemes = [
+                (ch, round(a, 4), round(b, 4)) for ch, a, b in getattr(pz, "phoneme_spans", [])
+            ]
             write_wav(wav_path, audio, SAMPLE_RATE, 24)
             # always continue from what is on disk, so a fresh line and a cached one are identical
             audio = load_audio(wav_path, SAMPLE_RATE, channels=1)[:, 0]
@@ -301,6 +310,7 @@ def build_voice_track(
                         "words": [w.__dict__ for w in words],
                         "unknown": line_unknown,
                         "skipped": line_skipped,
+                        "phonemes": line_phonemes,
                     },
                     ensure_ascii=False,
                 ),
@@ -329,6 +339,15 @@ def build_voice_track(
                     "index": w.index,
                 }
             )
+        for ch, a, b in line_phonemes:
+            flat_phonemes.append(
+                {
+                    "p": ch,
+                    "start": round(start + a, 4),
+                    "end": round(start + b, 4),
+                    "line": spec.id,
+                }
+            )
         summaries.append(
             {
                 "id": spec.id,
@@ -350,7 +369,13 @@ def build_voice_track(
     out_dir.mkdir(parents=True, exist_ok=True)
     write_wav(out_dir / "voice.wav", track, SAMPLE_RATE, 24)
     return VoiceBuild(
-        track, flat_words, summaries, sorted(unknown, key=str.lower), sorted(skipped), float(total)
+        track,
+        flat_words,
+        summaries,
+        sorted(unknown, key=str.lower),
+        sorted(skipped),
+        float(total),
+        flat_phonemes,
     )
 
 

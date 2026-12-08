@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "id": "trailer",
+  "title": "Cinematic trailer and title sequence",
+  "summary": "A 30 to 90 second trailer built the way film trailers are built: a cold open, cards that slam in on hits, rising tension, a breath of silence, the title in light, a stinger and an end card. Sound design leads, and the cuts follow the sound.",
+  "durations": {
+    "default": 45,
+    "allowed": [30, 45, 60, 90],
+    "note": "Forty five seconds is the classic teaser. Under thirty, drop the title sequence."
+  },
+  "pacing": {
+    "averageShotSeconds": [1.8, 4],
+    "minHoldSeconds": 1.2,
+    "maxSceneSeconds": 12,
+    "wordsPerSecond": 2.4,
+    "cutsOnBeat": true,
+    "deadAirSeconds": 3.5,
+    "transitions": ["flash", "dip", "light-sweep", "dissolve", "glitch"],
+    "notes": "Shots get shorter as the trailer builds, then one long held shot (the reveal) breaks the pattern. A card is read at three words a second plus the slam, and never shortened for rhythm."
+  },
+  "timing": {
+    "silenceBeforeHit": 0.3,
+    "breathBeforeReveal": [0.6, 1.6]
+  },
+  "beats": [
+    {
+      "id": "cold-open",
+      "name": "Cold open",
+      "purpose": "An atmosphere with no title and no explanation, so the viewer leans in.",
+      "templates": ["trailer-cold-open"],
+      "share": [0.08, 0.2],
+      "seconds": [3, 8],
+      "copy": "One quiet line, or none."
+    },
+    {
+      "id": "title-sequence",
+      "name": "Title sequence",
+      "purpose": "Opening credits: who made it, who is in it, in names that cut on the music.",
+      "templates": ["title-name-cards"],
+      "share": [0.1, 0.25],
+      "seconds": [4, 11],
+      "optional": true,
+      "copy": "Role and name. The most important name goes last."
+    },
+    {
+      "id": "build",
+      "name": "Rising tension",
+      "purpose": "Cards that each make a bigger claim than the last, cutting faster as the music rises.",
+      "templates": ["trailer-card"],
+      "share": [0.25, 0.45],
+      "seconds": [1.4, 3],
+      "copy": "Three to six words a card. A claim, a question, a threat. No adjectives that need proving."
+    },
+    {
+      "id": "breath",
+      "name": "The breath",
+      "purpose": "Near silence and black right before the reveal, so the title lands.",
+      "templates": ["trailer-card"],
+      "share": [0.03, 0.1],
+      "seconds": [1.2, 2.4],
+      "copy": "A single word or nothing."
+    },
+    {
+      "id": "title",
+      "name": "The title",
+      "purpose": "The name of the film or product in light, held long enough to remember.",
+      "templates": ["trailer-title-3d"],
+      "share": [0.1, 0.22],
+      "seconds": [4, 8]
+    },
+    {
+      "id": "stinger",
+      "name": "Stinger",
+      "purpose": "One more hit after the title: the date, the place, the promise.",
+      "templates": ["trailer-stinger"],
+      "share": [0.04, 0.1],
+      "seconds": [1.8, 3.5]
+    },
+    {
+      "id": "end-card",
+      "name": "End card and crawl",
+      "purpose": "Credits or the call to action, quiet, with the last chord ringing out.",
+      "templates": ["credits-crawl", "trailer-stinger"],
+      "share": [0.03, 0.12],
+      "seconds": [3, 9],
+      "optional": true
+    }
+  ],
+  "shotTypes": [
+    {
+      "id": "atmosphere",
+      "templates": ["trailer-cold-open"],
+      "when": "The first seconds, and any place the trailer needs to breathe."
+    },
+    {
+      "id": "card",
+      "templates": ["trailer-card"],
+      "when": "Every claim. One idea per card, on a hard cut that lands on a hit."
+    },
+    {
+      "id": "title",
+      "templates": ["trailer-title-3d", "trailer-stinger"],
+      "when": "The reveal and the last hit."
+    },
+    {
+      "id": "credits",
+      "templates": ["title-name-cards", "credits-crawl"],
+      "when": "A title sequence at the start, or the crawl at the end."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "atmosphere",
+      "name": "Atmosphere first",
+      "example": "A slab of black glass in a mirror floor, dust in a beam, a single low note.",
+      "why": "It promises a world before it explains anything."
+    },
+    {
+      "id": "question",
+      "name": "A question on black",
+      "example": "What if the next ten seconds change everything?",
+      "why": "A question with no answer holds the viewer until the reveal."
+    }
+  ],
+  "hookWindowSeconds": 4,
+  "voiceover": {
+    "use": "optional",
+    "why": "Trailers speak in cards, not narration. A single low line of voice can open it, never more.",
+    "voice": "am_michael"
+  },
+  "music": {
+    "mood": "cinematic-tension",
+    "energy": "build",
+    "bpm": [70, 100],
+    "level": -6
+  },
+  "sfx": "rich",
+  "captions": {
+    "default": "off"
+  },
+  "styles": {
+    "recommended": ["cinematic-dark", "y2k-chrome", "retro-synthwave", "swiss-minimal"],
+    "avoid": ["playful-cartoon", "paper-cutout"],
+    "why": "A dark ground and a single light make the title glow. Playful packs undo the tension."
+  },
+  "aspects": {
+    "primary": "16:9",
+    "also": ["9:16", "1:1"]
+  },
+  "assets": {
+    "required": ["A title", "Four to eight short lines of copy"],
+    "optional": [
+      "Credits (credits.json)",
+      "A tagline and a date",
+      "An image for the title sequence"
+    ]
+  },
+  "script": {
+    "formula": "Open, escalate, breathe, reveal",
+    "steps": [
+      "Open on an atmosphere with no title",
+      "Escalate: each card bigger than the last, cuts faster",
+      "Breathe: silence and black",
+      "Reveal the title in light",
+      "Hit once more, then the end card"
+    ],
+    "wordsPerScene": [2, 6]
+  },
+  "mistakes": [
+    "Cards shorter than their reading time",
+    "A slam cut with no silence in front of it, so it has nothing to stand against",
+    "Music that never drops, so the reveal has no contrast",
+    "A long title that cannot be read at a glance",
+    "Explaining the plot in cards"
+  ],
+  "checklist": [
+    "Every card can be read before it cuts",
+    "There is near silence right before the title",
+    "Cuts land on the music's hits",
+    "The title is the brightest thing in the film",
+    "Text stays inside the letterbox window if there is one"
+  ]
+}

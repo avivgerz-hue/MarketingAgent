@@ -97,7 +97,14 @@ def run_voice(req: dict) -> dict:
     words_path = out_dir / "voice.words.json"
     words_path.write_text(
         json.dumps(
-            {"version": 1, "words": build.words, "lines": build.lines}, indent=1, ensure_ascii=False
+            {
+                "version": 2,
+                "words": build.words,
+                "lines": build.lines,
+                "phonemes": build.phonemes,
+            },
+            indent=1,
+            ensure_ascii=False,
         )
         + "\n",
         "utf8",

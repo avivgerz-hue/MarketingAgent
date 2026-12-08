@@ -12,11 +12,12 @@ import {
 } from "@marketingagent/compiler";
 import type { AudioDeep } from "@marketingagent/critique";
 import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
-import { expandVideo, resolveStyle } from "@marketingagent/scenes";
+import { expandVideo, loadGenre, resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
 import { modeSettings } from "./modes.js";
 import { type Project, ProjectError } from "./project.js";
 import { captionsPath, type Services } from "./render.js";
+import { punchlineHits, punchlineTiming, timePunchlines } from "./voice-timing.js";
 
 /**
  * Voice, captions, music, sound effects and the mix are done by a small Python project (audio/).
@@ -220,6 +221,10 @@ export async function buildVoice(
     "video.json has no audio.voice.",
     `Add {"audio": {"voice": {"lines": [{"id": "hook", "text": "..."}]}}} and run \`${PRODUCT.cli} voice\` again.`,
   );
+  // A genre that says how a joke is timed puts that timing around every punchline line.
+  const genre = project.video.meta.genre ? loadGenre(project.video.meta.genre) : undefined;
+  const joke = genre?.timing ? punchlineTiming(genre.timing) : undefined;
+  const lines = joke ? timePunchlines(voice.lines, joke, voice.gap ?? 0.35) : voice.lines;
   const request = {
     provider: overrides.provider ?? voice.provider ?? "kokoro",
     // What the video does not say, the style pack does: its voice and its pace.
@@ -228,18 +233,37 @@ export async function buildVoice(
     gap: voice.gap,
     leadIn: voice.leadIn,
     lexicon: voice.lexicon ? abs(project, voice.lexicon) : undefined,
-    lines: voice.lines,
+    lines,
     outDir: abs(project, "audio"),
     cacheDir: abs(project, "audio/.cache/voice"),
   };
   const result = await callAudio<VoiceResult>(project, "voice", request, services);
   const words = JSON.parse(await readFile(result.words, "utf8")) as {
     words: { text: string; start: number; end: number }[];
+    phonemes?: { p: string; start: number; end: number; line: string }[];
   };
+  const speakerOf = new Map(voice.lines.map((l) => [l.id, l.speaker]));
   // The word times become markers that scenes can anchor to: {"word": 12}.
   const next = await editVideoJson(project, (raw) => {
     const markers = (raw.markers as Record<string, unknown> | undefined) ?? {};
     markers.words = words.words.map((w) => ({ text: w.text, start: w.start, end: w.end }));
+    // Phonemes per speaker, so a character can lip sync to its own lines.
+    const speech: Record<string, [string, number, number][]> = {};
+    for (const ph of words.phonemes ?? []) {
+      const who = speakerOf.get(ph.line);
+      if (!who) continue;
+      const list = speech[who] ?? [];
+      list.push([ph.p, ph.start, ph.end]);
+      speech[who] = list;
+    }
+    if (Object.keys(speech).length > 0) markers.speech = speech;
+    else delete markers.speech;
+    // The moments a joke lands become named hits: the music and the sound effects find them there.
+    const hits = (markers.hits as Record<string, number> | undefined) ?? {};
+    for (const name of Object.keys(hits)) if (name.startsWith("punchline-")) delete hits[name];
+    Object.assign(hits, punchlineHits(voice.lines, result.lines));
+    if (Object.keys(hits).length > 0) markers.hits = hits;
+    else delete markers.hits;
     raw.markers = markers;
   });
   return {
@@ -871,6 +895,54 @@ export async function loudnessPerSecond(
     const list = buckets.get(i) ?? [];
     return list.length > 0 ? list.reduce((a, b) => a + b, 0) / list.length : -60;
   });
+}
+
+/**
+ * The level of a mix in 50 ms windows, as a meter: the RMS in dB over any span of the film, and the
+ * loudest second. Used by the timing rules (silence in front of a hit).
+ */
+export async function mixLevel(
+  file: string,
+  services: Pick<Services, "runner">,
+): Promise<{ window: (from: number, to: number) => number; loudest: number } | undefined> {
+  if (!existsSync(file)) return undefined;
+  const runner = services.runner ?? run;
+  const step = 0.05;
+  const result = await runner(
+    "ffmpeg",
+    [
+      "-hide_banner",
+      "-nostats",
+      "-i",
+      file,
+      "-af",
+      "aresample=8000,asetnsamples=n=400:p=0,astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.RMS_level:file=-",
+      "-f",
+      "null",
+      "-",
+    ],
+    { timeoutMs: 120_000 },
+  );
+  const levels: number[] = [];
+  for (const m of result.stdout.matchAll(/lavfi\.astats\.Overall\.RMS_level=(-?[\d.]+|-inf)/g)) {
+    const v = m[1] === "-inf" ? -120 : Number(m[1]);
+    levels.push(Number.isFinite(v) ? Math.max(-120, v) : -120);
+  }
+  if (levels.length === 0) return undefined;
+  const power = (db: number) => 10 ** (db / 10);
+  const dbOf = (p: number) => 10 * Math.log10(Math.max(p, 1e-12));
+  const window = (from: number, to: number) => {
+    const a = Math.max(0, Math.floor(from / step));
+    const b = Math.min(levels.length, Math.max(a + 1, Math.ceil(to / step)));
+    let sum = 0;
+    for (let i = a; i < b; i += 1) sum += power(levels[i] as number);
+    return dbOf(sum / (b - a));
+  };
+  let loudest = -120;
+  const per = Math.round(1 / step);
+  for (let i = 0; i + per <= levels.length; i += per / 2)
+    loudest = Math.max(loudest, window(i * step, i * step + 1));
+  return { window, loudest };
 }
 
 /** Masking, hit sync, density and how the music ends, measured from the files the mix was made of. */

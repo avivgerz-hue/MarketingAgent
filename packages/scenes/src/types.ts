@@ -14,6 +14,8 @@ export interface Canvas {
   aspect: Aspect;
   /** Pixels per design pixel. Design sizes are written for a 1080 pixel short side. */
   unit: number;
+  /** Ratio of the letterbox window (for example 2.39), when the film has one. */
+  letterbox?: number | undefined;
 }
 
 export interface Diagnostic {

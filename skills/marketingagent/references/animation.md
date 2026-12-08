@@ -33,6 +33,7 @@ function of time, so a frame is the same however you get to it.
 | `reshape` | during: a shape turns into another path | | `path` is the new path data in a 0 to 100 box. |
 | `liquid` | during: a blob breathes | | Shape kind `blob`. `amplitude` sets how much. |
 | `shape-reveal` | Uncovered through a circle, ellipse, diamond or star | The reverse | `shape`, and `to: { x, y }` for where it opens from. |
+| `pen` | Written at a steady pen speed: a text layer line by line, a shape or icon stroke by stroke, with a lift between strokes | Fades | The `hand` layer follows the same schedule, so the ink is always where the tip is. `duration` is the time to write the whole layer. |
 | `reveal` | A clip opens along `direction` while the unit settles a little | Closes the other way | Mask reveal. Clean on lines and words, `direction` right by default. |
 | `punch` | Slams in from `scale` (default 1.5) with a quick fade and a spring | Shrinks away | Scale punch for big statements. |
 | `blur` | Sharpens from a blur of `blur` pixels (default 24, at a 1080 short side) while fading up | Blurs away | Focus pull. Slow and cinematic. |

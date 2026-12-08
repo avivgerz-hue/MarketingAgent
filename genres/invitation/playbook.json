@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "invitation",
+  "title": "Invitation or greeting",
+  "summary": "A 10 to 20 second vertical invitation for a birthday, wedding, holiday or team event: who and what, when and where, how to reply. Warm music, a little celebration, and nothing a guest has to read twice.",
+  "durations": {
+    "default": 15,
+    "allowed": [10, 15, 20],
+    "note": "Fifteen seconds fits a story and a message thread. Three shots, five seconds each."
+  },
+  "pacing": {
+    "averageShotSeconds": [4, 6],
+    "minHoldSeconds": 2.5,
+    "maxSceneSeconds": 8,
+    "wordsPerSecond": 2.2,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 3,
+    "transitions": ["dissolve", "dip"],
+    "notes": "Slow and warm. Each shot holds long enough to read the whole card twice, and the celebration never covers a word."
+  },
+  "beats": [
+    {
+      "id": "who-and-what",
+      "name": "Who and what",
+      "purpose": "The name of the event, large, with the celebration around it.",
+      "templates": ["invitation-open"],
+      "share": [0.25, 0.35],
+      "seconds": [3, 6],
+      "copy": "The event in four to six words. A name and an occasion."
+    },
+    {
+      "id": "details",
+      "name": "When and where",
+      "purpose": "Date, time and place, one line each, with an icon.",
+      "templates": ["invitation-details"],
+      "share": [0.35, 0.45],
+      "seconds": [4, 8],
+      "copy": "Three short lines. No full addresses on screen: put the rest in the message."
+    },
+    {
+      "id": "reply",
+      "name": "Reply",
+      "purpose": "How to answer, and one warm line.",
+      "templates": ["invitation-rsvp"],
+      "share": [0.25, 0.35],
+      "seconds": [3, 6],
+      "copy": "Who to tell, and by when."
+    }
+  ],
+  "shotTypes": [
+    {
+      "id": "title",
+      "templates": ["invitation-open"],
+      "when": "The first shot."
+    },
+    {
+      "id": "details",
+      "templates": ["invitation-details"],
+      "when": "The second shot."
+    },
+    {
+      "id": "reply",
+      "templates": ["invitation-rsvp"],
+      "when": "The last shot."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "occasion",
+      "name": "The occasion first",
+      "example": "Mia turns thirty",
+      "why": "A guest knows within a second whether this is for them."
+    },
+    {
+      "id": "welcome",
+      "name": "A welcome",
+      "example": "You are invited",
+      "why": "The first words tell the guest this is a gift, not a notice."
+    }
+  ],
+  "hookWindowSeconds": 2,
+  "voiceover": {
+    "use": "optional",
+    "why": "A line of voice reads like a host speaking. Without it the card is quiet and clean.",
+    "voice": "af_heart"
+  },
+  "music": {
+    "mood": "warm-acoustic",
+    "energy": "steady",
+    "bpm": [88, 108],
+    "level": -14
+  },
+  "sfx": "sparse",
+  "captions": {
+    "default": "off"
+  },
+  "styles": {
+    "recommended": ["playful-cartoon", "soft-gradient-saas", "paper-cutout", "editorial-serif"],
+    "avoid": ["terminal-code", "cinematic-dark"],
+    "why": "Soft colour and round shapes feel like a welcome."
+  },
+  "aspects": {
+    "primary": "9:16",
+    "also": ["1:1", "16:9"]
+  },
+  "assets": {
+    "required": ["The event, the date, the time, the place and how to reply"],
+    "optional": ["A host name", "A warm closing line"]
+  },
+  "script": {
+    "formula": "Who and what, when and where, how to reply",
+    "steps": [
+      "Say what the event is",
+      "Give the date, the time and the place",
+      "Say how to reply, and thank them"
+    ],
+    "wordsPerScene": [4, 14]
+  },
+  "mistakes": [
+    "More than three details on a card",
+    "Confetti over the words",
+    "Music that is louder than the voice",
+    "No way to reply",
+    "A card that goes before it can be read twice"
+  ],
+  "checklist": [
+    "The event is clear in the first second",
+    "Date, time and place are each on their own line",
+    "There is one way to reply",
+    "Nothing moves across the words while they are being read"
+  ]
+}

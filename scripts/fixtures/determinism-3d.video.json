@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "determinism-3d",
+    "title": "Determinism 3D",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 5
+  },
+  "style": {
+    "pack": "cinematic-dark"
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "duration": 2,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "world",
+          "component": "scene3d",
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            }
+          },
+          "props": {
+            "quality": "medium",
+            "environment": "noir",
+            "floor": {
+              "kind": "mirror",
+              "reflection": 0.55,
+              "y": -0.9
+            },
+            "camera": {
+              "fov": 35,
+              "from": [0, 0.3, 7],
+              "moves": [
+                {
+                  "kind": "dolly",
+                  "at": 0,
+                  "duration": 2,
+                  "distance": 1.0
+                },
+                {
+                  "kind": "orbit",
+                  "at": 0,
+                  "duration": 2,
+                  "degrees": 12
+                }
+              ],
+              "shake": 0.02
+            },
+            "objects": [
+              {
+                "id": "title",
+                "kind": "text",
+                "text": "NIGHTFALL",
+                "size": 0.9,
+                "depth": 0.35,
+                "material": "chrome",
+                "color": "#d9e2ff",
+                "tracking": 0.06,
+                "sweep": [1.0],
+                "in": {
+                  "kind": "rise",
+                  "at": 0.2,
+                  "duration": 1.2
+                }
+              },
+              {
+                "id": "motes",
+                "kind": "dust",
+                "count": 160,
+                "spread": [10, 5, 6],
+                "color": "#9fb6ff"
+              },
+              {
+                "id": "ball",
+                "kind": "sphere",
+                "radii": [0.4, 0.4],
+                "material": "gold",
+                "color": "#d9a441",
+                "position": [2.2, 0, 0],
+                "float": {
+                  "amount": 0.15,
+                  "period": 2
+                },
+                "in": {
+                  "kind": "drop",
+                  "at": 0.1,
+                  "duration": 1.0,
+                  "distance": 2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,13 +3,21 @@
  * playbook plans the scenes (`planGenre`), each beat takes the first template this builder knows,
  * and the campaign's copy fills it. It is the stand in for an agent that follows the skill.
  */
-import { listStylePacks, loadGenre, loadStylePack, planGenre } from "@marketingagent/scenes";
+import {
+  getTemplate,
+  listStylePacks,
+  loadGenre,
+  loadStylePack,
+  planGenre,
+} from "@marketingagent/scenes";
 import { SUBJECTS } from "./subjects.mjs";
 
 const spread = (list, i) => list[i % list.length];
 const tone = (i) => spread(["ground", "ground", "lift"], i);
 /** Puts the last word of a line in the accent color: "Your week, fitted." becomes "Your week, **fitted.**". */
 const emphasise = (text) => text.replace(/(\S+)$/, "**$1**");
+
+const example = (id) => structuredClone(getTemplate(id).example);
 
 /** What each template needs, filled from the campaign. `n` counts uses of the template so far. */
 const MAKERS = {
@@ -141,6 +149,26 @@ const MAKERS = {
     paths: s.code.tree,
     highlight: [s.code.tree[0]],
   }),
+  // M10: the new genres. Each template's own example is a complete, valid set of params, and the
+  // campaign's title and lines replace the ones that name the subject.
+  "trailer-cold-open": (s, _n, _brief, planned) => ({
+    atmosphere: "monolith",
+    line: s.trailer.open,
+    duration: planned.seconds,
+  }),
+  "trailer-card": (s, n) => ({ text: s.trailer.cards[n % s.trailer.cards.length], slam: true }),
+  "trailer-title-3d": (s) => ({ title: s.trailer.title, tagline: s.trailer.tagline }),
+  "trailer-stinger": (s) => ({ ...example("trailer-stinger"), line: s.trailer.stinger }),
+  "title-name-cards": () => example("title-name-cards"),
+  "credits-crawl": () => example("credits-crawl"),
+  "comedy-two-shot": () => example("comedy-two-shot"),
+  "comedy-single": () => example("comedy-single"),
+  "comedy-reaction": () => example("comedy-reaction"),
+  "comedy-title": (s) => ({ ...example("comedy-title"), title: s.comedy.title }),
+  "whiteboard-board": (s) => s.board,
+  "invitation-open": (s) => ({ ...example("invitation-open"), ...s.invite.open }),
+  "invitation-details": (s) => ({ ...example("invitation-details"), ...s.invite.details }),
+  "invitation-rsvp": (s) => ({ ...example("invitation-rsvp"), ...s.invite.rsvp }),
   "math-formula": (s) => ({
     headline: `The **idea** behind ${s.name}`,
     tex: s.code.tex,
@@ -179,6 +207,21 @@ export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
           purpose: "",
         },
       ],
+    };
+  }
+  if (brief.recipe) {
+    // A fixed list of templates, for films that are not the genre's whole arc (a title sequence, one board).
+    const total = brief.recipe.reduce((n, r) => n + r.seconds, 0);
+    plan = {
+      total,
+      scenes: brief.recipe.map((r, i) => ({
+        beat: r.template.replace(/[^a-z0-9]/g, ""),
+        name: r.template,
+        templates: [r.template],
+        seconds: r.seconds,
+        purpose: "",
+        ...(r.hold || i === 0 ? { hold: r.hold === true } : {}),
+      })),
     };
   }
   const shortest = Math.min(...plan.scenes.map((p) => p.seconds));

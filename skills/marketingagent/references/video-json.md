@@ -146,6 +146,17 @@ commands that read these settings and write files under `audio/`; the finished m
 every render. `voice` fills `markers.words`; `music` fills `markers.tempo` and moves
 `markers.hits` onto beats. Everything about it is in `references/audio.md`.
 
+### Speakers, punchlines and the finish
+
+A voice line is `{ "text": "...", "voice": "af_heart", "speaker": "mo", "punchline": true, "pauseAfter": 0.4 }`
+(`speaker` and `punchline` are optional). `markers.speech` is written by the voice step; do not edit it.
+
+The look's finishing effects can be changed per film in `style.overrides.finish`: `grain` (never above the
+pack's `grainMax`, an error `grain-over-limit` otherwise), `bloom`, `flare` (an anamorphic streak), `weave` (gate
+weave), `aberration`, `leaks`, `vignette`, and `letterbox`, a picture ratio such as `2.39` that draws bars inside
+any aspect (text must then stay in the window, rows 2 to 11, or `outside-safe` is an error). Bloom, flare, weave
+and the grade are master only; the bars are drawn in every render.
+
 ## Templates, progress and platforms
 
 A scene has `layers` or a `template` with `params`, not both. Anything else on the scene

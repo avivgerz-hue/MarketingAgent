@@ -30,8 +30,8 @@ user about anything marked **not built**, and offer the closest thing that works
 | Mix and master (-14 LUFS, -1 dBTP, music ducked under the voice) with a measured report and a sync check: `mix` | works |
 | Picture and spectrogram of any audio, to review it without listening: `inspect` | works |
 | Chatterbox voice (GPU), music supplied by the user (beats found), other languages | Chatterbox and your own track: written, lightly tested. Other languages: **not built** |
-| Eight genre playbooks (product launch, app demo, explainer, kinetic type, vertical short, data story, logo sting, code walkthrough): beats, pacing, hooks, voice, music, styles, mistakes: `genres list|show|plan|validate` | works |
-| 36 scene templates that build a whole scene from a few parameters, laid out for every aspect: `templates list|show|example` | works |
+| Eleven genre playbooks (product launch, app demo, explainer, kinetic type, vertical short, data story, logo sting, code walkthrough, trailer, comedy, invitation): beats, pacing, hooks, voice, music, styles, mistakes: `genres list|show|plan|validate` | works |
+| 53 scene templates that build a whole scene from a few parameters, laid out for every aspect: `templates list|show|example` | works |
 | Devices drawn in code (laptop, phone, tablet, browser) with your screenshots, a gliding cursor, click ripples, zooms and highlight rings | works |
 | Real app screenshots captured from a URL, a dev server or a static folder by a list of steps: `capture` | works (needs Chrome). Short clips are screenshot sequences, **not built** as video |
 | Flow capture (goto, click, type, hover, scroll, wait, select, press) with element boxes, typing frames, full page scrolls, redaction and automatic blur of emails, phones and keys, in a fresh profile: `capture --flow` | works (needs Chrome). No login: it starts logged out |
@@ -51,9 +51,9 @@ user about anything marked **not built**, and offer the closest thing that works
 | Pixel lint on the rendered frames: black, frozen and flickering frames, real text contrast, clipped text, platform safe zones, banding, shimmer, small logos | works (shimmer needs a draft, not an animatic) |
 | Structure lint: wall of text, short scenes, missing call to action, no hook, fonts, colors, orphans, transition speeds, caption collisions | works |
 | A rubric of ten dimensions for your own vision pass, checked by `critique --verify` | works. You score it; the tool checks that you looked and cited frames |
-| Evals (`pnpm eval`: 43 briefs, the MA Score, a baseline that only moves up) and a museum of 30 bad films | works (in the repository, for people changing the tool) |
+| Evals (`pnpm eval`: 48 briefs, the MA Score, a baseline that only moves up) and a museum of 30 bad films | works (in the repository, for people changing the tool) |
 | Edits as versions ("punchier", "switch to retro") | **not built** (M11). Edit `video.json` yourself |
-| Characters, Lottie, Three.js scenes, trailers | **not built** (M10) |
+| Lottie import | **not built** |
 | Animation principles from a motion vector per pack (anticipation, spring settle, follow through, secondary motion, arcs, squash and stretch, drag, handheld) | works; see `references/animation.md` |
 | A choreographer that orders, times and directs entrances and exits, with its reasons in `motion.json` | works for layers whose `in` has no `at` |
 | Layer `key` and three object transitions: `magic-move`, `zoom-into`, `carry` | works |
@@ -79,3 +79,11 @@ user about anything marked **not built**, and offer the closest thing that works
 | Audio critique: masking, hit sync, effect density, music ending, loudness range | works (`critique`) |
 | Twelve arrangement styles, one for every pack | works |
 | GPU voice (Chatterbox) and music (ACE-Step) | written, **not run on real hardware** (no GPU in the build environment) |
+| 3D scenes (Three.js 0.170, bundled): extruded text and logos, product shapes, lights, soft shadows, a generated reflection map, a mirror floor, dolly, orbit, crane, truck, pan, zoom and roll, seeded dust and handheld shake; three quality levels; same frames in two processes (`pnpm check:determinism-3d`) | works on the CPU (Chrome's software GL). Slow: see the timings below |
+| Finishing effects in the master: bloom, anamorphic flare, chromatic aberration, light leaks, grain (capped per pack), gate weave, a letterbox of any ratio drawn inside any aspect, the pack's grade | works (`render --master`; `style.overrides.finish`). The letterbox bars are drawn in every render |
+| Trailer genre: cold open, title sequence over 3D type or an image, slam cards, breath, 3D title reveal, stinger, credits crawl, credits data file | works. Cuts follow the music with `snap`; `slam-no-silence` checks the quiet before a hit |
+| Six original characters (SVG parts on a skeleton, 26 poses, 8 gestures, walk, 8 expressions, seeded blinks), restyled by every pack | works. They face the camera: no side view |
+| Lip sync from Kokoro phoneme times (mouth leads by about 0.06 s, mean error under one frame in the test), several speakers, shot and reverse shot | works. The mouth is checked against the phoneme times, not by ear |
+| Comedy genre: timing rules in data (beat before, hold after, sting on the punchline) and a lint for them | works. It checks timing, not whether the joke is funny |
+| Whiteboard: the pen writes at a steady speed and a hand with a marker follows its tip (`pen` entrance, `hand` layer) | works |
+| Invitations: event blocks, seeded confetti, balloons and sparkles (`party` layer), birthday, wedding, holiday and team formats, 9:16 first | works. Facts come from the user; nothing is invented |

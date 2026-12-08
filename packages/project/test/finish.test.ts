@@ -42,9 +42,12 @@ describe("finishing graph", () => {
     const cinematic = buildFinishGraph(input(loadStylePack("cinematic-dark")));
     expect(cinematic?.stages.map((s) => s.split(" ")[0])).toEqual([
       "grade",
+      "bloom",
+      "flare",
       "aberration",
       "light",
       "vignette",
+      "gate",
       "grain",
     ]);
     const g = cinematic?.graph ?? "";

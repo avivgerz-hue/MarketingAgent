@@ -9,6 +9,7 @@ import {
 import {
   type Built,
   buildLayer,
+  type Canvas,
   COMPONENT_CSS,
   canvasFor,
   contains,
@@ -20,6 +21,7 @@ import {
   fontProjectPath,
   frameRect,
   intersection,
+  letterboxWindow,
   type MarkupNeeds,
   minimumHoldSec,
   readFontBytes,
@@ -62,7 +64,7 @@ import type {
 } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 11;
+export const COMPILER_VERSION = 12;
 
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
@@ -76,6 +78,10 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "callout",
   "illustration",
   "card",
+  "scene3d",
+  "character",
+  "hand",
+  "party",
 ]);
 
 /** Ambient presets that move their units one by one, so they keep the unit they were given. */
@@ -183,6 +189,7 @@ function compileScene(
     const planLayers: PlanLayer[] = [];
     const layerInfos: LayerInfo[] = [];
     const moving: [number, number][] = [];
+    const penPlan: { id: string; sel: string; at: number; duration: number }[] = [];
     const placed: { id: string; ink: Built["ink"]; allow: boolean; from: number; to: number }[] =
       [];
     let background = "";
@@ -296,6 +303,46 @@ function compileScene(
           unit: "block",
         });
       }
+      // Party particles are placed from the clock for the whole scene.
+      if (layer.component === "party") {
+        during.push({
+          preset: "party",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
+      // A hand follows the pen tip of the layers it draws, for the whole scene.
+      if (layer.component === "hand") {
+        during.push({
+          preset: "hand",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
+      // A character is posed from the clock for the whole scene.
+      if (layer.component === "character") {
+        during.push({
+          preset: "rig",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
+      // A 3D scene is redrawn from the clock for the whole scene.
+      if (layer.component === "scene3d") {
+        during.push({
+          preset: "scene3d",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
       // Secondary motion: a held object drifts a little, in the packs whose vector wants it.
       const secondary = principlesOf(style).secondary;
       if (
@@ -353,7 +400,11 @@ function compileScene(
           slots.some((a) => a.unit === "words" || a.unit === "chars") ||
           during.some((a) => a.preset === "highlight" || a.unit === "words" || a.unit === "chars"),
         chars: slots.some((a) => a.unit === "chars") || during.some((a) => a.unit === "chars"),
-        fixed: layer.camera === false || layer.component === "background",
+        fixed:
+          layer.camera === false ||
+          layer.component === "background" ||
+          layer.component === "scene3d" ||
+          layer.component === "party",
       };
       const masked = slots.filter((a) => a.mask);
       const first = masked[0];
@@ -382,6 +433,10 @@ function compileScene(
         layout,
         needs,
         counterText,
+        pen: penPlan,
+        filmStart: timing.start,
+        fps: film.timing.fps,
+        speech: video.markers?.speech,
         read: (src) => film.opts.readAsset(src),
         asset: (src) => {
           try {
@@ -396,6 +451,15 @@ function compileScene(
           }
         },
       });
+      if (animIn?.preset === "pen") {
+        const sel = built.units.paths ?? built.units.lines;
+        if (sel) penPlan.push({ id: layer.id, sel, at: animIn.at, duration: animIn.duration });
+        else
+          fail(
+            "bad-preset",
+            `The pen animation needs text or strokes to draw, and a ${layer.component} has neither.`,
+          );
+      }
       diagnostics.push(...built.diagnostics);
       fonts.push(...built.fonts);
       if (built.css && !css.includes(built.css)) css.push(built.css);
@@ -460,10 +524,19 @@ function compileScene(
 
       // Reading time: text has to sit still and readable long enough to read twice.
       if (built.readWords > 0) {
-        const arrive = animIn ? readyTime(animIn, countOf(animIn.unit)) : 0;
+        // Text that travels at a constant, slow pace (a credit crawl) is read while it moves.
+        const crawling = (a: PlanAnimation | undefined) =>
+          a !== undefined && a.ease === "drift" && a.duration >= 2;
+        const arrive = animIn
+          ? crawling(animIn)
+            ? animIn.at
+            : readyTime(animIn, countOf(animIn.unit))
+          : 0;
         // A transition still shows the leaving scene for the first part of it.
         const leave = animOut
-          ? animOut.at
+          ? crawling(animOut)
+            ? animOut.at + animOut.duration * 0.6
+            : animOut.at
           : timing.duration - (outgoing?.seconds ?? 0) * (1 - TRANSITION_READABLE_SHARE);
         const hold = leave - arrive;
         const narrated =
@@ -495,7 +568,12 @@ function compileScene(
         );
       }
 
-      if (layer.component !== "background") {
+      if (
+        layer.component !== "background" &&
+        layer.component !== "scene3d" &&
+        layer.component !== "party" &&
+        layer.component !== "hand"
+      ) {
         const from = animIn ? animIn.at : 0;
         const to = animOut ? finishTime(animOut, countOf(animOut.unit)) : timing.duration;
         placed.push({ id: layer.id, ink: built.ink, allow: layout.overlap, from, to });
@@ -511,6 +589,21 @@ function compileScene(
                 fix: 'Keep it inside the social frame ("layout.at" for 9:16 with "frame": "social"), or move it away from that edge.',
               });
             }
+          }
+        }
+        const window = canvas.letterbox ? letterboxWindow(canvas) : undefined;
+        const isText = layer.component === "text" || layer.component === "title";
+        if (window && isText && !overlay) {
+          // text behind a letterbox bar is cut off, whatever frame it asked for
+          if (!contains(window, built.ink, 1.5)) {
+            diagnostics.push({
+              severity: "error",
+              code: "outside-safe",
+              scene: scene.id,
+              layer: layer.id,
+              message: `"${layer.id}" reaches into the letterbox bar: the picture is only ${window.h} px tall here.`,
+              fix: "Move it into the window (rows 2 to 11) or turn the letterbox off.",
+            });
           }
         }
         if (layout.frame !== "full" && !contains(action, built.ink, 1.5)) {
@@ -548,7 +641,10 @@ function compileScene(
               (layer.component === "title" ? "display" : "body"))
             : undefined,
         ink: built.ink,
-        background: layer.component === "background",
+        background:
+          layer.component === "background" ||
+          layer.component === "scene3d" ||
+          layer.component === "party",
         focus: layer.focus === true,
         overlap: layout.overlap === true,
         readWords: built.readWords,
@@ -576,7 +672,12 @@ function compileScene(
         ...(during.length > 0 ? { during } : {}),
       });
 
-      if (layer.component === "background") background += built.html;
+      if (
+        layer.component === "background" ||
+        layer.component === "scene3d" ||
+        layer.component === "party"
+      )
+        background += built.html;
       else if (needs.fixed) hud += built.html;
       else {
         const depth = layer.depth ?? 0;
@@ -813,7 +914,7 @@ function compileScene(
     #root { position: absolute; inset: 0; overflow: hidden; ${overlay ? "" : `background: ${style.colors.ground};`} }
   </style>
   <div id="root" data-composition-id="${mount.id}" data-width="${canvas.width}" data-height="${canvas.height}">
-    ${built.background}${built.world}<div class="hud">${built.hud}</div>
+    ${built.background}${built.world}<div class="hud">${built.hud}${overlay ? "" : letterboxBars(canvas)}</div>
   </div>
   <script>
     (function () {
@@ -912,6 +1013,17 @@ export function resolvePackTransitions(video: VideoJson, style: CompiledFilm["st
   };
 }
 
+/** The two black bars of a letterbox, above the scene and below the captions. */
+function letterboxBars(canvas: Canvas): string {
+  const window = letterboxWindow(canvas);
+  if (!window) return "";
+  const bar = `position:absolute;left:0;width:${canvas.width}px;background:#000;`;
+  return (
+    `<div class="lb" style="${bar}top:0;height:${window.y}px"></div>` +
+    `<div class="lb" style="${bar}top:${window.y + window.h}px;height:${canvas.height - window.y - window.h}px"></div>`
+  );
+}
+
 export function compileFilm(opts: CompileOptions): CompiledFilm {
   const { aspect, shortSide, fps } = opts;
   const style = resolveStyle(
@@ -921,7 +1033,8 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   );
   const expanded = expandVideo(opts.video, opts.readAsset);
   const video = resolvePackTransitions(expanded.video, style);
-  const canvas = canvasFor(aspect, shortSide);
+  const letterbox = style.finish.letterbox > 0 ? style.finish.letterbox : undefined;
+  const canvas = { ...canvasFor(aspect, shortSide), ...(letterbox ? { letterbox } : {}) };
   const timing = resolveTiming(video, fps);
   const assets = new Map<string, Uint8Array>();
   const runtime = readMotionBundle();
@@ -990,6 +1103,15 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   }
   const captions = compileCaptions(context, opts.captions, scenes.length);
   if (captions) diagnostics.push(...captions.diagnostics);
+  // Grain is the one finishing effect with a hard ceiling: a pack says how much it can take.
+  if (style.finish.grain > style.finish.grainMax + 1e-9) {
+    diagnostics.push({
+      severity: "error",
+      code: "grain-over-limit",
+      message: `Film grain is ${style.finish.grain}, and ${style.name} allows at most ${style.finish.grainMax}.`,
+      fix: `Set style.overrides.finish.grain to ${style.finish.grainMax} or less, or take a pack that allows more grain.`,
+    });
+  }
   const fingerprint = hashOf({
     compiler: COMPILER_VERSION,
     runtime: hashOf(runtime),

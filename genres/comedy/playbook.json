@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "comedy",
+  "title": "Comedic short with talking characters",
+  "summary": "A 20 to 45 second sketch with original characters who talk to each other. Set up, escalate, beat, punchline, hold. The picture follows the speaker, cuts to the listener for the reaction, and never steps on the laugh.",
+  "durations": {
+    "default": 30,
+    "allowed": [20, 30, 45],
+    "note": "Thirty seconds holds one joke and one escalation. Past forty five, it needs a second joke."
+  },
+  "pacing": {
+    "averageShotSeconds": [1.8, 4.5],
+    "minHoldSeconds": 1,
+    "maxSceneSeconds": 8,
+    "wordsPerSecond": 3,
+    "cutsOnBeat": false,
+    "deadAirSeconds": 2.5,
+    "transitions": ["dissolve", "dip"],
+    "notes": "Comedy uses hard cuts (transitionIn type cut), on the line, not on a beat. Shot, reverse shot, reaction. The cut to the listener comes a few frames before the speaker finishes, and the punchline shot is the longest in the film."
+  },
+  "timing": {
+    "beatBeforePunchline": 0.5,
+    "holdAfterPunchline": [0.6, 1],
+    "stingOnPunchline": true
+  },
+  "beats": [
+    {
+      "id": "setup",
+      "name": "Set up",
+      "purpose": "Two characters, one situation, one want. The audience has to know what normal looks like.",
+      "templates": ["comedy-two-shot"],
+      "share": [0.15, 0.3],
+      "seconds": [3, 8],
+      "copy": "Two or three short lines. Plain words. No jokes yet."
+    },
+    {
+      "id": "escalate",
+      "name": "Escalate",
+      "purpose": "Each exchange pushes the situation a little further than is reasonable.",
+      "templates": ["comedy-single", "comedy-reaction"],
+      "share": [0.35, 0.55],
+      "seconds": [1.5, 5],
+      "copy": "Short lines, getting shorter. Cut to the listener on the turn."
+    },
+    {
+      "id": "beat",
+      "name": "The beat",
+      "purpose": "A half second of nothing before the punchline, so the audience leans in.",
+      "templates": ["comedy-reaction"],
+      "share": [0.03, 0.1],
+      "seconds": [0.5, 1.2]
+    },
+    {
+      "id": "punchline",
+      "name": "Punchline",
+      "purpose": "The line that turns the situation over. Short, with the funny word last.",
+      "templates": ["comedy-single"],
+      "share": [0.1, 0.2],
+      "seconds": [2, 5],
+      "copy": "Seven words or fewer. The funny word is the last one."
+    },
+    {
+      "id": "tag",
+      "name": "Hold and tag",
+      "purpose": "Hold on the face that takes it. A final small line or look is the tag.",
+      "templates": ["comedy-reaction", "comedy-title"],
+      "share": [0.08, 0.2],
+      "seconds": [1.5, 4]
+    }
+  ],
+  "shotTypes": [
+    {
+      "id": "two-shot",
+      "templates": ["comedy-two-shot"],
+      "when": "Opening a scene, or when both people are in the joke."
+    },
+    {
+      "id": "single",
+      "templates": ["comedy-single"],
+      "when": "Whoever is speaking. Alternate sides for shot and reverse shot."
+    },
+    {
+      "id": "reaction",
+      "templates": ["comedy-reaction"],
+      "when": "The listener takes it in. A look is funnier than a line."
+    },
+    {
+      "id": "title",
+      "templates": ["comedy-title"],
+      "when": "A title at the start, a tag card at the end."
+    }
+  ],
+  "hooks": [
+    {
+      "id": "situation",
+      "name": "A situation already going wrong",
+      "example": "Ann: I have good news and bad news. Bob: Start with the bad news. Ann: I used all the good news.",
+      "why": "The audience is in the joke in the first line."
+    },
+    {
+      "id": "want",
+      "name": "A want and an obstacle",
+      "example": "Bix: Please insert coffee. Mo: This is a keyboard.",
+      "why": "A clear want makes everything after it a joke at the character's cost."
+    }
+  ],
+  "hookWindowSeconds": 4,
+  "voiceover": {
+    "use": "always",
+    "why": "The characters talk. Each has their own voice and their own line.",
+    "voice": "af_heart"
+  },
+  "music": {
+    "mood": "playful",
+    "energy": "steady",
+    "bpm": [96, 116],
+    "level": -22
+  },
+  "sfx": "sparse",
+  "captions": {
+    "default": "on"
+  },
+  "styles": {
+    "recommended": ["playful-cartoon", "flat-explainer", "paper-cutout", "neo-brutalist"],
+    "avoid": ["cinematic-dark", "terminal-code"],
+    "why": "Flat colour and round shapes make the characters read at once."
+  },
+  "aspects": {
+    "primary": "16:9",
+    "also": ["1:1", "9:16"]
+  },
+  "assets": {
+    "required": ["A script with a speaker on every line", "Two characters"],
+    "optional": ["A backdrop colour or image"]
+  },
+  "script": {
+    "formula": "Set up, escalate, beat, punchline, hold",
+    "steps": [
+      "Show the two people and the situation",
+      "Each line pushes it further",
+      "Pause for half a second",
+      "Say the punchline, funny word last",
+      "Hold on the reaction before anything else happens"
+    ],
+    "wordsPerScene": [4, 16]
+  },
+  "mistakes": [
+    "Cutting away the moment the punchline lands",
+    "No beat in front of the punchline, so it arrives with the setup",
+    "Explaining the joke in the next line",
+    "Both characters talking in every shot",
+    "A reaction shot that is shorter than half a second"
+  ],
+  "checklist": [
+    "Every line has a speaker",
+    "There is a beat of silence before the punchline",
+    "The picture holds at least half a second after it",
+    "A sound lands on the punchline",
+    "The listener is shown at least once"
+  ]
+}

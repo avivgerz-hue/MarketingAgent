@@ -12,8 +12,11 @@ import {
 import { formatNumber, type NumberFormat } from "./format.js";
 import type { Value } from "./interpolate.js";
 import { blobPath, morphPaths } from "./morph.js";
+import { makeParticles, type ParticleKind, particleAt } from "./particles.js";
+import { drawPen, handFor, type PenElement } from "./pen-dom.js";
 import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
 import { createRandom } from "./random.js";
+import { drawRig, type RigRoot } from "./rig-dom.js";
 import { type Context2D, drawShader, type ShaderKind, type ShaderQuality } from "./shaders.js";
 import { staggerDelays } from "./stagger.js";
 import { Timeline } from "./timeline.js";
@@ -61,7 +64,12 @@ export interface PlanAnimation {
     | "reshape"
     | "liquid"
     | "shape-reveal"
-    | "shader";
+    | "pen"
+    | "shader"
+    | "scene3d"
+    | "rig"
+    | "hand"
+    | "party";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -886,6 +894,172 @@ function apply(
               colors: JSON.parse(canvas.getAttribute("data-colors") ?? "[]") as string[],
               intensity: Number(canvas.getAttribute("data-i") ?? 1),
             });
+          }
+        }
+      });
+      break;
+    }
+    case "scene3d": {
+      // A 3D scene: the shared runtime draws it from the clock on every seek.
+      tl.addApplier((time) => {
+        const runtime = (globalThis as { MA3D?: { draw(c: unknown, s: unknown, t: number): void } })
+          .MA3D;
+        if (!runtime) return;
+        for (const target of layerEls) {
+          const root = target as {
+            querySelectorAll?: (s: string) => ArrayLike<{
+              getAttribute(n: string): string | null;
+              getContext(kind: "2d"): unknown;
+            }>;
+          };
+          for (const canvas of Array.from(root.querySelectorAll?.("canvas[data-scene3d]") ?? [])) {
+            const context = canvas.getContext("2d");
+            const spec = canvas.getAttribute("data-scene3d");
+            if (context && spec) runtime.draw(context, JSON.parse(spec), Math.max(0, time));
+          }
+        }
+      });
+      break;
+    }
+    case "pen": {
+      // Drawn by a pen: strokes (or lines of text) one after another at a steady speed.
+      if (!entering) throw new Error(`The pen animation on layer "${layer.id}" only goes in.`);
+      const found = layer.units.paths
+        ? tl.targets(layer.units.paths)
+        : tl.targets(layer.units.lines ?? "");
+      const els = found as unknown as PenElement[];
+      tl.addApplier((time) => drawPen(els, time, anim.at, anim.duration));
+      break;
+    }
+    case "hand": {
+      // The hand that follows the pen tip of the layers it draws.
+      tl.addApplier((time) => {
+        const doc = (
+          globalThis as { document?: { querySelectorAll(s: string): ArrayLike<unknown> } }
+        ).document;
+        if (!doc) return;
+        for (const target of layerEls) {
+          type HandEl = {
+            getAttribute(n: string): string | null;
+            style: { setProperty(n: string, v: string): void };
+            parentElement?: {
+              getBoundingClientRect(): { left: number; top: number; width: number; height: number };
+              offsetWidth: number;
+            } | null;
+          };
+          const own = (target as HandEl).getAttribute?.("data-hand") ? [target as HandEl] : [];
+          const root = target as {
+            querySelectorAll?: (s: string) => ArrayLike<{
+              getAttribute(n: string): string | null;
+              style: { setProperty(n: string, v: string): void };
+              parentElement?: {
+                getBoundingClientRect(): {
+                  left: number;
+                  top: number;
+                  width: number;
+                  height: number;
+                };
+                offsetWidth: number;
+              } | null;
+            }>;
+          };
+          for (const el of [...own, ...Array.from(root.querySelectorAll?.("[data-hand]") ?? [])]) {
+            const spec = JSON.parse(el.getAttribute("data-hand") ?? "{}") as {
+              targets: { sel: string; at: number; duration: number }[];
+              seed: number;
+              wobble: number;
+              rest: [number, number];
+              tip: [number, number];
+            };
+            const parent = el.parentElement;
+            if (!parent) continue;
+            const box = parent.getBoundingClientRect();
+            const scale = box.width / Math.max(1, parent.offsetWidth);
+            const targets = spec.targets.map((t) => ({
+              els: Array.from(doc.querySelectorAll(t.sel)) as unknown as PenElement[],
+              at: t.at,
+              duration: t.duration,
+            }));
+            const restPx = {
+              x: box.left + spec.rest[0] * box.width,
+              y: box.top + spec.rest[1] * box.height,
+            };
+            const place = handFor(
+              targets,
+              Math.max(0, time),
+              restPx,
+              spec.seed,
+              spec.wobble * scale,
+            );
+            const x = (place.x - box.left) / scale - spec.tip[0];
+            const y = (place.y - box.top) / scale - spec.tip[1];
+            el.style.setProperty(
+              "transform",
+              `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${place.down ? 0 : -3}deg)`,
+            );
+            el.style.setProperty("opacity", String(Math.round(place.presence * 1000) / 1000));
+          }
+        }
+      });
+      break;
+    }
+    case "party": {
+      // Confetti, balloons or sparkles: every piece is placed from the clock.
+      const cache = new Map<string, ReturnType<typeof makeParticles>>();
+      tl.addApplier((time) => {
+        for (const target of layerEls) {
+          type PartyEl = {
+            getAttribute(n: string): string | null;
+            setAttribute(n: string, v: string): void;
+            querySelectorAll?: (s: string) => ArrayLike<PartyEl>;
+          };
+          const root = target as PartyEl;
+          const holders = root.getAttribute?.("data-party") ? [root] : [];
+          for (const holder of [
+            ...holders,
+            ...Array.from(root.querySelectorAll?.("[data-party]") ?? []),
+          ]) {
+            const raw = holder.getAttribute("data-party") ?? "{}";
+            const spec = JSON.parse(raw) as {
+              kind: ParticleKind;
+              count: number;
+              seed: number;
+              colors: number;
+              burst: number;
+              w: number;
+              h: number;
+              unit: number;
+            };
+            let list = cache.get(raw);
+            if (!list) {
+              list = makeParticles(spec);
+              cache.set(raw, list);
+            }
+            const pieces = Array.from(holder.querySelectorAll?.("[data-q]") ?? []);
+            pieces.forEach((el, i) => {
+              const p = list?.[i];
+              if (!p) return;
+              const s = particleAt(spec.kind, p, Math.max(0, time));
+              el.setAttribute(
+                "transform",
+                `translate(${(s.x * spec.w).toFixed(2)} ${(s.y * spec.h).toFixed(2)}) rotate(${s.rotation.toFixed(2)}) scale(${(s.scale * spec.unit).toFixed(3)})`,
+              );
+              el.setAttribute("opacity", s.opacity.toFixed(3));
+            });
+          }
+        }
+      });
+      break;
+    }
+    case "rig": {
+      // A character: its skeleton, face and mouth are posed from the clock on every seek.
+      tl.addApplier((time) => {
+        for (const target of layerEls) {
+          const root = target as {
+            querySelectorAll?: (s: string) => ArrayLike<RigRoot>;
+          };
+          for (const svg of Array.from(root.querySelectorAll?.("[data-rig]") ?? [])) {
+            drawRig(svg, time);
           }
         }
       });

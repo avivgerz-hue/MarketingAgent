@@ -10,6 +10,9 @@ export const GENRE_IDS = [
   "data-story",
   "logo-sting",
   "code-walkthrough",
+  "trailer",
+  "comedy",
+  "invitation",
 ] as const;
 export type GenreId = (typeof GENRE_IDS)[number];
 
@@ -98,6 +101,34 @@ export const GenrePlaybookSchema = z
         notes: z.string().optional(),
       })
       .strict(),
+    timing: z
+      .object({
+        silenceBeforeHit: z
+          .number()
+          .min(0)
+          .optional()
+          .describe(
+            "Seconds of silence (no music or effect above the floor) the film needs before a slam cut or a hit. A lint rule checks the finished mix.",
+          ),
+        breathBeforeReveal: range
+          .optional()
+          .describe("Seconds of near silence right before the title or the reveal."),
+        holdAfterPunchline: range
+          .optional()
+          .describe("Seconds the picture holds after a punchline lands, so the laugh has room."),
+        beatBeforePunchline: seconds
+          .optional()
+          .describe("Seconds of pause just before a punchline."),
+        stingOnPunchline: z
+          .boolean()
+          .optional()
+          .describe("Whether a short sound effect lands on the punchline."),
+      })
+      .strict()
+      .optional()
+      .describe(
+        "Hard timing rules of the genre, in data. The lint checks them on the finished film.",
+      ),
     beats: z.array(Beat).min(3),
     shotTypes: z.array(ShotType).min(2),
     hooks: z

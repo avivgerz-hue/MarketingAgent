@@ -18,7 +18,10 @@
         "vertical-short",
         "data-story",
         "logo-sting",
-        "code-walkthrough"
+        "code-walkthrough",
+        "trailer",
+        "comedy",
+        "invitation"
       ]
     },
     "title": {
@@ -118,6 +121,61 @@
         "deadAirSeconds",
         "transitions"
       ],
+      "additionalProperties": false
+    },
+    "timing": {
+      "description": "Hard timing rules of the genre, in data. The lint checks them on the finished film.",
+      "type": "object",
+      "properties": {
+        "silenceBeforeHit": {
+          "description": "Seconds of silence (no music or effect above the floor) the film needs before a slam cut or a hit. A lint rule checks the finished mix.",
+          "type": "number",
+          "minimum": 0
+        },
+        "breathBeforeReveal": {
+          "description": "Seconds of near silence right before the title or the reveal.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "holdAfterPunchline": {
+          "description": "Seconds the picture holds after a punchline lands, so the laugh has room.",
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "beatBeforePunchline": {
+          "description": "Seconds of pause just before a punchline.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stingOnPunchline": {
+          "description": "Whether a short sound effect lands on the punchline.",
+          "type": "boolean"
+        }
+      },
       "additionalProperties": false
     },
     "beats": {

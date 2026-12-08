@@ -1,0 +1,32 @@
+{
+  "id": "title-lumen",
+  "brief": "A 12 second title sequence for Lumen: name cards, then the title in 3D.",
+  "genre": "trailer",
+  "subject": "lumen",
+  "aspect": "16:9",
+  "duration": 12,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 202,
+  "quick": false,
+  "recipe": [
+    {
+      "template": "title-name-cards",
+      "seconds": 5
+    },
+    {
+      "template": "trailer-title-3d",
+      "seconds": 7,
+      "hold": true
+    }
+  ],
+  "expect": {
+    "durationSec": [
+      9.600000000000001,
+      15.600000000000001
+    ],
+    "aspect": "16:9",
+    "genre": "trailer",
+    "mustHave": []
+  }
+}

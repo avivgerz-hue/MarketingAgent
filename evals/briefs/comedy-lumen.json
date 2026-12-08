@@ -1,0 +1,21 @@
+{
+  "id": "comedy-lumen",
+  "brief": "A 20 second comic sketch with two characters, one a robot who has been promoted.",
+  "genre": "comedy",
+  "subject": "lumen",
+  "aspect": "16:9",
+  "duration": 20,
+  "style": "playful-cartoon",
+  "audio": "music",
+  "seed": 203,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      16.0,
+      26.0
+    ],
+    "aspect": "16:9",
+    "genre": "comedy",
+    "mustHave": []
+  }
+}
