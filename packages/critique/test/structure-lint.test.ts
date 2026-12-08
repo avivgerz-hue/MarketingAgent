@@ -44,6 +44,17 @@ describe("structure lint", () => {
     ).toBeUndefined();
   });
 
+  it("scene-too-short: a genre whose beats are shorter allows them", () => {
+    const s = (id: string, d: number) => ({
+      id,
+      duration: d,
+      layers: [bg, title("h", "Go", { at: 0.05 })],
+    });
+    const v = video([s("a", 3), s("b", 0.6), s("c", 3)]);
+    expect(find(lint(v), "scene-too-short")?.scene).toBe("b");
+    expect(find(lint(v, { minSceneSeconds: 0.5 }), "scene-too-short")).toBeUndefined();
+  });
+
   it("missing-cta only when the genre needs one", () => {
     const v = video([
       { id: "a", duration: 4, layers: [bg, title("h", "Plan your week", { at: 0.1 })] },

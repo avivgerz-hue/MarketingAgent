@@ -15,6 +15,11 @@ export interface StructureOptions {
   needsCta?: boolean | undefined;
   /** Whether this film is in a genre that has no spoken or written hook (a logo sting). */
   hookOptional?: boolean | undefined;
+  /**
+   * The shortest scene the genre's own beats allow, when that is under the usual minimum: a
+   * comedy beat of silence before the punchline is half a second by design.
+   */
+  minSceneSeconds?: number | undefined;
 }
 
 export const STRUCTURE_RULES = [
@@ -106,7 +111,8 @@ export function lintStructure(
   }
 
   // scene-too-short -------------------------------------------------------------------------
-  const short = motion.scenes.map((s) => s.duration < L.minSceneSec - 1e-6);
+  const minScene = Math.min(L.minSceneSec, options.minSceneSeconds ?? L.minSceneSec);
+  const short = motion.scenes.map((s) => s.duration < minScene - 1e-6);
   motion.scenes.forEach((scene, i) => {
     if (!short[i]) return;
     // A deliberate rapid-cut run: three or more short scenes in a row.
@@ -121,7 +127,7 @@ export function lintStructure(
       scene: scene.id,
       frame: frame(scene.start),
       timeSec: round(scene.start),
-      message: `Scene "${scene.id}" lasts ${fmt(scene.duration)}, under the ${L.minSceneSec} s minimum. The viewer has no time to take it in.`,
+      message: `Scene "${scene.id}" lasts ${fmt(scene.duration)}, under the ${minScene} s minimum. The viewer has no time to take it in.`,
       fix: "Lengthen it to 1.2 s or more, merge it into the scene before, or make a run of at least three short scenes with one consistent rhythm.",
     });
   });

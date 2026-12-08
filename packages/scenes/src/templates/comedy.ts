@@ -157,7 +157,7 @@ export const comedySingle = defineTemplate({
   expand(p) {
     const duration = p.duration ?? 4;
     const right = p.side === "right";
-    const at = right ? box(5, 6, 1, 10) : box(2, 6, 1, 10);
+    const at = right ? box(5, 6, 2, 9) : box(2, 6, 2, 9);
     return {
       layers: [...room(p.backdrop), who("speaker", p.character, at, box(1, 12, 2, 6), right, 0)],
       duration,
@@ -194,7 +194,7 @@ export const comedyReaction = defineTemplate({
   expand(p) {
     const duration = p.duration ?? 1.6;
     const right = p.side === "right";
-    const at = right ? box(5, 6, 1, 10) : box(2, 6, 1, 10);
+    const at = right ? box(5, 6, 2, 9) : box(2, 6, 2, 9);
     return {
       layers: [...room(p.backdrop), who("listener", p.character, at, box(1, 12, 2, 6), right, 0)],
       duration,

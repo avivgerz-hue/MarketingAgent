@@ -223,6 +223,7 @@ export async function critiqueFilm(
   const genreId = project.video.meta.genre;
   let pace: PaceStandard | undefined;
   let hookOptional = false;
+  let minSceneSeconds: number | undefined;
   if (genreId) {
     const playbook = loadGenre(genreId);
     pace = {
@@ -232,6 +233,7 @@ export async function critiqueFilm(
       hookWindowSeconds: playbook.hookWindowSeconds,
     };
     hookOptional = genreId === "logo-sting";
+    minSceneSeconds = Math.min(...playbook.beats.map((b) => b.seconds[0]));
   }
   const hasMusic =
     existsSync(join(root, "audio", "music.grid.json")) ||
@@ -247,6 +249,7 @@ export async function critiqueFilm(
       hookWindowSeconds: pace?.hookWindowSeconds,
       needsCta: genreId ? NEEDS_CTA.has(genreId) : undefined,
       hookOptional,
+      minSceneSeconds,
     }),
     ...lintLogos(motion),
   ];

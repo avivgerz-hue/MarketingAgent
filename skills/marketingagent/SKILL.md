@@ -141,8 +141,8 @@ Render output is `renders/<aspect>/<id>-<mode>.mp4`; it carries `audio/mix.wav` 
 
 ## Not built yet (say so plainly, offer the nearest thing)
 
-Edits as versions ("punchier"), characters, Lottie,
-Three.js scenes and trailers (M10), languages other than English, singing or cloned voices, Rough.js
+Edits as versions ("punchier"), Lottie, a library of more than six characters or side-view animation of
+them (they face the camera), languages other than English, singing or cloned voices, Rough.js
 sketching, short video clips inside devices (screenshot sequences only), tracing a bitmap logo into vectors,
 logging in to an app to capture it (a capture starts from a fresh, logged out profile), GPU voice and music (written, **not tested on real hardware**). The full table of what works is `references/status.md`.
 
@@ -151,11 +151,11 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | When | Read |
 | --- | --- |
 | Deciding the idea, writing the words, choosing by looking | `references/director.md` |
-| Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough) |
-| Building scenes | `references/templates.md`, `video-json.md`, `components.md`, `layout.md`, `animation.md` |
+| Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough, trailer, comedy, invitation) |
+| Building scenes (3D `scene3d`, `character`, `hand`, `party` are in components) | `references/templates.md`, `video-json.md`, `components.md`, `layout.md`, `animation.md` |
 | Real app screenshots, a capture, a repository, a brand, a logo | `references/app-demo.md`, `references/real-material.md` |
 | Choosing or mixing a look | `references/styles.md`, `taste-rules.md`, `design-principles.md` |
-| Voice, music, sound effects, mix | `references/audio.md` |
+| Voice, several speakers and lip sync, punchlines, music, sound effects, mix | `references/audio.md` |
 | Judging and fixing a film | `references/critique.md` |
 | Something failed | `references/troubleshooting.md` |
 | Raw HTML compositions | `references/composition-format.md` |
