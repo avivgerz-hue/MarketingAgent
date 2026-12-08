@@ -61,7 +61,8 @@ export interface PlanAnimation {
     | "reshape"
     | "liquid"
     | "shape-reveal"
-    | "shader";
+    | "shader"
+    | "scene3d";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -886,6 +887,28 @@ function apply(
               colors: JSON.parse(canvas.getAttribute("data-colors") ?? "[]") as string[],
               intensity: Number(canvas.getAttribute("data-i") ?? 1),
             });
+          }
+        }
+      });
+      break;
+    }
+    case "scene3d": {
+      // A 3D scene: the shared runtime draws it from the clock on every seek.
+      tl.addApplier((time) => {
+        const runtime = (globalThis as { MA3D?: { draw(c: unknown, s: unknown, t: number): void } })
+          .MA3D;
+        if (!runtime) return;
+        for (const target of layerEls) {
+          const root = target as {
+            querySelectorAll?: (s: string) => ArrayLike<{
+              getAttribute(n: string): string | null;
+              getContext(kind: "2d"): unknown;
+            }>;
+          };
+          for (const canvas of Array.from(root.querySelectorAll?.("canvas[data-scene3d]") ?? [])) {
+            const context = canvas.getContext("2d");
+            const spec = canvas.getAttribute("data-scene3d");
+            if (context && spec) runtime.draw(context, JSON.parse(spec), Math.max(0, time));
           }
         }
       });

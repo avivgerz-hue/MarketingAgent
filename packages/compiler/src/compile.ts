@@ -9,6 +9,7 @@ import {
 import {
   type Built,
   buildLayer,
+  type Canvas,
   COMPONENT_CSS,
   canvasFor,
   contains,
@@ -20,6 +21,7 @@ import {
   fontProjectPath,
   frameRect,
   intersection,
+  letterboxWindow,
   type MarkupNeeds,
   minimumHoldSec,
   readFontBytes,
@@ -76,6 +78,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "callout",
   "illustration",
   "card",
+  "scene3d",
 ]);
 
 /** Ambient presets that move their units one by one, so they keep the unit they were given. */
@@ -296,6 +299,16 @@ function compileScene(
           unit: "block",
         });
       }
+      // A 3D scene is redrawn from the clock for the whole scene.
+      if (layer.component === "scene3d") {
+        during.push({
+          preset: "scene3d",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
       // Secondary motion: a held object drifts a little, in the packs whose vector wants it.
       const secondary = principlesOf(style).secondary;
       if (
@@ -353,7 +366,10 @@ function compileScene(
           slots.some((a) => a.unit === "words" || a.unit === "chars") ||
           during.some((a) => a.preset === "highlight" || a.unit === "words" || a.unit === "chars"),
         chars: slots.some((a) => a.unit === "chars") || during.some((a) => a.unit === "chars"),
-        fixed: layer.camera === false || layer.component === "background",
+        fixed:
+          layer.camera === false ||
+          layer.component === "background" ||
+          layer.component === "scene3d",
       };
       const masked = slots.filter((a) => a.mask);
       const first = masked[0];
@@ -495,7 +511,7 @@ function compileScene(
         );
       }
 
-      if (layer.component !== "background") {
+      if (layer.component !== "background" && layer.component !== "scene3d") {
         const from = animIn ? animIn.at : 0;
         const to = animOut ? finishTime(animOut, countOf(animOut.unit)) : timing.duration;
         placed.push({ id: layer.id, ink: built.ink, allow: layout.overlap, from, to });
@@ -548,7 +564,7 @@ function compileScene(
               (layer.component === "title" ? "display" : "body"))
             : undefined,
         ink: built.ink,
-        background: layer.component === "background",
+        background: layer.component === "background" || layer.component === "scene3d",
         focus: layer.focus === true,
         overlap: layout.overlap === true,
         readWords: built.readWords,
@@ -576,7 +592,8 @@ function compileScene(
         ...(during.length > 0 ? { during } : {}),
       });
 
-      if (layer.component === "background") background += built.html;
+      if (layer.component === "background" || layer.component === "scene3d")
+        background += built.html;
       else if (needs.fixed) hud += built.html;
       else {
         const depth = layer.depth ?? 0;
@@ -813,7 +830,7 @@ function compileScene(
     #root { position: absolute; inset: 0; overflow: hidden; ${overlay ? "" : `background: ${style.colors.ground};`} }
   </style>
   <div id="root" data-composition-id="${mount.id}" data-width="${canvas.width}" data-height="${canvas.height}">
-    ${built.background}${built.world}<div class="hud">${built.hud}</div>
+    ${built.background}${built.world}<div class="hud">${built.hud}${overlay ? "" : letterboxBars(canvas)}</div>
   </div>
   <script>
     (function () {
@@ -912,6 +929,17 @@ export function resolvePackTransitions(video: VideoJson, style: CompiledFilm["st
   };
 }
 
+/** The two black bars of a letterbox, above the scene and below the captions. */
+function letterboxBars(canvas: Canvas): string {
+  const window = letterboxWindow(canvas);
+  if (!window) return "";
+  const bar = `position:absolute;left:0;width:${canvas.width}px;background:#000;`;
+  return (
+    `<div class="lb" style="${bar}top:0;height:${window.y}px"></div>` +
+    `<div class="lb" style="${bar}top:${window.y + window.h}px;height:${canvas.height - window.y - window.h}px"></div>`
+  );
+}
+
 export function compileFilm(opts: CompileOptions): CompiledFilm {
   const { aspect, shortSide, fps } = opts;
   const style = resolveStyle(
@@ -921,7 +949,8 @@ export function compileFilm(opts: CompileOptions): CompiledFilm {
   );
   const expanded = expandVideo(opts.video, opts.readAsset);
   const video = resolvePackTransitions(expanded.video, style);
-  const canvas = canvasFor(aspect, shortSide);
+  const letterbox = style.finish.letterbox > 0 ? style.finish.letterbox : undefined;
+  const canvas = { ...canvasFor(aspect, shortSide), ...(letterbox ? { letterbox } : {}) };
   const timing = resolveTiming(video, fps);
   const assets = new Map<string, Uint8Array>();
   const runtime = readMotionBundle();

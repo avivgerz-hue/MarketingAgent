@@ -137,6 +137,50 @@ export class MeasuredFont {
     return lines;
   }
 
+  /**
+   * One SVG path for a line of text, y up, x from the left of the first glyph, with the baseline at
+   * zero and every length multiplied by `size` (so size 1 is one em). Curves stay curves. Used to
+   * extrude letters into 3D. Also returns the line's width, and the height of its capitals.
+   */
+  pathData(
+    text: string,
+    size: number,
+    trackingEm = 0,
+  ): { d: string; width: number; capHeight: number; ascent: number; descent: number } {
+    const run = this.font.layout(text, FEATURES);
+    const scale = size / this.font.unitsPerEm;
+    const n = (v: number) => Number(v.toFixed(4));
+    const parts: string[] = [];
+    let pen = 0;
+    run.glyphs.forEach((glyph, i) => {
+      const x = (v: number) => n(pen + v * scale);
+      const y = (v: number) => n(v * scale);
+      for (const command of glyph.path.commands) {
+        const a = command.args as number[];
+        if (command.command === "moveTo") parts.push(`M${x(a[0] as number)} ${y(a[1] as number)}`);
+        else if (command.command === "lineTo")
+          parts.push(`L${x(a[0] as number)} ${y(a[1] as number)}`);
+        else if (command.command === "quadraticCurveTo")
+          parts.push(
+            `Q${x(a[0] as number)} ${y(a[1] as number)} ${x(a[2] as number)} ${y(a[3] as number)}`,
+          );
+        else if (command.command === "bezierCurveTo")
+          parts.push(
+            `C${x(a[0] as number)} ${y(a[1] as number)} ${x(a[2] as number)} ${y(a[3] as number)} ${x(a[4] as number)} ${y(a[5] as number)}`,
+          );
+        else if (command.command === "closePath") parts.push("Z");
+      }
+      pen += (run.positions[i]?.xAdvance ?? 0) * scale + trackingEm * size;
+    });
+    return {
+      d: parts.join(""),
+      width: Math.max(0, pen - trackingEm * size),
+      capHeight: this.metrics.capHeight * size,
+      ascent: this.metrics.ascent * size,
+      descent: this.metrics.descent * size,
+    };
+  }
+
   /** Whether the font has a glyph for every character. */
   covers(text: string): string[] {
     return Array.from(text).filter(

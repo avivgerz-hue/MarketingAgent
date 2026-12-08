@@ -341,7 +341,9 @@ export async function renderFilm(
       );
       encodeMs += Date.now() - encodeStart;
     }
-    await rm(work, { recursive: true, force: true });
+    // MARKETINGAGENT_KEEP_WORK=1 leaves the render project behind, to look at the generated files.
+    if (process.env.MARKETINGAGENT_KEEP_WORK !== "1")
+      await rm(work, { recursive: true, force: true });
   }
 
   emit({ type: "stage", stage: "assemble", clips: keyed.length });

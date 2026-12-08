@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@marketingagent/motion": "workspace:*",
+    "@marketingagent/scene3d": "workspace:*",
     "@marketingagent/schema": "workspace:*",
     "d3-array": "3.2.5",
     "d3-format": "3.1.3",

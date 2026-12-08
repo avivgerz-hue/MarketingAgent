@@ -793,6 +793,41 @@
           "maximum": 1,
           "description": "Blur of layers away from the focus plane."
         },
+        "bloom": {
+          "default": 0,
+          "description": "A soft glow around bright areas in the master finishing pass, 0 off.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "flare": {
+          "default": 0,
+          "description": "Anamorphic flare: a blue horizontal streak from the brightest lights, 0 off.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weave": {
+          "default": 0,
+          "description": "Gate weave: the frame drifts a pixel or two the way film does in a projector, 0 off.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "letterbox": {
+          "default": 0,
+          "description": "Picture ratio of a letterbox window inside the frame, for example 2.39. 0 is off. Bars are drawn in every render and the layout stays inside the window.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2.8
+        },
+        "grainMax": {
+          "default": 0.35,
+          "description": "The most grain a film in this pack may ask for. A lint rule enforces it.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
         "grade": {
           "type": "number",
           "minimum": 0,

@@ -1144,6 +1144,180 @@ const CardProps = z
   })
   .strict();
 
+// ---- 3D scenes -------------------------------------------------------------------------------
+
+const Vec3Schema = z.tuple([z.number(), z.number(), z.number()]);
+
+const Scene3DMove = z
+  .object({
+    kind: z.enum(["dolly", "orbit", "crane", "truck", "pan", "zoom", "roll"]),
+    at: nonNegative.describe("Seconds from the start of the scene."),
+    duration: z.number().positive(),
+    ease: z.enum(["linear", "smooth", "in", "out", "inout"]).optional().describe("Default smooth."),
+    distance: z
+      .number()
+      .optional()
+      .describe(
+        "dolly: units toward the target (negative backs away). truck: sideways. crane: up.",
+      ),
+    degrees: z.number().optional().describe("orbit, pan and roll."),
+    fov: z.number().min(10).max(90).optional().describe("zoom: the field of view to reach."),
+    tilt: z.number().optional().describe("crane: also move the target up by this much."),
+  })
+  .strict();
+
+const Scene3DEntrance = z
+  .object({
+    kind: z.enum(["rise", "drop", "scale", "fade", "spin", "slide"]),
+    at: nonNegative,
+    duration: z.number().positive(),
+    distance: z.number().optional(),
+    degrees: z.number().optional(),
+  })
+  .strict();
+
+const Scene3DObject = z
+  .object({
+    id,
+    kind: z.enum([
+      "text",
+      "logo",
+      "box",
+      "slab",
+      "sphere",
+      "cylinder",
+      "cone",
+      "torus",
+      "capsule",
+      "phone",
+      "dust",
+    ]),
+    text: z
+      .string()
+      .max(60)
+      .optional()
+      .describe("For text: the words. A line feed starts a new line."),
+    size: z
+      .number()
+      .positive()
+      .optional()
+      .describe(
+        "text: height of one line in world units (default 1). logo: its widest side (default 1.6). box, slab, phone: use `dimensions`.",
+      ),
+    dimensions: z
+      .tuple([z.number().positive(), z.number().positive(), z.number().positive()])
+      .optional()
+      .describe("box, slab, phone: width, height and thickness."),
+    radii: z
+      .tuple([z.number().positive(), z.number().positive()])
+      .optional()
+      .describe(
+        "sphere: radius. cylinder and cone: radius, height. torus: radius, tube. capsule: radius, length.",
+      ),
+    d: z.string().optional().describe("For logo: SVG path data in a 0 to 100 box (y down)."),
+    font: z
+      .enum(["display", "headline", "body"])
+      .optional()
+      .describe("For text: the pack's type role."),
+    tracking: z.number().min(-0.2).max(1).optional().describe("For text: letter spacing in em."),
+    depth: z.number().positive().max(3).optional().describe("Extrusion depth. Default 0.3."),
+    bevel: z.number().min(0).max(0.3).optional().describe("Edge rounding. Default 0.03."),
+    radius: z.number().min(0).max(1).optional().describe("slab and phone corner radius."),
+    material: z
+      .enum([
+        "chrome",
+        "gold",
+        "copper",
+        "brushed",
+        "plastic",
+        "matte",
+        "glass",
+        "emissive",
+        "screen",
+      ])
+      .optional()
+      .describe("Default plastic."),
+    color: ColorRefSchema.optional().describe("Default: the pack's ink."),
+    glow: z.number().min(0).max(8).optional().describe("emissive: how bright. Default 1.6."),
+    position: Vec3Schema.optional(),
+    rotation: Vec3Schema.optional().describe("Degrees."),
+    scale: z.number().positive().optional(),
+    spin: z.number().optional().describe("Degrees per second about the vertical axis."),
+    float: z
+      .object({ amount: z.number().min(0).max(2), period: z.number().min(0.5).max(20) })
+      .strict()
+      .optional()
+      .describe("A slow bob up and down."),
+    in: Scene3DEntrance.optional(),
+    out: z.object({ at: nonNegative, duration: z.number().positive() }).strict().optional(),
+    reflect: z.boolean().optional().describe("Show in the floor's reflection. Default true."),
+    sweep: z
+      .array(nonNegative)
+      .max(6)
+      .optional()
+      .describe("Seconds at which a bar of light sweeps across the surface."),
+    count: z.number().int().min(8).max(600).optional().describe("dust: how many motes."),
+    spread: Vec3Schema.optional().describe("dust: the size of the box they float in."),
+  })
+  .strict();
+
+const Scene3DProps = z
+  .object({
+    quality: z
+      .enum(["low", "medium", "high"])
+      .optional()
+      .describe(
+        "The CPU level: low draws 480 pixels wide with no shadows or reflections map, medium 960 with both, high up to 1920. Default medium; masters use high.",
+      ),
+    seed: z.number().int().optional().describe("The same seed makes the same dust and shake."),
+    environment: z
+      .enum(["studio", "noir", "neon", "sunset", "daylight"])
+      .optional()
+      .describe(
+        "The generated reflection map and the light rig that goes with it. Default studio.",
+      ),
+    background: z
+      .union([ColorRefSchema, z.literal("transparent")])
+      .optional()
+      .describe("Default transparent: the pack's ground shows behind the objects."),
+    exposure: z.number().min(0.3).max(3).optional(),
+    camera: z
+      .object({
+        fov: z.number().min(10).max(90).optional().describe("Vertical, degrees. Default 35."),
+        from: Vec3Schema.optional().describe("Default [0, 0.4, 7]."),
+        to: Vec3Schema.optional().describe("What it looks at. Default [0, 0, 0]."),
+        moves: z.array(Scene3DMove).max(12).optional(),
+        shake: z
+          .number()
+          .min(0)
+          .max(0.2)
+          .optional()
+          .describe("Seeded handheld shake in world units. Default 0."),
+      })
+      .strict()
+      .optional(),
+    floor: z
+      .object({
+        kind: z.enum(["none", "mirror", "matte"]).optional(),
+        color: ColorRefSchema.optional(),
+        reflection: z.number().min(0).max(1).optional(),
+        y: z.number().optional().describe("Height of the floor. Default -1."),
+      })
+      .strict()
+      .optional(),
+    fog: z
+      .object({
+        color: ColorRefSchema.optional(),
+        near: z.number().positive(),
+        far: z.number().positive(),
+      })
+      .strict()
+      .optional(),
+    objects: z.array(Scene3DObject).min(1).max(24),
+  })
+  .strict();
+export type Scene3DLayerProps = z.infer<typeof Scene3DProps>;
+
 const layerBase = {
   id,
   key: z
@@ -1211,6 +1385,7 @@ export const LayerSchema = z.discriminatedUnion("component", [
     .object({ ...layerBase, component: z.literal("illustration"), props: IllustrationProps })
     .strict(),
   z.object({ ...layerBase, component: z.literal("card"), props: CardProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("scene3d"), props: Scene3DProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 

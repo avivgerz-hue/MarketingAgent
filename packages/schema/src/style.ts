@@ -175,6 +175,40 @@ export const TokensSchema = z
           .min(0)
           .max(1)
           .describe("Blur of layers away from the focus plane."),
+        bloom: z
+          .number()
+          .min(0)
+          .max(1)
+          .default(0)
+          .describe("A soft glow around bright areas in the master finishing pass, 0 off."),
+        flare: z
+          .number()
+          .min(0)
+          .max(1)
+          .default(0)
+          .describe("Anamorphic flare: a blue horizontal streak from the brightest lights, 0 off."),
+        weave: z
+          .number()
+          .min(0)
+          .max(1)
+          .default(0)
+          .describe(
+            "Gate weave: the frame drifts a pixel or two the way film does in a projector, 0 off.",
+          ),
+        letterbox: z
+          .number()
+          .min(0)
+          .max(2.8)
+          .default(0)
+          .describe(
+            "Picture ratio of a letterbox window inside the frame, for example 2.39. 0 is off. Bars are drawn in every render and the layout stays inside the window.",
+          ),
+        grainMax: z
+          .number()
+          .min(0)
+          .max(1)
+          .default(0.35)
+          .describe("The most grain a film in this pack may ask for. A lint rule enforces it."),
         grade: z.number().min(0).max(1).describe("How much of the pack's LUT is applied."),
         look: z
           .object({
