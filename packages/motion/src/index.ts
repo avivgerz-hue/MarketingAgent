@@ -36,9 +36,9 @@ export function readMotionBundle(): string {
   return readFileSync(motionBundlePath(), "utf8");
 }
 export * from "./lipsync.js";
-export * from "./rig.js";
 export * from "./mouth.js";
-export * from "./rig-dom.js";
+export * from "./particles.js";
 export * from "./pen.js";
 export * from "./pen-dom.js";
-export * from "./particles.js";
+export * from "./rig.js";
+export * from "./rig-dom.js";

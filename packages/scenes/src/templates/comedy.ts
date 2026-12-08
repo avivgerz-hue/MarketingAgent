@@ -45,7 +45,12 @@ function room(tone: "lift" | "ground" | "accent" | "accent2" | undefined): Layer
       "floor",
       "shape",
       { kind: "rect", fill: "surface", opacity: 0.9, depth: "flat" },
-      { layout: L(box(1, 12, 10, 3), box(1, 12, 10, 3), undefined, { overlap: true, frame: "full" }) },
+      {
+        layout: L(box(1, 12, 10, 3), box(1, 12, 10, 3), undefined, {
+          overlap: true,
+          frame: "full",
+        }),
+      },
     ),
   ];
 }
@@ -107,7 +112,14 @@ export const comedyTwoShot = defineTemplate({
       layers: [
         ...room(p.backdrop),
         who("left", p.left, box(2, 5, 1, 10), box(1, 12, 3, 5), false, 0),
-        who("right", { ...p.right, seed: p.right.seed ?? 2 }, box(7, 5, 1, 10), box(1, 12, 3, 5), true, 0),
+        who(
+          "right",
+          { ...p.right, seed: p.right.seed ?? 2 },
+          box(7, 5, 1, 10),
+          box(1, 12, 3, 5),
+          true,
+          0,
+        ),
       ],
       duration,
       camera: {
@@ -147,10 +159,7 @@ export const comedySingle = defineTemplate({
     const right = p.side === "right";
     const at = right ? box(5, 6, 1, 10) : box(2, 6, 1, 10);
     return {
-      layers: [
-        ...room(p.backdrop),
-        who("speaker", p.character, at, box(1, 12, 2, 6), right, 0),
-      ],
+      layers: [...room(p.backdrop), who("speaker", p.character, at, box(1, 12, 2, 6), right, 0)],
       duration,
       camera: {
         moves: [{ at: 0, duration, to: { zoom: 1.05 }, ease: "drift" }],
@@ -187,10 +196,7 @@ export const comedyReaction = defineTemplate({
     const right = p.side === "right";
     const at = right ? box(5, 6, 1, 10) : box(2, 6, 1, 10);
     return {
-      layers: [
-        ...room(p.backdrop),
-        who("listener", p.character, at, box(1, 12, 2, 6), right, 0),
-      ],
+      layers: [...room(p.backdrop), who("listener", p.character, at, box(1, 12, 2, 6), right, 0)],
       duration,
       camera: {
         moves: [{ at: 0, duration, to: { zoom: 1.07 }, ease: "drift" }],
@@ -229,12 +235,9 @@ export const comedyTitle = defineTemplate({
         scale: 0.8,
         fit: "shrink" as const,
         in: anim("pop", 0.1, { duration: 0.4, ease: "backOut" }),
-        layout: L(
-          p.character ? box(1, 7, 2, 6) : box(1, 12, 3, 5),
-          box(1, 12, 2, 4),
-          undefined,
-          { valign: "center" },
-        ),
+        layout: L(p.character ? box(1, 7, 2, 6) : box(1, 12, 3, 5), box(1, 12, 2, 4), undefined, {
+          valign: "center",
+        }),
       }),
     ];
     if (p.character) {

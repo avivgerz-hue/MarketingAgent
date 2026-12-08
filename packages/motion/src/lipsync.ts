@@ -30,7 +30,17 @@ for (const [chars, viseme] of GROUPS) for (const c of chars) MAP.set(c, viseme);
 
 /** The mouth shape of one phoneme character, or undefined when it makes no shape (stress, length marks). */
 export function visemeOf(phoneme: string): Viseme | undefined {
-  if (phoneme === " " || phoneme === "," || phoneme === "." || phoneme === "!" || phoneme === "?" || phoneme === "…" || phoneme === ";" || phoneme === ":") return "rest";
+  if (
+    phoneme === " " ||
+    phoneme === "," ||
+    phoneme === "." ||
+    phoneme === "!" ||
+    phoneme === "?" ||
+    phoneme === "…" ||
+    phoneme === ";" ||
+    phoneme === ":"
+  )
+    return "rest";
   if ("ˈˌːˑ̃̈".includes(phoneme)) return undefined;
   return MAP.get(phoneme) ?? "e";
 }
@@ -106,7 +116,10 @@ export function visemeAt(keys: { t: number; v: Viseme }[], t: number): Viseme {
  * How far the displayed shapes are from the phoneme times, in frames, on average. Each key is
  * compared with the time it ought to land: the phoneme's start minus the lead.
  */
-export function lipSyncError(keys: VisemeKey[], options: LipSyncOptions): { meanFrames: number; maxFrames: number } {
+export function lipSyncError(
+  keys: VisemeKey[],
+  options: LipSyncOptions,
+): { meanFrames: number; maxFrames: number } {
   const frame = 1 / options.fps;
   const lead = options.lead ?? 0.06;
   if (keys.length === 0) return { meanFrames: 0, maxFrames: 0 };

@@ -12,10 +12,10 @@ import {
 import { formatNumber, type NumberFormat } from "./format.js";
 import type { Value } from "./interpolate.js";
 import { blobPath, morphPaths } from "./morph.js";
-import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
-import { createRandom } from "./random.js";
 import { makeParticles, type ParticleKind, particleAt } from "./particles.js";
 import { drawPen, handFor, type PenElement } from "./pen-dom.js";
+import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
+import { createRandom } from "./random.js";
 import { drawRig, type RigRoot } from "./rig-dom.js";
 import { type Context2D, drawShader, type ShaderKind, type ShaderQuality } from "./shaders.js";
 import { staggerDelays } from "./stagger.js";
@@ -934,7 +934,9 @@ function apply(
     case "hand": {
       // The hand that follows the pen tip of the layers it draws.
       tl.addApplier((time) => {
-        const doc = (globalThis as { document?: { querySelectorAll(s: string): ArrayLike<unknown> } }).document;
+        const doc = (
+          globalThis as { document?: { querySelectorAll(s: string): ArrayLike<unknown> } }
+        ).document;
         if (!doc) return;
         for (const target of layerEls) {
           type HandEl = {
@@ -950,7 +952,15 @@ function apply(
             querySelectorAll?: (s: string) => ArrayLike<{
               getAttribute(n: string): string | null;
               style: { setProperty(n: string, v: string): void };
-              parentElement?: { getBoundingClientRect(): { left: number; top: number; width: number; height: number }; offsetWidth: number } | null;
+              parentElement?: {
+                getBoundingClientRect(): {
+                  left: number;
+                  top: number;
+                  width: number;
+                  height: number;
+                };
+                offsetWidth: number;
+              } | null;
             }>;
           };
           for (const el of [...own, ...Array.from(root.querySelectorAll?.("[data-hand]") ?? [])]) {
@@ -974,10 +984,19 @@ function apply(
               x: box.left + spec.rest[0] * box.width,
               y: box.top + spec.rest[1] * box.height,
             };
-            const place = handFor(targets, Math.max(0, time), restPx, spec.seed, spec.wobble * scale);
+            const place = handFor(
+              targets,
+              Math.max(0, time),
+              restPx,
+              spec.seed,
+              spec.wobble * scale,
+            );
             const x = (place.x - box.left) / scale - spec.tip[0];
             const y = (place.y - box.top) / scale - spec.tip[1];
-            el.style.setProperty("transform", `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${place.down ? 0 : -3}deg)`);
+            el.style.setProperty(
+              "transform",
+              `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${place.down ? 0 : -3}deg)`,
+            );
             el.style.setProperty("opacity", String(Math.round(place.presence * 1000) / 1000));
           }
         }
@@ -996,7 +1015,10 @@ function apply(
           };
           const root = target as PartyEl;
           const holders = root.getAttribute?.("data-party") ? [root] : [];
-          for (const holder of [...holders, ...Array.from(root.querySelectorAll?.("[data-party]") ?? [])]) {
+          for (const holder of [
+            ...holders,
+            ...Array.from(root.querySelectorAll?.("[data-party]") ?? []),
+          ]) {
             const raw = holder.getAttribute("data-party") ?? "{}";
             const spec = JSON.parse(raw) as {
               kind: ParticleKind;

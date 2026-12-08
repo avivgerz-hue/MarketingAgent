@@ -48,8 +48,15 @@ export function strokeProgress(segment: PenSegment, t: number): number {
 /** A seeded wobble: two slow sines per axis, so the hand never holds perfectly still. */
 export function wobble(seed: number, t: number, amount: number): { x: number; y: number } {
   const random = createRandom(seed * 131 + 17);
-  const phase = [random.next(), random.next(), random.next(), random.next()].map((v) => v * Math.PI * 2);
-  const f = [random.range(1.3, 2.1), random.range(2.4, 3.4), random.range(1.1, 1.9), random.range(2.7, 3.9)];
+  const phase = [random.next(), random.next(), random.next(), random.next()].map(
+    (v) => v * Math.PI * 2,
+  );
+  const f = [
+    random.range(1.3, 2.1),
+    random.range(2.4, 3.4),
+    random.range(1.1, 1.9),
+    random.range(2.7, 3.9),
+  ];
   return {
     x: amount * (0.6 * Math.sin(t * f[0]! + phase[0]!) + 0.4 * Math.sin(t * f[1]! + phase[1]!)),
     y: amount * (0.6 * Math.sin(t * f[2]! + phase[2]!) + 0.4 * Math.sin(t * f[3]! + phase[3]!)),

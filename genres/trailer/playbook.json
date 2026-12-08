@@ -149,7 +149,11 @@
   },
   "assets": {
     "required": ["A title", "Four to eight short lines of copy"],
-    "optional": ["Credits (credits.json)", "A tagline and a date", "An image for the title sequence"]
+    "optional": [
+      "Credits (credits.json)",
+      "A tagline and a date",
+      "An image for the title sequence"
+    ]
   },
   "script": {
     "formula": "Open, escalate, breathe, reveal",

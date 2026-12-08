@@ -1,0 +1,27 @@
+{
+  "id": "whiteboard-lumen",
+  "brief": "A 14 second whiteboard explainer of how Lumen works, drawn by hand.",
+  "genre": "explainer",
+  "subject": "lumen",
+  "aspect": "16:9",
+  "duration": 14,
+  "style": "whiteboard-sketch",
+  "audio": "music",
+  "seed": 204,
+  "quick": false,
+  "recipe": [
+    {
+      "template": "whiteboard-board",
+      "seconds": 14
+    }
+  ],
+  "expect": {
+    "durationSec": [
+      11.200000000000001,
+      18.2
+    ],
+    "aspect": "16:9",
+    "genre": "explainer",
+    "mustHave": []
+  }
+}

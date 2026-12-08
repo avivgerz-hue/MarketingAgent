@@ -5,6 +5,32 @@
 const chartRows = (key, values) => values.map(([year, n]) => ({ year, [key]: n }));
 
 export const SUBJECTS = {
+  lumen: {
+    name: "Lumen",
+    pitch: "a lamp that wakes the house with sunrise light",
+    tagline: "Wake up to light.",
+    trailer: {
+      open: "Every morning begins in the dark.",
+      cards: ["What if the dark gave way", "slowly", "Then all at once"],
+      title: "LUMEN",
+      tagline: "Wake up to light",
+      stinger: "Spring 2027",
+    },
+    comedy: { title: "Please insert coffee" },
+    board: {
+      title: "How Lumen works",
+      points: [
+        { text: "It learns your morning", mark: "check" },
+        { text: "The light rises slowly", mark: "arrow" },
+        { text: "You wake up rested", mark: "circle" },
+      ],
+    },
+    invite: {
+      open: { format: "birthday", title: "Mia turns thirty", host: "Hosted by the whole family" },
+      details: { date: "Saturday, 14 June", time: "6 pm", place: "The Garden Room, Elm Street" },
+      rsvp: { rsvp: "RSVP to Sam by 1 June", signoff: "We cannot wait to celebrate with you" },
+    },
+  },
   tessera: {
     name: "Tessera",
     pitch: "a calendar app that plans your week for you",

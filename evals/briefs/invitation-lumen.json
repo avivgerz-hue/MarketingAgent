@@ -1,0 +1,21 @@
+{
+  "id": "invitation-lumen",
+  "brief": "A 15 second vertical birthday invitation.",
+  "genre": "invitation",
+  "subject": "lumen",
+  "aspect": "9:16",
+  "duration": 15,
+  "style": "playful-cartoon",
+  "audio": "music",
+  "seed": 205,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      12.0,
+      19.5
+    ],
+    "aspect": "9:16",
+    "genre": "invitation",
+    "mustHave": []
+  }
+}

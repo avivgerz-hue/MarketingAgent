@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { makeParticles, PARTICLE_KINDS, particleAt } from "../src/index.js";
+import { makeParticles, type PARTICLE_KINDS, particleAt } from "../src/index.js";
 
 const spec = (kind: (typeof PARTICLE_KINDS)[number]) => ({ kind, count: 40, seed: 5, colors: 4 });
 
 describe("particles", () => {
   it("makes the same particles from the same seed, and different ones from another", () => {
     expect(makeParticles(spec("confetti"))).toEqual(makeParticles(spec("confetti")));
-    expect(makeParticles({ ...spec("confetti"), seed: 6 })).not.toEqual(makeParticles(spec("confetti")));
+    expect(makeParticles({ ...spec("confetti"), seed: 6 })).not.toEqual(
+      makeParticles(spec("confetti")),
+    );
   });
 
   it("is a pure function of time", () => {
@@ -16,9 +18,13 @@ describe("particles", () => {
 
   it("makes confetti fall and balloons rise", () => {
     const c = makeParticles(spec("confetti"))[0]!;
-    expect(particleAt("confetti", c, c.delay + 1).y).toBeGreaterThan(particleAt("confetti", c, c.delay + 0.2).y);
+    expect(particleAt("confetti", c, c.delay + 1).y).toBeGreaterThan(
+      particleAt("confetti", c, c.delay + 0.2).y,
+    );
     const b = makeParticles(spec("balloons"))[0]!;
-    expect(particleAt("balloons", b, b.delay + 1).y).toBeLessThan(particleAt("balloons", b, b.delay + 0.2).y);
+    expect(particleAt("balloons", b, b.delay + 1).y).toBeLessThan(
+      particleAt("balloons", b, b.delay + 0.2).y,
+    );
   });
 
   it("keeps a long scene full: positions wrap and stay inside a bounded span", () => {

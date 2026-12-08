@@ -10,12 +10,12 @@ export {
   CHARACTERS,
   COMPONENT_CSS,
   characterArt,
-  speechVisemes,
   iconNames,
   iconPathData,
   makeFormatter,
   parseCsv,
   readSvgMark,
+  speechVisemes,
   tokenizeCode,
 } from "./components/index.js";
 export * from "./demo/image-size.js";

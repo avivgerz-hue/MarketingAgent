@@ -90,13 +90,13 @@ export const trailerColdOpen = defineTemplate({
             to: [0, kind === "monolith" ? 0.5 : 0, 0],
             shake: 0.012,
             moves: [
-              { kind: "dolly", at: 0, duration, distance: 1.6, ease: "drift" },
+              { kind: "dolly", at: 0, duration, distance: 1.6, ease: "smooth" },
               {
                 kind: "orbit",
                 at: 0,
                 duration,
                 degrees: kind === "horizon" ? 0 : 9,
-                ease: "drift",
+                ease: "smooth",
               },
             ],
           },
@@ -226,7 +226,7 @@ export const trailerTitle3d = defineTemplate({
             shake: 0.006,
             moves: [
               { kind: "dolly", at: 0, duration, distance: 1.4, ease: "out" },
-              { kind: "orbit", at: 0, duration, degrees: 9, ease: "drift" },
+              { kind: "orbit", at: 0, duration, degrees: 9, ease: "smooth" },
             ],
           },
           objects: [
@@ -428,7 +428,7 @@ export const titleNameCards = defineTemplate({
             camera: {
               from: [0, 0.2, 7],
               shake: 0.008,
-              moves: [{ kind: "dolly", at: 0, duration: total, distance: 1, ease: "drift" }],
+              moves: [{ kind: "dolly", at: 0, duration: total, distance: 1, ease: "smooth" }],
             },
             objects: [
               dust(120, [10, 5, 7]),
@@ -531,7 +531,9 @@ export const creditsCrawl = defineTemplate({
     const rows: { id: string; value: string; role: "label" | "headline" }[] = [];
     sections.forEach((s, i) => {
       rows.push({ id: `h${i}`, value: s.heading, role: "label" });
-      s.names.forEach((n, k) => rows.push({ id: `n${i}-${k}`, value: n, role: "headline" }));
+      for (const [k, n] of s.names.entries()) {
+        rows.push({ id: `n${i}-${k}`, value: n, role: "headline" });
+      }
       rows.push({ id: `gap${i}`, value: "", role: "label" });
     });
     const layers: Layer[] = [background("ground")];
@@ -550,7 +552,7 @@ export const creditsCrawl = defineTemplate({
             in: {
               preset: "slide",
               direction: "up",
-              distance: 380,
+              distance: 7,
               at,
               duration: rise,
               ease: "drift",
@@ -558,7 +560,7 @@ export const creditsCrawl = defineTemplate({
             out: {
               preset: "slide",
               direction: "up",
-              distance: 380,
+              distance: 7,
               at: at + rise,
               duration: rise,
               ease: "drift",

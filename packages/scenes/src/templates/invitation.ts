@@ -35,12 +35,15 @@ const DECOR: Record<Format, { kind: "confetti" | "balloons" | "sparkles"; count:
 const words = (value: string) => value.split(/\s+/).filter(Boolean).length;
 
 /** When a card that appears at `at` has been on screen long enough to read twice (0.6 s a word). */
-const readBy = (value: string, at: number) => Math.round((at + 0.6 + words(value) * 0.62 + 0.3) * 10) / 10;
+const readBy = (value: string, at: number) =>
+  Math.round((at + 0.6 + words(value) * 0.62 + 0.3) * 10) / 10;
 
 const FormatParam = z
   .enum(FORMATS)
   .optional()
-  .describe("birthday, wedding, holiday or team. Sets the words and the decoration. Default birthday.");
+  .describe(
+    "birthday, wedding, holiday or team. Sets the words and the decoration. Default birthday.",
+  );
 
 function party(format: Format, seed: number, burst: number): Layer[] {
   return DECOR[format].map((d, i) =>
@@ -48,7 +51,12 @@ function party(format: Format, seed: number, burst: number): Layer[] {
       `party-${d.kind}`,
       "party",
       { kind: d.kind, count: d.count, seed: seed + i * 7, burst },
-      { layout: L(box(1, 12, 1, 12), box(1, 12, 1, 12), undefined, { overlap: true, frame: "full" }) },
+      {
+        layout: L(box(1, 12, 1, 12), box(1, 12, 1, 12), undefined, {
+          overlap: true,
+          frame: "full",
+        }),
+      },
     ),
   );
 }
@@ -70,13 +78,15 @@ export const invitationOpen = defineTemplate({
   id: "invitation-open",
   genre: "invitation",
   title: "Invitation: who and what",
-  description: "The event's name large, a small line above it, the host below, and the celebration around it.",
+  description:
+    "The event's name large, a small line above it, the host below, and the celebration around it.",
   use: "The first shot of an invitation. The name of the event is the whole shot.",
   params: OpenParams,
   example: { format: "birthday", title: "Mia turns thirty", host: "Hosted by the whole family" },
   expand(p) {
     const format = p.format ?? "birthday";
-    const duration = p.duration ?? Math.max(4.5, p.host ? readBy(p.host, 1.6) : 0, readBy(p.title, 0.7));
+    const duration =
+      p.duration ?? Math.max(4.5, p.host ? readBy(p.host, 1.6) : 0, readBy(p.title, 0.7));
     const layers: Layer[] = [background("lift"), ...party(format, p.seed ?? 3, 1.2)];
     layers.push(
       text("kicker", p.kicker ?? KICKER[format], {
@@ -94,7 +104,10 @@ export const invitationOpen = defineTemplate({
         fit: "shrink" as const,
         scale: 0.8,
         in: anim("pop", 0.7, { duration: 0.6, ease: "backOut", overshoot: 0.06 }),
-        layout: L(box(2, 10, 4, 4), box(1, 12, 5, 4), undefined, { valign: "center", social: true }),
+        layout: L(box(2, 10, 4, 4), box(1, 12, 5, 4), undefined, {
+          valign: "center",
+          social: true,
+        }),
       }),
     );
     if (p.host) {
@@ -105,7 +118,10 @@ export const invitationOpen = defineTemplate({
           align: "center",
           fit: "shrink" as const,
           in: anim("fade", 1.6, { duration: 0.6 }),
-          layout: L(box(3, 8, 8, 1), box(2, 10, 9, 1), undefined, { valign: "start", social: true }),
+          layout: L(box(3, 8, 8, 1), box(2, 10, 9, 1), undefined, {
+            valign: "start",
+            social: true,
+          }),
         }),
       );
     }
@@ -153,7 +169,11 @@ export const invitationDetails = defineTemplate({
           { name: icon, color: i % 2 === 0 ? "accent" : "accent2", strokeWidth: 1.8 },
           {
             in: anim("pop", at, { duration: 0.45 }),
-            layout: L(box(2, 2, row, 2), box(1, 3, row, 2), undefined, { align: "center", valign: "center", social: true }),
+            layout: L(box(2, 2, row, 2), box(1, 3, row, 2), undefined, {
+              align: "center",
+              valign: "center",
+              social: true,
+            }),
           },
         ),
         text(id, value, {
@@ -162,7 +182,10 @@ export const invitationDetails = defineTemplate({
           align: "left",
           fit: "shrink" as const,
           in: anim("rise", at + 0.1, { duration: 0.5 }),
-          layout: L(box(4, 8, row, 2), box(4, 8, row, 2), undefined, { valign: "center", social: true }),
+          layout: L(box(4, 8, row, 2), box(4, 8, row, 2), undefined, {
+            valign: "center",
+            social: true,
+          }),
         }),
       );
     });
@@ -210,7 +233,10 @@ export const invitationRsvp = defineTemplate({
         fit: "shrink" as const,
         scale: 0.6,
         in: anim("rise", 0.5, { duration: 0.6 }),
-        layout: L(box(2, 10, 5, 3), box(1, 12, 6, 3), undefined, { valign: "center", social: true }),
+        layout: L(box(2, 10, 5, 3), box(1, 12, 6, 3), undefined, {
+          valign: "center",
+          social: true,
+        }),
       }),
     );
     if (p.signoff) {
@@ -221,7 +247,10 @@ export const invitationRsvp = defineTemplate({
           align: "center",
           fit: "shrink" as const,
           in: anim("fade", 1.6, { duration: 0.6 }),
-          layout: L(box(3, 8, 9, 2), box(2, 10, 10, 2), undefined, { valign: "start", social: true }),
+          layout: L(box(3, 8, 9, 2), box(2, 10, 10, 2), undefined, {
+            valign: "start",
+            social: true,
+          }),
         }),
       );
     }

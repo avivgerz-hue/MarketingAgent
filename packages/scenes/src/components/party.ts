@@ -55,7 +55,10 @@ export function buildParty(layer: PartyLayer, ctx: BuildContext): Built {
         `<g data-q="${i}" opacity="0">${piece(props.kind, p.shape, palette[p.color] ?? palette[0] ?? "#ffffff")}</g>`,
     )
     .join("");
-  const data = JSON.stringify({ ...spec, w: canvas.width, h: canvas.height, unit }).replace(/"/g, "&quot;");
+  const data = JSON.stringify({ ...spec, w: canvas.width, h: canvas.height, unit }).replace(
+    /"/g,
+    "&quot;",
+  );
   const html =
     `<div id="${id}" class="sh" data-party="${data}" style="left:0;top:0;width:${canvas.width}px;height:${canvas.height}px;pointer-events:none">` +
     `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${canvas.width} ${canvas.height}" overflow="visible">${body}</svg></div>`;

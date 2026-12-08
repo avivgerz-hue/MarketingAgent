@@ -31,9 +31,7 @@ export function pageStrokes(els: readonly PenElement[]): PageStroke[] {
         tip: (p) => {
           const pt = el.getPointAtLength?.(length * p) ?? { x: 0, y: 0 };
           const m = el.getScreenCTM?.();
-          return m
-            ? { x: m.a * pt.x + m.c * pt.y + m.e, y: m.b * pt.x + m.d * pt.y + m.f }
-            : pt;
+          return m ? { x: m.a * pt.x + m.c * pt.y + m.e, y: m.b * pt.x + m.d * pt.y + m.f } : pt;
         },
         show: (p) => {
           el.style?.setProperty("stroke-dashoffset", String(Number((1 - p).toFixed(5))));
@@ -61,7 +59,12 @@ export function pageStrokes(els: readonly PenElement[]): PageStroke[] {
 }
 
 /** Draws strokes of elements: the schedule is the pen's, so a hand following it lands on the ink. */
-export function drawPen(els: readonly PenElement[], time: number, at: number, duration: number): void {
+export function drawPen(
+  els: readonly PenElement[],
+  time: number,
+  at: number,
+  duration: number,
+): void {
   const strokes = pageStrokes(els);
   const schedule = penSchedule(
     strokes.map((s) => s.length),

@@ -16,8 +16,8 @@ import { expandVideo, loadGenre, resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
 import { modeSettings } from "./modes.js";
 import { type Project, ProjectError } from "./project.js";
-import { punchlineHits, punchlineTiming, timePunchlines } from "./voice-timing.js";
 import { captionsPath, type Services } from "./render.js";
+import { punchlineHits, punchlineTiming, timePunchlines } from "./voice-timing.js";
 
 /**
  * Voice, captions, music, sound effects and the mix are done by a small Python project (audio/).
@@ -251,7 +251,10 @@ export async function buildVoice(
     const speech: Record<string, [string, number, number][]> = {};
     for (const ph of words.phonemes ?? []) {
       const who = speakerOf.get(ph.line);
-      if (who) (speech[who] ??= []).push([ph.p, ph.start, ph.end]);
+      if (!who) continue;
+      const list = speech[who] ?? [];
+      list.push([ph.p, ph.start, ph.end]);
+      speech[who] = list;
     }
     if (Object.keys(speech).length > 0) markers.speech = speech;
     else delete markers.speech;
@@ -937,7 +940,8 @@ export async function mixLevel(
   };
   let loudest = -120;
   const per = Math.round(1 / step);
-  for (let i = 0; i + per <= levels.length; i += per / 2) loudest = Math.max(loudest, window(i * step, i * step + 1));
+  for (let i = 0; i + per <= levels.length; i += per / 2)
+    loudest = Math.max(loudest, window(i * step, i * step + 1));
   return { window, loudest };
 }
 

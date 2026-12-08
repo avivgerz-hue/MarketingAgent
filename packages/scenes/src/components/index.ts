@@ -5,29 +5,29 @@ import { type BuildContext, uniqueFonts } from "../util.js";
 import { buildBackground } from "./background.js";
 import { buildCallout } from "./callout.js";
 import { buildCard } from "./card.js";
+import { buildCharacter } from "./character.js";
 import { buildChart } from "./chart.js";
 import { buildCode } from "./code.js";
 import { buildDemo } from "./demo.js";
 import { buildDevice } from "./device.js";
 import { buildDiagram } from "./diagram.js";
+import { buildHand } from "./hand.js";
 import { buildIcon } from "./icon.js";
 import { buildIllustration } from "./illustration.js";
 import { buildImage } from "./image.js";
 import { buildList } from "./list.js";
 import { buildLogo } from "./logo.js";
 import { buildMath } from "./math.js";
-import { buildCharacter } from "./character.js";
-import { buildHand } from "./hand.js";
 import { buildParty } from "./party.js";
 import { buildScene3d } from "./scene3d.js";
 import { buildShape } from "./shape.js";
 import { buildText } from "./text.js";
 
+export { CHARACTER_ORDER, CHARACTERS, characterArt, speechVisemes } from "./character.js";
 export { makeFormatter, parseCsv } from "./chart.js";
 export { tokenize as tokenizeCode } from "./code.js";
 export { iconNames, iconPathData } from "./icon.js";
 export { readSvgMark } from "./logo.js";
-export { CHARACTER_ORDER, CHARACTERS, characterArt, speechVisemes } from "./character.js";
 export { sceneSpec, THREE_ASSET } from "./scene3d.js";
 
 /** Builds one layer into markup and geometry. */

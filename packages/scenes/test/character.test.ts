@@ -1,3 +1,4 @@
+import { EXPRESSIONS, GESTURE_NAMES, POSE_NAMES } from "@marketingagent/motion";
 import {
   CHARACTER_EXPRESSIONS,
   CHARACTER_GESTURES,
@@ -5,7 +6,6 @@ import {
   CHARACTER_POSES,
   type Layer,
 } from "@marketingagent/schema";
-import { EXPRESSIONS, GESTURE_NAMES, POSE_NAMES } from "@marketingagent/motion";
 import { describe, expect, it } from "vitest";
 import {
   type BuildContext,
@@ -26,7 +26,11 @@ const layer = (props: Record<string, unknown>): Layer =>
     layout: { box: { col: 1, span: 6, row: 1, rows: 12 } },
   }) as Layer;
 
-function ctxFor(l: Layer, pack = "flat-explainer", extra: Partial<BuildContext> = {}): BuildContext {
+function ctxFor(
+  l: Layer,
+  pack = "flat-explainer",
+  extra: Partial<BuildContext> = {},
+): BuildContext {
   const style = resolveStyle(pack);
   const canvas = canvasFor("16:9", 1080);
   return {
@@ -65,7 +69,18 @@ describe("character component", () => {
       const l = layer({ character: id });
       const built = buildLayer(l, ctxFor(l));
       expect(built.diagnostics).toEqual([]);
-      for (const bone of ["lean", "head", "armL", "armR", "elbowL", "elbowR", "thighL", "thighR", "kneeL", "kneeR"]) {
+      for (const bone of [
+        "lean",
+        "head",
+        "armL",
+        "armR",
+        "elbowL",
+        "elbowR",
+        "thighL",
+        "thighR",
+        "kneeL",
+        "kneeR",
+      ]) {
         expect(built.html, `${id} ${bone}`).toContain(`data-bone="${bone}"`);
       }
       expect(built.html).toContain('data-face="mouth"');

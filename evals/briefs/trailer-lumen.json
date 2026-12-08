@@ -1,0 +1,21 @@
+{
+  "id": "trailer-lumen",
+  "brief": "A 30 second teaser trailer for Lumen, a lamp that wakes the house with sunrise light.",
+  "genre": "trailer",
+  "subject": "lumen",
+  "aspect": "16:9",
+  "duration": 30,
+  "style": "cinematic-dark",
+  "audio": "music",
+  "seed": 201,
+  "quick": false,
+  "expect": {
+    "durationSec": [
+      24.0,
+      39.0
+    ],
+    "aspect": "16:9",
+    "genre": "trailer",
+    "mustHave": []
+  }
+}

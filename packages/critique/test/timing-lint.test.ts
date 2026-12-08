@@ -37,7 +37,16 @@ describe("punchline timing", () => {
   });
 
   it("finds the line by its silence when there are no voice lines", () => {
-    expect(rules(base({ words: [{ start: 0.3, end: 1.2 }, { start: 1.8, end: 2.6 }] }))).toEqual([]);
+    expect(
+      rules(
+        base({
+          words: [
+            { start: 0.3, end: 1.2 },
+            { start: 1.8, end: 2.6 },
+          ],
+        }),
+      ),
+    ).toEqual([]);
   });
 
   it("flags a cut that arrives before the laugh has room", () => {
@@ -49,18 +58,18 @@ describe("punchline timing", () => {
   });
 
   it("flags the next line starting too soon, and the end of the film", () => {
-    expect(
-      rules(base({ words: [...words, { start: 2.9, end: 3.2 }], cuts: [] })),
-    ).toContain("punchline-no-hold");
+    expect(rules(base({ words: [...words, { start: 2.9, end: 3.2 }], cuts: [] }))).toContain(
+      "punchline-no-hold",
+    );
     expect(rules(base({ duration: 3, cuts: [] }))).toContain("punchline-no-hold");
   });
 
   it("flags a punchline with no sound on it, only when there is a plan", () => {
     expect(rules(base({ stung: new Set() }))).toContain("punchline-no-sting");
     expect(rules(base({ stung: undefined }))).not.toContain("punchline-no-sting");
-    expect(rules(base({ timing: { holdAfterPunchline: [0.6, 1] }, stung: new Set() }))).not.toContain(
-      "punchline-no-sting",
-    );
+    expect(
+      rules(base({ timing: { holdAfterPunchline: [0.6, 1] }, stung: new Set() })),
+    ).not.toContain("punchline-no-sting");
   });
 });
 

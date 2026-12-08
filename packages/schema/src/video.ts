@@ -104,10 +104,7 @@ export const MarkersSchema = z
       .optional()
       .describe("Named hit points in seconds."),
     speech: z
-      .record(
-        z.string().min(1),
-        z.array(z.tuple([z.string(), nonNegative, nonNegative])),
-      )
+      .record(z.string().min(1), z.array(z.tuple([z.string(), nonNegative, nonNegative])))
       .optional()
       .describe(
         "Phonemes per speaker as [phoneme, start, end] in film seconds, written by the voice step. Characters lip sync to them.",
@@ -402,9 +399,11 @@ export const AnimationSchema = z
     distance: z
       .number()
       .min(0)
-      .max(2)
+      .max(12)
       .optional()
-      .describe("How far it travels, as a share of the layer's own size."),
+      .describe(
+        "How far it travels, as a share of the layer's own size. Up to 2 for a nudge, more for a crawl across the frame.",
+      ),
     mask: z
       .boolean()
       .optional()
@@ -1367,7 +1366,9 @@ const CharacterAction = z.union([
       walk: z
         .object({ to: z.number(), seconds: z.number().positive() })
         .strict()
-        .describe("Walk to this x (rig units, about 150 to a character's height) over these seconds."),
+        .describe(
+          "Walk to this x (rig units, about 150 to a character's height) over these seconds.",
+        ),
     })
     .strict(),
   z
@@ -1397,10 +1398,7 @@ const CharacterProps = z
       .optional()
       .describe("The speaker id (voice line speaker). The mouth follows that speaker's phonemes."),
     flip: z.boolean().optional().describe("Mirror the character, so it faces the other way."),
-    idle: z
-      .boolean()
-      .optional()
-      .describe("Breathe and blink on its own (seeded). Default true."),
+    idle: z.boolean().optional().describe("Breathe and blink on its own (seeded). Default true."),
     seed: z.number().int().optional().describe("Seeds the blinks."),
   })
   .strict();
@@ -1420,12 +1418,19 @@ const HandProps = z
     skin: ColorRefSchema.optional().describe("The hand's colour. Default: a warm tone."),
     sleeve: ColorRefSchema.optional().describe("The cuff's colour. Default accent."),
     scale: z.number().min(0.4).max(2).optional().describe("Default 1.25."),
-    wobble: z.number().min(0).max(12).optional().describe("Pixels of seeded hand shake. Default 3."),
+    wobble: z
+      .number()
+      .min(0)
+      .max(12)
+      .optional()
+      .describe("Pixels of seeded hand shake. Default 3."),
     seed: z.number().int().optional(),
     rest: z
       .tuple([z.number(), z.number()])
       .optional()
-      .describe("Where the hand waits, as a share of the frame [x, y]. Default [1.05, 1.1]: off the corner."),
+      .describe(
+        "Where the hand waits, as a share of the frame [x, y]. Default [1.05, 1.1]: off the corner.",
+      ),
   })
   .strict();
 export type HandLayerProps = z.infer<typeof HandProps>;
@@ -1433,7 +1438,13 @@ export type HandLayerProps = z.infer<typeof HandProps>;
 const PartyProps = z
   .object({
     kind: z.enum(["confetti", "balloons", "sparkles"]),
-    count: z.number().int().min(4).max(160).optional().describe("How many pieces. Default 60 (balloons 14, sparkles 24)."),
+    count: z
+      .number()
+      .int()
+      .min(4)
+      .max(160)
+      .optional()
+      .describe("How many pieces. Default 60 (balloons 14, sparkles 24)."),
     colors: z
       .array(ColorRefSchema)
       .min(1)
@@ -1441,7 +1452,12 @@ const PartyProps = z
       .optional()
       .describe("The palette. Default: the pack's accents."),
     size: z.number().min(0.4).max(3).optional().describe("Size multiplier. Default 1."),
-    burst: z.number().min(0).max(8).optional().describe("Seconds over which the pieces are released. Default 1.2."),
+    burst: z
+      .number()
+      .min(0)
+      .max(8)
+      .optional()
+      .describe("Seconds over which the pieces are released. Default 1.2."),
     seed: z.number().int().optional(),
   })
   .strict();

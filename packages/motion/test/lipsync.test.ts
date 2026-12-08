@@ -65,7 +65,9 @@ describe("lipSync", () => {
     ];
     const keys = lipSync(quick, options);
     for (let i = 1; i < keys.length; i += 1) {
-      expect((keys[i] as { t: number }).t - (keys[i - 1] as { t: number }).t).toBeGreaterThanOrEqual(2 / 30 - 1e-9);
+      expect(
+        (keys[i] as { t: number }).t - (keys[i - 1] as { t: number }).t,
+      ).toBeGreaterThanOrEqual(2 / 30 - 1e-9);
     }
   });
 

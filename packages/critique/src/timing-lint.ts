@@ -60,7 +60,9 @@ export function lintTiming(input: TimingInput): Finding[] {
   const { timing, fps } = input;
   const frame = (t: number) => Math.round(t * fps);
   const tol = 1.5 / fps;
-  const finding = (f: Omit<Finding, "source" | "frame" | "timeSec"> & { time: number }): Finding => {
+  const finding = (
+    f: Omit<Finding, "source" | "frame" | "timeSec"> & { time: number },
+  ): Finding => {
     const { time, ...rest } = f;
     return { source: "structure", frame: frame(time), timeSec: round(time), ...rest };
   };
@@ -89,7 +91,9 @@ export function lintTiming(input: TimingInput): Finding[] {
       if (timing.holdAfterPunchline) {
         const [min] = timing.holdAfterPunchline;
         const nextWord = input.words.find((w) => w.start > at + 1e-6);
-        const nextCut = input.cuts.filter((c) => c.time > at + 1e-6).sort((a, b) => a.time - b.time)[0];
+        const nextCut = input.cuts
+          .filter((c) => c.time > at + 1e-6)
+          .sort((a, b) => a.time - b.time)[0];
         const next = Math.min(
           nextWord?.start ?? Number.POSITIVE_INFINITY,
           nextCut?.time ?? Number.POSITIVE_INFINITY,

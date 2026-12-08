@@ -19,7 +19,10 @@ describe("punchline timing", () => {
 
   it("puts a beat before the punchline and a hold behind it", () => {
     const out = timePunchlines(
-      [{ id: "a", text: "One." }, { id: "c", text: "Three.", punchline: true }],
+      [
+        { id: "a", text: "One." },
+        { id: "c", text: "Three.", punchline: true },
+      ],
       timing as { beat: number; hold: number },
       0.3,
     );
@@ -52,7 +55,12 @@ describe("punchline timing", () => {
 
 describe("mixLevel", () => {
   const stdout = (levels: number[]) =>
-    levels.map((v, i) => `frame:${i} pts:${i * 400} pts_time:${i * 0.05}\nlavfi.astats.Overall.RMS_level=${v}`).join("\n");
+    levels
+      .map(
+        (v, i) =>
+          `frame:${i} pts:${i * 400} pts_time:${i * 0.05}\nlavfi.astats.Overall.RMS_level=${v}`,
+      )
+      .join("\n");
 
   it("reads a level in a window and the loudest second", async () => {
     const quiet = Array(20).fill(-60);

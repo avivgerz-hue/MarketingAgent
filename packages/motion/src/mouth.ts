@@ -22,7 +22,10 @@ export function mouthShape(viseme: Viseme, smile: number): MouthShape {
       return { kind: "line", d: `M -6 ${corner} Q 0 ${middle} 6 ${corner}` };
     }
     case "mbp":
-      return { kind: "line", d: `M -5.5 ${r(-smile * 0.8)} Q 0 ${r(smile * 1.4)} 5.5 ${r(-smile * 0.8)}` };
+      return {
+        kind: "line",
+        d: `M -5.5 ${r(-smile * 0.8)} Q 0 ${r(smile * 1.4)} 5.5 ${r(-smile * 0.8)}`,
+      };
     case "fv":
       return {
         kind: "open",

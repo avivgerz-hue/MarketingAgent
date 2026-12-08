@@ -31,7 +31,10 @@ const Params = z
     title: Words("The heading, written first.", 48),
     points: z.array(Point).min(1).max(4),
     hand: z.boolean().optional().describe("Show the hand that draws. Default true."),
-    color: z.enum(["ink", "accent", "accent2"]).optional().describe("The marker for the points. Default accent."),
+    color: z
+      .enum(["ink", "accent", "accent2"])
+      .optional()
+      .describe("The marker for the points. Default accent."),
     seed: z.number().int().optional(),
   })
   .strict();
@@ -110,9 +113,7 @@ export const whiteboardBoard = defineTemplate({
       t += seconds + 0.45;
     });
     if (p.hand ?? true) {
-      layers.push(
-        layer("hand", "hand", { follows, color, seed: p.seed ?? 5 }, {}),
-      );
+      layers.push(layer("hand", "hand", { follows, color, seed: p.seed ?? 5 }, {}));
     }
     return { layers, duration: Math.round((t + 2.2) * 10) / 10 };
   },

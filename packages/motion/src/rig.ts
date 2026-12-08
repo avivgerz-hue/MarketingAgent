@@ -241,11 +241,43 @@ export const FACES: Record<Expression, Face> = {
   neutral: { browY: 0, browTilt: 0, eyeOpen: 1, lookX: 0, lookY: 0, mouth: "rest", smile: 0.2 },
   happy: { browY: 0.5, browTilt: -4, eyeOpen: 0.85, lookX: 0, lookY: 0, mouth: "rest", smile: 1 },
   sad: { browY: -0.2, browTilt: 14, eyeOpen: 0.8, lookX: 0, lookY: 0.4, mouth: "rest", smile: -1 },
-  angry: { browY: -0.5, browTilt: 22, eyeOpen: 0.8, lookX: 0, lookY: 0, mouth: "rest", smile: -0.6 },
+  angry: {
+    browY: -0.5,
+    browTilt: 22,
+    eyeOpen: 0.8,
+    lookX: 0,
+    lookY: 0,
+    mouth: "rest",
+    smile: -0.6,
+  },
   surprised: { browY: 1, browTilt: 0, eyeOpen: 1.2, lookX: 0, lookY: 0, mouth: "o", smile: 0 },
-  smug: { browY: 0.3, browTilt: -10, eyeOpen: 0.6, lookX: 0.3, lookY: 0, mouth: "rest", smile: 0.8 },
-  worried: { browY: 0.4, browTilt: 16, eyeOpen: 1, lookX: -0.3, lookY: 0.2, mouth: "rest", smile: -0.5 },
-  thinking: { browY: 0.2, browTilt: -6, eyeOpen: 0.9, lookX: 0.6, lookY: -0.7, mouth: "rest", smile: 0 },
+  smug: {
+    browY: 0.3,
+    browTilt: -10,
+    eyeOpen: 0.6,
+    lookX: 0.3,
+    lookY: 0,
+    mouth: "rest",
+    smile: 0.8,
+  },
+  worried: {
+    browY: 0.4,
+    browTilt: 16,
+    eyeOpen: 1,
+    lookX: -0.3,
+    lookY: 0.2,
+    mouth: "rest",
+    smile: -0.5,
+  },
+  thinking: {
+    browY: 0.2,
+    browTilt: -6,
+    eyeOpen: 0.9,
+    lookX: 0.6,
+    lookY: -0.7,
+    mouth: "rest",
+    smile: 0,
+  },
 };
 
 /** The mouth shapes. Every phoneme maps to one of these. */
@@ -502,7 +534,21 @@ export function forwardKinematics(angles: Record<Bone, number>): Record<string, 
     [S.thigh, angles.thighR],
     [S.shin, angles.kneeR],
   ]) as [Joint, Joint];
-  return { neck, shoulderL, elbowL, handL, shoulderR, elbowR, handR, hipL, kneeL, footL, hipR, kneeR, footR };
+  return {
+    neck,
+    shoulderL,
+    elbowL,
+    handL,
+    shoulderR,
+    elbowR,
+    handR,
+    hipL,
+    kneeL,
+    footL,
+    hipR,
+    kneeR,
+    footR,
+  };
 }
 
 /** Distances between joints that must never change, whatever the pose. */

@@ -1,5 +1,12 @@
-import { type Bone, BONES, type HandShape, type Performance, type RigState, solveRig } from "./rig.js";
 import { mouthShape } from "./mouth.js";
+import {
+  BONES,
+  type Bone,
+  type HandShape,
+  type Performance,
+  type RigState,
+  solveRig,
+} from "./rig.js";
 
 /** The slice of a DOM element the rig applier needs, so tests can use plain objects. */
 export interface RigElement {
@@ -23,7 +30,10 @@ export function applyRig(root: RigRoot, state: RigState): void {
     if (!BONES.includes(bone)) continue;
     const [px, py] = (el.getAttribute("data-pivot") ?? "0,0").split(",").map(Number);
     const sign = Number(el.getAttribute("data-sign") ?? 1);
-    el.setAttribute("transform", `translate(${px} ${py}) rotate(${num(sign * state.angles[bone])})`);
+    el.setAttribute(
+      "transform",
+      `translate(${px} ${py}) rotate(${num(sign * state.angles[bone])})`,
+    );
   }
   for (const el of Array.from(root.querySelectorAll("[data-rig-body]"))) {
     el.setAttribute(
@@ -67,14 +77,20 @@ export function applyRig(root: RigRoot, state: RigState): void {
         const left = part === "browL";
         const [bx, by] = (el.getAttribute("data-pivot") ?? "0,0").split(",").map(Number);
         const tilt = left ? face.browTilt : -face.browTilt;
-        el.setAttribute("transform", `translate(${bx} ${num((by ?? 0) - face.browY * 3.4)}) rotate(${num(tilt)})`);
+        el.setAttribute(
+          "transform",
+          `translate(${bx} ${num((by ?? 0) - face.browY * 3.4)}) rotate(${num(tilt)})`,
+        );
         break;
       }
       case "mouth": {
         const shape = mouthShape(state.viseme, face.smile);
         el.setAttribute("d", shape.d);
         el.setAttribute("data-kind", shape.kind);
-        el.setAttribute("fill", shape.kind === "open" ? (el.getAttribute("data-dark") ?? "#2a1418") : "none");
+        el.setAttribute(
+          "fill",
+          shape.kind === "open" ? (el.getAttribute("data-dark") ?? "#2a1418") : "none",
+        );
         break;
       }
       case "teeth": {

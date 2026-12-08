@@ -33,8 +33,8 @@ import {
   lintMotion,
   lintStills,
   lintStructure,
-  lintTiming,
   lintTemporal,
+  lintTiming,
   maScore,
   measureAudio,
   motionMetrics,
@@ -296,7 +296,11 @@ export async function critiqueFilm(
         : undefined;
       const wordsFile = join(root, "audio", "voice.words.json");
       const lines = existsSync(wordsFile)
-        ? (JSON.parse(await readFile(wordsFile, "utf8")) as { lines?: { id: string; start: number; end: number }[] }).lines
+        ? (
+            JSON.parse(await readFile(wordsFile, "utf8")) as {
+              lines?: { id: string; start: number; end: number }[];
+            }
+          ).lines
         : undefined;
       findings.push(
         ...lintTiming({
