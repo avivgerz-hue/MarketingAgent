@@ -180,11 +180,16 @@ export const trailerCard = defineTemplate({
         in: slam
           ? anim("pop", 0, { duration: 0.22, ease: "outExpo", overshoot: 0.04 })
           : anim("fade", 0.2, { duration: 0.8 }),
-        during: [anim("push-in", 0, { duration, ease: "drift" })],
         layout: L(box(1, 12, 4, 5), box(1, 12, 4, 5), undefined, { valign: "center" }),
       }),
     );
-    return { layers, duration };
+    // One push for the whole card, taken by the camera so every layer moves together. It arrives
+    // fast and settles ("out"), which reads as weight, and it is not a constant speed crawl.
+    return {
+      layers,
+      duration,
+      camera: { moves: [{ at: 0, duration, to: { zoom: 1.04 }, ease: "out" }] },
+    };
   },
 });
 

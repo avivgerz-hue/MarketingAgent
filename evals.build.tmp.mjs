@@ -1,5 +1,6 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { buildVideo } from "./evals/lib/build.mjs";
+
 const id = process.argv[2];
 const brief = JSON.parse(readFileSync(`evals/briefs/${id}.json`, "utf8"));
 const out = buildVideo(brief);
