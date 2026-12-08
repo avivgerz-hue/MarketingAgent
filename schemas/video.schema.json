@@ -80,7 +80,8 @@
             "vertical-short",
             "data-story",
             "logo-sting",
-            "code-walkthrough"
+            "code-walkthrough",
+            "trailer"
           ]
         },
         "poster": {
@@ -39321,6 +39322,11 @@
                               },
                               "size": {
                                 "description": "text: height of one line in world units (default 1). logo: its widest side (default 1.6). box, slab, phone: use `dimensions`.",
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "maxWidth": {
+                                "description": "For text: the widest it may be in world units. The size shrinks to fit.",
                                 "type": "number",
                                 "exclusiveMinimum": 0
                               },

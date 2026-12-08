@@ -8,6 +8,7 @@ import { EXPLAINER_TEMPLATES } from "./explainer.js";
 import { KINETIC_TEMPLATES } from "./kinetic.js";
 import { LOGO_TEMPLATES } from "./logo.js";
 import { MARKETING_TEMPLATES } from "./marketing.js";
+import { TRAILER_TEMPLATES } from "./trailer.js";
 import { GENRES, type Genre, type Template } from "./types.js";
 import { VERTICAL_TEMPLATES } from "./vertical.js";
 
@@ -22,6 +23,7 @@ const ALL: Template[] = [
   ...DATA_TEMPLATES,
   ...LOGO_TEMPLATES,
   ...CODE_TEMPLATES,
+  ...TRAILER_TEMPLATES,
 ];
 
 /** Registers more templates. Each genre file adds its own at import time. */

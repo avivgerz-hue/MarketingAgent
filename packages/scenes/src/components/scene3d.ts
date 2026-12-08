@@ -49,11 +49,16 @@ function textObject(
   const font = MeasuredFont.of(rt.font);
   const upper = ctx.style.type[role].case === "upper";
   const raw = (o.text ?? "").split("\n");
-  const size = o.size ?? 1;
   const tracking = o.tracking ?? Math.max(-0.04, rt.trackingEm);
   const texts = raw.map((line) => (upper ? line.toUpperCase() : line));
   const problems = font.covers(texts.join("")).map((c) => c);
-  const measured = texts.map((line) => font.pathData(line, size, tracking));
+  let size = o.size ?? 1;
+  let measured = texts.map((line) => font.pathData(line, size, tracking));
+  const widest = Math.max(...measured.map((m) => m.width));
+  if (o.maxWidth && widest > o.maxWidth) {
+    size = (size * o.maxWidth) / widest;
+    measured = texts.map((line) => font.pathData(line, size, tracking));
+  }
   const cap = measured[0]?.capHeight ?? size * 0.7;
   const n = texts.length;
   const lines = measured.map((m, i) => ({

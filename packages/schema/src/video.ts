@@ -1204,6 +1204,11 @@ const Scene3DObject = z
       .describe(
         "text: height of one line in world units (default 1). logo: its widest side (default 1.6). box, slab, phone: use `dimensions`.",
       ),
+    maxWidth: z
+      .number()
+      .positive()
+      .optional()
+      .describe("For text: the widest it may be in world units. The size shrinks to fit."),
     dimensions: z
       .tuple([z.number().positive(), z.number().positive(), z.number().positive()])
       .optional()

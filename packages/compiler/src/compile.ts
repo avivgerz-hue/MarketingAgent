@@ -476,10 +476,19 @@ function compileScene(
 
       // Reading time: text has to sit still and readable long enough to read twice.
       if (built.readWords > 0) {
-        const arrive = animIn ? readyTime(animIn, countOf(animIn.unit)) : 0;
+        // Text that travels at a constant, slow pace (a credit crawl) is read while it moves.
+        const crawling = (a: PlanAnimation | undefined) =>
+          a !== undefined && a.ease === "drift" && a.duration >= 2;
+        const arrive = animIn
+          ? crawling(animIn)
+            ? animIn.at
+            : readyTime(animIn, countOf(animIn.unit))
+          : 0;
         // A transition still shows the leaving scene for the first part of it.
         const leave = animOut
-          ? animOut.at
+          ? crawling(animOut)
+            ? animOut.at + animOut.duration * 0.6
+            : animOut.at
           : timing.duration - (outgoing?.seconds ?? 0) * (1 - TRANSITION_READABLE_SHARE);
         const hold = leave - arrive;
         const narrated =

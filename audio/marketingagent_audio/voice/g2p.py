@@ -257,6 +257,8 @@ class Phonemized:
     tokens: list[tuple[str, int]] = field(default_factory=list)
     unknown: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
+    # Every phoneme with its start and end in seconds from the line start: (char, start, end).
+    phoneme_spans: list[tuple[str, float, float]] = field(default_factory=list)
 
     @property
     def phonemes(self) -> str:

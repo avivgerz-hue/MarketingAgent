@@ -1,3 +1,4 @@
+import itertools
 import json
 
 import numpy as np
@@ -212,3 +213,27 @@ def test_the_real_model_reports_where_every_phoneme_is_and_the_aligner_agrees(tm
     assert (
         sum(diffs) / len(diffs) < 0.15
     )  # two unrelated methods agree to within a word boundary or so
+
+
+def test_every_line_reports_when_each_phoneme_was_spoken(tmp_path):
+    """Lip sync reads these: one entry per phoneme, in order, inside the line, never overlapping."""
+    specs = [VoiceLineSpec("a", "Hello there, friend."), VoiceLineSpec("b", "Ship it today.")]
+    build = build_voice_track(
+        MockProvider(), specs, tmp_path / "out", tmp_path / "cache", "mock_voice"
+    )
+    assert build.phonemes
+    by_line = {s["id"]: s for s in build.lines}
+    for line_id in ("a", "b"):
+        own = [p for p in build.phonemes if p["line"] == line_id]
+        assert own
+        line = by_line[line_id]
+        assert own[0]["start"] >= line["start"] - 0.05
+        assert own[-1]["end"] <= line["end"] + 0.05
+        for before, after in itertools.pairwise(own):
+            assert after["start"] >= before["end"] - 1e-6
+        assert all(p["end"] >= p["start"] for p in own)
+    # A cached line gives the same phonemes as a fresh one.
+    again = build_voice_track(
+        MockProvider(), specs, tmp_path / "out2", tmp_path / "cache", "mock_voice"
+    )
+    assert again.phonemes == build.phonemes

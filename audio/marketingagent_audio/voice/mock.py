@@ -58,4 +58,4 @@ class MockProvider(VoiceProvider):
                 pieces.append((0.3 * env * wave).astype(np.float32))
             t += n / self.sample_rate
         pieces.append(np.zeros(int(0.12 * self.sample_rate), dtype=np.float32))
-        return Utterance(np.concatenate(pieces), self.sample_rate, spans)
+        return Utterance(np.concatenate(pieces), self.sample_rate, spans, chars)
