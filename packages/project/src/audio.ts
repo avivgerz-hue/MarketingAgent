@@ -12,10 +12,11 @@ import {
 } from "@marketingagent/compiler";
 import type { AudioDeep } from "@marketingagent/critique";
 import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
-import { expandVideo, resolveStyle } from "@marketingagent/scenes";
+import { expandVideo, loadGenre, resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
 import { modeSettings } from "./modes.js";
 import { type Project, ProjectError } from "./project.js";
+import { punchlineHits, punchlineTiming, timePunchlines } from "./voice-timing.js";
 import { captionsPath, type Services } from "./render.js";
 
 /**
@@ -220,6 +221,10 @@ export async function buildVoice(
     "video.json has no audio.voice.",
     `Add {"audio": {"voice": {"lines": [{"id": "hook", "text": "..."}]}}} and run \`${PRODUCT.cli} voice\` again.`,
   );
+  // A genre that says how a joke is timed puts that timing around every punchline line.
+  const genre = project.video.meta.genre ? loadGenre(project.video.meta.genre) : undefined;
+  const joke = genre?.timing ? punchlineTiming(genre.timing) : undefined;
+  const lines = joke ? timePunchlines(voice.lines, joke, voice.gap ?? 0.35) : voice.lines;
   const request = {
     provider: overrides.provider ?? voice.provider ?? "kokoro",
     // What the video does not say, the style pack does: its voice and its pace.
@@ -228,7 +233,7 @@ export async function buildVoice(
     gap: voice.gap,
     leadIn: voice.leadIn,
     lexicon: voice.lexicon ? abs(project, voice.lexicon) : undefined,
-    lines: voice.lines,
+    lines,
     outDir: abs(project, "audio"),
     cacheDir: abs(project, "audio/.cache/voice"),
   };
@@ -250,6 +255,12 @@ export async function buildVoice(
     }
     if (Object.keys(speech).length > 0) markers.speech = speech;
     else delete markers.speech;
+    // The moments a joke lands become named hits: the music and the sound effects find them there.
+    const hits = (markers.hits as Record<string, number> | undefined) ?? {};
+    for (const name of Object.keys(hits)) if (name.startsWith("punchline-")) delete hits[name];
+    Object.assign(hits, punchlineHits(voice.lines, result.lines));
+    if (Object.keys(hits).length > 0) markers.hits = hits;
+    else delete markers.hits;
     raw.markers = markers;
   });
   return {

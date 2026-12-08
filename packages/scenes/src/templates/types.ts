@@ -11,6 +11,7 @@ export const GENRES = [
   "logo-sting",
   "code-walkthrough",
   "trailer",
+  "comedy",
 ] as const;
 export type Genre = (typeof GENRES)[number];
 

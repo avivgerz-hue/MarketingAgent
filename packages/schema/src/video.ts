@@ -148,6 +148,12 @@ export const VoiceLineSchema = z
       .describe("Who says it. A character layer with speaks set to this id moves its mouth to it."),
     speed: z.number().min(0.5).max(2).optional(),
     pauseAfter: nonNegative.optional().describe("Seconds of silence after this line."),
+    punchline: z
+      .boolean()
+      .optional()
+      .describe(
+        "The joke lands on this line. The voice step puts the genre's beat of silence in front of it and its hold behind it, and marks the moment as a named hit so a sting lands on it.",
+      ),
     at: nonNegative.optional().describe("Start this line at a fixed time in the film."),
     emotion: z
       .number()

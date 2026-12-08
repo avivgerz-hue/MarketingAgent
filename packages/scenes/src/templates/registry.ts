@@ -3,6 +3,7 @@ import { toJSONSchema } from "zod";
 import type { Diagnostic } from "../types.js";
 import { APPDEMO_TEMPLATES } from "./appdemo.js";
 import { CODE_TEMPLATES } from "./code.js";
+import { COMEDY_TEMPLATES } from "./comedy.js";
 import { DATA_TEMPLATES } from "./data.js";
 import { EXPLAINER_TEMPLATES } from "./explainer.js";
 import { KINETIC_TEMPLATES } from "./kinetic.js";
@@ -24,6 +25,7 @@ const ALL: Template[] = [
   ...LOGO_TEMPLATES,
   ...CODE_TEMPLATES,
   ...TRAILER_TEMPLATES,
+  ...COMEDY_TEMPLATES,
 ];
 
 /** Registers more templates. Each genre file adds its own at import time. */
