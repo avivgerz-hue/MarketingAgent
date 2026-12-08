@@ -14,3 +14,4 @@ export * from "./score.js";
 export * from "./structure-lint.js";
 export * from "./subscores.js";
 export * from "./types.js";
+export * from "./timing-lint.js";

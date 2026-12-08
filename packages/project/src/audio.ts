@@ -894,6 +894,53 @@ export async function loudnessPerSecond(
   });
 }
 
+/**
+ * The level of a mix in 50 ms windows, as a meter: the RMS in dB over any span of the film, and the
+ * loudest second. Used by the timing rules (silence in front of a hit).
+ */
+export async function mixLevel(
+  file: string,
+  services: Pick<Services, "runner">,
+): Promise<{ window: (from: number, to: number) => number; loudest: number } | undefined> {
+  if (!existsSync(file)) return undefined;
+  const runner = services.runner ?? run;
+  const step = 0.05;
+  const result = await runner(
+    "ffmpeg",
+    [
+      "-hide_banner",
+      "-nostats",
+      "-i",
+      file,
+      "-af",
+      "aresample=8000,asetnsamples=n=400:p=0,astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.RMS_level:file=-",
+      "-f",
+      "null",
+      "-",
+    ],
+    { timeoutMs: 120_000 },
+  );
+  const levels: number[] = [];
+  for (const m of result.stdout.matchAll(/lavfi\.astats\.Overall\.RMS_level=(-?[\d.]+|-inf)/g)) {
+    const v = m[1] === "-inf" ? -120 : Number(m[1]);
+    levels.push(Number.isFinite(v) ? Math.max(-120, v) : -120);
+  }
+  if (levels.length === 0) return undefined;
+  const power = (db: number) => 10 ** (db / 10);
+  const dbOf = (p: number) => 10 * Math.log10(Math.max(p, 1e-12));
+  const window = (from: number, to: number) => {
+    const a = Math.max(0, Math.floor(from / step));
+    const b = Math.min(levels.length, Math.max(a + 1, Math.ceil(to / step)));
+    let sum = 0;
+    for (let i = a; i < b; i += 1) sum += power(levels[i] as number);
+    return dbOf(sum / (b - a));
+  };
+  let loudest = -120;
+  const per = Math.round(1 / step);
+  for (let i = 0; i + per <= levels.length; i += per / 2) loudest = Math.max(loudest, window(i * step, i * step + 1));
+  return { window, loudest };
+}
+
 /** Masking, hit sync, density and how the music ends, measured from the files the mix was made of. */
 export async function measureAudioDeep(
   project: Project,

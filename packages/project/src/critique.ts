@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -33,6 +33,7 @@ import {
   lintMotion,
   lintStills,
   lintStructure,
+  lintTiming,
   lintTemporal,
   maScore,
   measureAudio,
@@ -57,7 +58,7 @@ import {
 import { run } from "@marketingagent/engine";
 import { type Diagnostic, loadGenre } from "@marketingagent/scenes";
 import type { Aspect } from "@marketingagent/schema";
-import { inspectAudio, loudnessPerSecond, measureAudioDeep } from "./audio.js";
+import { inspectAudio, loudnessPerSecond, measureAudioDeep, mixLevel } from "./audio.js";
 import { modeSettings } from "./modes.js";
 import { renderFrameFiles, renderSheet } from "./probe.js";
 import { type Project, ProjectError } from "./project.js";
@@ -278,6 +279,43 @@ export async function critiqueFilm(
     stages.audio = `failed: ${error instanceof Error ? error.message : String(error)}`;
   }
   lap("audio", t0);
+
+  // 3b. the genre's timing rules, on the finished mix
+  if (genreId) {
+    const timing = loadGenre(genreId).timing;
+    if (timing) {
+      const mixFile = join(root, "audio", "mix.wav");
+      const level = await mixLevel(mixFile, services).catch(() => undefined);
+      const planFile = join(root, "audio", "sfx.plan.json");
+      const stung = existsSync(planFile)
+        ? new Set(
+            (
+              JSON.parse(await readFile(planFile, "utf8")) as { placed?: { ref: string }[] }
+            ).placed?.map((p) => p.ref) ?? [],
+          )
+        : undefined;
+      const wordsFile = join(root, "audio", "voice.words.json");
+      const lines = existsSync(wordsFile)
+        ? (JSON.parse(await readFile(wordsFile, "utf8")) as { lines?: { id: string; start: number; end: number }[] }).lines
+        : undefined;
+      findings.push(
+        ...lintTiming({
+          timing,
+          fps: motion.masterFps,
+          duration: motion.duration,
+          hits: project.video.markers?.hits ?? {},
+          words: project.video.markers?.words ?? [],
+          lines,
+          cuts: motion.scenes
+            .slice(1)
+            .filter((s, i) => s.start >= (motion.scenes[i]?.end ?? 0) - 1e-3)
+            .map((s) => ({ time: s.start, to: s.id })),
+          stung,
+          level,
+        }),
+      );
+    }
+  }
 
   const mm = motionMetrics(motion, energyTarget, pace, readings);
   const wanted = (id: string) => request.scene === undefined || request.scene === id;
