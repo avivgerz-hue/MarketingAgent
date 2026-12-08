@@ -80,6 +80,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "card",
   "scene3d",
   "character",
+  "hand",
 ]);
 
 /** Ambient presets that move their units one by one, so they keep the unit they were given. */
@@ -187,6 +188,7 @@ function compileScene(
     const planLayers: PlanLayer[] = [];
     const layerInfos: LayerInfo[] = [];
     const moving: [number, number][] = [];
+    const penPlan: { id: string; sel: string; at: number; duration: number }[] = [];
     const placed: { id: string; ink: Built["ink"]; allow: boolean; from: number; to: number }[] =
       [];
     let background = "";
@@ -294,6 +296,16 @@ function compileScene(
       if (layer.component === "background" && layer.props.shader) {
         during.push({
           preset: "shader",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
+      // A hand follows the pen tip of the layers it draws, for the whole scene.
+      if (layer.component === "hand") {
+        during.push({
+          preset: "hand",
           at: 0,
           duration: timing.duration,
           ease: "drift",
@@ -409,6 +421,7 @@ function compileScene(
         layout,
         needs,
         counterText,
+        pen: penPlan,
         filmStart: timing.start,
         fps: film.timing.fps,
         speech: video.markers?.speech,
@@ -426,6 +439,15 @@ function compileScene(
           }
         },
       });
+      if (animIn?.preset === "pen") {
+        const sel = built.units.paths ?? built.units.lines;
+        if (sel) penPlan.push({ id: layer.id, sel, at: animIn.at, duration: animIn.duration });
+        else
+          fail(
+            "bad-preset",
+            `The pen animation needs text or strokes to draw, and a ${layer.component} has neither.`,
+          );
+      }
       diagnostics.push(...built.diagnostics);
       fonts.push(...built.fonts);
       if (built.css && !css.includes(built.css)) css.push(built.css);
@@ -534,7 +556,11 @@ function compileScene(
         );
       }
 
-      if (layer.component !== "background" && layer.component !== "scene3d") {
+      if (
+        layer.component !== "background" &&
+        layer.component !== "scene3d" &&
+        layer.component !== "hand"
+      ) {
         const from = animIn ? animIn.at : 0;
         const to = animOut ? finishTime(animOut, countOf(animOut.unit)) : timing.duration;
         placed.push({ id: layer.id, ink: built.ink, allow: layout.overlap, from, to });

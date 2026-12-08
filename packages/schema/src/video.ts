@@ -1406,6 +1406,30 @@ const CharacterProps = z
   .strict();
 export type CharacterLayerProps = z.infer<typeof CharacterProps>;
 
+const HandProps = z
+  .object({
+    follows: z
+      .array(id)
+      .min(1)
+      .max(24)
+      .describe(
+        'The layers the hand draws, in order. Each must have an `in` animation with preset "pen" (text lines or strokes). The hand follows the pen tip of each at its own time.',
+      ),
+    tool: z.enum(["marker", "pen"]).optional().describe("Default marker."),
+    color: ColorRefSchema.optional().describe("The marker's colour. Default ink."),
+    skin: ColorRefSchema.optional().describe("The hand's colour. Default: a warm tone."),
+    sleeve: ColorRefSchema.optional().describe("The cuff's colour. Default accent."),
+    scale: z.number().min(0.4).max(2).optional().describe("Default 1.5."),
+    wobble: z.number().min(0).max(12).optional().describe("Pixels of seeded hand shake. Default 3."),
+    seed: z.number().int().optional(),
+    rest: z
+      .tuple([z.number(), z.number()])
+      .optional()
+      .describe("Where the hand waits, as a share of the frame [x, y]. Default [1.05, 1.1]: off the corner."),
+  })
+  .strict();
+export type HandLayerProps = z.infer<typeof HandProps>;
+
 const layerBase = {
   id,
   key: z
@@ -1475,6 +1499,7 @@ export const LayerSchema = z.discriminatedUnion("component", [
   z.object({ ...layerBase, component: z.literal("card"), props: CardProps }).strict(),
   z.object({ ...layerBase, component: z.literal("scene3d"), props: Scene3DProps }).strict(),
   z.object({ ...layerBase, component: z.literal("character"), props: CharacterProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("hand"), props: HandProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 

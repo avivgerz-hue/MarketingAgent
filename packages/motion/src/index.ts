@@ -39,3 +39,5 @@ export * from "./lipsync.js";
 export * from "./rig.js";
 export * from "./mouth.js";
 export * from "./rig-dom.js";
+export * from "./pen.js";
+export * from "./pen-dom.js";

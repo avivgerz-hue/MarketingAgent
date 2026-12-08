@@ -44,6 +44,7 @@ export const COMPONENTS = [
   "card",
   "scene3d",
   "character",
+  "hand",
 ] as const;
 export type ComponentName = (typeof COMPONENTS)[number];
 
@@ -219,6 +220,7 @@ export const ENTRANCE_PRESETS = [
   "track",
   "animate",
   "shape-reveal",
+  "pen",
 ] as const;
 export const AMBIENT_PRESETS = [
   "drift",

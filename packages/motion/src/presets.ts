@@ -14,6 +14,7 @@ import type { Value } from "./interpolate.js";
 import { blobPath, morphPaths } from "./morph.js";
 import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
 import { createRandom } from "./random.js";
+import { drawPen, handFor, type PenElement } from "./pen-dom.js";
 import { drawRig, type RigRoot } from "./rig-dom.js";
 import { type Context2D, drawShader, type ShaderKind, type ShaderQuality } from "./shaders.js";
 import { staggerDelays } from "./stagger.js";
@@ -62,9 +63,11 @@ export interface PlanAnimation {
     | "reshape"
     | "liquid"
     | "shape-reveal"
+    | "pen"
     | "shader"
     | "scene3d"
-    | "rig";
+    | "rig"
+    | "hand";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -911,6 +914,69 @@ function apply(
             const context = canvas.getContext("2d");
             const spec = canvas.getAttribute("data-scene3d");
             if (context && spec) runtime.draw(context, JSON.parse(spec), Math.max(0, time));
+          }
+        }
+      });
+      break;
+    }
+    case "pen": {
+      // Drawn by a pen: strokes (or lines of text) one after another at a steady speed.
+      if (!entering) throw new Error(`The pen animation on layer "${layer.id}" only goes in.`);
+      const found = layer.units.paths
+        ? tl.targets(layer.units.paths)
+        : tl.targets(layer.units.lines ?? "");
+      const els = found as unknown as PenElement[];
+      tl.addApplier((time) => drawPen(els, time, anim.at, anim.duration));
+      break;
+    }
+    case "hand": {
+      // The hand that follows the pen tip of the layers it draws.
+      tl.addApplier((time) => {
+        const doc = (globalThis as { document?: { querySelectorAll(s: string): ArrayLike<unknown> } }).document;
+        if (!doc) return;
+        for (const target of layerEls) {
+          type HandEl = {
+            getAttribute(n: string): string | null;
+            style: { setProperty(n: string, v: string): void };
+            parentElement?: {
+              getBoundingClientRect(): { left: number; top: number; width: number; height: number };
+              offsetWidth: number;
+            } | null;
+          };
+          const own = (target as HandEl).getAttribute?.("data-hand") ? [target as HandEl] : [];
+          const root = target as {
+            querySelectorAll?: (s: string) => ArrayLike<{
+              getAttribute(n: string): string | null;
+              style: { setProperty(n: string, v: string): void };
+              parentElement?: { getBoundingClientRect(): { left: number; top: number; width: number; height: number }; offsetWidth: number } | null;
+            }>;
+          };
+          for (const el of [...own, ...Array.from(root.querySelectorAll?.("[data-hand]") ?? [])]) {
+            const spec = JSON.parse(el.getAttribute("data-hand") ?? "{}") as {
+              targets: { sel: string; at: number; duration: number }[];
+              seed: number;
+              wobble: number;
+              rest: [number, number];
+              tip: [number, number];
+            };
+            const parent = el.parentElement;
+            if (!parent) continue;
+            const box = parent.getBoundingClientRect();
+            const scale = box.width / Math.max(1, parent.offsetWidth);
+            const targets = spec.targets.map((t) => ({
+              els: Array.from(doc.querySelectorAll(t.sel)) as unknown as PenElement[],
+              at: t.at,
+              duration: t.duration,
+            }));
+            const restPx = {
+              x: box.left + spec.rest[0] * box.width,
+              y: box.top + spec.rest[1] * box.height,
+            };
+            const place = handFor(targets, Math.max(0, time), restPx, spec.seed, spec.wobble * scale);
+            const x = (place.x - box.left) / scale - spec.tip[0];
+            const y = (place.y - box.top) / scale - spec.tip[1];
+            el.style.setProperty("transform", `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${place.down ? 0 : -3}deg)`);
+            el.style.setProperty("opacity", String(Math.round(place.presence * 1000) / 1000));
           }
         }
       });

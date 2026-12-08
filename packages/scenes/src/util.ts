@@ -41,6 +41,8 @@ export interface BuildContext {
   asset: (src: string) => string;
   /** Reads a project file (data, code), refusing paths outside the project. */
   read?: ((src: string) => Uint8Array) | undefined;
+  /** The layers of this scene that a pen draws, with the selector of their strokes and when. */
+  pen?: { id: string; sel: string; at: number; duration: number }[] | undefined;
   /** Where the scene starts in the film, in seconds, and the film's frame rate. */
   filmStart?: number | undefined;
   fps?: number | undefined;
