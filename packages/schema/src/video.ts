@@ -1419,7 +1419,7 @@ const HandProps = z
     color: ColorRefSchema.optional().describe("The marker's colour. Default ink."),
     skin: ColorRefSchema.optional().describe("The hand's colour. Default: a warm tone."),
     sleeve: ColorRefSchema.optional().describe("The cuff's colour. Default accent."),
-    scale: z.number().min(0.4).max(2).optional().describe("Default 1.5."),
+    scale: z.number().min(0.4).max(2).optional().describe("Default 1.25."),
     wobble: z.number().min(0).max(12).optional().describe("Pixels of seeded hand shake. Default 3."),
     seed: z.number().int().optional(),
     rest: z
@@ -1429,6 +1429,23 @@ const HandProps = z
   })
   .strict();
 export type HandLayerProps = z.infer<typeof HandProps>;
+
+const PartyProps = z
+  .object({
+    kind: z.enum(["confetti", "balloons", "sparkles"]),
+    count: z.number().int().min(4).max(160).optional().describe("How many pieces. Default 60 (balloons 14, sparkles 24)."),
+    colors: z
+      .array(ColorRefSchema)
+      .min(1)
+      .max(6)
+      .optional()
+      .describe("The palette. Default: the pack's accents."),
+    size: z.number().min(0.4).max(3).optional().describe("Size multiplier. Default 1."),
+    burst: z.number().min(0).max(8).optional().describe("Seconds over which the pieces are released. Default 1.2."),
+    seed: z.number().int().optional(),
+  })
+  .strict();
+export type PartyLayerProps = z.infer<typeof PartyProps>;
 
 const layerBase = {
   id,
@@ -1500,6 +1517,7 @@ export const LayerSchema = z.discriminatedUnion("component", [
   z.object({ ...layerBase, component: z.literal("scene3d"), props: Scene3DProps }).strict(),
   z.object({ ...layerBase, component: z.literal("character"), props: CharacterProps }).strict(),
   z.object({ ...layerBase, component: z.literal("hand"), props: HandProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("party"), props: PartyProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 

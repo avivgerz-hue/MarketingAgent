@@ -45,6 +45,7 @@ export const COMPONENTS = [
   "scene3d",
   "character",
   "hand",
+  "party",
 ] as const;
 export type ComponentName = (typeof COMPONENTS)[number];
 

@@ -51,7 +51,7 @@ export function buildHand(layer: HandLayer, ctx: BuildContext): Built {
   const props = layer.props;
   const id = elementId(ctx);
   const diagnostics = [];
-  const scale = (props.scale ?? 1.5) * canvas.unit;
+  const scale = (props.scale ?? 1.25) * canvas.unit;
   const width = ART.w * scale;
   const height = ART.h * scale;
   const targets = [];

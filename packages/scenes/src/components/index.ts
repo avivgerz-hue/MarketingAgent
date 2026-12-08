@@ -18,6 +18,7 @@ import { buildLogo } from "./logo.js";
 import { buildMath } from "./math.js";
 import { buildCharacter } from "./character.js";
 import { buildHand } from "./hand.js";
+import { buildParty } from "./party.js";
 import { buildScene3d } from "./scene3d.js";
 import { buildShape } from "./shape.js";
 import { buildText } from "./text.js";
@@ -93,6 +94,8 @@ function buildOne(layer: Layer, ctx: BuildContext): Built {
       return buildCharacter(layer, ctx);
     case "hand":
       return buildHand(layer, ctx);
+    case "party":
+      return buildParty(layer, ctx);
   }
 }
 

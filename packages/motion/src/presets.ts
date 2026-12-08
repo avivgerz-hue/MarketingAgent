@@ -14,6 +14,7 @@ import type { Value } from "./interpolate.js";
 import { blobPath, morphPaths } from "./morph.js";
 import { addArc, addDrag, addIdle, addSquashStretch, handheldNoise } from "./principles.js";
 import { createRandom } from "./random.js";
+import { makeParticles, type ParticleKind, particleAt } from "./particles.js";
 import { drawPen, handFor, type PenElement } from "./pen-dom.js";
 import { drawRig, type RigRoot } from "./rig-dom.js";
 import { type Context2D, drawShader, type ShaderKind, type ShaderQuality } from "./shaders.js";
@@ -67,7 +68,8 @@ export interface PlanAnimation {
     | "shader"
     | "scene3d"
     | "rig"
-    | "hand";
+    | "hand"
+    | "party";
   /** Seconds after the scene starts. */
   at: number;
   duration: number;
@@ -977,6 +979,51 @@ function apply(
             const y = (place.y - box.top) / scale - spec.tip[1];
             el.style.setProperty("transform", `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${place.down ? 0 : -3}deg)`);
             el.style.setProperty("opacity", String(Math.round(place.presence * 1000) / 1000));
+          }
+        }
+      });
+      break;
+    }
+    case "party": {
+      // Confetti, balloons or sparkles: every piece is placed from the clock.
+      const cache = new Map<string, ReturnType<typeof makeParticles>>();
+      tl.addApplier((time) => {
+        for (const target of layerEls) {
+          type PartyEl = {
+            getAttribute(n: string): string | null;
+            setAttribute(n: string, v: string): void;
+            querySelectorAll?: (s: string) => ArrayLike<PartyEl>;
+          };
+          const root = target as PartyEl;
+          const holders = root.getAttribute?.("data-party") ? [root] : [];
+          for (const holder of [...holders, ...Array.from(root.querySelectorAll?.("[data-party]") ?? [])]) {
+            const raw = holder.getAttribute("data-party") ?? "{}";
+            const spec = JSON.parse(raw) as {
+              kind: ParticleKind;
+              count: number;
+              seed: number;
+              colors: number;
+              burst: number;
+              w: number;
+              h: number;
+              unit: number;
+            };
+            let list = cache.get(raw);
+            if (!list) {
+              list = makeParticles(spec);
+              cache.set(raw, list);
+            }
+            const pieces = Array.from(holder.querySelectorAll?.("[data-q]") ?? []);
+            pieces.forEach((el, i) => {
+              const p = list?.[i];
+              if (!p) return;
+              const s = particleAt(spec.kind, p, Math.max(0, time));
+              el.setAttribute(
+                "transform",
+                `translate(${(s.x * spec.w).toFixed(2)} ${(s.y * spec.h).toFixed(2)}) rotate(${s.rotation.toFixed(2)}) scale(${(s.scale * spec.unit).toFixed(3)})`,
+              );
+              el.setAttribute("opacity", s.opacity.toFixed(3));
+            });
           }
         }
       });

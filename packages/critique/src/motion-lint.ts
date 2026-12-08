@@ -102,6 +102,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "scene3d",
   "character",
   "hand",
+  "party",
 ]);
 
 /** Entrances that reveal rather than move: they do not pull the eye like a slide or a pop. */

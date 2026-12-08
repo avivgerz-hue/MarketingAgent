@@ -12,6 +12,7 @@ export const GENRES = [
   "code-walkthrough",
   "trailer",
   "comedy",
+  "invitation",
 ] as const;
 export type Genre = (typeof GENRES)[number];
 

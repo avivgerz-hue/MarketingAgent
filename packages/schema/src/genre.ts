@@ -12,6 +12,7 @@ export const GENRE_IDS = [
   "code-walkthrough",
   "trailer",
   "comedy",
+  "invitation",
 ] as const;
 export type GenreId = (typeof GENRE_IDS)[number];
 

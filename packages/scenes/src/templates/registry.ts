@@ -6,12 +6,14 @@ import { CODE_TEMPLATES } from "./code.js";
 import { COMEDY_TEMPLATES } from "./comedy.js";
 import { DATA_TEMPLATES } from "./data.js";
 import { EXPLAINER_TEMPLATES } from "./explainer.js";
+import { INVITATION_TEMPLATES } from "./invitation.js";
 import { KINETIC_TEMPLATES } from "./kinetic.js";
 import { LOGO_TEMPLATES } from "./logo.js";
 import { MARKETING_TEMPLATES } from "./marketing.js";
 import { TRAILER_TEMPLATES } from "./trailer.js";
 import { GENRES, type Genre, type Template } from "./types.js";
 import { VERTICAL_TEMPLATES } from "./vertical.js";
+import { WHITEBOARD_TEMPLATES } from "./whiteboard.js";
 
 export { GENRES, type Genre, type Template };
 
@@ -26,6 +28,8 @@ const ALL: Template[] = [
   ...CODE_TEMPLATES,
   ...TRAILER_TEMPLATES,
   ...COMEDY_TEMPLATES,
+  ...WHITEBOARD_TEMPLATES,
+  ...INVITATION_TEMPLATES,
 ];
 
 /** Registers more templates. Each genre file adds its own at import time. */

@@ -41,3 +41,4 @@ export * from "./mouth.js";
 export * from "./rig-dom.js";
 export * from "./pen.js";
 export * from "./pen-dom.js";
+export * from "./particles.js";

@@ -81,6 +81,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "scene3d",
   "character",
   "hand",
+  "party",
 ]);
 
 /** Ambient presets that move their units one by one, so they keep the unit they were given. */
@@ -302,6 +303,16 @@ function compileScene(
           unit: "block",
         });
       }
+      // Party particles are placed from the clock for the whole scene.
+      if (layer.component === "party") {
+        during.push({
+          preset: "party",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "block",
+        });
+      }
       // A hand follows the pen tip of the layers it draws, for the whole scene.
       if (layer.component === "hand") {
         during.push({
@@ -392,7 +403,8 @@ function compileScene(
         fixed:
           layer.camera === false ||
           layer.component === "background" ||
-          layer.component === "scene3d",
+          layer.component === "scene3d" ||
+          layer.component === "party",
       };
       const masked = slots.filter((a) => a.mask);
       const first = masked[0];
@@ -559,6 +571,7 @@ function compileScene(
       if (
         layer.component !== "background" &&
         layer.component !== "scene3d" &&
+        layer.component !== "party" &&
         layer.component !== "hand"
       ) {
         const from = animIn ? animIn.at : 0;
@@ -628,7 +641,10 @@ function compileScene(
               (layer.component === "title" ? "display" : "body"))
             : undefined,
         ink: built.ink,
-        background: layer.component === "background" || layer.component === "scene3d",
+        background:
+          layer.component === "background" ||
+          layer.component === "scene3d" ||
+          layer.component === "party",
         focus: layer.focus === true,
         overlap: layout.overlap === true,
         readWords: built.readWords,
@@ -656,7 +672,11 @@ function compileScene(
         ...(during.length > 0 ? { during } : {}),
       });
 
-      if (layer.component === "background" || layer.component === "scene3d")
+      if (
+        layer.component === "background" ||
+        layer.component === "scene3d" ||
+        layer.component === "party"
+      )
         background += built.html;
       else if (needs.fixed) hud += built.html;
       else {
