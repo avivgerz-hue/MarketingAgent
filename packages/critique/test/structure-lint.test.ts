@@ -71,6 +71,30 @@ describe("structure lint", () => {
     expect(find(lint(fine), "no-hook")).toBeUndefined();
   });
 
+  it("no-hook: a 3D scene moves from frame 0, so a quiet cold open is not a dead start", () => {
+    const world = {
+      id: "world",
+      component: "scene3d",
+      props: { objects: [{ id: "s", kind: "sphere", radius: 1 }] },
+      layout: { default: { x: 1, y: 1, w: 12, h: 12 } },
+    } as never;
+    const v = video([
+      { id: "a", duration: 5, layers: [bg, world, title("h", "Hello there", { at: 1.4 })] },
+    ]);
+    expect(find(lint(v), "no-hook")).toBeUndefined();
+  });
+
+  it("no-hook: a character on screen from the start is the hook", () => {
+    const who = {
+      id: "who",
+      component: "character",
+      props: { character: "mo" },
+      layout: { default: { x: 4, y: 2, w: 4, h: 9 } },
+    } as never;
+    const v = video([{ id: "a", duration: 5, layers: [bg, who] }]);
+    expect(find(lint(v), "no-hook")).toBeUndefined();
+  });
+
   it("transition-speed-mismatch", () => {
     const v = video([
       {

@@ -10,8 +10,8 @@ export const SUBJECTS = {
     pitch: "a lamp that wakes the house with sunrise light",
     tagline: "Wake up to light.",
     trailer: {
-      open: "Every morning begins in the dark.",
-      cards: ["What if the dark gave way", "slowly", "Then all at once"],
+      open: "Mornings begin in darkness.",
+      cards: ["Dark gives way", "slowly", "Then all at once"],
       title: "LUMEN",
       tagline: "Wake up to light",
       stinger: "Spring 2027",

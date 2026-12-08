@@ -151,10 +151,14 @@ const MAKERS = {
   }),
   // M10: the new genres. Each template's own example is a complete, valid set of params, and the
   // campaign's title and lines replace the ones that name the subject.
-  "trailer-cold-open": (s) => ({ atmosphere: "monolith", line: s.trailer.open }),
+  "trailer-cold-open": (s, _n, _brief, planned) => ({
+    atmosphere: "monolith",
+    line: s.trailer.open,
+    duration: planned.seconds,
+  }),
   "trailer-card": (s, n) => ({ text: s.trailer.cards[n % s.trailer.cards.length], slam: true }),
   "trailer-title-3d": (s) => ({ title: s.trailer.title, tagline: s.trailer.tagline }),
-  "trailer-stinger": (s) => ({ ...example("trailer-stinger"), text: s.trailer.stinger }),
+  "trailer-stinger": (s) => ({ ...example("trailer-stinger"), line: s.trailer.stinger }),
   "title-name-cards": () => example("title-name-cards"),
   "credits-crawl": () => example("credits-crawl"),
   "comedy-two-shot": () => example("comedy-two-shot"),

@@ -199,7 +199,7 @@ export const comedyReaction = defineTemplate({
       layers: [...room(p.backdrop), who("listener", p.character, at, box(1, 12, 2, 6), right, 0)],
       duration,
       camera: {
-        moves: [{ at: 0, duration, to: { zoom: 1.07 }, ease: "drift" }],
+        moves: [{ at: 0, duration, to: { zoom: 1.07 }, ease: "inOut" }],
       },
     };
   },
