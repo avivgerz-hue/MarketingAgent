@@ -140,6 +140,14 @@ A heading and the two to five things to remember, as a numbered list that builds
 
 Example params: `{"title":"What to **remember**","points":["Interest earns interest","Start early","Time does the heavy lifting"]}`
 
+### `whiteboard-board`
+
+A heading and up to four points written with a marker by a hand that follows the pen, each with a check, circle, arrow or underline drawn beside it.
+
+**Use:** Explaining a few ideas the way a teacher does at a board. Works in every style pack; in whiteboard-sketch it is at home. Keep each point under eight words.
+
+Example params: `{"title":"How it works","points":[{"text":"You write the idea","mark":"check"},{"text":"The agent draws it","mark":"arrow"},{"text":"You share the video","mark":"circle"}]}`
+
 ## kinetic-type
 
 ### `along-path`
@@ -323,3 +331,113 @@ The last card: it sets the hook up again as a question or a half sentence, so th
 **Use:** End a short that should loop. Write the last line so it leads into the hook ('...and that is why' into 'Your videos are too slow'). Do not add a call to action; the replay is the call.
 
 Example params: `{"text":"And that is exactly why...","hook":"Your videos are **too slow**","tone":"accent"}`
+
+## trailer
+
+### `trailer-cold-open`
+
+An atmosphere with no title: a slow push through dust, a monolith or an empty horizon, and at most one quiet line.
+
+**Use:** The first shot of a trailer. Nothing is explained. Let it breathe, then cut to the first card.
+
+Example params: `{"atmosphere":"monolith","line":"Some things are built to last."}`
+
+### `title-name-cards`
+
+Opening credits: a role and a name at a time, over the dark, over a slow picture or on extruded 3D type, each card cutting straight to the next.
+
+**Use:** The title sequence. Three to six cards. The most important name goes last. Keep names to a line.
+
+Example params: `{"cards":[{"role":"A film by","names":["Mara Voss"]},{"role":"Starring","names":["Ilan Reyes","June Okafor"]}],"over":"3d"}`
+
+### `trailer-card`
+
+A few words on black that arrive on a slam cut, with a slow push while they are read.
+
+**Use:** The beat between pictures. Write it as a claim or a question, three to six words. It holds for its reading time, never less.
+
+Example params: `{"text":"Every second counts","emphasis":"second","kicker":"This winter"}`
+
+### `trailer-title-3d`
+
+The title in extruded 3D on a mirror floor: it rises out of the dark, a bar of light sweeps across it, the camera dollies in, and the tagline follows.
+
+**Use:** The reveal. Put it right after a breath of silence. Keep the title to a few letters wide: it reads as a logo.
+
+Example params: `{"title":"Nightfall","tagline":"Coming this winter"}`
+
+### `trailer-stinger`
+
+The last hit after the title: one line slams in with a flash and holds, with a small line under it.
+
+**Use:** The very end: the release date, or the one line you want remembered. Hold it for a second after it lands.
+
+Example params: `{"line":"This winter","sub":"Only in cinemas"}`
+
+### `credits-crawl`
+
+The end credits: headings and names rise through the frame at a steady pace and leave at the top.
+
+**Use:** After the end card, or as the last scene of a title sequence. Plain and slow; it is read by few and must not distract from the music.
+
+Example params: `{"sections":[{"heading":"Directed by","names":["Mara Voss"]},{"heading":"Music","names":["Tobias Lind"]}]}`
+
+## comedy
+
+### `comedy-two-shot`
+
+Both characters in the room, facing each other, each with their own voice.
+
+**Use:** Opens a scene and sets up who is talking to whom. Cut to singles for the jokes.
+
+Example params: `{"left":{"character":"mo","speaker":"mo","expression":"happy"},"right":{"character":"bix","speaker":"bix","gesture":{"name":"shrug","at":2.5}}}`
+
+### `comedy-single`
+
+One character, large, speaking or listening, with a slow push in.
+
+**Use:** The shot of whoever is talking. For shot and reverse shot, put the next speaker on the other side.
+
+Example params: `{"character":{"character":"juno","speaker":"juno","expression":"worried"},"side":"left"}`
+
+### `comedy-reaction`
+
+The listener takes it in: a look, a held expression and perhaps a small gesture.
+
+**Use:** The beat before a punchline, and the hold after it. A look is often funnier than a line.
+
+Example params: `{"character":{"character":"pip","expression":"surprised","gesture":{"name":"recoil","at":0.3}},"side":"right","duration":1.8}`
+
+### `comedy-title`
+
+A title in big type, with one character beside it who reacts to it.
+
+**Use:** The first shot, or the last: the title, the tag line, the sign off.
+
+Example params: `{"title":"Please insert coffee","character":{"character":"bix","expression":"happy"}}`
+
+## invitation
+
+### `invitation-open`
+
+The event's name large, a small line above it, the host below, and the celebration around it.
+
+**Use:** The first shot of an invitation. The name of the event is the whole shot.
+
+Example params: `{"format":"birthday","title":"Mia turns thirty","host":"Hosted by the whole family"}`
+
+### `invitation-details`
+
+Date, time and place, each with its icon, arriving one after the other.
+
+**Use:** The second shot. Three lines only: when, what time, where.
+
+Example params: `{"date":"Saturday, 14 June","time":"6 pm","place":"The Garden Room, 12 Elm Street"}`
+
+### `invitation-rsvp`
+
+RSVP and how to reply, with a warm sign off, as the celebration returns.
+
+**Use:** The last shot. One way to reply, one line of warmth.
+
+Example params: `{"rsvp":"RSVP to Sam by 1 June","signoff":"We cannot wait to celebrate with you"}`

@@ -111,6 +111,10 @@ Structure (read from the compiled film):
 | `orphan-word` | the last line of a block is one short word | `balance`, more columns, reword |
 | `transition-speed-mismatch` | the slowest transition is twice (error: three times) the fastest | one length for all |
 | `caption-collision` | scene content sits in the caption band while captions show | keep rows 10 to 12 free, or move the captions |
+| `punchline-no-beat` | the line before a punchline is not followed by the genre's beat of silence | mark the line `"punchline": true` and run `voice` again |
+| `punchline-no-hold` | the picture moves on before the genre's hold after a punchline | lengthen the scene after the line |
+| `punchline-no-sting` | no sound sting lands on the punchline | run `sfx`; the hit `punchline-<line id>` is spotted for you |
+| `slam-no-silence` | the genre's silence before a hit (0.3 s in a trailer) is not quiet: it is within 18 dB of the loudest second (needs the mix) | cut the music or the sound under the breath before the slam, or move the hit |
 
 Pixels (read from the rendered draft and lossless stills):
 

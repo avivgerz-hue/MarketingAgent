@@ -23,6 +23,7 @@
     "doctor": "node packages/cli/bin/marketingagent.mjs doctor",
     "smoke": "node packages/cli/bin/marketingagent.mjs doctor --smoke-test",
     "check:determinism": "node scripts/check-determinism.mjs",
+    "check:determinism-3d": "node scripts/check-determinism-3d.mjs",
     "eval": "node evals/run.mjs",
     "eval:accept": "node evals/run.mjs --accept",
     "eval:museum": "vitest run evals/test/museum.test.ts"

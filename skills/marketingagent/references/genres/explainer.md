@@ -75,3 +75,10 @@ Needed: The idea to explain; The audience (age, background). Helpful: Real numbe
 - [ ] Does the recap use the same words as the explanation?
 - [ ] Is every on screen label two to four words?
 - [ ] Does the film pass with the sound off (captions on)?
+
+## Whiteboard
+
+`whiteboard-board` writes a heading and up to four points on a board with a real pen: each line and mark is drawn
+at a steady speed (`pen` entrance), and a `hand` layer holding a marker follows the pen tip with a seeded wobble.
+Use it with the `whiteboard-sketch` style for processes ("how it works"). The hand and the ink use one schedule,
+so the ink is always where the marker is. Marks per point: `check`, `circle`, `arrow`.

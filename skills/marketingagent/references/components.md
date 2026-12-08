@@ -231,3 +231,59 @@ checked for readability: `chart-colors` (more than 7), `chart-label-small` and `
 
 `{"name": "check", "morphable": true}` draws the whole icon as one path. `"during": [{"preset": "reshape", "icon": "x", "at": 1, "duration": 0.6}]`
 turns it into another icon.
+
+## scene3d
+
+A real 3D scene (Three.js, bundled, rendered by Chrome's software GL, so it needs no GPU). Use it for extruded
+titles and logos, product shapes, a lit set with a mirror floor and a moving camera. It is a layer like any
+other: lay it out with a frame (usually `full`), and put 2D text on top of it.
+
+- `objects` (1 to 24): `text` (extruded type from the pack's fonts, `text`, `size`, `depth`, `bevel`, `font`, `tracking`),
+  `logo` (SVG path data `d` in a 0 to 100 box, extruded), `box`, `slab`, `sphere`, `cylinder`, `cone`, `torus`,
+  `capsule`, `phone`, `dust` (a seeded cloud of motes, `count`, `spread`). Each has `position`, `rotation` (degrees),
+  `scale`, `spin`, `float`, `material` (`chrome`, `gold`, `copper`, `brushed`, `plastic`, `matte`, `glass`,
+  `emissive` with `glow`, `screen`), `color`, an entrance `in` (`rise`, `drop`, `scale`, `fade`, `spin`, `slide`),
+  an `out`, and `sweep: [seconds]` for a bar of light crossing the surface.
+- `environment`: `studio`, `noir`, `neon`, `sunset` or `daylight`. It sets the generated reflection map and the
+  light rig; there are no image files and no network.
+- `camera`: `fov`, `from`, `to`, `shake` (seeded handheld, world units) and `moves` (up to 12): `dolly`, `orbit`,
+  `crane`, `truck`, `pan`, `zoom`, `roll`, each with `at`, `duration`, `ease` (`smooth`, `in`, `out`, `inout`;
+  the camera takes its own list, not the layer eases) and its `distance`, `degrees` or `fov`.
+- `floor` (`mirror` or `matte`, `reflection`, `y`), `fog`, `exposure`, `background` (default transparent: the
+  pack's ground shows).
+- `quality`: `low` (480 px wide, no shadows or reflection map), `medium` (960, both), `high` (up to 1920).
+  Default `medium`; masters use `high`. Measure on the machine: `render --draft` first.
+- The picture is a pure function of time and `seed`: the same film renders the same frames. `pnpm check:determinism-3d`
+  proves it in the repository.
+- Check the rest of the film as usual. `critique` counts a 3D scene as motion from the first frame. Never use it
+  for a flat poster: a 2D layer is cheaper and sharper.
+
+## character
+
+One of six original characters built from SVG parts on a skeleton: `mo`, `juno`, `pip`, `otto`, `ada`, `bix`
+(run `templates show comedy-two-shot` for a working pair). Every style pack
+restyles them: skin, clothes and line come from the pack's palette and stroke.
+
+- `character` (required), `expression` and `pose` to start with, `flip` to face left, `idle` (breathing and seeded
+  blinks, on by default) and `seed`.
+- `actions` (up to 64, `at` in seconds from the scene start): a `pose` (`idle`, `relaxed`, `tall`, `arms-crossed`, `hands-on-hips`, `point-out`, `point-up`, `wave-a`, `wave-b`,
+  `shrug-up`, `shrug-down`, `facepalm`, `thumbs-up`, `think-chin` and more: 20 or more, the full list is in the schema), a `gesture` (`point`, `wave`,
+  `shrug`, `facepalm`, `thumbs-up`, `think`, `cheer`, `recoil`), an `expression` (`neutral`, `happy`, `sad`, `angry`,
+  `surprised`, `smug`, `worried`, `thinking`), a `walk` (`to`, `seconds`) or a `look` `[x, y]` in -1 to 1.
+- `speaks`: the speaker id of a voice line. The mouth follows that speaker's phonemes from the voice step
+  (`markers.speech`), leading the sound by about 0.06 s, holding each shape for two frames at least. Without the
+  voice step the mouth stays shut and `check` warns `no-speech`.
+- Poses never break joints: a test measures limb lengths in every pose.
+
+## hand
+
+A hand holding a marker or pen that follows the pen tip of other layers. `follows` lists the layer ids to draw,
+in order; each of those layers needs an `in` animation with preset `pen`. `tool` (`marker` or `pen`), `color`,
+`skin`, `sleeve`, `scale`, `wobble` (seeded shake in pixels), `rest` (where it waits, off the corner by default).
+Without a `pen` layer to follow, `check` reports `hand-no-pen`.
+
+## party
+
+Seeded particles for celebrations: `kind` is `confetti` (falls), `balloons` (rises) or `sparkles` (twinkles);
+`count`, `colors` (default: the pack's accents), `size`, `burst` (seconds over which pieces are released), `seed`.
+They are pure functions of time, wrap around, and sit behind or above text without blocking it.
