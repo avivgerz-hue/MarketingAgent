@@ -909,7 +909,7 @@ they disagree. Scene pixels changed, so the compiler version is 11.
 
 ### D98. Three.js 0.170 is bundled, rendered by Chrome's software GL, with generated environments
 
-`scene3d` is one layer: Three.js is bundled into `assets/ma-three.js` (MIT, pinned in LICENSES.md) and drawn by
+`scene3d` is one layer: Three.js is bundled into one browser file by `packages/scene3d` (MIT, pinned in LICENSES.md) and drawn by
 Chrome's SwiftShader, so a CPU only laptop renders it. Reflection maps are generated in code (five
 environments), never loaded from files, so nothing is fetched and nothing needs a licence. Everything is a
 pure function of the clock and a seed. `pnpm check:determinism-3d` renders 30 frames in two processes and
