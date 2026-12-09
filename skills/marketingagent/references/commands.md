@@ -10,6 +10,11 @@ marketingagent concepts --pick <id> [concepts.json] --dir my-film [--force]
 marketingagent storyboard [concepts.json] [--concept id,id] [--aspect 16:9|9:16|1:1] [--out storyboard.png]
 marketingagent variants [scene] [--n 4] [--seed 1] [--out variants.png] [--apply v3]
 marketingagent retime [--lead 0.3] [--hold 2.6] [--to 30] [--dry-run]
+marketingagent edit "make it punchier" [--dry-run] [--render] [--aspect 16:9|9:16|1:1]
+marketingagent edit --list
+marketingagent versions
+marketingagent diff 2 3 [--no-sheet] [--out diff.png] [--aspect 16:9|9:16|1:1]
+marketingagent restore 2
 marketingagent copy [--aspect 16:9]
 marketingagent icons [word]
 marketingagent lexicon [--add Streakly --say "streak lee"] [--remove word] [--check]

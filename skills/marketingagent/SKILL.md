@@ -80,6 +80,13 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
     up to three times. The bar is zero errors and a rubric average of 8.5.
 11. `marketingagent render --master --aspect all` (minutes; look at drafts first), then `export` what is needed.
 
+**Change a finished film** (`references/edits.md`)
+12. Do not rewrite `video.json` for a request like "punchier", "calmer", "switch to <pack>", "make it vertical",
+    "shorter by 5 seconds", "new CTA". Run `marketingagent edit "<request>" --dry-run`, read the changes, then run it
+    without `--dry-run`. It refuses what it cannot do, proves unchanged scenes keep their hash, saves a version and
+    lists the generated files that are now stale (rerun them in the order of step 6). Then `check`, `render --draft`,
+    `sheet`, look. `versions`, `diff a b` and `restore v` are the undo.
+
 **Deliver** (the whole message, in this order)
 - The video files (and the concept board when there was a choice).
 - One line on the choices made: the concept and why it won, the pack, the voice, the music mood.
@@ -116,6 +123,8 @@ marketingagent render --draft --aspect all
 marketingagent critique --aspect all
 marketingagent render --master --aspect all
 marketingagent export --format mp4
+marketingagent edit "make it punchier" --dry-run      # change a finished film: only what was asked changes
+marketingagent versions                               # every state of video.json; diff a b, restore v
 ```
 Every other command, and every option, is in `references/commands.md`.
 Run commands inside the project, or pass the folder. `--help` on any command lists its options.
@@ -157,6 +166,7 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | Choosing or mixing a look | `references/styles.md`, `taste-rules.md`, `design-principles.md` |
 | Voice, several speakers and lip sync, punchlines, music, sound effects, mix | `references/audio.md` |
 | Judging and fixing a film | `references/critique.md` |
+| Changing a finished film, versions, undo | `references/edits.md` |
 | Something failed | `references/troubleshooting.md` |
 | Raw HTML compositions | `references/composition-format.md` |
 | What works and what does not | `references/status.md` |
