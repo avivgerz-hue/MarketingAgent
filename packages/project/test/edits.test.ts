@@ -201,7 +201,7 @@ describe("understanding a request", () => {
     for (const e of EDIT_ENTRIES) {
       expect(e.examples.length, e.id).toBeGreaterThan(0);
       expect(e.does.length, e.id).toBeGreaterThan(20);
-      expect(e.does, e.id).not.toContain("—");
+      expect(e.does, e.id).not.toContain("\u2014");
     }
   });
 

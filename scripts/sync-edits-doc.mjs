@@ -11,7 +11,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { EDIT_ENTRIES } from "@marketingagent/project";
 
-const file = fileURLToPath(new URL("../skills/marketingagent/references/edits.md", import.meta.url));
+const file = fileURLToPath(
+  new URL("../skills/marketingagent/references/edits.md", import.meta.url),
+);
 
 const TITLES = {
   pace: "Pace and length",
