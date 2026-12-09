@@ -20,6 +20,7 @@ import {
   variantsCommand,
 } from "./commands/director.js";
 import { doctorCommand } from "./commands/doctor.js";
+import { diffCommand, editCommand, restoreCommand, versionsCommand } from "./commands/edit.js";
 import { framesCommand } from "./commands/frames.js";
 import { genresCommand } from "./commands/genres.js";
 import { initActionCommand } from "./commands/initaction.js";
@@ -67,6 +68,10 @@ export const COMMANDS: readonly Command[] = [
   conceptsCommand,
   storyboardCommand,
   retimeCommand,
+  editCommand,
+  versionsCommand,
+  restoreCommand,
+  diffCommand,
   variantsCommand,
   iconsCommand,
   copyCommand,

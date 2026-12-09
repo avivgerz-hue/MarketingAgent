@@ -50,6 +50,7 @@ export const SOUND_ENTRIES: EditEntry[] = [
     ],
     plan(video, _a, _ctx) {
       const v = clone(video);
+      if (!v.audio?.voice) return refuse("This film has no voice.", "Add voice lines first.");
       v.audio ??= {};
       const audio = v.audio;
       audio.master = { ...audio.master, duckDb: clamp(duck(v) + 3, 0, 24) };
@@ -70,6 +71,7 @@ export const SOUND_ENTRIES: EditEntry[] = [
     ],
     plan(video, _a, _ctx) {
       const v = clone(video);
+      if (!v.audio?.voice) return refuse("This film has no voice.", "Add voice lines first.");
       v.audio ??= {};
       const audio = v.audio;
       audio.master = { ...audio.master, duckDb: clamp(duck(v) - 3, 0, 24) };

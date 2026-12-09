@@ -10,6 +10,7 @@ import {
   type StyleMix,
   type VideoJson,
 } from "@marketingagent/schema";
+import { syncVersions } from "./edits/versions.js";
 
 export class ProjectError extends Error {
   override name = "ProjectError";
@@ -83,6 +84,8 @@ export interface LoadOptions {
   pack?: string | undefined;
   /** Take parts of the look from other packs, for this run only. */
   mix?: StyleMix | undefined;
+  /** Record video.json as a version when it changed since the last one. Default true. */
+  record?: boolean | undefined;
 }
 
 export async function loadProject(dir: string, options: LoadOptions = {}): Promise<Project> {
@@ -111,6 +114,14 @@ export async function loadProject(dir: string, options: LoadOptions = {}): Promi
       `video.json has ${parsed.issues.length} problem${parsed.issues.length === 1 ? "" : "s"}:\n${formatIssues(parsed.issues)}`,
       parsed.issues,
     );
+  }
+  if (options.record !== false) {
+    // history is a convenience: a read only folder or a full disk must not stop a render
+    try {
+      syncVersions(paths.root);
+    } catch {
+      // nothing to record into
+    }
   }
   const video =
     options.pack || options.mix

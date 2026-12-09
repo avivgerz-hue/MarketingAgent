@@ -125,11 +125,52 @@ function matchOne(raw: string, ctx: EditContext, video: VideoJson): Matched | un
 }
 
 /** The entries a request could mean, for the help line when nothing matches. */
+const STOP_WORDS = new Set([
+  "make",
+  "it",
+  "the",
+  "a",
+  "an",
+  "to",
+  "of",
+  "and",
+  "more",
+  "less",
+  "with",
+  "for",
+  "this",
+  "that",
+  "please",
+  "can",
+  "you",
+  "my",
+  "film",
+  "video",
+  "scene",
+  "scenes",
+  "like",
+  "look",
+  "some",
+  "its",
+  "use",
+  "put",
+  "get",
+  "set",
+  "change",
+  "all",
+  "just",
+  "very",
+  "too",
+  "bit",
+  "little",
+]);
+
+/** The entries a request could mean, for the help line when nothing matches. */
 export function suggest(text: string, limit = 5): EditEntry[] {
   const words = new Set(
     normalize(text)
       .split(/[^a-z0-9]+/)
-      .filter((w) => w.length > 2),
+      .filter((w) => w.length > 2 && !STOP_WORDS.has(w)),
   );
   return EDIT_ENTRIES.map((e) => {
     const hay = `${e.title} ${e.does} ${e.examples.join(" ")}`.toLowerCase();
