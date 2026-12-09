@@ -1,5 +1,6 @@
-import { mkdir } from "node:fs/promises";
-import { dirname } from "node:path";
+import { copyFile, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { run } from "@marketingagent/engine";
 import type { Aspect, VideoJson } from "@marketingagent/schema";
@@ -64,19 +65,31 @@ export async function renderDiffSheet(
   if (rows.length === 0) {
     throw new Error("The two versions have no scene in common to show side by side.");
   }
+  // both renders use the same work folder, so the left frames are copied out before the right ones start
+  const keep = await mkdtemp(join(tmpdir(), "ma-diff-"));
+  const leftFiles: string[] = [];
   const framesL = await renderFrameFiles(left, services, {
     aspect,
     mode: "draft",
     frames: rows.map((r) => r.l),
   });
+  try {
+    for (const [i, row] of rows.entries()) {
+      const copy = join(keep, `left-${i}.png`);
+      await copyFile(framesL.files.get(row.l) as string, copy);
+      leftFiles.push(copy);
+    }
+  } finally {
+    await framesL.cleanup();
+  }
   const framesR = await renderFrameFiles(right, services, {
     aspect,
     mode: "draft",
     frames: rows.map((r) => r.r),
   });
   try {
-    const tiles: Tile[] = rows.flatMap((row) => [
-      { file: framesL.files.get(row.l) as string, label: `${request.labels[0]}  ${row.id}` },
+    const tiles: Tile[] = rows.flatMap((row, i) => [
+      { file: leftFiles[i] as string, label: `${request.labels[0]}  ${row.id}` },
       { file: framesR.files.get(row.r) as string, label: `${request.labels[1]}  ${row.id}` },
     ]);
     await mkdir(dirname(request.output), { recursive: true });
@@ -97,8 +110,8 @@ export async function renderDiffSheet(
       );
     }
   } finally {
-    await framesL.cleanup();
     await framesR.cleanup();
+    await rm(keep, { recursive: true, force: true });
   }
   return {
     output: request.output,
