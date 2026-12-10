@@ -1,3 +1,4 @@
+export * from "./autofix.js";
 export * from "./browser.js";
 export * from "./doctor.js";
 export * from "./exec.js";

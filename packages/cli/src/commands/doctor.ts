@@ -1,5 +1,14 @@
 import { resolve } from "node:path";
-import { type DoctorReport, PRODUCT, runDoctor } from "@marketingagent/engine";
+import {
+  applyFixes,
+  type DoctorReport,
+  type FixResult,
+  type FixSkip,
+  findCommands,
+  PRODUCT,
+  planFixes,
+  runDoctor,
+} from "@marketingagent/engine";
 import { boolOption, type Command, type CommandResult } from "../types.js";
 import { callAudio } from "./project-api.js";
 import { runSmokeTest, SMOKE_OPTIONS } from "./smoke.js";
@@ -26,7 +35,7 @@ export const doctorCommand: Command = {
   name: "doctor",
   summary:
     "Check this machine can render, with fix steps. Add --smoke-test to render a real video.",
-  usage: `${PRODUCT.cli} doctor [--audio] [--install-models] [--smoke-test] [--out <file.mp4>] [--quality draft|standard|high] [--keep] [--json]`,
+  usage: `${PRODUCT.cli} doctor [--audio] [--install-models] [--smoke-test] [--fix] [--out <file.mp4>] [--quality draft|standard|high] [--keep] [--json]`,
   positionals: [0, 0],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
@@ -39,6 +48,11 @@ export const doctorCommand: Command = {
       description:
         "Download the voice model once (about 350 MB). Nothing is downloaded at render time.",
     },
+    fix: {
+      type: "boolean",
+      description:
+        "Install what is missing with the system package manager (brew, winget, apt-get as root, corepack), then check again. Never replaces Node and never asks for a password.",
+    },
     "smoke-test": {
       type: "boolean",
       description: "Render a 5 second title card through the full toolchain and verify the pixels.",
@@ -46,7 +60,36 @@ export const doctorCommand: Command = {
     ...SMOKE_OPTIONS,
   },
   async run(args, io, deps): Promise<CommandResult> {
-    const report = await runDoctor({ runner: deps.runner });
+    let report = await runDoctor({ runner: deps.runner });
+    let fixText = "";
+    let fixData: { applied: FixResult[]; skipped: FixSkip[] } | undefined;
+    if (
+      (boolOption(args, "fix") && !report.ok) ||
+      (boolOption(args, "fix") && report.checks.some((c) => c.id === "pnpm" && c.status === "warn"))
+    ) {
+      const available = await findCommands(
+        ["brew", "winget", "apt-get", "corepack"],
+        deps.runner,
+        report.platform,
+      );
+      const plan = planFixes(report, {
+        platform: report.platform,
+        root: typeof process.getuid === "function" ? process.getuid() === 0 : false,
+        available,
+      });
+      const applied = await applyFixes(plan, deps.runner);
+      fixData = { applied, skipped: plan.skipped };
+      fixText = [
+        "Fixing:",
+        ...applied.map(
+          (r) =>
+            `${r.ok ? MARK.ok : MARK.fail} ${r.step.label}: ${r.step.command} ${r.step.args.join(" ")}${r.ok ? "" : `\n         ${r.detail}`}`,
+        ),
+        ...plan.skipped.map((k) => `${MARK.warn} ${k.check}: ${k.reason}`),
+        "",
+      ].join("\n");
+      if (applied.length > 0) report = await runDoctor({ runner: deps.runner });
+    }
     let audioText = "";
     let audio: unknown;
     if (boolOption(args, "audio") || boolOption(args, "install-models")) {
@@ -87,8 +130,8 @@ export const doctorCommand: Command = {
     if (!boolOption(args, "smoke-test")) {
       return {
         ok: report.ok,
-        data: audio ? { ...report, audio } : report,
-        text: formatDoctor(report) + audioText,
+        data: { ...report, ...(audio ? { audio } : {}), ...(fixData ? { fix: fixData } : {}) },
+        text: (fixText ? `${fixText}\n` : "") + formatDoctor(report) + audioText,
         ...(report.ok
           ? {}
           : { error: { code: "doctor-failed", message: "A required dependency is missing." } }),
