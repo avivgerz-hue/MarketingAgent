@@ -58,7 +58,7 @@ marketingagent preview --styles swiss-minimal,cinematic-dark [--scene hook] [--a
 marketingagent brand logo.svg [--colors "#ff5a2c,#1f6feb"] [--pack swiss-minimal] [--apply]
 marketingagent grid a.mp4 b.mp4 --labels A,B [--columns 2] [--title "One prompt"] [--size 1920x1080] [--out grid.mp4]
 marketingagent check [--style cinematic-dark] [--aspect 9:16|all] [--browser] [--platform tiktok|reels|shorts|all]
-marketingagent render [--style cinematic-dark] [--animatic|--draft|--master|--4k] [--no-finish] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 1] [--force] [--no-audio] [--output out.mp4]
+marketingagent render [--style cinematic-dark] [--animatic|--draft|--master|--4k] [--no-finish] [--no-blur] [--aspect 16:9|9:16|1:1|all] [--fps 30] [--workers 3|auto] [--force] [--no-audio] [--output out.mp4]
 marketingagent critique [--scene hook] [--aspect 16:9|9:16|1:1|all] [--no-render] [--no-images] [--animatic] [--platform tiktok|reels|shorts|all] [--verify]
 marketingagent sheet [--aspect all] [--at 1.5,4,7] [--out sheet.png]
 marketingagent still --at 3.2 [--aspect 9:16] [--master] [--out frame.png]

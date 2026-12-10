@@ -60,6 +60,8 @@ export interface RenderFilmOptions {
    * the pack's lens and light effects. Default: on for master renders, off for drafts.
    */
   finish?: boolean | undefined;
+  /** Set false to leave out motion blur in a master. It is most of a master's render time. Default true. */
+  blur?: boolean | undefined;
 }
 
 export interface SegmentReport {
@@ -248,7 +250,7 @@ export async function renderFilm(
   emit({ type: "stage", stage: "compile", aspect, mode: options.mode });
   const finish = options.finish ?? (options.mode === "master" || options.mode === "master-4k");
   const film = compileProject(project, aspect, settings, finish);
-  const segments = planSegments(film, { finish });
+  const segments = planSegments(film, { finish, blur: options.blur });
   const fingerprint = await services.engine.fingerprint();
   const cache = new ClipCache(project.paths.cache);
   const keyed = segments.map((segment) => ({ segment, key: clipKey(segment, fingerprint) }));

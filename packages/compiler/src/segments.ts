@@ -213,13 +213,15 @@ function movingRanges(
 export interface PlanOptions {
   /** Master finishing pass: motion blur by sub-frames where the pack's shutter asks for it. */
   finish?: boolean | undefined;
+  /** With the finishing pass, still skip motion blur. Sharp frames cost one capture each, blurred ones several. Default true. */
+  blur?: boolean | undefined;
 }
 
 /** Cuts the film into its segments, in order, covering every frame exactly once. */
 export function planSegments(film: CompiledFilm, options: PlanOptions = {}): FilmSegment[] {
   const refs = transitionRefs(film);
   const segments: FilmSegment[] = [];
-  const shutter = options.finish ? film.style.motion.shutter : 0;
+  const shutter = options.finish && options.blur !== false ? film.style.motion.shutter : 0;
   film.scenes.forEach((scene, i) => {
     const incoming = refs.find((r) => r.to.index === i)?.frames ?? 0;
     const outgoing = refs.find((r) => r.from.index === i)?.frames ?? 0;

@@ -200,6 +200,11 @@ export const renderCommand: Command = {
     aspect: ASPECT_OPTION,
     force: { type: "boolean", description: "Render every scene again, ignoring the cache." },
     "no-finish": NO_FINISH_OPTION,
+    "no-blur": {
+      type: "boolean",
+      description:
+        "In a master, leave out motion blur (the grade, grain and lens effects stay). Blur is most of a master's render time.",
+    },
     "no-audio": {
       type: "boolean",
       description: "Leave the finished mix (audio/mix.wav) out of the file.",
@@ -230,6 +235,7 @@ export const renderCommand: Command = {
           force: boolOption(args, "force"),
           audio: !boolOption(args, "no-audio"),
           ...(boolOption(args, "no-finish") ? { finish: false } : {}),
+          ...(boolOption(args, "no-blur") ? { blur: false } : {}),
           output: output ? resolve(io.cwd, output) : undefined,
         }),
       );
