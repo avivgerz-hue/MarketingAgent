@@ -1,0 +1,55 @@
+name: Release
+
+# Push a tag such as v1.0.0 (a release) or v1.0.0-rc1 (a pre-release) to publish it.
+# The notes come from CHANGELOG.md. Videos are attached by hand, never committed to git.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build the release for (it must exist)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish ${{ github.event.inputs.tag || github.ref_name }}
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm check:licenses
+      - name: Release notes
+        run: node scripts/release-notes.mjs "$TAG" > release-notes.md
+      - name: Package the skill
+        run: |
+          mkdir -p dist-release
+          git archive --format=zip --prefix=marketingagent/ -o "dist-release/marketingagent-skill-$TAG.zip" HEAD:skills/marketingagent
+          git archive --format=tar.gz --prefix="MarketingAgent-$TAG/" -o "dist-release/MarketingAgent-$TAG-source.tar.gz" HEAD
+          (cd dist-release && sha256sum * > SHA256SUMS)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          flags=""
+          case "$TAG" in *-*) flags="--prerelease" ;; esac
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist-release/* --clobber
+            gh release edit "$TAG" --notes-file release-notes.md $flags
+          else
+            gh release create "$TAG" dist-release/* --title "$TAG" --notes-file release-notes.md --verify-tag $flags
+          fi
