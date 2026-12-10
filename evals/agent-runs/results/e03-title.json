@@ -2,13 +2,13 @@
   "id": "e03-title",
   "kind": "edit",
   "prompt": "Change the title to Hello again.",
-  "dir": "/tmp/ma-run-e03-title-50UQ46",
+  "dir": "/tmp/ma-run-e03-title-qqkNY6",
   "seconds": 19,
   "turns": 7,
   "passed": true,
   "problems": [],
   "denials": [
-    "Bash: {\"command\":\"(which marketingagent || echo none); marketingagent edit \\\"change the title to Hello again\\\" --dry-run 2>&1 | head -50\"}"
+    "Bash: {\"command\":\"(marketingagent edit \\\"change the title to Hello again\\\" --dry-run 2>&1 || node packages/cli/bin/marketingagent.mjs edit \\\"change the title to Hello"
   ],
-  "finalMessage": "I changed the title on screen to \"Hello again\" with `marketingagent edit`. I haven't run `check` or rendered it, so the new title hasn't been checked or looked at.\n\n- **What changed:** the headline of the first scene, `say`, went from \"Say it**.**\" to \"Hello again\". The other three scenes keep their picture exactly.\n- **`meta.title`:** it is still \"Say it. Show it. Ship it.\". That field is only the file name, and the edit tool leaves it alone. I can change it too if you want the file name to match.\n- **Undo:** the edit is saved as version 2, and `marketingagent restore 1` undoes it.\n\nThe `renders/` folder holds older renders that still show the old title. I can run `check` and `render --draft` next if you want to see the change."
+  "finalMessage": "I changed the title on screen to \"Hello again\". It was the headline in the opening scene (`say`), which read \"Say it.\" before. The edit is saved as version 2, and `marketingagent restore 1` undoes it. I haven't re-rendered or run `check`, so I haven't looked at how it renders.\n\nThe other three scenes are unchanged. `meta.title` still says \"Say it. Show it. Ship it.\". It only sets the file name, so I left it alone. I can change it too if you want that name updated."
 }
