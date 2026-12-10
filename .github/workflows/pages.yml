@@ -3,7 +3,17 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "docs/**", "skills/**", "styles/**", "evals/baseline.json", "README.md", "scripts/build-site.mjs", ".github/workflows/pages.yml"]
+    paths:
+      [
+        "site/**",
+        "docs/**",
+        "skills/**",
+        "styles/**",
+        "evals/baseline.json",
+        "README.md",
+        "scripts/build-site.mjs",
+        ".github/workflows/pages.yml",
+      ]
   pull_request:
     paths: ["site/**", "scripts/build-site.mjs"]
   workflow_dispatch:

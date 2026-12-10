@@ -5,13 +5,13 @@
 //
 //   node scripts/build-site.mjs [--out site/dist] [--base /repo-name/]
 import {
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
   existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
   statSync,
+  writeFileSync,
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
