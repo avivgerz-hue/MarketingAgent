@@ -48,7 +48,7 @@ Sound (voice, music, sound effects, captions) needs one model download, about 35
 Every change to `video.json` is a version. `marketingagent versions`, `restore <v>` and `diff <a> <b>`
 (a side by side sheet of the pictures plus the fields and scenes that changed) are the undo. The
 vocabulary of requests the tool understands, "punchier", "calmer", "new CTA", "shorter by 5 seconds"
-and 30 more, is in [the edits reference](skills/marketingagent/references/edits.md).
+and 58 more (63 in all), is in [the edits reference](skills/marketingagent/references/edits.md).
 
 [![Three versions](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.mp4)
 

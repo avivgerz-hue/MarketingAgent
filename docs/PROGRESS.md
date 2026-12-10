@@ -385,7 +385,7 @@ Watch out next session:
 Built and tested:
 
 - Edit model: every change to video.json is a version (`versions`, `restore`, `diff` with a side by side sheet),
-  `edit "<request>"` with a vocabulary of 45 entries documented in `references/edits.md` (generated, with a
+  `edit "<request>"` with a vocabulary of 63 entries documented in `references/edits.md` (generated, with a
   test that fails when it drifts), a change guard (scenes that should not change keep their content hash) and
   scene level re-render through the clip cache.
 - Speed: see [PERFORMANCE.md](PERFORMANCE.md). Default workers are now chosen from cores and memory,
