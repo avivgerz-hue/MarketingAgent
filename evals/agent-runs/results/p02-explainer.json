@@ -2,22 +2,19 @@
   "id": "p02-explainer",
   "kind": "prompt",
   "prompt": "Make a 30 second explainer about how a heat pump works, calm and clear.",
-  "dir": "/tmp/ma-run-p02-explainer-yCMCRV",
-  "seconds": 527,
-  "turns": 61,
-  "passed": false,
-  "problems": [
-    "agent exited 1: "
-  ],
+  "dir": "/tmp/ma-run-p02-explainer-VNnSEk",
+  "seconds": 571,
+  "turns": 52,
+  "passed": true,
+  "problems": [],
   "denials": [
-    "Bash: {\"command\":\"(which marketingagent || ls); marketingagent doctor 2>&1 | tail -20; marketingagent intake \\\"30 second explainer about how a heat pump works, calm a",
-    "Bash: {\"command\":\"python3 -c \\\"\\nimport json;d=json.load(open('concepts.json'))\\nc=d['concepts'][0];print([k for k in c]);print({k:c[k] for k in c if k not in('scenes",
-    "Bash: {\"command\":\"python3 -c \\\"\\nimport json;d=json.load(open('concepts.json'))\\nc=d['concepts'][0];print([k for k in c]);print({k:c[k] for k in c if k not in('scenes",
-    "Bash: {\"command\":\"for w in thermo flame sun house wind fan snow zap leaf refresh repeat arrow-right; do marketingagent icons $w 2>&1 | head -4; done\"}",
-    "Bash: {\"command\":\"python3 -c \\\"\\nimport json;d=json.load(open('concepts.json'))\\nc=d['concepts'][0];print({k:c[k] for k in c if k not in('scenes','energy')})\\\"\"}",
-    "Bash: {\"command\":\"python3 /tmp/claude-0/s/344708475549/scratchpad/fill.py && marketingagent concepts --check\"}",
-    "Bash: {\"command\":\"python3 /tmp/claude-0/s/344708475549/scratchpad/fill.py\"}",
-    "Bash: {\"command\":\"node -e \\\"console.log(1)\\\"\"}"
+    "Bash: {\"command\":\"for w in thermo wind house building zap refresh repeat droplet cloud leaf wrench battery power; do marketingagent icons $w 2>&1 | head -4; done\"}",
+    "Bash: {\"command\":\"cat > /tmp/claude-0/s/423612437349/scratchpad/fill.js <<'EOF'\\nconst fs=require(\\\"fs\\\");const c=JSON.parse(fs.readFileSync(\\\"concepts.json\\\"));\\ncon",
+    "Bash: {\"command\":\"node -e '\\nconst fs=require(\\\"fs\\\");const v=JSON.parse(fs.readFileSync(\\\"video.json\\\"));\\nfor(const s of v.scenes){\\n if(s.template==\\\"diagram\\\")s.l",
+    "Bash: {\"command\":\"sed -i 's/v\\\\.voice\\\\.speed/v.audio.voice.speed/; s/const l = v\\\\.voice\\\\.lines/const l = v.audio.voice.lines/' /tmp/claude-0/s/423612437349/scratch",
+    "Bash: {\"command\":\"cat > /tmp/claude-0/s/423612437349/scratchpad/t.js <<'EOF'\\nconst fs=require(\\\"fs\\\");const v=JSON.parse(fs.readFileSync(\\\"video.json\\\"));\\nv.caption",
+    "Bash: {\"command\":\"for k in cycle stack; do node /tmp/claude-0/s/423612437349/scratchpad/t.js $k; echo $k; marketingagent check --aspect all 2>&1 | grep -E \\\"error|pro",
+    "Bash: {\"command\":\"cp video.json /tmp/claude-0/s/423612437349/scratchpad/video.bak.json && node /tmp/claude-0/s/423612437349/scratchpad/grid.js && marketingagent check"
   ],
-  "finalMessage": ""
+  "finalMessage": "I made a 30 second calm explainer of how a heat pump works, in 16:9 with burned-in captions and a local voice. It has no critique errors, but I didn't score the rubric, and I only opened `sheet.png` of the critique images.\n\n**Files** are in `/tmp/ma-run-p02-explainer-VNnSEk/heat-pump/`:\n- `renders/16x9/your-product-master.mp4` (the `ls` showed only the file names, so that folder name is my guess)\n- `your-product-draft.mp4` (the faster draft, same folder)\n- `/tmp/ma-run-p02-explainer-VNnSEk/storyboard.png` (the concept board)\n\n**Choices**\n- **Concept:** I picked \"Heat Without Burning\" over two other directions. Its warm paper-cutout look is the calmest. It also makes no efficiency claim to defend, unlike the \"3x the heat\" direction.\n- **Story:** The film asks why you'd burn fuel to heat a home. It then says a heat pump moves outdoor heat indoors. Two steps follow: refrigerant collects heat and a compressor squeezes it, then the heat is released indoors in a repeating loop. A short recap ends it.\n- **Voice and music:** Voice `af_heart`, warm-acoustic music.\n- **Intake:** I answered the intake questions myself. The audience is homeowners, and it plays on the web and social.\n\n**Measurements**\n- **Length and loudness:** The film is 30.0 s. The mix is -14.1 LUFS with a true peak of -1.3 dBTP and no clipped samples.\n- **Voice and sync:** The voice sits 12.8 dB above the music. All 68 words re-aligned in the mix, with 24 ms average drift.\n- **Checks:** `check` shows 0 errors and 0 wa"
 }
