@@ -437,7 +437,7 @@ export function lintStructure(
 
   // accent-overload ---------------------------------------------------------------------------
   // The accent color (and the emphasis beat that lifts it) points at the one word a line is about.
-  // On half the line, or on more than three words, it points at nothing.
+  // On more than three words, or on three or more that are half the line, it points at nothing.
   for (const scene of motion.scenes) {
     const authored = film.video.scenes.find((v) => v.id === scene.id)?.layers ?? [];
     for (const layer of scene.layers) {
@@ -447,7 +447,8 @@ export function lintStructure(
       const { only, total } = accentWords(value);
       if (only.length === 0 || total < 2) continue;
       const tooMany = only.length > L.accentMaxWords;
-      const tooMuch = only.length >= total / 2 && total >= 4;
+      // Two words of a four word line ("Find it. **Fix it.**") is a choice; three of six is not.
+      const tooMuch = only.length >= 3 && only.length >= total / 2;
       if (!tooMany && !tooMuch) continue;
       out.push({
         rule: "accent-overload",

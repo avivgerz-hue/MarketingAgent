@@ -181,7 +181,7 @@ under `techniques`; you get them for free, and `motion.json` of a film lists wha
 | Technique | What it does | Pack field | Checked by |
 | --- | --- | --- | --- |
 | Lead and follow | Two hero elements (a display or headline line, a big picture) that start their entrances within 0.1 s of each other: the smaller one waits `follow` seconds after the bigger one starts, so the eye follows both. It moves authored starts too; turn it off for one scene with `"choreography": { "follow": false }` | `follow` (0.2 s for snappy packs, 0.35 s for calm ones) | `focal-conflict` |
-| Emphasis beat | Once a line has landed, its `**accent**` words (one to three of them) swell to `accentBeat` and settle, a beat later, so the eye lands on the word the line is about | `accentBeat` (1 is off: swiss, terminal, editorial, cinematic) | `accent-overload` warns when an accent covers more than three words or half the line |
+| Emphasis beat | Once a line has landed, its `**accent**` words (one to three of them) swell to `accentBeat` and settle, a beat later, so the eye lands on the word the line is about | `accentBeat` (1 is off: swiss, terminal, editorial, cinematic) | `accent-overload` warns when an accent covers more than three words, or three or more that are half the line |
 | Text protection | A soft glow in the pack color that contrasts with the text, behind every text layer, for packs whose grounds are busy | `protection` (y2k-chrome 0.7, retro-synthwave 0.55, soft-gradient-saas 0.25, others 0) | `text-over-media` warns when text sits over an image, device or 3D scene with no plate under it in a pack without protection; `low-contrast` measures the pixels |
 
 Still strips of each, before and after, are in `docs/r1/`.

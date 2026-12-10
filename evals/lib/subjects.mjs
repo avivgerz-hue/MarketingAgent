@@ -899,7 +899,7 @@ Object.assign(SUBJECTS.pulsebeat, {
     },
     {
       kind: "bar",
-      insight: "One query costs **more than the rest** combined",
+      insight: "One query costs **more** than the rest combined",
       title: "Time spent per request, by query, milliseconds",
       rows: [
         { year: "orders", ms: 410 },

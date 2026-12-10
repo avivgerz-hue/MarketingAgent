@@ -298,7 +298,8 @@ const diagram = defineTemplate({
   },
   expand(p, scene) {
     const n = p.steps.length;
-    const gap = paceGap(scene.seconds, n, 0.6, 1.1);
+    // A diagram is explained step by step: up to 3.6 s a step, the pace of a sentence of narration.
+    const gap = paceGap(scene.seconds, n, 0.6, 1.1, 3.6);
     const times = p.steps.map((s, i) => timeOf(s.at, i, 0.6, gap));
     const nodes = p.steps.map((s) =>
       clean({

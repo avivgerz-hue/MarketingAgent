@@ -243,6 +243,7 @@ describe("structure lint", () => {
         layers: [bg, title("h", "**Every** **word** **is** loud here")],
       },
       { id: "calm", duration: 4, layers: [bg, title("h", "One **word** matters here")] },
+      { id: "pair", duration: 4, layers: [bg, title("h", "Find it. **Fix it.**")] },
     ]);
     const found = lint(v).filter((f) => f.rule === "accent-overload");
     expect(found).toHaveLength(1);
