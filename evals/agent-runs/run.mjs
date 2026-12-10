@@ -75,13 +75,15 @@ function runAgent(cwd, prompt) {
 const ALLOWED =
   "Bash(marketingagent:*) Bash(ffmpeg:*) Bash(ffprobe:*) Bash(ls:*) Bash(cat:*) Bash(python3:*) Bash(node:*) Read Write Edit Glob Grep";
 const problems = [];
-/** The project folder: the run folder itself, or the one folder the agent made inside it. */
+/** The project folder: the run folder or a folder inside it, preferring the one that was rendered. */
 function projectDir(dir) {
-  if (existsSync(join(dir, "video.json"))) return dir;
+  const found = [];
+  if (existsSync(join(dir, "video.json"))) found.push(dir);
   for (const e of readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory() && existsSync(join(dir, e.name, "video.json"))) return join(dir, e.name);
+    if (e.isDirectory() && existsSync(join(dir, e.name, "video.json")))
+      found.push(join(dir, e.name));
   }
-  return null;
+  return found.find((d) => existsSync(join(d, "renders"))) ?? found[0] ?? null;
 }
 function judgePrompt(root0) {
   const found = [];

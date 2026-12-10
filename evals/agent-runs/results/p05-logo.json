@@ -1,0 +1,18 @@
+{
+  "id": "p05-logo",
+  "kind": "prompt",
+  "prompt": "Make a 5 second logo sting for a studio called Northwind.",
+  "dir": "/tmp/ma-run-p05-logo-Tzl6nv",
+  "seconds": 349,
+  "turns": 29,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent; marketingagent doctor 2>&1 | tail -20; marketingagent intake \\\"5 second logo sting for a studio called Northwind\\\" 2>&1 | hea",
+    "Bash: {\"command\":\"mkdir -p northwind && cd northwind && cat > mark.svg <<'E'\\n<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" viewBox=\\\"0 0 100 100\\\"><path d=\\\"M50 4 L62 38",
+    "Bash: {\"command\":\"mkdir -p /tmp/ma-run-p05-logo-Tzl6nv/nw && cd /tmp/ma-run-p05-logo-Tzl6nv/nw && cat > mark.svg <<'E'\\n<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" view",
+    "Bash: {\"command\":\"sed -i 's/\\\"at\\\": 1.6/\\\"at\\\": 2.5/; s/\\\"pack\\\": \\\"swiss-minimal\\\"/\\\"pack\\\": \\\"cinematic-dark\\\"/' video.json && marketingagent check --aspect all 2>&"
+  ],
+  "finalMessage": "The Northwind sting is rendered: 5.0 s with sound, in 16:9, 9:16 and 1:1 at 30 fps.\n\n- **16:9:** `/tmp/ma-run-p05-logo-Tzl6nv/nw/renders/16x9/northwind-master.mp4`\n- **9:16:** `/tmp/ma-run-p05-logo-Tzl6nv/nw/renders/9x16/northwind-master.mp4`\n- **1:1:** `/tmp/ma-run-p05-logo-Tzl6nv/nw/renders/1x1/northwind-master.mp4`\n\n**Choices.** I answered the intake myself and went with no voice or captions, which suits a sting.\n- **Look:** The `cinematic-dark` look, with a four-point star outline that draws on and then the NORTHWIND wordmark and a \"Design studio\" tagline.\n- **Placeholder mark:** I drew the star myself because you gave no logo. Swap in your real mark and re-run `logo`. The tagline is my placeholder too.\n- **Sound:** A 96 bpm C# minor `cinematic-tension` score, with a sonic-logo sound and sub-boom on the hit at 2.5 s. The reveal lands on that hit, and the lockup then holds for about 2.4 s.\n\n**Measurements.**\n- **Loudness:** \u221213.7 LUFS against a \u221214 target, true peak \u22122.2 dBTP against a \u22121 limit, 0 clipped samples.\n- **Sync:** Sound peaks sit 0.000 ms from the picture.\n- **Check:** 0 errors and 0 layout warnings in all three aspects. One copy note remains: it says opening on the name isn't a hook, which is unavoidable for a logo sting.\n- **Critique:** 0 errors, MA Score 93.9 on all three. I did not fill in or verify the rubric.\n- **Images I opened:** Only the 16:9 contact sheet and the onion-skin strip. The audio spectrogram and the 9:16 and 1:1 pictures I did not open, and",
+  "note": "Judged again by hand: the film is in nw/, check has 0 errors, three masters rendered. The first verdict looked at a stale video.json in the run folder."
+}
