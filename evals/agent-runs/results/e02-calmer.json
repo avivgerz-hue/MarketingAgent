@@ -1,0 +1,14 @@
+{
+  "id": "e02-calmer",
+  "kind": "edit",
+  "prompt": "Make it calmer and slower.",
+  "dir": "/tmp/ma-run-e02-calmer-z4cPJ7",
+  "seconds": 44,
+  "turns": 7,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || echo none) && marketingagent edit \\\"make it calmer and slower\\\" --dry-run\"}"
+  ],
+  "finalMessage": "I ran `marketingagent edit \"make it calmer and slower\"`. The film is calmer and slower now, but I haven't looked at the new draft frames and haven't run `critique`. The edit is saved as version 2, and `marketingagent restore 1` undoes it.\n\n- **Scene lengths:** the three main scenes went from 3.0 s to 4.32 s each, and the outro from 2.5 s to 3.6 s. The film now runs 15.2 s, up from 11.5 s.\n- **Motion:** the style's motion timings are slower, and the handheld camera shake is turned off.\n- **Audio settings:** music is set to calm at 100.8 bpm with lighter sound effects. There is no audio in this project yet, so these only apply if you add sound later.\n- **`check`:** 0 errors in both 16:9 and 9:16. It gave three `copy-one-idea` warnings, one each on \"say\", \"show\" and \"ship\", because each scene carries a headline, a caption and a step label. I left them alone.\n- **Drafts:** I rendered both aspects at 960x540 and 540x960. The files are `renders/16x9/hello-draft.mp4` and `renders/9x16/hello-draft.mp4`.\n\nNext steps:\n1. Run `marketingagent sheet --aspect 16:9` to check the pacing by eye.\n2. Render a master with `marketingagent render --master --aspect all`.\n3. Optionally add a soft voice and music track, in the order `voice`, `retime`, `music`, `snap`, `sfx`, `captions`, `mix`."
+}
