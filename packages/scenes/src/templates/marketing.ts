@@ -254,8 +254,8 @@ const productReveal = defineTemplate({
         layout: L(
           devBox,
           phone
-            ? box(3, 8, p.subhead ? 4 : 3, p.subhead ? 5 : 6)
-            : box(1, 12, p.subhead ? 4 : 3, p.subhead ? 5 : 6),
+            ? box(3, 8, p.subhead ? 4 : 3, p.subhead ? 4 : 5)
+            : box(1, 12, p.subhead ? 4 : 3, p.subhead ? 4 : 5),
           phone ? box(3, 8, 7, 6) : box(1, 12, 7, 6),
           { valign: "center", align: "center", social: true },
         ),
@@ -311,9 +311,9 @@ const featureCallout = defineTemplate({
         layer("visual", "device", clean({ kind, src: p.screenshot, screen: p.screen }), {
           layout: L(
             stacked ? box(2, 10, 2, 5) : visBox,
-            kind === "phone" ? box(3, 8, 2, 5) : box(1, 12, 2, 5),
+            kind === "phone" ? box(3, 8, 1, 3) : box(1, 12, 1, 3),
             undefined,
-            { valign: "center" },
+            { valign: "center", social: true },
           ),
           in: anim("slide", 0.1, {
             direction: "up",
@@ -330,8 +330,9 @@ const featureCallout = defineTemplate({
           "shape",
           { kind: "rect", fill: "surface", radius: 0.14 },
           {
-            layout: L(stacked ? box(5, 4, 2, 4) : visBox, box(3, 8, 2, 4), undefined, {
+            layout: L(stacked ? box(5, 4, 2, 4) : visBox, box(3, 8, 1, 3), undefined, {
               valign: "center",
+              social: true,
             }),
             in: anim("pop", 0, { duration: 0.6 }),
           },
@@ -343,9 +344,9 @@ const featureCallout = defineTemplate({
           {
             layout: L(
               stacked ? box(6, 2, 3, 2) : visBox.col === 1 ? box(2, 3, 5, 6) : box(8, 3, 5, 6),
-              box(5, 4, 3, 2),
+              box(5, 4, 1, 3),
               undefined,
-              { align: "center", valign: "center", overlap: true },
+              { align: "center", valign: "center", overlap: true, social: true },
             ),
             in: anim("pop", 0.25, { duration: 0.6 }),
           },
@@ -361,9 +362,9 @@ const featureCallout = defineTemplate({
           align,
           layout: L(
             stacked ? box(2, 10, 7, 1) : { ...textBox, row: baseRow, rows: 1 },
-            box(1, 12, 7, 1),
+            box(1, 12, 4, 1),
             undefined,
-            { valign: "end" },
+            { valign: "end", social: true },
           ),
           in: enter(0.4),
         }),
@@ -380,9 +381,9 @@ const featureCallout = defineTemplate({
         maxLines: 3,
         layout: L(
           stacked ? box(2, 10, 8, 2) : { ...textBox, row: baseRow + 1, rows: p.body ? 3 : 5 },
-          box(1, 12, 8, 2),
+          box(1, 12, 5, 2),
           undefined,
-          { valign: p.body ? "end" : "center" },
+          { valign: p.body ? "end" : "center", social: true },
         ),
         in: enter(0.5),
       }),
@@ -396,9 +397,9 @@ const featureCallout = defineTemplate({
           maxLines: 5,
           layout: L(
             stacked ? box(3, 8, 10, 2) : { ...textBox, row: baseRow + 4, rows: 3 },
-            box(1, 12, 10, 2),
+            box(1, 12, 7, 1),
             undefined,
-            { valign: "start" },
+            { valign: "start", social: true },
           ),
           in: enter(1),
         }),
