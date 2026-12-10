@@ -1,0 +1,14 @@
+{
+  "id": "e06-shorter",
+  "kind": "edit",
+  "prompt": "Make it about two seconds shorter.",
+  "dir": "/tmp/ma-run-e06-shorter-bbjAtQ",
+  "seconds": 17,
+  "turns": 7,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent; marketingagent edit \\\"shorter by 2 seconds\\\" --dry-run 2>&1 | head -60)\"}"
+  ],
+  "finalMessage": "I shortened the film from 10.5 s to 8.5 s. I haven't rendered it or run the critique, so I haven't looked at the result.\n\nI used `marketingagent edit \"shorter by 2 seconds\"`. It trimmed each scene a little instead of cutting one:\n\n| Scene | Before | After |\n|---|---|---|\n| say | 3.0 s | 2.46 s |\n| show | 3.0 s | 2.46 s |\n| ship | 3.0 s | 2.46 s |\n| outro | 2.5 s | 2.13 s |\n\nThe edit is saved as version 2, and `marketingagent restore 1` undoes it. The copy, layout and style are unchanged.\n\n`marketingagent check --aspect all` found 0 errors on 9:16, and the 16:9 result was cut off in the output I read, so I haven't confirmed it. The check did flag `hold-too-short` warnings on the 9:16 version, which means the text now sits still for less than the time needed to read it twice. For example, each headline holds for about 1.2 s and needs 1.5 s. The three main scenes also draw a `copy-one-idea` warning, which is about their copy, not their length.\n\nSince there's no audio in the project, nothing needed re-timing. If you'd rather keep the text readable, I could cut the \"01 / 03\" step labels and trim a few words. I could also take the 2 seconds from just the outro and one scene so the others stay at full length. I can also render a draft so you can judge the pace yourself."
+}
