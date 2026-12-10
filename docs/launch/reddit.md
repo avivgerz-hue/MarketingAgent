@@ -21,7 +21,7 @@ Things I care about:
 
 Honest limits: our own quality score averages 67.5 over 48 test briefs, a 30 second master with motion
 blur takes about 8.5 minutes on a 4 core laptop, and it cannot hear its own audio, so sound is checked
-from measurements. Films from the examples folder are in the first release.
+from measurements.
 
 Repo and videos: https://github.com/avivgerz-hue/marketingagent
 Feedback on failures is the most useful thing you can send.
