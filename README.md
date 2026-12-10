@@ -1,71 +1,129 @@
 # MarketingAgent
 
-An open-source skill that lets your AI coding agent make professional animated videos from a
-one-line prompt. It runs entirely on your own machine and costs nothing: no accounts, no API
-keys, no network calls when it renders.
+**Your AI coding agent can now make real animated videos. One line in, a film out. Free, offline, no API keys.**
 
-## Features
+[![Showreel](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/showreel.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/showreel.mp4)
 
-- **Free and local**: every model and library is permissive, and a render needs no network.
-- **Deterministic**: the same video.json and seed give the same frames and the same audio.
-- **Real material**: films from your own app, screenshots, logo, brand and repository.
-- **One command per job**: each step is a CLI command with `--json` output, for any agent.
-- **A real eye**: it draws strips, graphs and attention maps so the agent can look at its work.
-- **Runs on a laptop**: a CPU is enough, a GPU only makes it faster.
+*The showreel (60 seconds, click for the full video). Every film in it was made by an agent using this skill.*
+
+MarketingAgent is an Agent Skill: a `SKILL.md` and a command line that teach Claude Code, Codex, Cursor,
+Gemini CLI or OpenCode to work like a motion designer. The agent plans a concept, writes the scenes,
+generates a voiceover, music and sound effects on your machine, renders drafts, looks at contact
+sheets, fixes what is wrong and masters the film. Nothing leaves your computer.
+
+## One prompt, twelve styles
+
+The same scene, with only `style.pack` changed. Any genre can wear any style.
+
+[![One prompt, twelve styles](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/twelve-styles.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/twelve-styles.mp4)
+
+Swiss Minimal, Cinematic Dark, Editorial Serif, Flat Explainer, Neo Brutalist, Paper Cutout,
+Playful Cartoon, Retro Synthwave, Soft Gradient SaaS, Terminal Code, Whiteboard Sketch and Y2K Chrome.
+
+## Quickstart
+
+1. **Install it.** You need Node 22 or newer, FFmpeg and Chrome or Chromium.
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/avivgerz-hue/marketingagent/main/scripts/install.sh | sh
+   ```
+
+   On Windows, use `scripts/install.ps1` from a PowerShell prompt. The installer clones the repository to
+   `~/.marketingagent`, builds it, puts `marketingagent` on your path and installs the skill into your
+   agents. `marketingagent doctor --fix` installs what is missing.
+
+2. **Ask your agent.** Open it in an empty folder and say:
+
+   > Use the marketingagent skill. Make a 20 second launch video for Tessera, a calendar app that fits your week for you.
+
+3. **Look at the result.** The agent asks a few questions (or answers them itself), then writes the film
+   to `renders/`. Say "make it punchier" or "switch to Retro Synthwave and make it vertical" and it
+   edits the film as a versioned patch, re-rendering only the scenes that changed.
+
+Sound (voice, music, sound effects, captions) needs one model download, about 350 MB:
+`marketingagent doctor --audio --install-models`. A silent film needs nothing extra.
+
+## Edits are patches
+
+Every change to `video.json` is a version. `marketingagent versions`, `restore <v>` and `diff <a> <b>`
+(a side by side sheet of the pictures plus the fields and scenes that changed) are the undo. The
+vocabulary of requests the tool understands, "punchier", "calmer", "new CTA", "shorter by 5 seconds"
+and 30 more, is in [the edits reference](skills/marketingagent/references/edits.md).
+
+[![Three versions](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.mp4)
+
+*One film, then "make it punchier", then "switch to Retro Synthwave and make it vertical".*
 
 ## What it makes
 
-Launch and marketing videos, app demos with a moving cursor and auto zoom, flat and whiteboard
-explainers, kinetic typography, vertical shorts with captions, animated charts, code
-walkthroughs, logo stings, and a launch film from any repository.
+| Genre | What you get |
+| --- | --- |
+| Product launch | Hook, problem, product reveal, features, call to action |
+| App demo | A real app, driven and recorded, with cursor and auto zoom |
+| Explainer | Flat or whiteboard scenes that build one idea at a time |
+| Kinetic type | Words as the whole picture, cut to the beat |
+| Vertical short | 9:16 with captions kept clear of platform UI |
+| Logo sting | A mark that draws on, with a sonic logo |
+| Code walkthrough | Real code, highlighted line by line |
+| Data story | Charts that animate toward one number |
+| Trailer | Cuts, stingers and a drop |
+| Comedy | A setup and a turn, with timing |
+| Invitation | Who, what, when and where, nothing else |
 
-## Try it
-
-```json
-{
-  "meta": { "fps": 30, "aspects": ["16:9"] },
-  "style": { "pack": "swiss-minimal" },
-  "scenes": [
-    { "template": "hero-title", "duration": 4,
-      "params": { "title": "Meet **Orbit**" } }
-  ]
-}
-```
-
-```console
-$ marketingagent check
-16:9: ok (0 errors, 0 warnings)
-9:16: ok (0 errors, 0 warnings)
-```
+Start from real material instead of a prompt:
 
 ```bash
-pnpm install && pnpm build
-alias marketingagent="node $PWD/packages/cli/bin/marketingagent.mjs"
-marketingagent doctor                     # check your machine
-marketingagent init "My Film" --dir film && cd film
-marketingagent render --draft --aspect all
-marketingagent sheet                      # a contact sheet to look at
-marketingagent render --master --aspect all
+marketingagent repo ./my-project            # a 30 second film and a 15 second short from a repository
+marketingagent capture ./site --flow flow.yaml    # a web app, driven and recorded
+marketingagent screens ./shots/*.png        # a demo from screenshots
+marketingagent brand --from https://example.com   # colors and type from a site (authoring time only)
+marketingagent logo logo.svg                # a logo sting
 ```
 
-Start from real material instead:
+## What makes it different
 
-```bash
-marketingagent repo ./my-project          # a 30 second film and a 15 second short
-marketingagent capture ./site --flow flow.yaml   # a web app, driven and recorded
-marketingagent screens ./shots/*.png      # a demo from screenshots
-marketingagent brand --from https://example.com
-marketingagent logo logo.svg              # a logo sting
-```
+- **Free and local.** No accounts, no credits, no network at render time. Every dependency and model is
+  MIT, Apache 2.0, BSD, ISC, OFL or CC0, and `pnpm check:licenses` fails CI otherwise.
+- **Deterministic.** The same `video.json` and seed give the same frames on the same toolchain. Animations
+  are pure functions of time, and a linter enforces that.
+- **An eye, not only a renderer.** `marketingagent critique` draws motion strips, attention maps, graphs and
+  a spectrogram, because an agent cannot watch a video.
+- **Works on a laptop.** A CPU is enough. A 30 second draft takes about 30 seconds on 4 cores, and a
+  master without motion blur about 3 minutes (with blur about 8.5 minutes).
+  See [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for every number.
+- **Agent agnostic.** Every capability is a CLI command with `--json` output.
 
-Sound (voice, music, effects, captions, a mastered mix) needs one model download:
-`marketingagent doctor --install-models`. You need Node 22 or newer, pnpm, Chrome or Chromium and
-FFmpeg. `doctor` tells you what is missing and how to install it. The roadmap is in
-[docs/ROADMAP.md](docs/ROADMAP.md) and what works today is in [docs/PROGRESS.md](docs/PROGRESS.md).
+## How it compares
 
-## For contributors and agents
+| | MarketingAgent | Remotion | Motion Canvas / Revideo | Hosted AI video tools |
+| --- | --- | --- | --- | --- |
+| You write | One sentence, to an agent | React code | TypeScript code | A prompt in a web app |
+| Runs | On your machine | On your machine or their cloud | On your machine | In their cloud |
+| Cost | Free | Free for individuals and small teams, a company license above that | Free (MIT) | Subscription or credits |
+| Sound | Voice, music and effects included | You bring it | You bring it | Varies |
+| Output is | A `video.json` you can read, diff and restore | A React project | A TypeScript project | A rendered video |
 
-Start with [AGENTS.md](AGENTS.md), then [docs/SPEC.md](docs/SPEC.md). The licensing rules are in
-[LICENSES.md](LICENSES.md).
+Remotion, Motion Canvas and Revideo are fine tools for a developer who wants to write animation by hand,
+and MarketingAgent does not replace them. See [Remotion's license](https://www.remotion.dev/docs/license),
+[Motion Canvas](https://motioncanvas.io) and [Revideo](https://github.com/redotvideo/revideo). The render
+engine here is [HyperFrames](https://github.com/heygen-com/hyperframes), an open source HTML to video renderer.
+Check each project's current terms before you decide.
+
+## How good is it, honestly
+
+We judge our own films with `marketingagent critique` on 48 briefs, and a change that lowers a brief's
+score fails CI. The mean MA Score is **67.5 out of 100** (best 91.9, worst 41.1). Vertical shorts are the weakest
+genre at 47.9, and whiteboard, comedy and title films the strongest. That score is a regression guard
+we wrote, not proof that the films are good, and it cannot hear. Per genre results and the bad film museum (films we broke on purpose to
+prove the rules catch them) are on the [evals page](https://avivgerz-hue.github.io/marketingagent/evals.html).
+`docs/PERFORMANCE.md` lists what is slower than we want.
+
+## Docs and contributing
+
+The [documentation site](https://avivgerz-hue.github.io/marketingagent/) is built from this repository.
+Add a style pack with `marketingagent styles add <git url or folder>`. Read [CONTRIBUTING.md](CONTRIBUTING.md)
+for the checklists (style pack, genre, component) and [AGENTS.md](AGENTS.md) for the rules. Security issues:
+[SECURITY.md](SECURITY.md). What the tool does and does not send anywhere: [PRIVACY.md](PRIVACY.md).
+Roadmap: [docs/ROADMAP.md](docs/ROADMAP.md). What works today: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 Released under the MIT license.
