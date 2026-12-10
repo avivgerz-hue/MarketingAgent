@@ -2,8 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -48,11 +49,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm build
+
       - name: Doctor
         run: node packages/cli/bin/marketingagent.mjs doctor
         continue-on-error: true # informational here; the tests below are the gate
-
-      - run: pnpm build
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

@@ -14,7 +14,10 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 
 ## The first five minutes: a decision tree
 
-1. **Is the machine ready?** `marketingagent doctor`. Any `[fail]`: show the `fix:` lines and stop.
+1. **Is the machine ready?** `marketingagent doctor`. Any `[fail]`: run `marketingagent doctor --fix` (it installs FFmpeg,
+   a browser and pnpm with the system package manager, never Node, never asks for a password) and look again; what it
+   cannot do it lists with the exact line to run. If `marketingagent` is not found at all, the tool is not installed:
+   `references/install.md`.
    Sound is checked separately: `marketingagent doctor --audio` says whether the voice model is installed
    (`doctor --install-models` fetches it once, 350 MB). A silent film needs none of it.
 2. **What did the user ask for?** Run `marketingagent intake "<their brief>"`. It says what the brief
@@ -167,6 +170,7 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | Voice, several speakers and lip sync, punchlines, music, sound effects, mix | `references/audio.md` |
 | Judging and fixing a film | `references/critique.md` |
 | Changing a finished film, versions, undo | `references/edits.md` |
+| Installing, fixing the machine, other agents | `references/install.md` |
 | Something failed | `references/troubleshooting.md` |
 | Raw HTML compositions | `references/composition-format.md` |
 | What works and what does not | `references/status.md` |

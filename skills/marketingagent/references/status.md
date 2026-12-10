@@ -68,6 +68,7 @@ user about anything marked **not built**, and offer the closest thing that works
 | Three creative directions for a brief, checked and picked into `video.json`: `concepts` | works. The tool gives structure and validation; **you write the words** (`references/director.md`) |
 | A concept board of 6 to 9 captioned keyframes per concept, real scenes and pack: `storyboard` | works |
 | Scene timing from the voice, in one command: `retime` | works |
+| One line installers, `install-skill` for Claude Code, Codex, Cursor, Gemini CLI and OpenCode, `doctor --fix`, clip cache size limit (`cache`) | works (files written and tested; **not tested on a running copy of each agent**, and the Windows installer is **not tested on Windows**) |
 | Plain request edits that change only what was asked, with a change guard on scene hashes, saved versions, `versions`, `diff`, `restore`: `edit` (`references/edits.md`) | works |
 | Best of N for one scene (other templates for the same words, tones, layouts, exits), scored and drawn: `variants` | works |
 | Copy craft: filler, passive voice, jargon, repeated words, line breaks, hook speed and length, call to action, word budget, one idea per scene: in `check` and `copy` | works |
