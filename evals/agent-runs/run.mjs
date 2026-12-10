@@ -90,8 +90,6 @@ function judgePrompt(root0) {
   const check = ma(dir, "check");
   if (check.status !== 0)
     found.push(`check failed: ${JSON.stringify(check.doc?.data ?? check.doc).slice(0, 400)}`);
-  const lint = ma(dir, "lint");
-  if (lint.doc && lint.doc.ok === false) found.push("lint reported problems");
   const rendered = existsSync(join(dir, "renders"));
   if (!rendered) found.push("nothing was rendered");
   return found;
