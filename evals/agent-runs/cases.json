@@ -1,0 +1,56 @@
+{
+  "prompts": [
+    {
+      "id": "p01-launch-app",
+      "text": "Make a 20 second launch video for Tessera, a calendar app that fits your week for you."
+    },
+    {
+      "id": "p02-explainer",
+      "text": "Make a 30 second explainer about how a heat pump works, calm and clear."
+    },
+    {
+      "id": "p03-vertical",
+      "text": "Make a 15 second vertical teaser for a coffee subscription called Ember."
+    },
+    {
+      "id": "p04-kinetic",
+      "text": "Make a 10 second kinetic typography film that says: Ship small. Ship often."
+    },
+    { "id": "p05-logo", "text": "Make a 5 second logo sting for a studio called Northwind." },
+    {
+      "id": "p06-testimonial",
+      "text": "Make a 20 second testimonial video for Ledgerly, an invoicing tool, with one customer quote."
+    },
+    {
+      "id": "p07-retro",
+      "text": "Make a 15 second retro synthwave style promo for a new album called Neon Tides."
+    },
+    {
+      "id": "p08-event",
+      "text": "Make a 15 second invitation video for a rooftop product night on June 12 at 7pm."
+    },
+    {
+      "id": "p09-stats",
+      "text": "Make a 20 second video about our year: 40 customers, 3 countries, 1 team."
+    },
+    {
+      "id": "p10-silent",
+      "text": "Make a silent 10 second looping brand animation for Fernly, a plant shop."
+    }
+  ],
+  "edits": [
+    { "id": "e01-punchier", "text": "Make it punchier." },
+    { "id": "e02-calmer", "text": "Make it calmer and slower." },
+    { "id": "e03-title", "text": "Change the title to Hello again." },
+    { "id": "e04-style", "text": "Switch to the Retro Synthwave style." },
+    { "id": "e05-vertical", "text": "Make a vertical version for social." },
+    { "id": "e06-shorter", "text": "Make it about two seconds shorter." },
+    { "id": "e07-warmer", "text": "Use warmer colors." },
+    { "id": "e08-bigger", "text": "Make the text bigger." },
+    { "id": "e09-music", "text": "Remove the music and keep it silent." },
+    {
+      "id": "e10-undo",
+      "text": "Make it punchier, then undo that and go back to the first version."
+    }
+  ]
+}
