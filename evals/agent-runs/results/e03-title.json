@@ -2,10 +2,13 @@
   "id": "e03-title",
   "kind": "edit",
   "prompt": "Change the title to Hello again.",
-  "dir": "/tmp/ma-run-e03-title-p11rBd",
-  "seconds": 13,
+  "dir": "/tmp/ma-run-e03-title-50UQ46",
+  "seconds": 19,
   "turns": 7,
-  "passed": false,
-  "problems": ["no new version was recorded"],
-  "finalMessage": "I changed `meta.title` in `video.json` from \"Say it. Show it. Ship it.\" to \"Hello again\".\n\nI didn't run `marketingagent check` or render the film. The check command needed an approval I didn't get, so it never ran. I haven't looked at the file for any other mention of the old title. A search for \"title\" found only `meta.title` and the `title` component entries, and I left those alone."
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || echo none); marketingagent edit \\\"change the title to Hello again\\\" --dry-run 2>&1 | head -50\"}"
+  ],
+  "finalMessage": "I changed the title on screen to \"Hello again\" with `marketingagent edit`. I haven't run `check` or rendered it, so the new title hasn't been checked or looked at.\n\n- **What changed:** the headline of the first scene, `say`, went from \"Say it**.**\" to \"Hello again\". The other three scenes keep their picture exactly.\n- **`meta.title`:** it is still \"Say it. Show it. Ship it.\". That field is only the file name, and the edit tool leaves it alone. I can change it too if you want the file name to match.\n- **Undo:** the edit is saved as version 2, and `marketingagent restore 1` undoes it.\n\nThe `renders/` folder holds older renders that still show the old title. I can run `check` and `render --draft` next if you want to see the change."
 }
