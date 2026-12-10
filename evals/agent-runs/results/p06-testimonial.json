@@ -1,0 +1,21 @@
+{
+  "id": "p06-testimonial",
+  "kind": "prompt",
+  "prompt": "Make a 20 second testimonial video for Ledgerly, an invoicing tool, with one customer quote.",
+  "dir": "/tmp/ma-run-p06-testimonial-GZNYCN",
+  "seconds": 922,
+  "turns": 76,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || ls); marketingagent doctor --audio 2>&1 | tail -20; marketingagent intake \\\"20 second testimonial video for Ledgerly, an in",
+    "Bash: {\"command\":\"cat > /tmp/claude-0/s/903443600333/scratchpad/fill.py <<'E'\\nimport json\\nd=json.load(open('concepts.json'))\\ndef L(*t):return [{\\\"text\\\":x.lstrip('",
+    "Bash: {\"command\":\"sed -i 's/\\\"hook\\\": \\\"Never chase invoices again\\\"/X/; s/Maya Ortiz, freelance designer, uses Ledgerly\\\\./Maya Ortiz uses Ledgerly./; s/Ledgerly. Ma",
+    "Bash: {\"command\":\"python3 - <<'E'\\nimport json\\nd=json.load(open('concepts.json'))\\nfor c in d['concepts']:\\n    if c['id']=='transformation':\\n        for s in c['sc",
+    "Bash: {\"command\":\"sed -i 's/\\\"I\\\"/\\\"Get\\\"/; s/\\\"get\\\"/\\\"me\\\"/; s/I get paid\\\\./Get me paid./' /tmp/claude-0/s/903443600333/scratchpad/fix2.py && sed -i \\\"s/\\\\\\\"paid\\\\",
+    "Bash: {\"command\":\"sed -i '268s/cinematic-dark/swiss-minimal/' concepts.json && marketingagent concepts --check\"}",
+    "Bash: {\"command\":\"cat > /tmp/claude-0/s/903443600333/scratchpad/fix3.py <<'E'\\nimport json\\nd=json.load(open('video.json'))\\nd['captions']={\\\"style\\\":\\\"word-highlight",
+    "Bash: {\"command\":\"marketingagent templates show cta-end-card | sed -n '/Example/,$p' | head -20\"}"
+  ],
+  "finalMessage": "I made the 20 second Ledgerly testimonial in 16:9 and 9:16, with a synthetic voice, music and sound effects.\n\n- 16:9: `/tmp/ma-run-p06-testimonial-GZNYCN/my-film/exports/ledgerly-16x9.mp4`\n- 9:16: `/tmp/ma-run-p06-testimonial-GZNYCN/my-film/exports/ledgerly-9x16.mp4`\n- Concept board with the three directions: `/tmp/ma-run-p06-testimonial-GZNYCN/storyboard.png`\n\n**The quote is invented.** I wrote \"I used to chase invoices for weeks. Now clients pay in days, and I never send a reminder.\" and credited it to \"Maya Ortiz, freelance designer\". Replace both with a real customer's words and name before publishing. The closing button says \"Try Ledgerly\" with no URL, because I didn't want to make one up.\n\n**Choices**\n- **Concept:** \"Chasing Stops\" won. It's the only one of the three that carries the customer's quote word for word, so it reads as a testimonial. The other two paraphrased it.\n- **Look and sound:** neo-brutalist kinetic type, voice `af_heart`, minimal-techno music at 132 bpm.\n- **Captions:** I turned the burned-in captions off. They collided with the opening text, and the big type already shows the spoken words.\n\n**Measurements**\n- **Length and loudness:** 20.00 s exactly. The mix is -14.1 LUFS with a true peak of -1.4 dBTP and no clipped samples.\n- **Voice and music:** the voice sits 10.3 dB above the music. All 33 words stay in sync with the voice, with 10 ms average drift.\n- **Errors:** `check` and `critique` show 0 errors in both aspects.\n- **Warnings:** about 9 warnin"
+}
