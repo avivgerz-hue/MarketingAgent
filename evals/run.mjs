@@ -8,6 +8,7 @@
  *   pnpm eval --subset full        all 40 briefs
  *   pnpm eval --only a,b           named briefs
  *   pnpm eval:accept               raise the baseline to this run (never lowers a score)
+ *   node evals/run.mjs --accept-new [--only ids]   record briefs that are not in the baseline yet, change nothing else
  *   node evals/run.mjs --accept --reuse-latest   accept the last run in evals/results/latest.json without rerunning
  *
  * See evals/README.md for the score and its weights.
@@ -47,6 +48,8 @@ if (!["quick", "full"].includes(subset)) {
 }
 const only = option("only")?.split(",");
 const accept = flag("accept");
+// adds briefs that have no baseline entry yet and changes nothing else, so new briefs can be recorded while old ones are being fixed
+const acceptNew = flag("accept-new");
 const noAudio = flag("no-audio");
 const keep = flag("keep");
 const reuse = flag("reuse-latest");
@@ -257,6 +260,20 @@ if (regressions.length) {
       console.log(`  ${r.id}: ${g.metric} was ${g.was}, now ${g.is} (tolerance ${g.tolerance})`);
 }
 
+if (acceptNew) {
+  if (legacy) {
+    console.error("A legacy run cannot be accepted into the baseline.");
+    process.exit(1);
+  }
+  const next = { ...baseline, version: 1, tolerances: TOLERANCES, briefs: { ...baseline.briefs } };
+  for (const id of fresh) next.briefs[id] = current[id];
+  next.briefs = Object.fromEntries(
+    Object.entries(next.briefs).sort(([a], [b]) => a.localeCompare(b)),
+  );
+  writeFileSync(baselineFile, `${JSON.stringify(next, null, 1)}\n`);
+  console.log(`\nRecorded ${fresh.length} new briefs in evals/baseline.json. Existing entries are unchanged.`);
+  process.exit(0);
+}
 if (accept) {
   if (regressions.length) {
     console.error("\nRefusing to accept: the baseline only moves up. Fix the regressions first.");

@@ -1,0 +1,72 @@
+# Baseline eval at the start of M11 (HEAD of M10), 48 briefs, run in two parts after a machine restart
+
+## Part 1 (17 briefs)
+app-demo-fernly                   score  80.9  hook   100 message  62.3 rhythm  58.1 sound   100  errors 0  warnings 1  400 s
+app-demo-fieldnotes               score  76.3  hook   100 message  92.8 rhythm  59.5 sound   100  errors 0  warnings 0  60 s
+app-demo-ledgerly                 score  77.7  hook   100 message    52 rhythm  47.5 sound   100  errors 0  warnings 4  73 s
+app-demo-northwind                score  63.1  hook   100 message    37 rhythm    60 sound   100  errors 0  warnings 9  125 s
+app-demo-pulsebeat                score  67.7  hook   100 message    45 rhythm  47.5 sound   100  errors 0  warnings 9  159 s
+app-demo-tessera                  score    75  hook   100 message  74.7 rhythm    60 sound   100  errors 0  warnings 1  71 s
+code-walkthrough-fernly           score  53.7  hook    80 message    85 rhythm  34.1 sound   100  errors 0  warnings 14  86 s
+code-walkthrough-ledgerly         score  74.2  hook    80 message    69 rhythm  38.1 sound   100  errors 0  warnings 7  98 s
+code-walkthrough-northwind        score  59.5  hook    80 message    61 rhythm  33.4 sound   100  errors 0  warnings 14  114 s
+code-walkthrough-pulsebeat        score  62.9  hook    80 message    37 rhythm  39.2 sound   100  errors 6  warnings 8  100 s
+code-walkthrough-tessera          score    73  hook    80 message    85 rhythm  37.5 sound   100  errors 0  warnings 4  50 s
+comedy-lumen                      score  87.5  hook    60 message   100 rhythm    65 sound   100  errors 0  warnings 6  55 s
+data-story-fernly                 score  71.4  hook    80 message    69 rhythm  33.5 sound   100  errors 0  warnings 2  71 s
+data-story-ledgerly               score  67.1  hook    80 message    37 rhythm  42.3 sound   100  errors 0  warnings 4  92 s
+data-story-northwind              score  67.2  hook    80 message    37 rhythm  39.1 sound   100  errors 0  warnings 9  90 s
+data-story-pulsebeat              score  67.5  hook    80 message    37 rhythm  38.8 sound   100  errors 0  warnings 18  122 s
+data-story-tessera                score  70.2  hook    80 message    61 rhythm  48.1 sound   100  errors 0  warnings 3  51 s
+
+## Part 2 (31 briefs)
+explainer-fernly                  score  62.1  hook    80 message    85 rhythm  39.9 sound  99.3  errors 0  warnings 9  76 s
+explainer-ledgerly                score  59.9  hook    80 message    37 rhythm  39.7 sound   100  errors 2  warnings 9  43 s
+explainer-northwind               score  65.4  hook    80 message    61 rhythm  37.6 sound   100  errors 0  warnings 12  142 s
+explainer-pulsebeat               score    48  hook    80 message    37 rhythm  29.3 sound   100  errors 6  warnings 20  76 s
+explainer-tessera                 score  73.4  hook    80 message    69 rhythm  38.4 sound   100  errors 0  warnings 2  46 s
+invitation-lumen                  score  70.6  hook   100 message    85 rhythm  32.8 sound   100  errors 0  warnings 4  29 s
+kinetic-type-fernly               score  66.1  hook   100 message    85 rhythm    68 sound   100  errors 1  warnings 4  30 s
+kinetic-type-ledgerly             score  75.6  hook   100 message    45 rhythm  61.2 sound  96.7  errors 0  warnings 6  35 s
+kinetic-type-northwind            score  71.7  hook   100 message    69 rhythm  93.5 sound   100  errors 0  warnings 11  45 s
+kinetic-type-pulsebeat            score  79.3  hook   100 message    69 rhythm  77.6 sound  96.7  errors 0  warnings 9  92 s
+kinetic-type-tessera              score  75.7  hook   100 message    85 rhythm  93.5 sound   100  errors 0  warnings 8  40 s
+logo-sting-fernly                 score  70.9  hook    80 message    85 rhythm  71.9 sound   100  errors 1  warnings 2  8 s
+logo-sting-ledgerly               score  81.2  hook    80 message    85 rhythm  73.8 sound  96.7  errors 0  warnings 2  20 s
+logo-sting-northwind              score  67.9  hook    80 message    85 rhythm  69.1 sound   100  errors 2  warnings 5  7 s
+logo-sting-pulsebeat              score  69.3  hook    80 message    85 rhythm  68.6 sound  96.7  errors 2  warnings 4  7 s
+logo-sting-tessera                score    82  hook    80 message    85 rhythm  65.1 sound   100  errors 0  warnings 2  23 s
+product-launch-fernly             score  89.4  hook   100 message  84.3 rhythm  68.1 sound  99.7  errors 0  warnings 1  48 s
+product-launch-ledgerly           score  71.3  hook   100 message    37 rhythm    68 sound  95.2  errors 0  warnings 9  61 s
+product-launch-northwind          score  68.9  hook   100 message  40.5 rhythm  67.2 sound  97.8  errors 0  warnings 10  88 s
+product-launch-pulsebeat          score  55.4  hook   100 message    38 rhythm  60.2 sound  97.6  errors 2  warnings 9  125 s
+product-launch-tessera            score  78.1  hook   100 message  88.3 rhythm  83.1 sound  97.2  errors 0  warnings 4  48 s
+repo-fieldnotes                   score    85  hook   100 message    87 rhythm    65 sound  80.5  errors 0  warnings 2  34 s
+repo-pocket                       score  78.4  hook   100 message  87.9 rhythm    65 sound  80.5  errors 0  warnings 4  29 s
+title-lumen                       score  86.8  hook   100 message  95.1 rhythm  65.2 sound   100  errors 0  warnings 1  54 s
+trailer-lumen                     score  86.7  hook  85.8 message  73.3 rhythm  77.6 sound   100  errors 0  warnings 1  131 s
+vertical-short-fernly             score  52.5  hook   100 message     2 rhythm  73.1 sound  96.7  errors 8  warnings 5  39 s
+vertical-short-ledgerly           score  63.4  hook   100 message    37 rhythm  87.5 sound  96.7  errors 0  warnings 18  41 s
+vertical-short-northwind          score  47.1  hook   100 message     2 rhythm   100 sound  96.7  errors 2  warnings 45  47 s
+vertical-short-pulsebeat          score  41.1  hook   100 message     2 rhythm  87.5 sound  96.7  errors 8  warnings 49  85 s
+vertical-short-tessera            score  51.2  hook   100 message    18 rhythm  99.7 sound  96.7  errors 1  warnings 28  36 s
+whiteboard-lumen                  score  91.9  hook  96.4 message   100 rhythm  53.7 sound   100  errors 0  warnings 0  23 s
+
+31 briefs in 1610 s. Mean MA Score 69.9.
+Mean sub-scores: hook 93.0, message 62.7, rhythm 67.1, sound 97.4.
+New briefs (not in the baseline): invitation-lumen, title-lumen, trailer-lumen, whiteboard-lumen
+Improved: explainer-fernly 60.9 to 62.1, kinetic-type-northwind 61.8 to 71.7, kinetic-type-tessera 65.8 to 75.7, logo-sting-northwind 64.6 to 67.9, logo-sting-pulsebeat 66.1 to 69.3, product-launch-northwind 62.6 to 68.9, product-launch-tessera 72.6 to 78.1, vertical-short-ledgerly 47.8 to 63.4, vertical-short-northwind 42.3 to 47.1
+
+REGRESSIONS against evals/baseline.json:
+  kinetic-type-pulsebeat: lintWarnings was 1, now 3 (tolerance 0)
+  kinetic-type-pulsebeat: checkWarnings was 5, now 6 (tolerance 0)
+  product-launch-fernly: lintWarnings was 0, now 1 (tolerance 0)
+  product-launch-ledgerly: score was 75.6, now 71.3 (tolerance 1)
+  product-launch-ledgerly: lintWarnings was 1, now 3 (tolerance 0)
+  product-launch-ledgerly: checkWarnings was 4, now 6 (tolerance 0)
+  product-launch-ledgerly: energyDistance was 0.525, now 0.579 (tolerance 0.03)
+  product-launch-pulsebeat: lintWarnings was 4, now 5 (tolerance 0)
+  vertical-short-fernly: score was 57.3, now 52.5 (tolerance 1)
+  vertical-short-fernly: cutOnBeatMs was 19.6, now 60.4 (tolerance 10)
+  vertical-short-pulsebeat: lintErrors was 2, now 8 (tolerance 0)
+  vertical-short-tessera: lintWarnings was 10, now 17 (tolerance 0)
