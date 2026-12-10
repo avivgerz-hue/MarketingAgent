@@ -1,0 +1,20 @@
+{
+  "id": "p03-vertical",
+  "kind": "prompt",
+  "prompt": "Make a 15 second vertical teaser for a coffee subscription called Ember.",
+  "dir": "/tmp/ma-run-p03-vertical-TUKI5y",
+  "seconds": 431,
+  "turns": 42,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || ls; marketingagent doctor 2>&1 | head -30; marketingagent intake \\\"15 second vertical teaser for a coffee subscription call",
+    "Bash: {\"command\":\"cd /tmp/ma-run-p03-vertical-TUKI5y; S=.claude/skills/marketingagent/references; cat $S/genres/vertical-short.md | head -60; marketingagent genres pl",
+    "Bash: {\"command\":\"cd /tmp/ma-run-p03-vertical-TUKI5y; cat concepts.json | head -150; for t in hook-card beat-card big-number loop-card; do marketingagent templates sh",
+    "Bash: {\"command\":\"mkdir -p /tmp/claude-0/s/634522749196/scratchpad && cat > /tmp/claude-0/s/634522749196/scratchpad/fill.py <<'EOF'\\nimport json\\np='/tmp/ma-run-p03-v",
+    "Bash: {\"command\":\"cd /tmp/ma-run-p03-vertical-TUKI5y; P=/tmp/claude-0/s/634522749196/scratchpad/fill.py; sed -i \\\"s/'Most bags sit on a shelf for months.'/'Shelf bags",
+    "Bash: {\"command\":\"cd /tmp/ma-run-p03-vertical-TUKI5y; sed -i \\\"s/'Most bags sit on a shelf for months.'/'Shelf bags are months old.'/; s/'Before: the same sad jar of ",
+    "Bash: {\"command\":\"cd /tmp/ma-run-p03-vertical-TUKI5y/ember; python3 -c \\\"\\nimport json;d=json.load(open('video.json'))\\nv=d['audio']['voice']\\nL={l['id']:l for l in v"
+  ],
+  "finalMessage": "I made the 15 s vertical teaser for Ember, with a voiceover, music, sound effects and burned-in captions.\n\n**Files**\n- Film: `/tmp/ma-run-p03-vertical-TUKI5y/ember/renders/9x16/ember-master.mp4`\n- Concept board: `/tmp/ma-run-p03-vertical-TUKI5y/storyboard.png`\n- A draft render is alongside the master in the same folder.\n\n**Choices**\n- **Concept:** I chose \"Stale Is Optional\" over \"Same Mug\" and \"Burn Bright\". The hook is \"Stale coffee, again?\" and the points are shelf beans months old, roasted to order, ground to fit your brewer, pause anytime, then \"Fresh beans, every Monday.\"\n- **Why it won:** its hook is a claim people want to argue with, and the cream and magenta look the most like coffee.\n- **Look and sound:** neo-brutalist style, voice `af_heart` at 1.14× speed, minimal-techno music.\n- **Ending:** the last card says \"Try Ember, because...\" and leads back into the hook so the video loops.\n\n**Measurements**\n- **Length:** 15.00 s.\n- **Loudness:** −14.1 LUFS against a −14 target. True peak is −1.4 dBTP against a −1 limit, with 0 clipped samples.\n- **Voice vs music:** the voice sits 9.8 dB over the music. After I lowered the music level, the critique stopped flagging the voice being drowned out.\n- **Sync:** all 27 words re-aligned in the mix, with 10 ms average drift.\n- **Critique:** 0 errors, 17 warnings, MA Score 66.1. I did not run the rubric scoring step (`critique --verify`), so I can't claim the 8.5 average.\n\n**What I did and didn't look at**\n- **Opened:** the contact "
+}
