@@ -1,0 +1,23 @@
+{
+  "id": "p02-explainer",
+  "kind": "prompt",
+  "prompt": "Make a 30 second explainer about how a heat pump works, calm and clear.",
+  "dir": "/tmp/ma-run-p02-explainer-yCMCRV",
+  "seconds": 527,
+  "turns": 61,
+  "passed": false,
+  "problems": [
+    "agent exited 1: "
+  ],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || ls); marketingagent doctor 2>&1 | tail -20; marketingagent intake \\\"30 second explainer about how a heat pump works, calm a",
+    "Bash: {\"command\":\"python3 -c \\\"\\nimport json;d=json.load(open('concepts.json'))\\nc=d['concepts'][0];print([k for k in c]);print({k:c[k] for k in c if k not in('scenes",
+    "Bash: {\"command\":\"python3 -c \\\"\\nimport json;d=json.load(open('concepts.json'))\\nc=d['concepts'][0];print([k for k in c]);print({k:c[k] for k in c if k not in('scenes",
+    "Bash: {\"command\":\"for w in thermo flame sun house wind fan snow zap leaf refresh repeat arrow-right; do marketingagent icons $w 2>&1 | head -4; done\"}",
+    "Bash: {\"command\":\"python3 -c \\\"\\nimport json;d=json.load(open('concepts.json'))\\nc=d['concepts'][0];print({k:c[k] for k in c if k not in('scenes','energy')})\\\"\"}",
+    "Bash: {\"command\":\"python3 /tmp/claude-0/s/344708475549/scratchpad/fill.py && marketingagent concepts --check\"}",
+    "Bash: {\"command\":\"python3 /tmp/claude-0/s/344708475549/scratchpad/fill.py\"}",
+    "Bash: {\"command\":\"node -e \\\"console.log(1)\\\"\"}"
+  ],
+  "finalMessage": ""
+}

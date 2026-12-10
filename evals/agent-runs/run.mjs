@@ -3,7 +3,7 @@
 // headless with one prompt, then checks the result with our own tools. Failures are written to
 // evals/agent-runs/results/<id>.json so the skill or the tools can be fixed from evidence.
 //
-//   node evals/agent-runs/run.mjs [--only p01,e03] [--kind prompts|edits] [--turns 60]
+//   node evals/agent-runs/run.mjs [--only p01,e03] [--kind prompts|edits] [--turns 150]
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
@@ -30,7 +30,7 @@ const opt = (name, fallback) => {
 };
 const only = opt("only", "").split(",").filter(Boolean);
 const kind = opt("kind", "");
-const turns = opt("turns", "60");
+const turns = opt("turns", "150");
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "results");
 mkdirSync(outDir, { recursive: true });
 
@@ -73,7 +73,7 @@ function runAgent(cwd, prompt) {
 
 // The agent gets only what the skill needs: our CLI, ffmpeg tools for looking at frames, and files.
 const ALLOWED =
-  "Bash(marketingagent:*) Bash(ffmpeg:*) Bash(ffprobe:*) Bash(ls:*) Bash(cat:*) Read Write Edit Glob Grep";
+  "Bash(marketingagent:*) Bash(ffmpeg:*) Bash(ffprobe:*) Bash(ls:*) Bash(cat:*) Bash(python3:*) Bash(node:*) Read Write Edit Glob Grep";
 const problems = [];
 /** The project folder: the run folder itself, or the one folder the agent made inside it. */
 function projectDir(dir) {
