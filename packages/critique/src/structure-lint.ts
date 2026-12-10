@@ -4,8 +4,8 @@ import { type Finding, round } from "./types.js";
 /**
  * Rules about what a film says and how it is put together, read from the compiled film: how many
  * words are on screen, whether there is a hook and a call to action, how many fonts and colors it
- * uses, orphan words, transitions that disagree, scenes that are too short, and scene content that
- * collides with the captions.
+ * uses, orphan words, transitions that disagree, scenes that are too short, scene content that
+ * collides with the captions, and the same line shown again in scene after scene to fill time.
  */
 
 export interface StructureOptions {
@@ -32,6 +32,7 @@ export const STRUCTURE_RULES = [
   "orphan-word",
   "transition-speed-mismatch",
   "caption-collision",
+  "repeated-copy",
 ] as const;
 
 export const STRUCTURE_LIMITS = {
@@ -49,7 +50,21 @@ export const STRUCTURE_LIMITS = {
   transitionRatioWarn: 2,
   transitionRatioError: 3,
   hookStartSec: 0.4,
+  /** A line in this many scenes is padding, not emphasis. */
+  repeatError: 3,
+  /** Lines shorter than this many words (a number, a label) may repeat. */
+  repeatMinWords: 3,
 } as const;
+
+/** Text as a viewer reads it: no markup, no punctuation, one case. */
+export function normalizeCopy(text: string): string {
+  return text
+    .replace(/\*\*|__|[*_`]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 const CTA_WORDS =
   /\b(get|try|start|download|join|sign\s?up|signup|visit|learn|watch|subscribe|install|buy|book|order|shop|follow|scan|tap|click|register|claim|build|make|use|see|read|explore|free)\b|(?:https?:\/\/|www\.)|\.(?:com|io|app|dev|ai|co|org|net)\b|@\w+/i;
@@ -365,6 +380,49 @@ export function lintStructure(
         }
       }
     }
+  }
+
+  // repeated-copy ---------------------------------------------------------------------------
+  // The same line in scene after scene is a film padded to length. A line that opens and closes
+  // the film (a bookend, the loop of a vertical short) is a choice, so the first and last scenes
+  // may echo each other once.
+  const seen = new Map<
+    string,
+    { scenes: string[]; indexes: number[]; layer: string; text: string }
+  >();
+  motion.scenes.forEach((scene, index) => {
+    const inScene = new Set<string>();
+    for (const layer of scene.layers) {
+      const value = layer.text?.value;
+      if (!value || layer.background || layer.fixed) continue;
+      const key = normalizeCopy(value);
+      if (key.split(" ").length < L.repeatMinWords || inScene.has(key)) continue;
+      inScene.add(key);
+      const entry = seen.get(key) ?? { scenes: [], indexes: [], layer: layer.id, text: value };
+      entry.scenes.push(scene.id);
+      entry.indexes.push(index);
+      seen.set(key, entry);
+    }
+  });
+  const last = motion.scenes.length - 1;
+  for (const entry of seen.values()) {
+    const count = entry.scenes.length;
+    if (count < 2) continue;
+    const bookend = count === 2 && entry.indexes[0] === 0 && entry.indexes[1] === last;
+    if (bookend) continue;
+    const second = motion.scenes[entry.indexes[1] as number];
+    out.push({
+      rule: "repeated-copy",
+      source: "structure",
+      severity: count >= L.repeatError ? "error" : "warning",
+      scene: entry.scenes[1],
+      layer: entry.layer,
+      frame: second ? frame(second.start) : 0,
+      ...(second ? { timeSec: round(second.start) } : {}),
+      message: `"${normalizeCopy(entry.text)}" is on screen in ${count} scenes (${entry.scenes.slice(0, 5).join(", ")}${count > 5 ? ", ..." : ""}). Repeating a line to fill time reads as padding, and the viewer stops reading.`,
+      fix: "Give every scene its own line. If the content runs out, the film is shorter: plan it with the real number of points (`marketingagent genres plan <genre> <seconds> --items <beat>=<n>`).",
+      details: { count, scenes: entry.scenes },
+    });
   }
   return out;
 }

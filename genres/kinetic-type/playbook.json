@@ -59,6 +59,7 @@
       "templates": ["hero-title", "logo-outro"],
       "share": [0.05, 0.12],
       "seconds": [2, 3.5],
+      "maxScenes": 1,
       "optional": true
     }
   ],

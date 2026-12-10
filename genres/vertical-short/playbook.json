@@ -9,7 +9,7 @@
     "note": "Retention drops fast: shorter is better until the idea needs more time."
   },
   "pacing": {
-    "averageShotSeconds": [1.8, 3.2],
+    "averageShotSeconds": [2, 4],
     "minHoldSeconds": 1.2,
     "maxSceneSeconds": 5,
     "wordsPerSecond": 3.0,
@@ -26,15 +26,16 @@
       "templates": ["hook-card"],
       "share": [0.06, 0.12],
       "seconds": [1.5, 3],
+      "maxScenes": 1,
       "copy": "Eight words or fewer. A reason to keep watching, not an introduction."
     },
     {
       "id": "points",
       "name": "Points",
-      "purpose": "One point per card, two to three seconds each.",
+      "purpose": "One point per card, about three seconds each, long enough to read twice.",
       "templates": ["beat-card"],
       "share": [0.5, 0.7],
-      "seconds": [2, 3.5],
+      "seconds": [2.5, 4.5],
       "copy": "A short headline and one line of support."
     },
     {
@@ -43,7 +44,7 @@
       "purpose": "A number or a visual that makes the points real.",
       "templates": ["big-number", "stat-proof"],
       "share": [0.08, 0.18],
-      "seconds": [2, 3.5],
+      "seconds": [2.5, 4],
       "optional": true
     },
     {
@@ -52,7 +53,8 @@
       "purpose": "The answer the hook promised.",
       "templates": ["beat-card", "big-number"],
       "share": [0.1, 0.2],
-      "seconds": [2.5, 4]
+      "seconds": [2.5, 4.5],
+      "maxScenes": 1
     },
     {
       "id": "loop",
@@ -60,7 +62,8 @@
       "purpose": "End so the replay flows into the hook, or ask for the follow.",
       "templates": ["loop-card", "follow-card"],
       "share": [0.06, 0.12],
-      "seconds": [1.8, 3]
+      "seconds": [2.5, 4.5],
+      "maxScenes": 1
     }
   ],
   "shotTypes": [

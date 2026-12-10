@@ -155,3 +155,29 @@ describe("preview and grid", () => {
     }
   });
 });
+
+describe("genres plan", () => {
+  it("plans no more scenes than the content has items, and says so", async () => {
+    const c = capture();
+    expect(
+      await main(
+        ["genres", "plan", "vertical-short", "--duration", "60", "--items", "points=3", "--json"],
+        c.io,
+        deps(),
+      ),
+    ).toBe(0);
+    const data = JSON.parse(c.out()).data;
+    expect(data.scenes.filter((s: { beat: string }) => s.beat === "points")).toHaveLength(3);
+    expect(data.notes.join(" ")).toContain("3 scenes for 3 items");
+    const text = capture();
+    await main(["genres", "plan", "vertical-short", "--items", "points=3"], text.io, deps());
+    expect(text.out()).toContain("note:");
+  });
+
+  it("refuses an item count that is not a whole number", async () => {
+    const c = capture();
+    expect(
+      await main(["genres", "plan", "vertical-short", "--items", "points=lots"], c.io, deps()),
+    ).toBe(2);
+  });
+});

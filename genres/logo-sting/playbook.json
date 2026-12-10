@@ -26,6 +26,7 @@
       "templates": ["logo-reveal"],
       "share": [0.15, 0.3],
       "seconds": [0.6, 1.5],
+      "maxScenes": 1,
       "optional": true
     },
     {
@@ -34,7 +35,8 @@
       "purpose": "The reveal, landing on the downbeat with a soft flash and a sound.",
       "templates": ["logo-reveal"],
       "share": [0.2, 0.4],
-      "seconds": [0.8, 1.8]
+      "seconds": [0.8, 1.8],
+      "maxScenes": 1
     },
     {
       "id": "hold",
@@ -42,7 +44,8 @@
       "purpose": "The finished lockup, with a tagline if there is one.",
       "templates": ["logo-reveal", "logo-outro"],
       "share": [0.3, 0.5],
-      "seconds": [1.5, 4]
+      "seconds": [1.5, 5.5],
+      "maxScenes": 1
     },
     {
       "id": "exit",
@@ -51,6 +54,7 @@
       "templates": ["logo-outro"],
       "share": [0.08, 0.2],
       "seconds": [0.5, 1],
+      "maxScenes": 1,
       "optional": true
     }
   ],

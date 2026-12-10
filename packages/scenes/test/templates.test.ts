@@ -131,6 +131,43 @@ describe("genre playbooks", () => {
       }
     }
   });
+
+  it("a beat that says one thing gets one scene, however long the film", () => {
+    for (const id of listGenres()) {
+      const playbook = loadGenre(id);
+      const longest = Math.max(...playbook.durations.allowed);
+      const plan = planGenre(id, longest);
+      for (const beat of playbook.beats.filter((b) => b.maxScenes !== undefined)) {
+        const n = plan.scenes.filter((s) => s.beat === beat.id).length;
+        expect(n, `${id} ${beat.id}`).toBeLessThanOrEqual(beat.maxScenes as number);
+      }
+    }
+    const explainer = planGenre("explainer", 120);
+    expect(explainer.scenes.filter((s) => s.beat === "next")).toHaveLength(1);
+    expect(explainer.scenes.filter((s) => s.beat === "question")).toHaveLength(1);
+  });
+
+  it("never plans more scenes for a beat than the content has items", () => {
+    const free = planGenre("vertical-short", 60);
+    expect(free.scenes.filter((s) => s.beat === "points").length).toBeGreaterThan(3);
+    const plan = planGenre("vertical-short", 60, { items: { points: 3 } });
+    expect(plan.scenes.filter((s) => s.beat === "points")).toHaveLength(3);
+    // The time a capped beat cannot hold goes to the beats that can; what is left is a shorter
+    // film and a note, never a repeated card.
+    expect(plan.total).toBeLessThan(60);
+    expect(plan.notes.join(" ")).toContain("points: 3 scenes for 3 items");
+    expect(plan.notes.join(" ")).toContain("Ship the shorter film");
+    for (const s of plan.scenes) {
+      const range = loadGenre("vertical-short").beats.find((b) => b.id === s.beat)?.seconds;
+      expect(s.seconds).toBeLessThanOrEqual((range as [number, number])[1] + 1e-9);
+    }
+  });
+
+  it("enough items keeps the length, and an unknown beat is reported", () => {
+    const plan = planGenre("vertical-short", 30, { items: { points: 20, nope: 2 } });
+    expect(Math.abs(plan.total - 30)).toBeLessThan(0.2);
+    expect(plan.notes.join(" ")).toContain('"nope" is not a beat');
+  });
 });
 
 describe("data helpers", () => {

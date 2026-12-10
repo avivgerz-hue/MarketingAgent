@@ -194,4 +194,44 @@ describe("structure lint", () => {
     ]);
     expect(lint(v)).toEqual([]);
   });
+
+  describe("repeated-copy", () => {
+    const scene = (id: string, text: string) => ({
+      id,
+      duration: 3,
+      layers: [bg, title("h", text, { at: 0.1 })],
+    });
+    it("the same line in three scenes is an error that names them", () => {
+      const v = video([
+        scene("a", "It is one query"),
+        scene("b", "Something **else** here"),
+        scene("c", "It is one query."),
+        scene("d", "it is ONE query"),
+        scene("e", "The end of it"),
+      ]);
+      const f = find(lint(v), "repeated-copy");
+      expect(f?.severity).toBe("error");
+      expect(f?.scene).toBe("c");
+      expect(f?.details).toMatchObject({ count: 3, scenes: ["a", "c", "d"] });
+      expect(f?.fix).toContain("--items");
+    });
+    it("twice in the middle is a warning", () => {
+      const v = video([
+        scene("a", "Open on this"),
+        scene("b", "It hides in averages"),
+        scene("c", "It hides in averages"),
+        scene("d", "Close on that"),
+      ]);
+      expect(find(lint(v), "repeated-copy")?.severity).toBe("warning");
+    });
+    it("a bookend (first and last scene) and short labels are fine", () => {
+      const v = video([
+        scene("a", "Your week, fitted"),
+        scene("b", "Feature 01"),
+        scene("c", "Feature 01"),
+        scene("d", "Your week, fitted"),
+      ]);
+      expect(find(lint(v), "repeated-copy")).toBeUndefined();
+    });
+  });
 });

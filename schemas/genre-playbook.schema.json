@@ -243,6 +243,12 @@
           "optional": {
             "type": "boolean"
           },
+          "maxScenes": {
+            "description": "The most scenes this beat may take. 1 for a beat that says one thing (a hook, a call to action): a longer film gives it more time, never a second copy.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
           "copy": {
             "description": "How to write the words for this beat.",
             "type": "string"

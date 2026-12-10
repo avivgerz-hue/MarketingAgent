@@ -25,7 +25,8 @@
       "purpose": "What the code is for, or what went wrong.",
       "templates": ["hero-title", "problem-statement"],
       "share": [0.08, 0.15],
-      "seconds": [3, 5]
+      "seconds": [3, 5],
+      "maxScenes": 1
     },
     {
       "id": "context",
@@ -34,6 +35,7 @@
       "templates": ["file-tree"],
       "share": [0.06, 0.14],
       "seconds": [3, 6],
+      "maxScenes": 1,
       "optional": true
     },
     {
@@ -67,7 +69,8 @@
       "purpose": "The rule to remember.",
       "templates": ["recap", "cta-end-card"],
       "share": [0.06, 0.12],
-      "seconds": [3, 5]
+      "seconds": [3, 5],
+      "maxScenes": 1
     }
   ],
   "shotTypes": [

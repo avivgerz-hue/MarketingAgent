@@ -105,19 +105,67 @@ export interface PlannedScene {
  * gets, and how long each runs. The sum is the length asked for; every scene stays inside its
  * beat's range. It is a starting point for an agent, not a rule.
  */
+export interface PlanOptions {
+  /**
+   * How many distinct items (points, steps, features) the content has for a beat. A beat never
+   * gets more scenes than it has items: a film that runs out of things to say is shorter, it does
+   * not repeat itself.
+   */
+  items?: Record<string, number>;
+}
+
 export function planGenre(
   id: string,
   totalSeconds?: number,
-): { total: number; scenes: PlannedScene[] } {
+  options: PlanOptions = {},
+): { total: number; scenes: PlannedScene[]; notes: string[] } {
   const playbook = loadGenre(id);
   const total = totalSeconds ?? playbook.durations.default;
   const beats = playbook.beats.filter((b) => !b.optional || total >= playbook.durations.default);
+  const items = options.items ?? {};
+  const notes: string[] = [];
+  for (const key of Object.keys(items)) {
+    if (!beats.some((b) => b.id === key))
+      notes.push(`"${key}" is not a beat of ${id} at this length; its item count was ignored.`);
+  }
   const mid = (r: [number, number]) => (r[0] + r[1]) / 2;
+  // A beat takes no more scenes than it may (maxScenes) and than it has things to say (items).
+  const cap = (b: (typeof beats)[number]) => {
+    const have = items[b.id];
+    const fromItems =
+      have !== undefined && Number.isFinite(have) ? Math.max(1, Math.floor(have)) : Infinity;
+    return Math.min(b.maxScenes ?? Infinity, fromItems);
+  };
+  // Share the length by weight, then give what a capped beat cannot hold to the beats that can.
+  const alloc = new Map<string, number>();
   const weight = beats.reduce((n, b) => n + mid(b.share), 0);
+  for (const b of beats) alloc.set(b.id, (mid(b.share) / weight) * total);
+  for (let pass = 0; pass < beats.length; pass += 1) {
+    let spare = 0;
+    const open: typeof beats = [];
+    for (const b of beats) {
+      const most = cap(b) * b.seconds[1];
+      const has = alloc.get(b.id) as number;
+      if (has > most + 1e-6) {
+        spare += has - most;
+        alloc.set(b.id, most);
+      } else if (has < most - 1e-6) open.push(b);
+    }
+    if (spare < 1e-6 || open.length === 0) break;
+    const w = open.reduce((n, b) => n + mid(b.share), 0);
+    for (const b of open) alloc.set(b.id, (alloc.get(b.id) as number) + (spare * mid(b.share)) / w);
+  }
   const scenes: PlannedScene[] = [];
   for (const beat of beats) {
-    const allocated = (mid(beat.share) / weight) * total;
-    const count = Math.max(1, Math.round(allocated / mid(beat.seconds)));
+    const allocated = alloc.get(beat.id) as number;
+    const wanted = Math.max(1, Math.round(allocated / mid(beat.seconds)));
+    const fitted = Math.max(wanted, Math.ceil(allocated / beat.seconds[1] - 1e-6));
+    const count = Math.max(1, Math.min(fitted, cap(beat)));
+    const have = items[beat.id];
+    if (have !== undefined && count >= Math.floor(have) && fitted > count)
+      notes.push(
+        `${beat.id}: ${count} scene${count === 1 ? "" : "s"} for ${count} item${count === 1 ? "" : "s"} (the length asked for ${fitted}).`,
+      );
     const each = allocated / count;
     for (let i = 0; i < count; i += 1) {
       scenes.push({
@@ -146,5 +194,10 @@ export function planGenre(
         Math.round(Math.min(range[1], Math.max(range[0], s.seconds + gap / room.length)) * 10) / 10;
     }
   }
-  return { total: Math.round(scenes.reduce((n, s) => n + s.seconds, 0) * 10) / 10, scenes };
+  const planned = Math.round(scenes.reduce((n, s) => n + s.seconds, 0) * 10) / 10;
+  if (planned < total - 0.05)
+    notes.push(
+      `The content fills ${planned} s of the ${total} s asked for. Ship the shorter film, or add real items.`,
+    );
+  return { total: planned, scenes, notes };
 }

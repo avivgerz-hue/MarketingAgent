@@ -8,7 +8,7 @@ export const genresCommand: Command = {
   name: "genres",
   summary:
     "List the genre playbooks, show one, plan a film's scenes from one, or validate them all.",
-  usage: `${PRODUCT.cli} genres <list|show|plan|validate> [genre] [--duration <seconds>] [--json]`,
+  usage: `${PRODUCT.cli} genres <list|show|plan|validate> [genre] [--duration <seconds>] [--items <beat>=<n>,...] [--json]`,
   positionals: [1, 2],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
@@ -16,6 +16,12 @@ export const genresCommand: Command = {
       type: "string",
       value: "<seconds>",
       description: "With plan: the film's length. Default: the genre's own.",
+    },
+    items: {
+      type: "string",
+      value: "<beat>=<n>,...",
+      description:
+        "With plan: how many real items the content has per beat (points=3). A beat never gets more scenes than items.",
     },
   },
   async run(args): Promise<CommandResult> {
@@ -61,13 +67,23 @@ export const genresCommand: Command = {
       const seconds = raw === undefined ? undefined : Number(raw);
       if (seconds !== undefined && !(seconds > 0))
         throw new UsageError("--duration must be a number of seconds.");
-      const plan = planGenre(genre, seconds);
+      const items: Record<string, number> = {};
+      const rawItems = args.values.items as string | undefined;
+      for (const part of rawItems ? rawItems.split(",") : []) {
+        const [beat, n] = part.split("=").map((x) => x.trim());
+        const count = Number(n);
+        if (!beat || !Number.isInteger(count) || count < 1)
+          throw new UsageError(`--items takes <beat>=<n> pairs, like points=3. Got "${part}".`);
+        items[beat] = count;
+      }
+      const plan = planGenre(genre, seconds, { items });
       const text = [
         `${genre}, ${plan.total} s, ${plan.scenes.length} scenes`,
         ...plan.scenes.map(
           (s, i) =>
             `${String(i + 1).padStart(2)}. ${s.seconds.toFixed(1).padStart(4)} s  ${s.name.padEnd(18)} ${s.templates.join(" | ")}`,
         ),
+        ...plan.notes.map((n) => `note: ${n}`),
       ].join("\n");
       return { ok: true, text, data: plan };
     }

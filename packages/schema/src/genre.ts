@@ -38,6 +38,14 @@ const Beat = z
     ),
     seconds: range.describe("How long the beat's scene runs, in seconds."),
     optional: z.boolean().optional(),
+    maxScenes: z
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe(
+        "The most scenes this beat may take. 1 for a beat that says one thing (a hook, a call to action): a longer film gives it more time, never a second copy.",
+      ),
     copy: z.string().optional().describe("How to write the words for this beat."),
   })
   .strict()
