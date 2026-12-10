@@ -16,6 +16,7 @@ marketingagent versions
 marketingagent diff 2 3 [--no-sheet] [--out diff.png] [--aspect 16:9|9:16|1:1]
 marketingagent restore 2
 marketingagent cache [--limit 2048] [--clear]
+marketingagent install-skill [--agent claude|codex|cursor|gemini|opencode|all] [--scope user|project] [--dir .] [--dry-run]
 marketingagent copy [--aspect 16:9]
 marketingagent icons [word]
 marketingagent lexicon [--add Streakly --say "streak lee"] [--remove word] [--check]

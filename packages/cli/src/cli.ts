@@ -25,6 +25,7 @@ import { diffCommand, editCommand, restoreCommand, versionsCommand } from "./com
 import { framesCommand } from "./commands/frames.js";
 import { genresCommand } from "./commands/genres.js";
 import { initActionCommand } from "./commands/initaction.js";
+import { installSkillCommand } from "./commands/install-skill.js";
 import { lintCommand } from "./commands/lint.js";
 import { logoCommand } from "./commands/logo.js";
 import { renderHtmlCommand } from "./commands/render-html.js";
@@ -74,6 +75,7 @@ export const COMMANDS: readonly Command[] = [
   restoreCommand,
   diffCommand,
   cacheCommand,
+  installSkillCommand,
   variantsCommand,
   iconsCommand,
   copyCommand,
