@@ -1,0 +1,16 @@
+{
+  "id": "e04-style",
+  "kind": "edit",
+  "prompt": "Switch to the Retro Synthwave style.",
+  "dir": "/tmp/ma-run-e04-style-Ehu8E9",
+  "seconds": 43,
+  "turns": 11,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent; marketingagent edit \\\"switch to retro-synthwave\\\" --dry-run 2>&1 | head -60; marketingagent styles list 2>&1 | head -30)\"}",
+    "Bash: {\"command\":\"sed -i -E 's/\\\"type\\\": \\\"(push|cover|wipe)\\\"/\\\"type\\\": \\\"auto\\\"/' video.json && marketingagent check --aspect all 2>&1 | grep -E \\\"ok|transition|err",
+    "Bash: {\"command\":\"sed -i -E 's/\\\"type\\\": \\\"(push|cover|wipe)\\\"/\\\"type\\\": \\\"auto\\\"/' video.json\"}"
+  ],
+  "finalMessage": "I switched `video.json` to the Retro Synthwave style. The three transition warnings are still there, because my `sed` edit to `video.json` was blocked and didn't run.\n\n- **What changed:** `style.pack` went from `swiss-minimal` to `retro-synthwave`. I did this with `marketingagent edit`, which saved it as version 2. `marketingagent restore 1` undoes it. The `edit` summary says all four scenes now look different (say, show, ship, outro).\n- **Check result:** `marketingagent check --aspect all` reports 0 errors on both 16:9 and 9:16.\n- **Still open:**\n  - **Transitions:** the \"push\", \"cover\" and \"wipe\" transitions into `show`, `ship` and `outro` aren't in Retro Synthwave's list. I wanted to set those three `transitionOut` types to `\"auto\"`, so the pack picks its own. The change is a one-line `sed` on `video.json`. Approve it, or tell me to edit the file another way, and I'll apply it.\n  - **Other warnings:** 9:16 also warns that the `show` headline and the `outro` name are shrunk to fit. Some scenes also carry more than one idea, and the pacing peak comes too early. These are the same copy and pacing warnings as before, not caused by the style change, and I haven't touched them.\n- **Not done:** I haven't rendered anything yet, so I haven't looked at the new style. There's no `audio/` folder, so I assumed the film is silent. If it has sound, `music`, `sfx` and `mix` need rerunning to follow the new pack.\n\nOnce the transitions are fixed, I'd run `marketingagent render --draft --asp"
+}
