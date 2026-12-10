@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
-import { cpus } from "node:os";
+import { cpus, totalmem } from "node:os";
 import { join, resolve } from "node:path";
 import {
   buildStitchedProject,
@@ -18,6 +18,7 @@ import {
   probeMedia,
   type RenderEngine,
   type Runner,
+  recommendWorkers,
   run,
 } from "@marketingagent/engine";
 import { lintProject } from "@marketingagent/lint";
@@ -210,6 +211,17 @@ export async function lintGenerated(engine: RenderEngine, projectDir: string): P
   }
 }
 
+/**
+ * Browser workers for one render. The engine alone would use one, which left a 4 core laptop
+ * idle: a 30 s draft took 67 s with one worker and 28 s with four. Without an explicit count (or with
+ * "auto") this uses what the machine can carry, leaving a core and about 1.5 GB per worker free.
+ */
+export function workerCount(options: Pick<RenderFilmOptions, "workers" | "mode">): number {
+  if (typeof options.workers === "number") return options.workers;
+  if (options.mode === "animatic") return Math.min(6, cpus().length);
+  return recommendWorkers({ cores: cpus().length, totalMemBytes: totalmem() });
+}
+
 /** The clip cache size limit in bytes: the option, else MARKETINGAGENT_CACHE_MB, else 4 GB. */
 export function cacheLimitBytes(optionMB?: number): number {
   const fromEnv = Number(process.env.MARKETINGAGENT_CACHE_MB);
@@ -298,8 +310,7 @@ export async function renderFilm(
         endSec: stitched.totalFrames / rate,
         fps: rate,
         // An animatic is rendered alone and for speed: every core, since a browser worker costs far less than the wait.
-        workers:
-          options.workers ?? (options.mode === "animatic" ? Math.min(6, cpus().length) : undefined),
+        workers: workerCount(options),
         onProgress: services.onProgress,
       });
       renderMs += Date.now() - renderStart;

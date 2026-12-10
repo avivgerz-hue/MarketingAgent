@@ -271,7 +271,9 @@ if (acceptNew) {
     Object.entries(next.briefs).sort(([a], [b]) => a.localeCompare(b)),
   );
   writeFileSync(baselineFile, `${JSON.stringify(next, null, 1)}\n`);
-  console.log(`\nRecorded ${fresh.length} new briefs in evals/baseline.json. Existing entries are unchanged.`);
+  console.log(
+    `\nRecorded ${fresh.length} new briefs in evals/baseline.json. Existing entries are unchanged.`,
+  );
   process.exit(0);
 }
 if (accept) {

@@ -227,3 +227,14 @@ describe("xstackLayout", () => {
     expect(xstackLayout(3, 3)).toBe("0_0|w0_0|w0+w1_0");
   });
 });
+
+describe("workerCount", () => {
+  it("uses an explicit count, and otherwise what the machine can carry", async () => {
+    const { workerCount } = await import("../src/index.js");
+    expect(workerCount({ workers: 2, mode: "draft" })).toBe(2);
+    const auto = workerCount({ workers: undefined, mode: "draft" });
+    expect(auto).toBeGreaterThanOrEqual(1);
+    expect(auto).toBeLessThanOrEqual(6);
+    expect(workerCount({ workers: "auto", mode: "master" })).toBe(auto);
+  });
+});
