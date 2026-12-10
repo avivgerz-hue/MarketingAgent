@@ -83,7 +83,7 @@ describe("finishing graph", () => {
   });
 
   it("every pack has a generated grade table", () => {
-    expect(gradePath(loadStylePack("whiteboard-sketch")).replace(/\\/g, "/")).toMatch(
+    expect(gradePath(loadStylePack("whiteboard-sketch"))?.replace(/\\/g, "/")).toMatch(
       /whiteboard-sketch\/grade\.cube$/,
     );
   });
