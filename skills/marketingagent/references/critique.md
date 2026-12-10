@@ -108,6 +108,7 @@ Structure (read from the compiled film):
 | `no-hook` | motion starts after 0.4 s, or the hook words land after the genre's window | start the first entrance at 0 to 0.3 s |
 | `too-many-fonts` | three typefaces warn, four error | the pack's display and text faces are enough |
 | `too-many-colors` | hex colors outside the palette in layers (3 warn, 5 error) | use `ink`, `muted`, `accent` |
+| `repeated-copy` | one line of 3 or more words in two scenes (warning) or three (error); a first and last scene bookend is allowed | every scene its own line; plan with `genres plan --items` and ship the shorter film |
 | `orphan-word` | the last line of a block is one short word | `balance`, more columns, reword |
 | `transition-speed-mismatch` | the slowest transition is twice (error: three times) the fastest | one length for all |
 | `caption-collision` | scene content sits in the caption band while captions show | keep rows 10 to 12 free, or move the captions |

@@ -60,16 +60,19 @@ const MAKERS = {
     left: s.compare.left,
     right: s.compare.right,
   }),
-  chart: (s) => ({
-    kind: s.chart.kind,
-    insight: s.chart.insight,
-    title: s.chart.title,
-    data: s.chart.rows,
-    format: s.chart.format,
-    unit: s.chart.unit,
-    highlight: s.chart.highlight,
-    source: s.chart.source,
-  }),
+  chart: (s, n) => {
+    const c = nth(s.chart, s.charts, n);
+    return {
+      kind: c.kind,
+      insight: c.insight,
+      title: c.title,
+      data: c.rows,
+      format: c.format,
+      unit: c.unit,
+      highlight: c.highlight,
+      source: c.source,
+    };
+  },
   "big-number": (s) => ({
     value: s.bigNumber.value,
     prefix: s.bigNumber.prefix,
@@ -77,23 +80,30 @@ const MAKERS = {
     change: s.bigNumber.change,
     context: s.bigNumber.context,
   }),
-  "insight-callout": (s) => s.insight,
-  "concept-card": (s, n) => ({
-    eyebrow: `Idea ${n + 1}`,
-    term: s.concept.term,
-    definition: s.concept.definition,
-    icon: s.concept.icon,
-  }),
-  diagram: (s) => s.diagram,
+  "insight-callout": (s, n) => nth(s.insight, s.insights, n),
+  "concept-card": (s, n) => {
+    const c = nth(s.concept, s.concepts, n);
+    return { eyebrow: `Idea ${n + 1}`, term: c.term, definition: c.definition, icon: c.icon };
+  },
+  diagram: (s, n) => nth(s.diagram, s.diagrams, n),
   "icon-grid": (s) => s.grid,
   metaphor: (s) => s.metaphor,
   recap: (s) => s.recap,
-  "statement-reveal": (s) => ({ text: s.kinetic.statement, stagger: 0.14 }),
-  "kinetic-stack": (s) => ({
-    lines: s.kinetic.lines.map((text, i) => ({ text, ...(i === 1 ? { accent: true } : {}) })),
+  "statement-reveal": (s, n) => ({
+    text: nth(s.kinetic.statement, s.kinetic.statements, n),
+    stagger: 0.14,
   }),
-  "scale-punch": (s) => ({
-    words: s.kinetic.words.map((text, i) => ({ text, ...(i === 2 ? { accent: true } : {}) })),
+  "kinetic-stack": (s, n) => ({
+    lines: nth(s.kinetic.lines, s.kinetic.stacks, n).map((text, i) => ({
+      text,
+      ...(i === 1 ? { accent: true } : {}),
+    })),
+  }),
+  "scale-punch": (s, n) => ({
+    words: nth(s.kinetic.words, s.kinetic.punches, n).map((text, i) => ({
+      text,
+      ...(i === 2 ? { accent: true } : {}),
+    })),
   }),
   "word-swap": (s) => s.kinetic.swap,
   "split-screen": (s) => ({
@@ -102,7 +112,10 @@ const MAKERS = {
     versus: s.kinetic.split.versus,
   }),
   "hook-card": (s) => ({ pattern: "claim", tag: s.short.tag, hook: s.short.hook, tone: "accent" }),
-  "beat-card": (s, n) => ({ number: n + 1, headline: spread(s.short.beats, n).headline }),
+  "beat-card": (s, n, _brief, planned) =>
+    planned?.beat === "payoff" && s.short.payoff
+      ? { number: s.short.beats.length + 1, headline: s.short.payoff }
+      : { number: n + 1, headline: spread(s.short.beats, n).headline },
   "follow-card": (s) => ({
     line: `That was **${s.name}**.`,
     handle: s.short.handle,
@@ -124,13 +137,10 @@ const MAKERS = {
     url: s.logo.url,
     tone: "ground",
   }),
-  "code-block": (s) => ({
-    file: s.code.file,
-    lang: s.code.lang,
-    headline: s.code.headline,
-    code: s.code.code,
-    focus: s.code.focus,
-  }),
+  "code-block": (s, n) => {
+    const c = nth(s.code, s.code.blocks, n);
+    return { file: c.file, lang: c.lang, headline: c.headline, code: c.code, focus: c.focus };
+  },
   "code-diff": (s) => ({
     file: s.code.file,
     lang: s.code.lang,
@@ -179,13 +189,86 @@ const MAKERS = {
 /** When a beat's own templates are not buildable without assets, these stand in, per genre. */
 const FALLBACK = { "app-demo": ["product-reveal", "feature-callout"] };
 
+/** How many distinct scenes a template can make from one campaign. Templates not listed make one. */
+const ITEMS = {
+  "beat-card": (s) => s.short.beats.length,
+  "beat-card@payoff": (s) => (s.short.payoff ? 1 : 0),
+  "feature-callout": (s) => s.features.length,
+  "trailer-card": (s) => s.trailer.cards.length,
+  "code-block": (s) => 1 + (s.code.blocks?.length ?? 0),
+  chart: (s) => 1 + (s.charts?.length ?? 0),
+  "insight-callout": (s) => 1 + (s.insights?.length ?? 0),
+  diagram: (s) => 1 + (s.diagrams?.length ?? 0),
+  "concept-card": (s) => 1 + (s.concepts?.length ?? 0),
+  "statement-reveal": (s) => 1 + (s.kinetic.statements?.length ?? 0),
+  "kinetic-stack": (s) => 1 + (s.kinetic.stacks?.length ?? 0),
+  "scale-punch": (s) => 1 + (s.kinetic.punches?.length ?? 0),
+};
+
+/** The payoff of a short is its own line, not another point card. */
+const slot = (template, beat) =>
+  template === "beat-card" && beat === "payoff" ? "beat-card@payoff" : template;
+const budget = (template, beat, s) => ITEMS[slot(template, beat)]?.(s) ?? 1;
+/** The n-th of a list whose first entry is the campaign's own and the rest are `more`. */
+const nth = (first, more, n) => (n === 0 ? first : (more?.[n - 1] ?? first));
+
+const buildable = (templates, genre) =>
+  [...new Set([...templates, ...(FALLBACK[genre] ?? [])])].filter((t) => MAKERS[t]);
+
+/**
+ * The template for the next scene of a beat: the best one that still has an unused item in the
+ * whole film, so a payoff never reuses a line a point card already said.
+ */
+function pick(known, k, s, used, beat) {
+  const fresh = known.find((t) => (used.get(slot(t, beat)) ?? 0) < budget(t, beat, s));
+  return fresh ?? known[k % known.length];
+}
+
+/**
+ * Plans the film with the real number of things the campaign has to say per beat. Beats share
+ * templates (a payoff and the points both use beat cards), so it plans, counts what ran out, and
+ * plans again with the smaller numbers.
+ */
+function planWithItems(brief, playbook, s) {
+  const items = {};
+  for (const beat of playbook.beats) {
+    const known = buildable(beat.templates, brief.genre);
+    if (known.length) items[beat.id] = known.reduce((n, t) => n + budget(t, beat.id, s), 0);
+  }
+  let plan = planGenre(brief.genre, brief.duration, { items });
+  for (let round = 0; round < 4; round += 1) {
+    const used = new Map();
+    const short = {};
+    for (const planned of plan.scenes) {
+      const known = buildable(planned.templates, brief.genre);
+      const t = known.find(
+        (x) => (used.get(slot(x, planned.beat)) ?? 0) < budget(x, planned.beat, s),
+      );
+      if (t) used.set(slot(t, planned.beat), (used.get(slot(t, planned.beat)) ?? 0) + 1);
+      else short[planned.beat] = (short[planned.beat] ?? 0) + 1;
+    }
+    if (Object.keys(short).length === 0) break;
+    for (const [beat, missing] of Object.entries(short)) {
+      const have = plan.scenes.filter((p) => p.beat === beat).length;
+      items[beat] = Math.max(1, have - missing);
+    }
+    plan = planGenre(brief.genre, brief.duration, { items });
+  }
+  return plan;
+}
+
 /** Builds the video.json for a brief. */
 export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
   const s = subjects[brief.subject];
   if (!s) throw new Error(`Unknown subject "${brief.subject}" in ${brief.id}.`);
   const playbook = loadGenre(brief.genre);
   const pack = loadStylePack(brief.style);
-  let plan = planGenre(brief.genre, brief.duration);
+  // A beat gets no more scenes than the campaign has distinct lines for it (R1): a film that runs
+  // out of things to say is shorter, it does not cycle the same three cards.
+  let plan =
+    options.legacy === true
+      ? planGenre(brief.genre, brief.duration)
+      : planWithItems(brief, playbook, s);
   if (brief.genre === "logo-sting") {
     // A sting is one reveal and one outro, not seven beats of a second each.
     plan = {
@@ -227,15 +310,21 @@ export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
   const shortest = Math.min(...plan.scenes.map((p) => p.seconds));
   const overlap = Number(Math.min(pack.motion.transitionSec, shortest * 0.4).toFixed(2));
   const used = new Map();
+  const beatUses = new Map();
   const scenes = plan.scenes.map((planned, i) => {
-    const options = [...planned.templates, ...(FALLBACK[brief.genre] ?? [])];
-    const template = options.find((t) => MAKERS[t]);
+    const known = buildable(planned.templates, brief.genre);
+    // A real director uses every template a beat allows before showing one twice (R1); the legacy
+    // pipeline always took the first.
+    const k = beatUses.get(planned.beat) ?? 0;
+    beatUses.set(planned.beat, k + 1);
+    const template = options.legacy === true ? known[0] : pick(known, k, s, used, planned.beat);
     if (!template)
       throw new Error(
         `${brief.id}: no buildable template for beat ${planned.beat} (${planned.templates.join(", ")}).`,
       );
-    const n = used.get(template) ?? 0;
-    used.set(template, n + 1);
+    const key = options.legacy === true ? template : slot(template, planned.beat);
+    const n = used.get(key) ?? 0;
+    used.set(key, n + 1);
     const last = i === plan.scenes.length - 1;
     return {
       id: `${planned.beat}${n > 0 || plan.scenes.filter((p) => p.beat === planned.beat).length > 1 ? `-${i + 1}` : ""}`.replace(

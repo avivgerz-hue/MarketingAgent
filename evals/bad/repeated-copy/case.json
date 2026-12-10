@@ -1,0 +1,14 @@
+{
+  "id": "repeated-copy",
+  "title": "The same card three times",
+  "why": "A film padded to length by showing one line in scene after scene.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "repeated-copy",
+      "severity": "error",
+      "scene": "b"
+    }
+  ]
+}

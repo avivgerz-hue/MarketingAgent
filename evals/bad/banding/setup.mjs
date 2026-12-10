@@ -15,15 +15,25 @@ if (mode !== "ramp") mkdirSync(join(dir, "audio"), { recursive: true });
 if (mode === "ramp") {
   mkdirSync(join(dir, "assets"), { recursive: true });
   // sixteen flat steps from near black to dark grey, written without dithering
-  ff(
-    "-f",
-    "lavfi",
-    "-i",
-    "gradients=s=1920x1080:c0=0b0c0f:c1=1b1e26:x0=0:y0=0:x1=1920:y1=0:nb_colors=2,format=rgb24",
-    "-frames:v",
-    "1",
-    join(dir, "assets", "ramp.png"),
+  // computed here, not by an FFmpeg filter, so every FFmpeg version writes the same steps
+  const rampWidth = 1920;
+  const rampHeight = 1080;
+  const from = [0x0b, 0x0c, 0x0f];
+  const to = [0x1b, 0x1e, 0x26];
+  const row = Buffer.alloc(rampWidth * 3);
+  for (let x = 0; x < rampWidth; x += 1) {
+    const t = x / (rampWidth - 1);
+    for (let c = 0; c < 3; c += 1) row[x * 3 + c] = Math.round(from[c] + (to[c] - from[c]) * t);
+  }
+  const ppm = join(dir, "assets", "ramp.ppm");
+  writeFileSync(
+    ppm,
+    Buffer.concat([
+      Buffer.from("P6\n" + rampWidth + " " + rampHeight + "\n255\n"),
+      ...Array.from({ length: rampHeight }, () => row),
+    ]),
   );
+  ff("-i", ppm, "-frames:v", "1", join(dir, "assets", "ramp.png"));
   process.exit(0);
 }
 

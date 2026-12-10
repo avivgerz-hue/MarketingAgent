@@ -365,6 +365,20 @@ add("no-hook", {
   ]),
 });
 
+add("repeated-copy", {
+  title: "The same card three times",
+  why: "A film padded to length by showing one line in scene after scene.",
+  stage: "plan",
+  expect: [{ rule: "repeated-copy", severity: "error", scene: "b" }],
+  video: film("repeated-copy", [
+    fine("a", "It is one query"),
+    fine("b", "It is one query"),
+    fine("c", "It hides in averages"),
+    fine("d", "It is one query"),
+    finale("end", "Find the slow part"),
+  ]),
+});
+
 add("missing-cta", {
   title: "No call to action",
   why: "A product launch that ends without telling the viewer what to do.",

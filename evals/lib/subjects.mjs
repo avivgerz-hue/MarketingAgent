@@ -144,6 +144,7 @@ export const SUBJECTS = {
     short: {
       tag: "Stop scrolling",
       hook: "Your calendar is **lying** to you",
+      payoff: "Plan the **week**, not the day",
       beats: [
         {
           headline: "It hides the **real cost**",
@@ -300,6 +301,7 @@ export const SUBJECTS = {
     short: {
       tag: "Freelancers",
       hook: "Stop **chasing** invoices",
+      payoff: "Let the **reminders** chase",
       beats: [
         {
           headline: "Send at **project end**",
@@ -460,6 +462,7 @@ export const SUBJECTS = {
     short: {
       tag: "Developers",
       hook: "Your app is **slow** for one reason",
+      payoff: "Find the **one query**",
       beats: [
         { headline: "It is **one query**", support: "One slow query drags the whole request." },
         { headline: "It hides in **averages**", support: "Look at the slowest one percent." },
@@ -611,6 +614,7 @@ export const SUBJECTS = {
     short: {
       tag: "Plant parents",
       hook: "You are **overwatering** it",
+      payoff: "Water **less**, check more",
       beats: [
         { headline: "Check the **soil**", support: "Dry two knuckles down? Then water." },
         { headline: "Match the **light**", support: "Bright windows drink faster." },
@@ -764,6 +768,7 @@ export const SUBJECTS = {
     short: {
       tag: "Founders",
       hook: "Your backup is **untested**",
+      payoff: "Restore it **this week**",
       beats: [
         { headline: "Test the **restore**", support: "A backup you never restored is a guess." },
         { headline: "Hold your **keys**", support: "Encryption you cannot unlock is a trap." },
@@ -801,5 +806,252 @@ export const SUBJECTS = {
     },
   },
 };
+
+/**
+ * More of the same campaigns, for the long briefs. A 90 or 120 second film needs more to say than
+ * a 30 second one; without this the stand in agent would repeat itself (R1, D113).
+ */
+Object.assign(SUBJECTS.pulsebeat, {
+  features: [
+    ...SUBJECTS.pulsebeat.features,
+    {
+      title: "Budgets for **every route**",
+      short: "Budgets per route",
+      body: "Give checkout 200 ms and search 400 ms. Pulsebeat warns before a route goes over.",
+      icon: "target",
+    },
+    {
+      title: "Slow queries, **ranked**",
+      short: "Slow queries ranked",
+      body: "One list, sorted by the time it costs your users, not by how often it runs.",
+      icon: "database",
+    },
+    {
+      title: "Compare **two releases**",
+      short: "Compare two releases",
+      body: "Put Tuesday next to Wednesday and see the one span that grew.",
+      icon: "layers",
+    },
+    {
+      title: "Works with **your stack**",
+      short: "Works with your stack",
+      body: "Python, Node, Go and Ruby in one line of setup. No agent to babysit.",
+      icon: "code",
+    },
+  ],
+  concepts: [
+    {
+      term: "**p99**",
+      definition: "The time the slowest one percent of requests take. It is what users remember.",
+      icon: "target",
+    },
+  ],
+  diagrams: [
+    {
+      kind: "flow",
+      headline: "Where the **time goes**",
+      steps: [
+        { label: "Request", icon: "globe" },
+        { label: "Query", icon: "database" },
+        { label: "Render", icon: "layers" },
+      ],
+    },
+    {
+      kind: "flow",
+      headline: "How a trace **finds it**",
+      steps: [
+        { label: "Span", icon: "zap" },
+        { label: "Compare", icon: "layers" },
+        { label: "Culprit", icon: "target" },
+      ],
+    },
+  ],
+  charts: [
+    {
+      kind: "bar",
+      insight: "Checkout is **four times** slower than the rest",
+      title: "p99 latency by route, milliseconds",
+      rows: [
+        { year: "Login", ms: 120 },
+        { year: "Search", ms: 210 },
+        { year: "Cart", ms: 180 },
+        { year: "Checkout", ms: 820 },
+      ],
+      format: "number",
+      unit: " ms",
+      highlight: "Checkout",
+      source: "Pulsebeat benchmark, 2025",
+    },
+    {
+      kind: "line",
+      insight: "Slow pages **lose buyers** fast",
+      title: "Conversion by page load, percent",
+      rows: chartRows("pct", [
+        ["1 s", 4.2],
+        ["2 s", 3.1],
+        ["3 s", 2.2],
+        ["4 s", 1.5],
+      ]),
+      format: "number",
+      unit: " %",
+      highlight: "4 s",
+      source: "Pulsebeat customer data, 2025",
+    },
+    {
+      kind: "bar",
+      insight: "One query costs **more than the rest** combined",
+      title: "Time spent per request, by query, milliseconds",
+      rows: [
+        { year: "orders", ms: 410 },
+        { year: "users", ms: 60 },
+        { year: "carts", ms: 45 },
+        { year: "prices", ms: 30 },
+      ],
+      format: "number",
+      unit: " ms",
+      highlight: "orders",
+      source: "Pulsebeat benchmark, 2025",
+    },
+  ],
+  insights: [
+    {
+      statement: "Users feel the **slowest** request, not the average.",
+      detail: "That is why Pulsebeat sorts by p99, not by the mean.",
+      icon: "target",
+    },
+  ],
+});
+Object.assign(SUBJECTS.pulsebeat.short, {
+  beats: [
+    ...SUBJECTS.pulsebeat.short.beats,
+    { headline: "Averages **lie**", support: "The mean hides the users who left." },
+    { headline: "Logs **are not** traces", support: "A log says what, a trace says where." },
+    { headline: "Set a **budget**", support: "200 ms for checkout, and an alert past it." },
+    { headline: "Watch the **deploy**", support: "Most slowdowns arrive with a release." },
+  ],
+});
+Object.assign(SUBJECTS.pulsebeat.code, {
+  blocks: [
+    {
+      file: "budget.py",
+      lang: "python",
+      headline: "Give a route a **budget**",
+      code: "from pulsebeat import budget\n\n@budget(p99_ms=200)\ndef search(query):\n    return index.find(query)",
+      focus: [
+        { lines: [[3, 3]], at: 1.4, note: "The slowest one percent" },
+        { lines: [[4, 5]], at: 2.8, note: "Alerts past 200 ms" },
+      ],
+    },
+    {
+      file: "compare.sh",
+      lang: "bash",
+      headline: "Compare **two releases**",
+      code: "pulsebeat diff v1.8 v1.9 \\\n  --route /checkout\npulsebeat blame --slowest",
+      focus: [
+        { lines: [[1, 2]], at: 1.4, note: "Same route, two releases" },
+        { lines: [[3, 3]], at: 3, note: "The span that grew" },
+      ],
+    },
+    {
+      file: "pulsebeat.toml",
+      lang: "toml",
+      headline: "Alert the **right person**",
+      code: '[alerts.checkout]\nowner = "payments-team"\np99_ms = 200\nsuggest_fix = true',
+      focus: [
+        { lines: [[2, 2]], at: 1.4, note: "One owner per route" },
+        { lines: [[3, 4]], at: 3, note: "A limit and a suggested fix" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.pulsebeat.kinetic, {
+  statements: ["The **slowest** request is the one they **remember**."],
+  stacks: [["Trace", "it.", "Fix it."]],
+  punches: [["Measure", "Trace", "Fix"]],
+});
+
+Object.assign(SUBJECTS.northwind, {
+  features: [
+    ...SUBJECTS.northwind.features,
+    {
+      title: "Keys that **stay yours**",
+      short: "Keys that stay yours",
+      body: "Your keys live on your machines. Lose our servers and your data is still yours.",
+      icon: "lock",
+    },
+  ],
+  concepts: [
+    {
+      term: "**RPO**",
+      definition: "Recovery point objective: how much recent work you can afford to lose.",
+      icon: "clock",
+    },
+  ],
+  diagrams: [
+    {
+      kind: "flow",
+      headline: "Three copies, **two places**",
+      steps: [
+        { label: "Laptop", icon: "monitor" },
+        { label: "Office", icon: "house" },
+        { label: "Cloud", icon: "cloud" },
+      ],
+    },
+  ],
+  charts: [
+    {
+      kind: "bar",
+      insight: "Untested backups **fail one in five**",
+      title: "Restores that worked first time, percent",
+      rows: [
+        { year: "Never tested", pct: 79 },
+        { year: "Tested yearly", pct: 93 },
+        { year: "Tested weekly", pct: 99.9 },
+      ],
+      format: "number",
+      unit: " %",
+      highlight: "Tested weekly",
+      source: "Northwind Vault status data",
+    },
+  ],
+  insights: [
+    {
+      statement: "Downtime costs more than **storage** ever will.",
+      detail: "An hour down outweighs a year of backups for most teams.",
+      icon: "clock",
+    },
+  ],
+});
+Object.assign(SUBJECTS.northwind.short, {
+  beats: [
+    ...SUBJECTS.northwind.short.beats,
+    { headline: "Time the **restore**", support: "Know the minutes before the bad day." },
+    { headline: "Encrypt **before** upload", support: "The cloud should only see noise." },
+  ],
+});
+Object.assign(SUBJECTS.northwind.code, {
+  blocks: [
+    {
+      file: "schedule.sh",
+      lang: "bash",
+      headline: "Test it **every week**",
+      code: 'vault schedule --dry-run \\\n  --every "mon 03:00"\nvault report --last',
+      focus: [
+        { lines: [[1, 2]], at: 1.4, note: "A restore nobody waits for" },
+        { lines: [[3, 3]], at: 3, note: "Proof it worked" },
+      ],
+    },
+    {
+      file: "vault.toml",
+      lang: "toml",
+      headline: "Keep a copy **far away**",
+      code: '[copies]\nlocal = "/backups"\noffsite = "eu-north"\nkeep_days = 90',
+      focus: [
+        { lines: [[2, 3]], at: 1.4, note: "Two places, never one" },
+        { lines: [[4, 4]], at: 3, note: "Three months of history" },
+      ],
+    },
+  ],
+});
 
 export const SUBJECT_IDS = Object.keys(SUBJECTS);
