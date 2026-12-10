@@ -2,14 +2,14 @@
   "id": "e01-punchier",
   "kind": "edit",
   "prompt": "Make it punchier.",
-  "dir": "/tmp/ma-run-e01-punchier-fyP8AC",
-  "seconds": 48,
+  "dir": "/tmp/ma-run-e01-punchier-fmcXnc",
+  "seconds": 51,
   "turns": 12,
   "passed": true,
   "problems": [],
   "denials": [
-    "Bash: {\"command\":\"(which marketingagent || ls .claude/skills/marketingagent) ; marketingagent edit \\\"make it punchier\\\" --dry-run 2>&1 | head -60\"}",
-    "Bash: {\"command\":\"cd /tmp/ma-run-e01-punchier-fyP8AC; grep -n '\\\"duration\\\": 2.25' video.json; sed -i 's/\\\"duration\\\": 2.25/\\\"duration\\\": 2.5/' video.json; marketinga"
+    "Bash: {\"command\":\"(which marketingagent || ls .claude/skills/marketingagent) && marketingagent edit \\\"make it punchier\\\" --dry-run 2>&1 | head -60\"}",
+    "Bash: {\"command\":\"cd /tmp/ma-run-e01-punchier-fmcXnc; sed -i '567s/2.25/2.5/' video.json; marketingagent check --aspect all | grep -E \\\"ok|error\\\"; marketingagent ren"
   ],
-  "finalMessage": "I made the film punchier and rendered new drafts. I haven't opened the drafts or run `critique`, so I can't say how they look. The film is now 9.33 s, down from 11.5 s.\n\n`marketingagent edit \"make it punchier\"` made these changes (saved as version 2; `marketingagent restore 1` undoes it):\n- **Motion:** it added faster motion timing under `style.overrides`.\n- **Audio settings:** it set the music to 121 bpm with `peak-early` energy, plus a denser sound-effects setting. There's no voice, music or mix in the project yet, so these only apply if you add sound.\n- **Scene lengths:** the three main scenes went from 3.0 s to 2.7 s each.\n- **Outro:** the edit also shortened it from 2.5 s to 2.25 s. That triggered reading-time warnings, so I set it back to 2.5 s by hand.\n\n`check` on 16:9 and 9:16 now reports 0 errors and 0 warnings. The pacing check still has 3 `copy-one-idea` warnings, one each on the say, show and ship scenes. I left them because the three-beat structure is the point of the film.\n\nThe drafts are at `renders/16x9/hello-draft.mp4` and `renders/9x16/hello-draft.mp4`.\n\nNext steps I can do:\n1. Run `marketingagent sheet` and `critique` to look over the drafts.\n2. Add the voice, music and sound effects so the new audio settings take effect.\n3. Render the master files."
+  "finalMessage": "I made the film punchier with `marketingagent edit \"make it punchier\"` and rendered new drafts. I haven't opened any frames, so I haven't checked how it looks. I also haven't run `critique`, so I can't say it's good yet.\n\n**What changed**\n- **Motion:** the style overrides now use shorter motion durations.\n- **Scene lengths:** the three main scenes went from 3.0 s to 2.7 s each. The film is now 10.6 s, down from 11.5 s.\n- **Audio settings:** the edit added music and sound-effect settings (121 bpm, energy peaking early). They only take effect once you run `voice` and `music`, so the drafts are silent.\n- **Outro:** the edit shortened it to 2.25 s, which made the end text too short to read twice. I put it back to 2.5 s.\n\n**Checks**\n- `check --aspect all` reports 0 errors and 0 warnings on both 16:9 and 9:16.\n- The words-and-pace check has 3 `copy-one-idea` warnings, on `say`, `show` and `ship`. Each is \"3 sentences, 6 headline words\", and those scenes' copy is unchanged. I left them.\n- The drafts are `renders/9x16/hello-draft.mp4` (540x960, silent) and the 16:9 draft alongside it in `renders/`.\n- The edit is saved as version 2. `marketingagent restore 1` undoes it. My outro fix was made by hand on top of it.\n\n**Next steps**\n1. Run `marketingagent sheet --aspect 16:9` to look at the frames, then `critique --aspect all`.\n2. Run `voice`, `retime`, `music`, `snap`, `sfx` and `mix` to add sound, so the faster tempo is actually heard.\n3. Render the master with `render --master --aspect"
 }
