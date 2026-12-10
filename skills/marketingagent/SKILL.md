@@ -82,6 +82,9 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
     the rubric in `critique.json` with frame numbers, run `critique --verify`, fix the lowest scores, repeat
     up to three times. The bar is zero errors and a rubric average of 8.5.
 11. `marketingagent render --master --aspect all` (minutes; look at drafts first), then `export` what is needed.
+    A 30 second master takes about 8 minutes on 4 cores with motion blur and about 3 without (`render --no-blur`).
+    Renders use several workers on their own. `marketingagent cache` shows the clip cache and `--limit MB` trims it.
+    Measurements: docs/PERFORMANCE.md.
 
 **Change a finished film** (`references/edits.md`)
 12. Do not rewrite `video.json` for a request like "punchier", "calmer", "switch to <pack>", "make it vertical",
