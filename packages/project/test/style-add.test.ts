@@ -107,7 +107,16 @@ describe("styles add", () => {
     const runner = async (command: string, args: string[]) => {
       calls.push([command, ...args]);
       cpSync(source, args[args.length - 1] as string, { recursive: true });
-      return { command, args, code: 0, signal: null, stdout: "", stderr: "", durationMs: 0 };
+      return {
+        command,
+        args,
+        code: 0,
+        signal: null,
+        stdout: "",
+        stderr: "",
+        durationMs: 0,
+        timedOut: false,
+      };
     };
     const project = temp();
     const out = await addStylePacks("https://example.com/someone/pack.git", project, { runner });
