@@ -1,0 +1,16 @@
+{
+  "id": "e08-bigger",
+  "kind": "edit",
+  "prompt": "Make the text bigger.",
+  "dir": "/tmp/ma-run-e08-bigger-nxOW3P",
+  "seconds": 37,
+  "turns": 13,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(marketingagent edit \\\"make the text bigger\\\" --dry-run 2>&1 || node packages/cli/bin/marketingagent.mjs edit \\\"make the text bigger\\\" --dry-run 2>&",
+    "Bash: {\"command\":\"python3 - <<'E'\\nimport json\\nd=json.load(open('video.json'))\\nfor s in d['scenes']:\\n    for l in s['layers']:\\n        if l['id']=='caption': l['p",
+    "Bash: {\"command\":\"sed -i 's/\\\"scale\\\": 0.72,/\\\"scale\\\": 0.72,\\\\n            \\\"fit\\\": \\\"shrink\\\",/' video.json && marketingagent check --aspect all\"}"
+  ],
+  "finalMessage": "I made the text bigger in `video.json`, and `check` now reports 0 errors. I haven't rendered or run `critique`, so I haven't looked at the result.\n\n- **What changed:** I ran `marketingagent edit \"make the text bigger\"`, which raised the type sizes (display 230, headline about 136) through a style override. That changes all four scenes. `marketingagent restore 1` undoes it.\n- **One extra fix:** The larger caption text overflowed its box by 3 px on 16:9 in the `say`, `show` and `ship` scenes. I set those three captions to `\"fit\": \"shrink\"`, which cleared the errors. They may now be a little smaller than the other text.\n- **Warnings left:** On 9:16 the `say` and `ship` headlines shrink to 61% and 69% to fit, so they get less of the increase. The copy-count and pacing warnings were already part of the original film.\n\nIf you want, I can run `render --draft --aspect all` and `critique` next so we can check how it looks. I can also reword the 9:16 headlines so they fit at full size."
+}
