@@ -5,6 +5,7 @@ import { AudioToolError, FfmpegError, ModeError, ProjectError } from "@marketing
 import { animatorsCommand } from "./commands/animators.js";
 import { AUDIO_COMMANDS } from "./commands/audio.js";
 import { badgeCommand } from "./commands/badge.js";
+import { cacheCommand } from "./commands/cache.js";
 import { captureCommand } from "./commands/capture.js";
 import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
@@ -72,6 +73,7 @@ export const COMMANDS: readonly Command[] = [
   versionsCommand,
   restoreCommand,
   diffCommand,
+  cacheCommand,
   variantsCommand,
   iconsCommand,
   copyCommand,

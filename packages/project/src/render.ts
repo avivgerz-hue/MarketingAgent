@@ -43,6 +43,11 @@ export interface RenderFilmOptions {
   workers?: number | "auto" | undefined;
   /** Render every segment again, ignoring the cache. */
   force?: boolean | undefined;
+  /**
+   * The most the clip cache may hold, in megabytes, checked after every render. The clips of the
+   * film just made are never removed. Default 4096; MARKETINGAGENT_CACHE_MB overrides the default.
+   */
+  cacheLimitMB?: number | undefined;
   /** Where to write the film. Default: renders/<aspect>/<id>-<mode>.mp4 */
   output?: string | undefined;
   /** An animatic draws beats, hit flashes and scene names on the picture. Off when the pixels are to be measured. Default: true. */
@@ -205,6 +210,18 @@ export async function lintGenerated(engine: RenderEngine, projectDir: string): P
   }
 }
 
+/** The clip cache size limit in bytes: the option, else MARKETINGAGENT_CACHE_MB, else 4 GB. */
+export function cacheLimitBytes(optionMB?: number): number {
+  const fromEnv = Number(process.env.MARKETINGAGENT_CACHE_MB);
+  const mb =
+    optionMB !== undefined && optionMB >= 0
+      ? optionMB
+      : Number.isFinite(fromEnv) && process.env.MARKETINGAGENT_CACHE_MB
+        ? fromEnv
+        : 4096;
+  return Math.round(mb * 1024 * 1024);
+}
+
 export async function renderFilm(
   project: Project,
   services: Services,
@@ -346,6 +363,9 @@ export async function renderFilm(
       await rm(work, { recursive: true, force: true });
   }
 
+  // clips that were reused count as used now, so the size limit keeps what the current film needs
+  await Promise.all(keyed.map(({ key }, i) => (cachedFlags[i] ? cache.touch(key) : undefined)));
+
   emit({ type: "stage", stage: "assemble", clips: keyed.length });
   const assembleStart = Date.now();
   const output =
@@ -385,6 +405,7 @@ export async function renderFilm(
   }
   const media = await probeMedia(output, runner);
   const assembleMs = Date.now() - assembleStart;
+  await cache.trim(cacheLimitBytes(options.cacheLimitMB), new Set(keyed.map(({ key }) => key)));
 
   const expectedFrames = film.timing.totalFrames;
   if (media.video?.frameCount !== undefined && media.video.frameCount !== expectedFrames) {

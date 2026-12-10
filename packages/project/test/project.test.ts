@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { compileFilm, hasErrors, planSegments } from "@marketingagent/compiler";
@@ -155,6 +155,34 @@ describe("ClipCache", () => {
     expect(await cache.has("b")).toBe(false);
     expect(await cache.has("a")).toBe(true);
     expect(await new ClipCache(join(work, "none")).prune(new Set())).toBe(0);
+  });
+
+  it("trims to a size limit, oldest use first, and never removes the clips in the keep set", async () => {
+    const cache = new ClipCache(join(work, "cache"));
+    const sizes: Record<string, number> = { old: 400, mid: 300, new: 200, keep: 500 };
+    let age = 0;
+    for (const [key, bytes] of Object.entries(sizes)) {
+      await writeFile(join(work, `${key}.mp4`), Buffer.alloc(bytes));
+      await cache.put(key, join(work, `${key}.mp4`), { label: key, frames: 1, createdFor: "fp" });
+      // spread the times so the order does not depend on the clock
+      const when = new Date(Date.now() - (10 - age) * 60_000);
+      await utimes(cache.path(key), when, when);
+      age += 1;
+    }
+    // "old" is used again just now: it is no longer the oldest
+    await cache.touch("old");
+    expect((await cache.entries()).map((e) => e.key)).toEqual(["mid", "new", "keep", "old"]);
+    const out = await cache.trim(900, new Set(["keep"]));
+    expect(out).toEqual({ removed: 2, freedBytes: 500, remainingBytes: 900 });
+    expect(await cache.has("mid")).toBe(false);
+    expect(await cache.has("new")).toBe(false);
+    expect(await cache.has("old")).toBe(true);
+    // the kept clip stays even when it alone is over the limit
+    const again = await cache.trim(10, new Set(["keep"]));
+    expect(again.remainingBytes).toBe(500);
+    expect(await cache.has("keep")).toBe(true);
+    expect(await cache.has("old")).toBe(false);
+    expect((await cache.list()).map((m) => m.label)).toEqual(["keep"]);
   });
 
   it("does not trust an empty file", async () => {
