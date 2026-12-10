@@ -99,6 +99,8 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 - The video files (and the concept board when there was a choice).
 - One line on the choices made: the concept and why it won, the pack, the voice, the music mood.
 - What the measurements say, in numbers: loudness, true peak, sync, critique errors. Never "it sounds good".
+- What you looked at. Open the contact sheet of EVERY aspect you deliver (16:9, 9:16, 1:1) and `audio.png` before you
+  say a film is done. If you did not open something, do not claim it, and do not deliver that aspect as checked.
 - Three specific follow ups that work today, for example "a 15 second cut for TikTok", "the same film in
   paper-cutout", "swap the reveal for variant 3". Not "let me know if you want changes".
 
