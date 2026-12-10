@@ -1,13 +1,14 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 import { compileFilm, hasErrors } from "@marketingagent/compiler";
 import { parseVideo } from "@marketingagent/schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildLogo, ProjectError } from "../src/index.js";
 
-const logos = new URL("../../../examples/logos/", import.meta.url).pathname;
+const logos = fileURLToPath(new URL("../../../examples/logos/", import.meta.url));
 const NAMES = ["orbit", "pulse", "bloom", "stack", "kite", "leaf", "wave", "gear", "ripple"];
 
 const dirs: string[] = [];

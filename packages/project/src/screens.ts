@@ -3,7 +3,7 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, extname, join, relative, resolve } from "node:path";
 import { type DeviceGuess, guessDevice, imageSize } from "@marketingagent/scenes";
 import { parseVideo, type VideoJson } from "@marketingagent/schema";
-import { initProject, ProjectError, projectPaths } from "./project.js";
+import { initProject, ProjectError, projectPaths, toPosix } from "./project.js";
 
 const KINDS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
 
@@ -114,7 +114,7 @@ export async function buildScreens(options: ScreensOptions): Promise<ScreensResu
     scene,
     device,
     reason,
-    screens: screens.map((s) => ({ ...s, src: relative(root, join(root, s.src)) })),
+    screens: screens.map((s) => ({ ...s, src: toPosix(relative(root, join(root, s.src))) })),
     mismatched,
   };
 }

@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { HyperFramesEngine, run } from "@marketingagent/engine";
 import { critiqueFilm, loadProject } from "@marketingagent/project";
 import { afterAll, describe, expect, it } from "vitest";
@@ -12,7 +13,7 @@ import { afterAll, describe, expect, it } from "vitest";
  * fix. A message that does not name them is as bad as one that is missing.
  */
 
-const root = new URL("../bad/", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../bad/", import.meta.url));
 const only = process.env.MUSEUM_ONLY?.split(",");
 const cases = readdirSync(root, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(root, d.name, "case.json")))

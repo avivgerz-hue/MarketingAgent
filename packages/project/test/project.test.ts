@@ -1,6 +1,6 @@
 import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { compileFilm, hasErrors, planSegments } from "@marketingagent/compiler";
 import { parseVideo } from "@marketingagent/schema";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -106,7 +106,7 @@ describe("loadProject", () => {
   it("puts work and output where the gitignore says", () => {
     const paths = projectPaths("/p");
     expect(paths.cache).toContain(".marketingagent");
-    expect(paths.renders).toBe("/p/renders");
+    expect(paths.renders).toBe(join(resolve("/p"), "renders"));
   });
 });
 

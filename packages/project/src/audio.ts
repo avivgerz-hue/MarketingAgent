@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   buildMotion,
@@ -15,7 +15,7 @@ import { PRODUCT, type RunResult, run } from "@marketingagent/engine";
 import { expandVideo, loadGenre, resolveStyle } from "@marketingagent/scenes";
 import { type Aspect, parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
 import { modeSettings } from "./modes.js";
-import { type Project, ProjectError } from "./project.js";
+import { type Project, ProjectError, toPosix } from "./project.js";
 import { captionsPath, type Services } from "./render.js";
 import { punchlineHits, punchlineTiming, timePunchlines } from "./voice-timing.js";
 
@@ -170,7 +170,8 @@ export async function editVideoJson(
 }
 
 const abs = (project: Project, rel: string) => resolve(project.paths.root, rel);
-const rel = (project: Project, path: string) => path.replace(`${project.paths.root}/`, "");
+const rel = (project: Project, path: string) =>
+  isAbsolute(path) ? toPosix(relative(project.paths.root, path)) : toPosix(path);
 
 function need<T>(value: T | undefined, what: string, fix: string): T {
   if (value === undefined) throw new ProjectError("usage", `${what} ${fix}`);

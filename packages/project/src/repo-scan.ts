@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, extname, join, relative, resolve } from "node:path";
 import { promisify } from "node:util";
-import { ProjectError } from "./project.js";
+import { ProjectError, toPosix } from "./project.js";
 
 const exec = promisify(execFile);
 
@@ -638,7 +638,7 @@ function walk(root: string, limit = 4000): string[] {
         continue;
       }
       if (s.isDirectory()) visit(full, depth + 1);
-      else out.push(relative(root, full));
+      else out.push(toPosix(relative(root, full)));
     }
   };
   visit(root, 0);
@@ -670,7 +670,7 @@ function collectImages(
     }
     const clean = src.split(/[?#]/)[0] as string;
     const abs = resolve(readmeDir, clean.replace(/^\//, ""));
-    const rel = relative(root, abs);
+    const rel = toPosix(relative(root, abs));
     if (!rel.startsWith("..") && existsSync(abs) && IMAGE_FILE.test(rel))
       add({ file: rel, src, alt, kind });
   }

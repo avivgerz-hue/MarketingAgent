@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { basename, isAbsolute, join, relative, resolve } from "node:path";
+import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { PRODUCT } from "@marketingagent/engine";
 import { addStylesRoot } from "@marketingagent/scenes";
 import {
@@ -63,6 +63,11 @@ export interface Project {
   video: VideoJson;
   /** Reads a file inside the project. Refuses paths that leave it. */
   readAsset(path: string): Uint8Array;
+}
+
+/** A path with forward slashes, which is how every path inside video.json and the project is written, on every system. */
+export function toPosix(path: string): string {
+  return path.split(sep).join("/");
 }
 
 export function safeReadAsset(root: string, path: string): Uint8Array {

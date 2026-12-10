@@ -1,10 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { maScore, TOLERANCES } from "@marketingagent/critique";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript module shared with the runner
 import { compareEntry, compareRun } from "../lib/ratchet.mjs";
 
-const root = new URL("../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../", import.meta.url));
 const baselineFile = `${root}baseline.json`;
 
 const entry = (over: Record<string, unknown> = {}, metrics: Record<string, unknown> = {}) => ({

@@ -38,6 +38,7 @@ export const run: Runner = (command, args, options = {}) =>
     let stderr = "";
     let timedOut = false;
     let settled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const finish = (partial: Pick<RunResult, "code" | "signal" | "spawnError">) => {
       if (settled) return;
@@ -56,24 +57,32 @@ export const run: Runner = (command, args, options = {}) =>
 
     let child: ReturnType<typeof spawn>;
     try {
-      child = spawn(command, args, {
-        cwd: options.cwd,
-        env: options.env ?? process.env,
-        stdio: ["pipe", "pipe", "pipe"],
-        windowsHide: true,
-      });
+      // Node refuses to start .cmd and .bat files directly on Windows (a security fix), so those go through the shell with each argument quoted
+      const viaShell = process.platform === "win32" && /\.(cmd|bat)$/i.test(command);
+      child = spawn(
+        viaShell ? `"${command}"` : command,
+        viaShell
+          ? args.map((a) => (/[\s"&|<>^]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a))
+          : args,
+        {
+          cwd: options.cwd,
+          env: options.env ?? process.env,
+          stdio: ["pipe", "pipe", "pipe"],
+          windowsHide: true,
+          ...(viaShell ? { shell: true } : {}),
+        },
+      );
     } catch (error) {
       finish({ code: null, signal: null, spawnError: describeError(error) });
       return;
     }
 
-    const timer =
-      options.timeoutMs && options.timeoutMs > 0
-        ? setTimeout(() => {
-            timedOut = true;
-            child.kill("SIGKILL");
-          }, options.timeoutMs)
-        : undefined;
+    if (options.timeoutMs && options.timeoutMs > 0) {
+      timer = setTimeout(() => {
+        timedOut = true;
+        child.kill("SIGKILL");
+      }, options.timeoutMs);
+    }
 
     child.stdout?.setEncoding("utf8");
     child.stderr?.setEncoding("utf8");

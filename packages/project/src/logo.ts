@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
-import { basename, extname, join, relative, resolve } from "node:path";
+import { basename, extname, isAbsolute, join, relative, resolve } from "node:path";
 import {
   analyzeLogo,
   chooseReveal,
@@ -10,7 +10,7 @@ import {
   type RevealStyle,
 } from "@marketingagent/scenes";
 import { parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
-import { initProject, ProjectError, projectPaths } from "./project.js";
+import { initProject, ProjectError, projectPaths, toPosix } from "./project.js";
 
 const RASTER = /\.(png|jpe?g|webp)$/i;
 const STYLES = [
@@ -94,7 +94,7 @@ export async function buildLogo(options: LogoOptions): Promise<LogoResult> {
     const from = resolve(options.file);
     if (!existsSync(from)) throw new ProjectError("bad-asset", `${options.file} does not exist.`);
     const inside = relative(root, from);
-    if (!inside.startsWith("..") && !inside.startsWith("/")) src = inside;
+    if (!inside.startsWith("..") && !isAbsolute(inside)) src = toPosix(inside);
     else {
       await mkdir(join(root, "assets", "brand"), { recursive: true });
       src = `assets/brand/${basename(from)

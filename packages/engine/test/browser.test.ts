@@ -39,7 +39,8 @@ describe("browser discovery", () => {
     expect(found?.source).toBe("env:PUPPETEER_EXECUTABLE_PATH");
   });
 
-  it("finds a browser on PATH", () => {
+  // these two model a POSIX machine (":" separated PATH, "/" paths), so they run where the host is POSIX
+  it.skipIf(process.platform === "win32")("finds a browser on PATH", () => {
     const found = findBrowser(
       deps({ env: { PATH: "/a:/usr/bin" }, existing: ["/usr/bin/chromium"] }),
     );
@@ -59,7 +60,7 @@ describe("browser discovery", () => {
     expect(found).toEqual({ path: expected, source: "known location" });
   });
 
-  it("finds Playwright's cached Chromium", () => {
+  it.skipIf(process.platform === "win32")("finds Playwright's cached Chromium", () => {
     const found = findBrowser(
       deps({
         env: { PLAYWRIGHT_BROWSERS_PATH: "/pw" },
