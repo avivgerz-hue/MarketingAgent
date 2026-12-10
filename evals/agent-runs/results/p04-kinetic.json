@@ -2,10 +2,18 @@
   "id": "p04-kinetic",
   "kind": "prompt",
   "prompt": "Make a 10 second kinetic typography film that says: Ship small. Ship often.",
-  "dir": "/tmp/ma-run-p04-kinetic-CZshUV",
-  "seconds": 713,
-  "turns": 52,
-  "passed": false,
-  "problems": ["no video.json was written"],
-  "finalMessage": "The film is done: 10.13 s, with a voice, music and sound effects.\n\n**Files** (in `/tmp/ma-run-p04-kinetic-CZshUV/my-film/renders/`):\n- `16x9/your-product-master.mp4` at 1920×1080, 30 fps\n- `9x16/your-product-master.mp4` at 1080×1920, 30 fps, 3.9 MB\n- Concept board: `/tmp/ma-run-p04-kinetic-CZshUV/storyboard.png`\n\nI didn't ask any intake questions. The defaults were neo-brutalist, 16:9 and 9:16 for web and social, and voice af_heart.\n\n**What it shows:** \"Two **rules.**\" opens it, \"Ship **small.** Ship **often.**\" stacks up in the middle, and the closing frame is \"Ship small. / **Ship often.**\" at full size.\n\n**Choices:**\n- **Concept:** I picked \"Two Rules\" (the third direction). It's the only one whose biggest closing frame is your exact line. The other two ended on \"Shipped\" and \"Steady\", which are my words, not yours.\n- **Look:** y2k-chrome, which the tool assigned to that concept. The brief's default was neo-brutalist, so the look differs from that default.\n- **Sound:** a procedural minimal-techno-style track at 142 bpm, built after the cut times were set.\n- **Timing:** the cuts land on the beat, and every line lands on its spoken word.\n\n**Measurements:**\n- **Loudness:** -14.0 LUFS (target -14), true peak -1.4 dBTP (limit -1), 0 clipped samples. The voice sits 9.6 dB over the music.\n- **Sync:** all 10 spoken words re-aligned in the final mix, with 5 ms average drift.\n- **Critique (draft renders):** 0 errors in both aspects, MA Score 76.7. It's below the 8.5 rubric bar, beca"
+  "dir": "/tmp/ma-run-p04-kinetic-NcPUNY",
+  "seconds": 627,
+  "turns": 54,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || ls); marketingagent doctor 2>&1 | tail -15; marketingagent intake \\\"10 second kinetic typography film that says: Ship small",
+    "Bash: {\"command\":\"cat concepts.json; for t in statement-reveal kinetic-stack scale-punch; do marketingagent templates show $t; done\"}",
+    "Bash: {\"command\":\"cat > /tmp/claude-0/s/063171358396/scratchpad/fill.py <<'EOF'\\nimport json\\np='/tmp/ma-run-p04-kinetic-NcPUNY/concepts.json'\\nd=json.load(open(p))\\n",
+    "Bash: {\"command\":\"cd /tmp/claude-0/s/063171358396/scratchpad && sed -i \\\"s/^p='/PATH='/; s/open(p)/open(PATH)/; s/open(p,'w')/open(PATH,'w')/; s/logline=\\\\\\\"Big relea",
+    "Bash: {\"command\":\"sed -i \\\"s/^p='/PATH='/; s/open(p)/open(PATH)/; s/open(p,'w')/open(PATH,'w')/; s/Big releases stall; small ones keep moving./Big releases stall, so ",
+    "Bash: {\"command\":\"python3 -I - <<'EOF'\\nimport json\\nf='/tmp/ma-run-p04-kinetic-NcPUNY/concepts.json'\\nd=json.load(open(f))\\nfor c in d['concepts']:\\n    if c['id']=="
+  ],
+  "finalMessage": "Your 10 s kinetic typography film is rendered in 16:9 and 9:16, with a voice, music and sound effects. I did not run the final rubric scoring, so I won't call it polished. I checked it with the tool's critique and contact sheets, and I did not listen to it.\n\n**Files** (in `/tmp/ma-run-p04-kinetic-NcPUNY/`):\n- `my-film/renders/16x9/your-product-master.mp4`\n- `my-film/renders/9x16/your-product-master.mp4`\n- `storyboard.png` is the concept board.\n\n**Choices**\n- **Concept:** I picked \"Ship Small\" (neo-brutalist) over two other directions. It's the only one that ends on a single giant \"often.\", and it says your words in order.\n- **Look and sound:** The voice is `af_heart`, the music is minimal-techno at 120 bpm, and captions are off because the type already is the words.\n- **Structure:** \"Ship small.\" sets up the film, \"Ship often.\" builds it, and the payoff punches each word in time with the voice. A closing lockup shows both lines together.\n- **Extra scene:** I added the lockup because the last word was left frozen on screen for about 4 s, which the critique flagged as dead air. All defaults (audience, platforms, feel) were my own, as you asked.\n\n**Measurements** (draft renders in both aspects, masters rendered after)\n- **Length:** exactly 10.00 s.\n- **Loudness:** -14.1 LUFS, true peak -1.4 dBTP, no clipped samples.\n- **Sync:** all 8 spoken words re-aligned in the mix, average drift 9 ms.\n- **Voice vs music:** the voice sits 10.1 dB over the music.\n- **Critique:** 0 errors in bo"
 }
