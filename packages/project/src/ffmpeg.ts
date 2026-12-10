@@ -279,11 +279,12 @@ export async function makeSheet(
   const labelHeight = Math.round(tileWidth * 0.075);
   const escapeFilter = (text: string) => text.replace(/[\\':%]/g, (c) => `\\${c}`);
   const scaled = tiles
-    .map(
-      (t, i) =>
-        `[${i}:v]scale=${tileWidth}:-2,pad=iw:ih+${labelHeight}:0:0:color=0x1b1b1b,` +
-        `drawtext=fontfile='${escapeFilter(fontFile)}':text='${escapeFilter(t.label)}':fontcolor=0xeeeeee:fontsize=${Math.round(labelHeight * 0.55)}:x=8:y=h-${labelHeight}+${Math.round(labelHeight * 0.22)}[t${i}]`,
-    )
+    .map((t, i) => {
+      const base = `[${i}:v]scale=${tileWidth}:-2,pad=iw:ih+${labelHeight}:0:0:color=0x1b1b1b`;
+      // no label, no drawtext: a build of FFmpeg without text drawing still makes the sheet
+      if (t.label === "" || fontFile === "") return `${base}[t${i}]`;
+      return `${base},drawtext=fontfile='${escapeFilter(fontFile)}':text='${escapeFilter(t.label)}':fontcolor=0xeeeeee:fontsize=${Math.round(labelHeight * 0.55)}:x=8:y=h-${labelHeight}+${Math.round(labelHeight * 0.22)}[t${i}]`;
+    })
     .join(";");
   const stack = tiles.map((_, i) => `[t${i}]`).join("");
   await ffmpeg(

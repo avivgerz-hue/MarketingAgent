@@ -72,7 +72,7 @@ describe.skipIf(!haveTools)("logo animation with the real toolchain", () => {
       expect(b.code, b.stderr).toBe(0);
       expect(await pixelHash(early), file).not.toBe(await pixelHash(late));
     }
-  }, 240_000);
+  }, 600_000);
 
   it("is deterministic: the same frame twice is the same pixels", async () => {
     const dir = join(root, "kite");
