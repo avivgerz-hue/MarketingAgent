@@ -954,3 +954,44 @@ A comedy beat of silence is half a second by design, so `scene-too-short` takes 
 film's genre when it is under 1.2 s. `no-hook` counts a 3D scene as moving from frame 0 (it is redrawn from
 the clock) and a character on screen as the hook. Slow pushes on trailer cards and the stinger are one
 camera move that eases out, not a constant speed crawl on the text, which the shimmer rule flags in a draft.
+
+### D105. Render workers are chosen from cores and memory
+
+The engine default was one capture worker. `recommendWorkers` picks `min(cores - 1, memory / 1.5 GB, 6)`. On 4 cores
+a 30 second draft went from 67 s to 31 s. `--workers` still sets it.
+
+### D106. Motion blur is optional per render, and its cost is documented, not hidden
+
+`render --no-blur` skips the sub-frame captures. A master with blur takes 509 s against a 300 s target because about
+half the captured sub-frames are discarded; fixing that needs non-uniform capture times and was not built.
+See PERFORMANCE.md.
+
+### D107. Paths in video.json and the clip cache are always POSIX
+
+Windows gave backslash paths and `/D:/` URL paths. `toPosix` and `fileURLToPath` are the only way to turn a path or
+URL into the text we store. `.cmd` and `.bat` files are spawned through a shell on Windows only.
+
+### D108. Installers write documented locations and say so
+
+`install-skill` copies the skill to each agent's documented skill folder and adds a marker delimited pointer block to
+AGENTS.md or GEMINI.md. It is idempotent. The locations were not verified on live installs of every agent.
+
+### D109. `styles add` accepts only permissive licenses
+
+A pack from a git URL or folder must carry MIT, Apache 2.0, BSD, ISC, OFL or CC0 text, and it must pass
+`styles validate`. Anything else is refused with the reason.
+
+### D110. The baseline can take new briefs without moving old ones
+
+`node evals/run.mjs --accept-new` records only briefs missing from the baseline. `--accept` still refuses a regression.
+
+### D111. Vertical content stays in rows 1 to 7, and caption plates hug the text
+
+In 9:16 the caption band starts at row 8. Templates that use the social frame must keep content above it, or
+`check` reports `caption-collision`. A caption plate covers only the last two rows of the caption block. Compiler 14.
+
+### D112. A real agent run judges a project with `check` and the files on disk
+
+`marketingagent lint` reads HTML compositions, not projects. The agent run harness passes a prompt when a project
+exists, `check` has no errors and a render exists, and an edit when a version was recorded (or, for a request the
+film already satisfies, when none was).

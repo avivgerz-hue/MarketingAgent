@@ -377,11 +377,53 @@ Watch out next session:
 
 ## M10 Cinematic, 3D and characters
 
-- [ ] Trailers, Three.js scenes, characters, invitations
+- Trailers, invitations, comedy and 3D scenes landed; their briefs are in `evals/baseline.json`. The starting numbers
+  of M11 (48 briefs) are in `docs/eval-m11-before.txt`.
 
-## M11 Edits, speed and launch
+## M11 Edits, speed and launch: partly done (2026-12-10)
 
-- [ ] Edit model, vocabulary maps, installers, speed work, README, docs site, release automation
+Built and tested:
+
+- Edit model: every change to video.json is a version (`versions`, `restore`, `diff` with a side by side sheet),
+  `edit "<request>"` with a vocabulary of 45 entries documented in `references/edits.md` (generated, with a
+  test that fails when it drifts), a change guard (scenes that should not change keep their content hash) and
+  scene level re-render through the clip cache.
+- Speed: see [PERFORMANCE.md](PERFORMANCE.md). Default workers are now chosen from cores and memory,
+  `render --no-blur`, clip cache limit (`cache`, `MARKETINGAGENT_CACHE_MB`).
+- Install: `install-skill` for Claude Code, Codex, Cursor, Gemini CLI and OpenCode, `scripts/install.sh` and
+  `scripts/install.ps1`, `doctor --fix`, CI on Ubuntu, macOS and Windows (all three green on 11d96ee).
+- Community: CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, PRIVACY, CHANGELOG, issue and PR templates, release
+  workflow, `styles add <git url|folder>`.
+- Site: `node scripts/build-site.mjs` builds docs, styles, gallery and evals into `site/dist`; `pages.yml`
+  deploys it from `main`. Tested for broken links.
+- Real agent runs (`evals/agent-runs/`): 10 of 10 one-line prompts and 10 of 10 edit requests finished
+  through the real `claude` CLI. Findings and fixes are in that folder's README.
+- Fixed while making the films: 9:16 layouts of `feature-callout` and `product-reveal` collided with the
+  caption band, and caption plates were as tall as the whole caption block. Compiler version is 14.
+- Films made with the skill and sent to the owner: "Three versions" (58.6 s) and "One prompt, twelve styles" (8 s).
+- Launch posts drafted in `docs/launch/`.
+
+Not done (the next session starts here):
+
+- [ ] The 60 second showreel, the 15 second 9:16 teaser and the 30 second "repo to video" demo are not made, so
+  the README's showreel and GIF links do not resolve yet. Nothing has been iterated to 9 on every rubric dimension.
+- [ ] No pre-release `v1.0.0-rc1` exists, so the release assets and the release workflow have not run on a tag.
+- [ ] The stranger test (fresh container, README only, under 10 minutes) was not run.
+- [ ] Master with motion blur is 509 s for 30 s of film (target 300 s). Held frame reuse and hardware encoding were not built.
+- [ ] The installers write to documented skill folders but were not tested against live installs of Codex, Cursor,
+  Gemini CLI or OpenCode, and `install.ps1` was never run on Windows.
+- [ ] The banding museum film is skipped on macOS (Chrome dithers the ramp).
+- [ ] The agent still tends to skip looking at every aspect and the audio picture before delivering; the skill
+  now says not to claim what was not opened, but this was not re-run.
+- [ ] M10 era eval regressions (vertical-short and a few product-launch briefs) remain; see `docs/eval-m11-before.txt`.
+- [ ] The final `pnpm eval --subset full` against the starting numbers.
+
+Watch out next session:
+
+- Compiler version is 14. `evals/hashes.json` and cached clips are stale until `node scripts/hash-examples.mjs --update`.
+- CI cancels older runs on every push to a `claude/**` branch; wait for the newest commit's checks.
+- `marketingagent lint` is for HTML compositions, not projects; judge a project with `check`.
+- Do not run two heavy jobs at once: renders, evals and the test suite slow each other on 4 cores.
 
 ## Ratchet rounds
 
