@@ -81,7 +81,7 @@ describe("site build", () => {
     const names = readdirSync(out, { recursive: true }) as string[];
     expect(names.filter((n) => /\.(mp4|webm|mov|gif)$/.test(n))).toEqual([]);
     for (const file of htmlFiles(out)) {
-      expect(readFileSync(file, "utf8").includes("—"), file).toBe(false);
+      expect(readFileSync(file, "utf8").includes(String.fromCharCode(0x2014)), file).toBe(false);
     }
   });
 });
