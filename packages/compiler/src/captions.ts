@@ -23,7 +23,26 @@ const ENTER = 0.2;
 const LEAVE = 0.14;
 
 /** Where the caption block sits on the 12 by 12 grid, per aspect. */
-function placement(position: NonNullable<CaptionSettings["position"]>): Layer["layout"] {
+interface Box {
+  col: number;
+  span: number;
+  row: number;
+  rows: number;
+}
+type Valign = "start" | "center" | "end";
+interface Placement {
+  frame: "title";
+  box: Box;
+  align: "center";
+  valign: Valign;
+  overlap: true;
+  at: {
+    "9:16": { frame: "social"; box: Box; valign: Valign };
+    "1:1": { box: Box };
+  };
+}
+
+function placement(position: NonNullable<CaptionSettings["position"]>): Placement {
   const rows =
     position === "upper"
       ? { row: 1, rows: 3, valign: "start" as const }
@@ -49,6 +68,24 @@ function placement(position: NonNullable<CaptionSettings["position"]>): Layer["l
   };
 }
 
+/** The two rows at the foot of the caption block (or the head of it, for upper captions). */
+function hugBottom(layout: Placement, position: string): Placement {
+  if (position === "center") return layout;
+  const upper = position === "upper";
+  const pick = (box: Box): Box => {
+    const rows = Math.min(2, box.rows);
+    return { ...box, rows, row: upper ? box.row : box.row + box.rows - rows };
+  };
+  return {
+    ...layout,
+    box: pick(layout.box),
+    at: {
+      "9:16": { ...layout.at["9:16"], box: pick(layout.at["9:16"].box) },
+      "1:1": { box: pick(layout.at["1:1"].box) },
+    },
+  };
+}
+
 /**
  * The captions as one scene that spans the whole film. Each cue is a text layer that rises in
  * quickly, has its words light up as they are spoken, and leaves just before the next cue. It is
@@ -69,6 +106,9 @@ export function captionScene(
   const resolve = (ref: string): string => colors[ref] ?? ref;
   const layout = placement(settings.position ?? pack.position);
   const role = settings.role ?? "caption";
+  // The plate sits behind the last two rows of the caption block, where the text rests, so it
+  // reads as a plate behind the words and not as a panel as tall as the whole block.
+  const plateLayout = hugBottom(layout, settings.position ?? pack.position);
   // The pack sets the caption size in pixels; the role's own size is the baseline for the scale.
   const scale = settings.role ? 1 : pack.size / style.type[role].size;
   const layers: Layer[] = file.cues.flatMap((cue) => {
@@ -91,7 +131,7 @@ export function captionScene(
                 opacity: pack.plate.opacity,
                 depth: "flat",
               },
-              layout,
+              layout: plateLayout,
               in: { preset: "wipe", direction: "right", at: start, duration: ENTER },
               out: { preset: "wipe", direction: "right", at: leaveAt, duration: LEAVE },
             } as Layer,
