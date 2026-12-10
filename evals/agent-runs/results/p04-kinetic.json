@@ -1,0 +1,11 @@
+{
+  "id": "p04-kinetic",
+  "kind": "prompt",
+  "prompt": "Make a 10 second kinetic typography film that says: Ship small. Ship often.",
+  "dir": "/tmp/ma-run-p04-kinetic-CZshUV",
+  "seconds": 713,
+  "turns": 52,
+  "passed": false,
+  "problems": ["no video.json was written"],
+  "finalMessage": "The film is done: 10.13 s, with a voice, music and sound effects.\n\n**Files** (in `/tmp/ma-run-p04-kinetic-CZshUV/my-film/renders/`):\n- `16x9/your-product-master.mp4` at 1920×1080, 30 fps\n- `9x16/your-product-master.mp4` at 1080×1920, 30 fps, 3.9 MB\n- Concept board: `/tmp/ma-run-p04-kinetic-CZshUV/storyboard.png`\n\nI didn't ask any intake questions. The defaults were neo-brutalist, 16:9 and 9:16 for web and social, and voice af_heart.\n\n**What it shows:** \"Two **rules.**\" opens it, \"Ship **small.** Ship **often.**\" stacks up in the middle, and the closing frame is \"Ship small. / **Ship often.**\" at full size.\n\n**Choices:**\n- **Concept:** I picked \"Two Rules\" (the third direction). It's the only one whose biggest closing frame is your exact line. The other two ended on \"Shipped\" and \"Steady\", which are my words, not yours.\n- **Look:** y2k-chrome, which the tool assigned to that concept. The brief's default was neo-brutalist, so the look differs from that default.\n- **Sound:** a procedural minimal-techno-style track at 142 bpm, built after the cut times were set.\n- **Timing:** the cuts land on the beat, and every line lands on its spoken word.\n\n**Measurements:**\n- **Loudness:** -14.0 LUFS (target -14), true peak -1.4 dBTP (limit -1), 0 clipped samples. The voice sits 9.6 dB over the music.\n- **Sync:** all 10 spoken words re-aligned in the final mix, with 5 ms average drift.\n- **Critique (draft renders):** 0 errors in both aspects, MA Score 76.7. It's below the 8.5 rubric bar, beca"
+}

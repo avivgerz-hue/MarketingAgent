@@ -87,7 +87,9 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
     Measurements: docs/PERFORMANCE.md.
 
 **Change a finished film** (`references/edits.md`)
-12. Do not rewrite `video.json` for a request like "punchier", "calmer", "switch to <pack>", "make it vertical",
+12. For ANY change to a film that already exists, start with `marketingagent edit "<request>" --dry-run`, even for a
+    small copy or title change (`meta.title` is only the file name, the words on screen are in the scenes). Edit
+    `video.json` by hand only when `edit` refuses. Do not rewrite `video.json` for a request like "punchier", "calmer", "switch to <pack>", "make it vertical",
     "shorter by 5 seconds", "new CTA". Run `marketingagent edit "<request>" --dry-run`, read the changes, then run it
     without `--dry-run`. It refuses what it cannot do, proves unchanged scenes keep their hash, saves a version and
     lists the generated files that are now stale (rerun them in the order of step 6). Then `check`, `render --draft`,

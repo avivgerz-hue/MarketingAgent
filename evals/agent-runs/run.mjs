@@ -5,7 +5,15 @@
 //
 //   node evals/agent-runs/run.mjs [--only p01,e03] [--kind prompts|edits] [--turns 60]
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -67,9 +75,18 @@ function runAgent(cwd, prompt) {
 const ALLOWED =
   "Bash(marketingagent:*) Bash(ffmpeg:*) Bash(ffprobe:*) Bash(ls:*) Bash(cat:*) Read Write Edit Glob Grep";
 const problems = [];
-function judgePrompt(dir) {
+/** The project folder: the run folder itself, or the one folder the agent made inside it. */
+function projectDir(dir) {
+  if (existsSync(join(dir, "video.json"))) return dir;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory() && existsSync(join(dir, e.name, "video.json"))) return join(dir, e.name);
+  }
+  return null;
+}
+function judgePrompt(root0) {
   const found = [];
-  if (!existsSync(join(dir, "video.json"))) return ["no video.json was written"];
+  const dir = projectDir(root0);
+  if (!dir) return ["no video.json was written"];
   const check = ma(dir, "check");
   if (check.status !== 0)
     found.push(`check failed: ${JSON.stringify(check.doc?.data ?? check.doc).slice(0, 400)}`);
@@ -98,6 +115,7 @@ for (const c of all) {
   const dir = mkdtempSync(join(tmpdir(), `ma-run-${c.id}-`));
   if (c.kind === "edit") {
     cpSync(join(root, "examples", "hello"), dir, { recursive: true });
+    ma(dir, "versions"); // a finished film already has its first version
   }
   ma(dir, "install-skill", "--agent", "claude", "--scope", "project", "--dir", dir);
   const prompt =
@@ -117,6 +135,9 @@ for (const c of all) {
     turns: agent.doc?.num_turns ?? null,
     passed: found.length === 0,
     problems: found,
+    denials: (agent.doc?.permission_denials ?? []).map(
+      (d) => `${d.tool_name}: ${JSON.stringify(d.tool_input).slice(0, 160)}`,
+    ),
     finalMessage: String(agent.doc?.result ?? "").slice(0, 1500),
   };
   writeFileSync(join(outDir, `${c.id}.json`), `${JSON.stringify(result, null, 2)}\n`);

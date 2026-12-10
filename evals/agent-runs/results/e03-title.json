@@ -1,0 +1,11 @@
+{
+  "id": "e03-title",
+  "kind": "edit",
+  "prompt": "Change the title to Hello again.",
+  "dir": "/tmp/ma-run-e03-title-p11rBd",
+  "seconds": 13,
+  "turns": 7,
+  "passed": false,
+  "problems": ["no new version was recorded"],
+  "finalMessage": "I changed `meta.title` in `video.json` from \"Say it. Show it. Ship it.\" to \"Hello again\".\n\nI didn't run `marketingagent check` or render the film. The check command needed an approval I didn't get, so it never ran. I haven't looked at the file for any other mention of the old title. A search for \"title\" found only `meta.title` and the `title` component entries, and I left those alone."
+}
