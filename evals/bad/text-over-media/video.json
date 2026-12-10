@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "text-over-media",
+    "fps": 30,
+    "aspects": ["16:9"],
+    "seed": 1
+  },
+  "style": {
+    "pack": "swiss-minimal"
+  },
+  "scenes": [
+    {
+      "id": "over",
+      "duration": 4,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "shot",
+          "component": "device",
+          "props": {
+            "kind": "laptop",
+            "screen": "dashboard"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            }
+          }
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "Read me if you can",
+            "fit": "shrink"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 4,
+              "rows": 3
+            },
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "lines",
+            "at": 0.2,
+            "duration": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

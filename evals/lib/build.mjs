@@ -112,10 +112,17 @@ const MAKERS = {
     versus: s.kinetic.split.versus,
   }),
   "hook-card": (s) => ({ pattern: "claim", tag: s.short.tag, hook: s.short.hook, tone: "accent" }),
-  "beat-card": (s, n, _brief, planned) =>
+  "beat-card": (s, n, _brief, planned, legacy) =>
     planned?.beat === "payoff" && s.short.payoff
       ? { number: s.short.beats.length + 1, headline: s.short.payoff }
-      : { number: n + 1, headline: spread(s.short.beats, n).headline },
+      : legacy
+        ? { number: n + 1, headline: spread(s.short.beats, n).headline }
+        : // the support line is the card's second beat: a short holds a card only while it says more
+          {
+            number: n + 1,
+            headline: spread(s.short.beats, n).headline,
+            support: spread(s.short.beats, n).support,
+          },
   "follow-card": (s) => ({
     line: `That was **${s.name}**.`,
     handle: s.short.handle,

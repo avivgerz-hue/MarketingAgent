@@ -1,6 +1,6 @@
 # The bad film museum
 
-33 deliberately broken films. Each one is wrong in one specific way, and `marketingagent critique` must say so with the scene, the element, the frame and the fix. A test (`evals/test/museum.test.ts`) enforces that.
+35 deliberately broken films. Each one is wrong in one specific way, and `marketingagent critique` must say so with the scene, the element, the frame and the fix. A test (`evals/test/museum.test.ts`) enforces that.
 
 ```bash
 node evals/bad/make.mjs                  # rewrite these folders from the source
@@ -27,6 +27,8 @@ A case folder holds `video.json`, `case.json` (what must be reported), and somet
 | `energy-mismatch` | `energy-curve-mismatch` | plan | The music builds, but every move happens in the first two seconds of a twenty second film. |
 | `no-hook` | `no-hook` | plan | The first words arrive after a second and a half of nothing. |
 | `repeated-copy` | `repeated-copy` | plan | A film padded to length by showing one line in scene after scene. |
+| `accent-overload` | `accent-overload` | plan | Four of five words are in the accent color, so the accent points at nothing. |
+| `text-over-media` | `text-over-media` | plan | A headline laid straight over a busy product screen, with no plate between them. |
 | `missing-cta` | `missing-cta` | plan | A product launch that ends without telling the viewer what to do. |
 | `too-many-fonts` | `too-many-fonts` | plan | All three font slots of the pack are used on one screen. A pack cannot offer a fourth, so this is a note rather than a failure. |
 | `too-many-colors` | `too-many-colors` | plan | Six different hex colors are written into the layers, none from the palette. |

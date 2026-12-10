@@ -109,6 +109,8 @@ Structure (read from the compiled film):
 | `too-many-fonts` | three typefaces warn, four error | the pack's display and text faces are enough |
 | `too-many-colors` | hex colors outside the palette in layers (3 warn, 5 error) | use `ink`, `muted`, `accent` |
 | `repeated-copy` | one line of 3 or more words in two scenes (warning) or three (error); a first and last scene bookend is allowed | every scene its own line; plan with `genres plan --items` and ship the shorter film |
+| `accent-overload` | more than three `**accent**` words in one line, or half of a line of 4 or more words | mark the one to three words the line is about |
+| `text-over-media` | text over an image, device, demo or 3D scene with no plate between them, in a pack without text protection | move it off the picture, put a card under it, or pick a pack with `techniques.protection` |
 | `orphan-word` | the last line of a block is one short word | `balance`, more columns, reword |
 | `transition-speed-mismatch` | the slowest transition is twice (error: three times) the fastest | one length for all |
 | `caption-collision` | scene content sits in the caption band while captions show | keep rows 10 to 12 free, or move the captions |

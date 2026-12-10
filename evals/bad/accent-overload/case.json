@@ -1,0 +1,15 @@
+{
+  "id": "accent-overload",
+  "title": "Accent on everything",
+  "why": "Four of five words are in the accent color, so the accent points at nothing.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "accent-overload",
+      "severity": "warning",
+      "scene": "loud",
+      "layer": "h"
+    }
+  ]
+}

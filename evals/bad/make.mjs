@@ -379,6 +379,35 @@ add("repeated-copy", {
   ]),
 });
 
+add("accent-overload", {
+  title: "Accent on everything",
+  why: "Four of five words are in the accent color, so the accent points at nothing.",
+  stage: "plan",
+  expect: [{ rule: "accent-overload", severity: "warning", scene: "loud", layer: "h" }],
+  video: film("accent-overload", [
+    fine("open", "Calm opening line"),
+    scene("loud", 3.4, [title("h", "**Every** **word** **is** **loud**", { at: 0.1 })]),
+  ]),
+});
+
+add("text-over-media", {
+  title: "Words over a screenshot",
+  why: "A headline laid straight over a busy product screen, with no plate between them.",
+  stage: "plan",
+  expect: [{ rule: "text-over-media", severity: "warning", scene: "over", layer: "h" }],
+  video: film("text-over-media", [
+    scene("over", 4, [
+      {
+        id: "shot",
+        component: "device",
+        props: { kind: "laptop", screen: "dashboard" },
+        layout: { box: { col: 1, span: 12, row: 1, rows: 12 } },
+      },
+      title("h", "Read me if you can", { at: 0.2 }),
+    ]),
+  ]),
+});
+
 add("missing-cta", {
   title: "No call to action",
   why: "A product launch that ends without telling the viewer what to do.",

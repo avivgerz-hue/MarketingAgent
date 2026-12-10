@@ -7,6 +7,10 @@ a folder `styles/<id>/` with `tokens.json`, `motion.json`, `audio.json`, `captio
 pack with `"style": { "pack": "<id>" }` and change nothing else to change the whole feel of the
 film, as long as the animations say `"preset": "auto"` and the transitions say `"type": "auto"`.
 
+`motion.json` also carries `techniques` (R1): `follow` (lead and follow, seconds), `accentBeat`
+(the emphasis beat's scale, 1 for none) and `protection` (text protection glow, 0 for none). See
+`animation.md`, "Pack techniques". A pack that leaves them out gets none of them.
+
 ## Choose by looking
 
 Never pick a style from a name. Show the user the brief in four candidates first:

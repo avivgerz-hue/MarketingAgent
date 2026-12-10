@@ -1,0 +1,15 @@
+{
+  "id": "text-over-media",
+  "title": "Words over a screenshot",
+  "why": "A headline laid straight over a busy product screen, with no plate between them.",
+  "stage": "plan",
+  "aspect": "16:9",
+  "expect": [
+    {
+      "rule": "text-over-media",
+      "severity": "warning",
+      "scene": "over",
+      "layer": "h"
+    }
+  ]
+}

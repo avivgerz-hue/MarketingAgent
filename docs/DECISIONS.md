@@ -995,3 +995,40 @@ In 9:16 the caption band starts at row 8. Templates that use the social frame mu
 `marketingagent lint` reads HTML compositions, not projects. The agent run harness passes a prompt when a project
 exists, `check` has no errors and a render exists, and an edit when a version was recorded (or, for a request the
 film already satisfies, when none was).
+
+### D113. A long film says more; it never repeats itself (R1)
+
+The 60 second vertical short in the eval showed the same three point cards about fifteen times. Three causes, each
+fixed where it lives: `planGenre` sized beats by seconds only, every beat (the hook and the call to action too)
+was multiplied by length, and the eval's stand-in agent cycled its copy. Playbook beats now take `maxScenes` (1 for
+a beat that says one thing), `planGenre` takes the real item count per beat (`genres plan --items`) and gives the
+time a capped beat cannot hold to the beats that can, and a film whose content runs out is shorter, with a note. The
+stand-in agent rotates through every template a beat allows and has more campaign copy for the long briefs, as a real
+agent would write. `critique` reports `repeated-copy` (a line in two scenes warns, three errors; small print and a
+first and last scene bookend are allowed).
+
+### D114. Three pack techniques, set per pack in `motion.json` (R1)
+
+Lead and follow (a second hero waits `follow` seconds; it is the one rule that moves authored starts, and a scene can
+turn it off), the emphasis beat (accent words swell to `accentBeat` after their line lands) and text protection (a
+glow in whichever of ink and ground contrasts with the text, at `protection` strength). They live in the pack because
+they are part of a feel: swiss and terminal have no emphasis beat, only the packs with busy grounds protect text.
+They are checked by `focal-conflict`, `accent-overload` and `text-over-media`. Compiler 15.
+
+### D115. Builds pace themselves to their scene (R1)
+
+A template that builds in steps (diagram, icon grid) spreads the steps over the first 65 percent of the scene when the
+scene's length is known (`TemplateScene.seconds`), never slower than 2.4 s a step. A 12 second mechanism scene used to
+finish building at 3 s and hold still for 8.
+
+### D116. A list fits its box (R1)
+
+A list taller than its box shrinks every item by one factor, down to 70 percent, before it reports an overflow, the
+way a title with `fit` does. The recap in 1:1 overflowed by 40 px in the paper pack.
+
+### D117. Two rubric anchors and the machine table tightened (R1)
+
+Message and CTA at 10 now requires that no line is shown twice (a bookend excepted), and at 4 names the padded film.
+Hierarchy at 10 now requires that the accent marks one to three words. Both became rules (`repeated-copy`,
+`accent-overload`), so the anchor and the machine agree. Why: the five weakest films all lost most of their Message
+score to padding and noise that a person spots in one look, and the bar did not name it.
