@@ -2,14 +2,13 @@
   "id": "e09-music",
   "kind": "edit",
   "prompt": "Remove the music and keep it silent.",
-  "dir": "/tmp/ma-run-e09-music-qI9DJ3",
-  "seconds": 29,
-  "turns": 11,
-  "passed": false,
-  "problems": ["no new version was recorded"],
+  "dir": "/tmp/ma-run-e09-music-TC5Z5E",
+  "seconds": 19,
+  "turns": 8,
+  "passed": true,
+  "problems": [],
   "denials": [
-    "Bash: {\"command\":\"node -e 'const j=require(\\\"./video.json\\\");console.log(Object.keys(j),JSON.stringify(j.audio||j.sound||null))'; grep -rn -i \\\"music\\\" video.json REA",
-    "Bash: {\"command\":\"for f in renders/16x9/*.mp4 renders/9x16/*.mp4; do echo $f; ffprobe -v error -show_entries stream=codec_type -of csv=p=0 $f | tr '\\\\n' ' '; echo; do"
+    "Bash: {\"command\":\"for f in renders/*/*.mp4; do echo $f; ffprobe -v error -show_entries stream=codec_type -of csv=p=0 $f | tr '\\\\n' ' '; echo; done\"}"
   ],
-  "finalMessage": "The project is already silent, so I didn't change anything.\n\n- **`video.json`:** it has no `audio` block, so no music, voice or sound effects are configured.\n- **Files:** there is no `audio/` folder and no music file in the project.\n- **Renders:** both master renders (16:9 and 9:16) have only a video stream and no audio track.\n- **Check:** `marketingagent check --aspect all` reports 0 errors and 0 warnings on both aspects. Its pacing and copy notes (one-idea scenes, the peak at 0.5 s) are about the words and timing, not sound.\n\nIf you add music later, run `marketingagent music`, then `mix`, then `render`. I'd leave it silent for now."
+  "finalMessage": "There was no music to remove, so I changed nothing.\n\n- **`video.json`:** It has no `audio` or music block, and there are no `audio/` files. `marketingagent edit \"remove the music\" --dry-run` replied \"This film has no music already.\"\n- **Existing renders:** I probed `renders/16x9/hello-master.mp4`. It has a video stream and no audio stream. I didn't probe the draft renders or the 9:16 master.\n\nThe film is already silent.\n\nIf you'd like, I can add music or a voiceover later, or cut a 15-second version."
 }
