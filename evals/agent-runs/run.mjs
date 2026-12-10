@@ -96,11 +96,14 @@ function judgePrompt(root0) {
   if (!rendered) found.push("nothing was rendered");
   return found;
 }
-function judgeEdit(dir) {
+function judgeEdit(dir, expect) {
   const found = [];
   const v = ma(dir, "versions");
   const list = v.doc?.data?.versions ?? [];
-  if (list.length < 2) found.push("no new version was recorded");
+  // "noop": the film already has what was asked for, so changing nothing is the right answer
+  if (expect === "noop") {
+    if (list.length > 1) found.push("changed a film that already matched the request");
+  } else if (list.length < 2) found.push("no new version was recorded");
   const check = ma(dir, "check");
   if (check.status !== 0) found.push("check failed after the edit");
   return found;
@@ -123,7 +126,7 @@ for (const c of all) {
       ? `This folder is a MarketingAgent film project (video.json). Use the marketingagent skill. ${c.text}`
       : `Use the marketingagent skill. ${c.text} Answer any intake questions yourself with sensible defaults, do not ask me.`;
   const agent = runAgent(dir, prompt);
-  const found = c.kind === "edit" ? judgeEdit(dir) : judgePrompt(dir);
+  const found = c.kind === "edit" ? judgeEdit(dir, c.expect) : judgePrompt(dir);
   if (agent.status !== 0)
     found.unshift(`agent exited ${agent.status}: ${agent.stderr.slice(0, 300)}`);
   const result = {

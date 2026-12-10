@@ -47,7 +47,7 @@
     { "id": "e06-shorter", "text": "Make it about two seconds shorter." },
     { "id": "e07-warmer", "text": "Use warmer colors." },
     { "id": "e08-bigger", "text": "Make the text bigger." },
-    { "id": "e09-music", "text": "Remove the music and keep it silent." },
+    { "id": "e09-music", "text": "Remove the music and keep it silent.", "expect": "noop" },
     {
       "id": "e10-undo",
       "text": "Make it punchier, then undo that and go back to the first version."
