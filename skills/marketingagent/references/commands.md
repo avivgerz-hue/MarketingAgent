@@ -52,6 +52,7 @@ marketingagent mix [--target social|streaming|broadcast|podcast] [--no-verify]
 marketingagent inspect audio/mix.wav --out review/mix.png
 marketingagent doctor --audio [--install-models]
 marketingagent styles list [--fonts]
+marketingagent styles add <git-url|folder> [--force] [--dry-run]
 marketingagent styles validate [pack]
 marketingagent preview --styles swiss-minimal,cinematic-dark [--scene hook] [--at 2.5] [--master] [--motion 3] [--out sheet.png]
 marketingagent brand logo.svg [--colors "#ff5a2c,#1f6feb"] [--pack swiss-minimal] [--apply]

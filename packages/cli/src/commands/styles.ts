@@ -3,7 +3,13 @@ import { cpus } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PRODUCT } from "@marketingagent/engine";
-import { loadProject, type RenderMode, renderFilm } from "@marketingagent/project";
+import {
+  addStylePacks,
+  loadProject,
+  ProjectError,
+  type RenderMode,
+  renderFilm,
+} from "@marketingagent/project";
 import {
   addStylesRoot,
   contrastChecks,
@@ -16,7 +22,7 @@ import {
 } from "@marketingagent/scenes";
 import { boolOption, type Command, type CommandResult, UsageError } from "../types.js";
 
-const ACTIONS = ["list", "show", "validate", "luts", "reference"] as const;
+const ACTIONS = ["list", "show", "validate", "luts", "reference", "add"] as const;
 
 function packsFor(id: string | undefined): string[] {
   if (id === undefined) return listStylePacks();
@@ -32,11 +38,13 @@ export const stylesCommand: Command = {
   name: "styles",
   summary:
     "List, inspect and validate the style packs, generate their color grades, and render their golden references.",
-  usage: `${PRODUCT.cli} styles <list|show|validate|luts|reference> [pack] [--draft] [--json]`,
+  usage: `${PRODUCT.cli} styles <list|show|validate|luts|reference> [pack] [--draft] [--json]\n       ${PRODUCT.cli} styles add <git-url|folder> [--force] [--dry-run] [--json]`,
   positionals: [1, 2],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
     fonts: { type: "boolean", description: "With list: also list the bundled font families." },
+    force: { type: "boolean", description: "With add: replace a pack the project already has." },
+    "dry-run": { type: "boolean", description: "With add: check the pack and copy nothing." },
     draft: {
       type: "boolean",
       description:
@@ -49,6 +57,35 @@ export const stylesCommand: Command = {
     if (existsSync(join(io.cwd, "styles"))) addStylesRoot(join(io.cwd, "styles"));
     if (!ACTIONS.includes(action as (typeof ACTIONS)[number])) {
       throw new UsageError(`Unknown styles action "${action}". Use one of: ${ACTIONS.join(", ")}.`);
+    }
+
+    if (action === "add") {
+      if (id === undefined) throw new UsageError("styles add needs a git URL or a folder.");
+      try {
+        const out = await addStylePacks(id, io.cwd, {
+          force: boolOption(args, "force"),
+          dryRun: boolOption(args, "dry-run"),
+          runner: deps.runner,
+        });
+        return {
+          ok: true,
+          data: out,
+          text: [
+            ...out.added.map(
+              (p) =>
+                `${out.dryRun ? "would add" : "added"} ${p.id} (${p.license})${out.dryRun ? "" : ` to ${p.to}`}${p.warnings.length ? `\n       warnings: ${p.warnings.join("; ")}` : ""}`,
+            ),
+            out.dryRun
+              ? ""
+              : `Use it with: style.pack = "${out.added[0]?.id}" in video.json, or \`${PRODUCT.cli} edit "switch to ${out.added[0]?.id}"\`.`,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        };
+      } catch (error) {
+        if (error instanceof ProjectError) throw new UsageError(error.message);
+        throw error;
+      }
     }
 
     if (action === "list") {
