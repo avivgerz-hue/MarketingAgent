@@ -26,6 +26,11 @@ export interface TemplateOutput {
 
 export interface TemplateScene {
   id: string;
+  /**
+   * The scene's length in seconds when the scene states one. Templates that build in steps pace
+   * the steps over it, so a long scene keeps unfolding instead of freezing (R1).
+   */
+  seconds?: number | undefined;
   /** Reads a project file, or throws when it does not exist. For templates that size themselves to code or data. */
   read: (path: string) => Uint8Array;
 }

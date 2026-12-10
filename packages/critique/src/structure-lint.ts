@@ -1,4 +1,5 @@
 import type { CompiledFilm, MotionFilm, MotionLayer } from "@marketingagent/compiler";
+import { accentWords } from "@marketingagent/compiler";
 import { type Finding, round } from "./types.js";
 
 /**
@@ -33,6 +34,8 @@ export const STRUCTURE_RULES = [
   "transition-speed-mismatch",
   "caption-collision",
   "repeated-copy",
+  "accent-overload",
+  "text-over-media",
 ] as const;
 
 export const STRUCTURE_LIMITS = {
@@ -54,6 +57,10 @@ export const STRUCTURE_LIMITS = {
   repeatError: 3,
   /** Lines shorter than this many words (a number, a label) may repeat. */
   repeatMinWords: 3,
+  /** Accent words in one line before the accent stops pointing at anything. */
+  accentMaxWords: 3,
+  /** Share of a text block that may overlap a picture before it needs protection. */
+  overMediaShare: 0.15,
 } as const;
 
 /** Text as a viewer reads it: no markup, no punctuation, one case. */
@@ -395,6 +402,9 @@ export function lintStructure(
     for (const layer of scene.layers) {
       const value = layer.text?.value;
       if (!value || layer.background || layer.fixed) continue;
+      // Small print (a source, a label, a caption) repeats by nature: the same source under two
+      // charts is a credit, not padding.
+      if (layer.text?.role === "label" || layer.text?.role === "caption") continue;
       const key = normalizeCopy(value);
       if (key.split(" ").length < L.repeatMinWords || inScene.has(key)) continue;
       inScene.add(key);
@@ -423,6 +433,88 @@ export function lintStructure(
       fix: "Give every scene its own line. If the content runs out, the film is shorter: plan it with the real number of points (`marketingagent genres plan <genre> <seconds> --items <beat>=<n>`).",
       details: { count, scenes: entry.scenes },
     });
+  }
+
+  // accent-overload ---------------------------------------------------------------------------
+  // The accent color (and the emphasis beat that lifts it) points at the one word a line is about.
+  // On half the line, or on more than three words, it points at nothing.
+  for (const scene of motion.scenes) {
+    const authored = film.video.scenes.find((v) => v.id === scene.id)?.layers ?? [];
+    for (const layer of scene.layers) {
+      // The authored text, with its ** markers: the motion data holds it without them.
+      const value = (authored.find((l) => l.id === layer.id)?.props as { text?: unknown })?.text;
+      if (typeof value !== "string" || !layer.text || layer.background || layer.fixed) continue;
+      const { only, total } = accentWords(value);
+      if (only.length === 0 || total < 2) continue;
+      const tooMany = only.length > L.accentMaxWords;
+      const tooMuch = only.length >= total / 2 && total >= 4;
+      if (!tooMany && !tooMuch) continue;
+      out.push({
+        rule: "accent-overload",
+        source: "structure",
+        severity: "warning",
+        scene: scene.id,
+        layer: layer.id,
+        frame: frame(scene.start + layer.from),
+        timeSec: round(scene.start + layer.from),
+        message: `"${layer.id}" in scene "${scene.id}" puts the accent on ${only.length} of its ${total} words. An accent on everything is an accent on nothing.`,
+        fix: "Mark the one to three words the line is about with **double asterisks**, and no more.",
+        details: { accent: only.length, words: total },
+      });
+    }
+  }
+
+  // text-over-media -----------------------------------------------------------------------------
+  // Text laid over a picture (a screenshot, a photo, a 3D scene) is readable only on the frames
+  // where the picture happens to be calm, unless something protects it: a plate between them, or
+  // the pack's text protection glow.
+  const MEDIA = new Set(["image", "device", "demo", "illustration", "scene3d"]);
+  const PLATES = new Set(["shape", "card", "callout"]);
+  const protection = film.style.motion.techniques.protection;
+  if (protection <= 0) {
+    const area = (r: { w: number; h: number }) => Math.max(0, r.w) * Math.max(0, r.h);
+    const meet = (a: MotionLayer["ink"], b: MotionLayer["ink"]) => ({
+      x: Math.max(a.x, b.x),
+      y: Math.max(a.y, b.y),
+      w: Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x),
+      h: Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y),
+    });
+    for (const scene of motion.scenes) {
+      scene.layers.forEach((layer, index) => {
+        if (!layer.text || layer.background || layer.fixed || layer.readWords === 0) return;
+        const textArea = area(layer.ink);
+        if (textArea === 0) return;
+        const below = scene.layers.slice(0, index);
+        const media = below.find((m) => {
+          if (!MEDIA.has(m.component) || m.to <= layer.from || m.from >= layer.to) return false;
+          return area(meet(m.ink, layer.ink)) / textArea > L.overMediaShare;
+        });
+        if (!media) return;
+        // A plate drawn after the picture and under the text, covering the text, protects it.
+        const plated = scene.layers
+          .slice(scene.layers.indexOf(media) + 1, index)
+          .some(
+            (p) =>
+              PLATES.has(p.component) &&
+              area(meet(p.ink, layer.ink)) / textArea > 0.9 &&
+              p.from <= layer.from &&
+              p.to >= layer.to,
+          );
+        if (plated) return;
+        out.push({
+          rule: "text-over-media",
+          source: "structure",
+          severity: "warning",
+          scene: scene.id,
+          layer: layer.id,
+          frame: frame(scene.start + layer.from),
+          timeSec: round(scene.start + layer.from),
+          message: `"${layer.id}" sits over the ${media.component} "${media.id}" in scene "${scene.id}" with nothing between them. It is readable only where the picture happens to be calm.`,
+          fix: "Move the text off the picture, put a plate (a card or a shape) under it, or use a pack with text protection (`techniques.protection` in motion.json).",
+          details: { media: media.id },
+        });
+      });
+    }
   }
   return out;
 }

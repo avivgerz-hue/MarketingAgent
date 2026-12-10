@@ -187,12 +187,14 @@ const beatCard = defineTemplate({
               valign: "center",
               overlap: true,
             }),
-            in: enter(0.1, { duration: 0.3 }),
+            in: enter(0.05, { duration: 0.3 }),
           }),
         );
       }
     }
     const hasBadge = p.number !== undefined || Boolean(p.icon);
+    // Lead and follow (R1): the badge lands, then the words. Two big moves at once split the eye.
+    const wordsAt = hasBadge ? 0.4 : 0.1;
     layers.push(
       title("headline", p.headline, {
         role: "display",
@@ -207,7 +209,7 @@ const beatCard = defineTemplate({
           undefined,
           { social: true, valign: "center" },
         ),
-        in: anim("punch", 0.1, { unit: "words", stagger: 0.06, duration: 0.3, scale: 1.3 }),
+        in: anim("punch", wordsAt, { unit: "words", stagger: 0.06, duration: 0.3, scale: 1.3 }),
       }),
     );
     if (p.support) {
@@ -222,7 +224,7 @@ const beatCard = defineTemplate({
             social: true,
             valign: "start",
           }),
-          in: enter(0.5),
+          in: enter(wordsAt + 0.8),
         }),
       );
     }
@@ -283,7 +285,7 @@ const loopCard = defineTemplate({
             social: true,
             valign: "start",
           }),
-          in: enter(0.8),
+          in: enter(0.5),
         }),
       );
     }

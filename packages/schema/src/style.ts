@@ -343,6 +343,33 @@ export const MotionPackSchema = z
       .min(0)
       .max(360)
       .describe("Shutter angle in degrees for master motion blur, 0 for none."),
+    techniques: z
+      .object({
+        follow: z
+          .number()
+          .min(0)
+          .max(0.6)
+          .describe(
+            "Lead and follow: seconds the second of two hero elements waits after the first starts, so the eye can follow both. 0 turns it off.",
+          ),
+        accentBeat: z
+          .number()
+          .min(1)
+          .max(1.25)
+          .describe(
+            "Emphasis beat: the scale the **accent** words swell to once their line has landed, 1 for none.",
+          ),
+        protection: z
+          .number()
+          .min(0)
+          .max(1)
+          .describe(
+            "Text protection: strength of a soft contrast glow behind text, for packs whose grounds are busy. 0 for none.",
+          ),
+      })
+      .strict()
+      .default({ follow: 0, accentBeat: 1, protection: 0 })
+      .describe("Professional techniques this pack applies by default (R1)."),
     lint: z
       .object({
         maxConcurrent: z

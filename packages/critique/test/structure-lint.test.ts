@@ -234,4 +234,42 @@ describe("structure lint", () => {
       expect(find(lint(v), "repeated-copy")).toBeUndefined();
     });
   });
+
+  it("accent-overload: half a line in the accent points at nothing", () => {
+    const v = video([
+      {
+        id: "loud",
+        duration: 4,
+        layers: [bg, title("h", "**Every** **word** **is** loud here")],
+      },
+      { id: "calm", duration: 4, layers: [bg, title("h", "One **word** matters here")] },
+    ]);
+    const found = lint(v).filter((f) => f.rule === "accent-overload");
+    expect(found).toHaveLength(1);
+    expect(found[0]?.scene).toBe("loud");
+    expect(found[0]?.details).toMatchObject({ accent: 3, words: 5 });
+  });
+
+  it("text-over-media: a title over a screenshot with nothing between them", () => {
+    const shot = {
+      id: "shot",
+      component: "device",
+      props: { kind: "laptop", screen: "dashboard" },
+      layout: { box: { col: 1, span: 12, row: 1, rows: 12 } },
+    } as never;
+    const v = video([
+      { id: "over", duration: 4, layers: [bg, shot, title("h", "Read me if you can")] },
+    ]);
+    const f = find(lint(v), "text-over-media");
+    expect(f?.scene).toBe("over");
+    expect(f?.details).toMatchObject({ media: "shot" });
+    // A pack that protects its text does not need the warning.
+    const y2k = video(
+      [{ id: "over", duration: 4, layers: [bg, shot, title("h", "Read me if you can")] }],
+      {
+        pack: "y2k-chrome",
+      },
+    );
+    expect(find(lint(y2k), "text-over-media")).toBeUndefined();
+  });
 });

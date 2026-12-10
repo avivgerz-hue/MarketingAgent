@@ -6,7 +6,7 @@
   "bpm": 128,
   "energy": "arc",
   "sfx": {
-    "density": "rich",
+    "density": "normal",
     "set": "digital",
     "material": "glass"
   }

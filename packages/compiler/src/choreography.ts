@@ -1,6 +1,7 @@
 import type { Direction, PlanAnimation, PlanLayer } from "@marketingagent/motion";
 import type { GenreId, Layer, Scene, StylePack, VideoJson } from "@marketingagent/schema";
 import { finishTime, principlesOf } from "./defaults.js";
+import type { TechniqueHint } from "./techniques.js";
 import type { LayerInfo } from "./types.js";
 
 /**
@@ -22,6 +23,8 @@ import type { LayerInfo } from "./types.js";
 export type ChoreoOrder = "hero-first" | "build-up";
 
 export interface ChoreoHint {
+  /** The R1 techniques for this layer: lead and follow, the emphasis beat. */
+  technique?: TechniqueHint | undefined;
   inAt?: number;
   inDirection?: Direction;
   outAt?: number;
@@ -49,6 +52,8 @@ export interface ChoreoSummary {
   flowIn?: Direction | undefined;
   flowOut?: Direction | undefined;
   decisions: ChoreoDecision[];
+  /** Lead and follow and emphasis beats applied in this scene, by layer. */
+  techniques?: Record<string, TechniqueHint> | undefined;
 }
 
 export interface ChoreoResult {

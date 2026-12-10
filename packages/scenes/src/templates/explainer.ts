@@ -11,6 +11,7 @@ import {
   type LocalTime,
   layer,
   localTime,
+  paceGap,
   reveal,
   text,
   timeOf,
@@ -139,8 +140,9 @@ const iconGrid = defineTemplate({
       { icon: "infinity", label: "Long term", caption: "Years" },
     ],
   },
-  expand(p) {
+  expand(p, scene) {
     const n = p.items.length;
+    const gap = paceGap(scene.seconds, n, 0.5, 0.45, 1.6);
     const layers = [background("ground")];
     if (p.title) {
       layers.push(
@@ -169,7 +171,7 @@ const iconGrid = defineTemplate({
     const tallCell = Math.max(2, Math.min(4, Math.floor(8 / tallRows)));
     const tallTop = 4 + Math.floor((8 - tallCell * tallRows) / 2);
     p.items.forEach((item, i) => {
-      const at: LocalTime = timeOf(item.at, i, 0.5, 0.45);
+      const at: LocalTime = timeOf(item.at, i, 0.5, gap);
       const r = Math.floor(i / cols);
       const c = i % cols;
       const tr = Math.floor(i / tallCols);
@@ -294,9 +296,10 @@ const diagram = defineTemplate({
       { label: "Response", icon: "send" },
     ],
   },
-  expand(p) {
+  expand(p, scene) {
     const n = p.steps.length;
-    const times = p.steps.map((s, i) => timeOf(s.at, i, 0.6, 1.1));
+    const gap = paceGap(scene.seconds, n, 0.6, 1.1);
+    const times = p.steps.map((s, i) => timeOf(s.at, i, 0.6, gap));
     const nodes = p.steps.map((s) =>
       clean({
         label: s.label,

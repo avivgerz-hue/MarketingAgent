@@ -152,6 +152,11 @@
     "wordsPerSecond": 2.6
   },
   "shutter": 60,
+  "techniques": {
+    "follow": 0.3,
+    "accentBeat": 1.05,
+    "protection": 0.0
+  },
   "lint": {
     "maxConcurrent": 4
   }

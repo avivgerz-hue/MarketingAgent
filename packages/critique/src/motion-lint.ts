@@ -635,7 +635,7 @@ function focalConflict(ctx: Ctx): Finding[] {
         frame: ctx.frame(scene.start + at),
         timeSec: round(scene.start + at),
         message: `${together.length} hero elements animate together at ${fmt(scene.start + at)} in scene "${scene.id}": ${together.map((h) => h.layer.id).join(", ")}. The eye cannot follow two big moves at once.`,
-        fix: 'Let one lead: start the second at least 0.4 s after the first has landed, or make it a small quiet move. Mark the lead with "focus": true.',
+        fix: 'Let one lead: start the second at least 0.4 s after the first has landed, or make it a small quiet move. Mark the lead with "focus": true. Packs do this for you with lead and follow (`techniques.follow` in motion.json) unless the scene sets "choreography": { "follow": false }.',
         details: { layers: together.map((h) => h.layer.id) },
       });
     }

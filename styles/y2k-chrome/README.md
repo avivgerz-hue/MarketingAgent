@@ -23,7 +23,8 @@ back as Y2K revival in fashion, music visuals and interface design.
 ## Design decisions
 
 - **Palette.** An icy ground `#eaf0fa`, near-black blue ink, candy pink `#d6006f` and electric blue
-  `#1d5ff0`. A faint diagonal chrome sheen crosses the ground.
+  `#1d5ff0`. A faint diagonal chrome sheen crosses the
+  ground, at 80 percent strength.
 - **Type.** Archivo at its widest setting (width axis 125) at weight 800 for display, Lexend for
   text, IBM Plex Mono for small labels.
 - **Grid and shape.** Pill corners, 3 px strokes and soft shadows on filled shapes. A 3 percent
@@ -32,7 +33,10 @@ back as Y2K revival in fashion, music visuals and interface design.
   by item. Transitions are card flip, iris, shape morph, light sweep and zoom through.
 - **Finish.** A cool, bright grade, a pink light leak, mild chromatic aberration for the glossy
   lens look, depth of field at 30 percent.
-- **Sound.** Playful music at 128 bpm and rich digital effects.
+- **Sound.** Playful music at 128 bpm and digital effects at normal density: rich density put a
+  sound on everything (R1).
+- **Techniques.** Text protection at 0.7: a soft white or navy glow behind every line, so type
+  stays readable over the chrome blobs. Lead and follow at 0.25 s, a bouncy emphasis beat (1.08).
 
 ## Use it for
 

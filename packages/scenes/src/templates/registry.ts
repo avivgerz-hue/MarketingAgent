@@ -137,6 +137,7 @@ export function expandVideo(video: VideoJson, read?: (path: string) => Uint8Arra
     try {
       const out = template.expand(parsed.data, {
         id: scene.id,
+        ...(typeof rest.duration === "number" ? { seconds: rest.duration } : {}),
         read:
           read ??
           (() => {

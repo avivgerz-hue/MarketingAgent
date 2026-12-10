@@ -24,16 +24,20 @@ craft-forward explainers and children's series. Its charm is the visible hand.
 
 ## Design decisions
 
-- **Palette.** Cream ground `#f1e7d3`, dark brown ink, tomato `#cf4528` and teal `#2a7a6a` as the
+- **Palette.** Cream ground `#f1e7d3`, dark brown ink, tomato `#c23d21` and teal `#2a7a6a` as the
   accents, a lighter paper for cards.
-- **Type.** Bricolage Grotesque at 800 for display, Nunito for text and Caveat for handwritten notes.
-- **Grid and shape.** A 15 percent radius and a soft contact shadow. The ground is paper fiber.
+- **Type.** Bricolage Grotesque at 800 for display, Nunito at 600 for text and at 800 for labels.
+  Two families, no third: a handwriting face beside two sans faces read as three voices (R1).
+- **Grid and shape.** A 15 percent radius and a soft contact shadow. The ground is paper fiber, with the hills
+  at 55 percent so text over them keeps its contrast (R1).
 - **Motion.** Every move uses the stepped ease: eight held poses with a decelerating spacing. Titles
   slide up from below like a cut piece being pushed into frame, items slide in from the side. No
   shutter blur. Strong parallax (0.8) separates the layers, which is the cutout look.
 - **Transitions.** A torn paper edge, a cover, a reveal, a push and a card flip.
 - **Finish.** Warm, slightly faded grade, strong grain, depth of field at 30 percent to read the layers.
 - **Sound.** Warm acoustic music at 96 bpm and paper sound effects.
+- **Techniques.** Lead and follow at 0.3 s, a gentle emphasis beat (1.05). No text protection: the
+  ground is calm enough.
 
 ## Use it for
 

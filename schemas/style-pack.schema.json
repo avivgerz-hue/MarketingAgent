@@ -2730,6 +2730,41 @@
           "maximum": 360,
           "description": "Shutter angle in degrees for master motion blur, 0 for none."
         },
+        "techniques": {
+          "default": {
+            "follow": 0,
+            "accentBeat": 1,
+            "protection": 0
+          },
+          "description": "Professional techniques this pack applies by default (R1).",
+          "type": "object",
+          "properties": {
+            "follow": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.6,
+              "description": "Lead and follow: seconds the second of two hero elements waits after the first starts, so the eye can follow both. 0 turns it off."
+            },
+            "accentBeat": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1.25,
+              "description": "Emphasis beat: the scale the **accent** words swell to once their line has landed, 1 for none."
+            },
+            "protection": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Text protection: strength of a soft contrast glow behind text, for packs whose grounds are busy. 0 for none."
+            }
+          },
+          "required": [
+            "follow",
+            "accentBeat",
+            "protection"
+          ],
+          "additionalProperties": false
+        },
         "lint": {
           "default": {
             "maxConcurrent": 4

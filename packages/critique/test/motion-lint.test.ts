@@ -193,12 +193,23 @@ describe("motion lint", () => {
           in: { preset: "slide", direction: "left", unit: "block", at, duration: 0.7 },
         } as never,
       });
+    // Lead and follow (R1) would stagger them; with it off the critic must still catch the pair.
     const v = video([
-      { id: "f", duration: 3, layers: [bg, slide("one", 1, 0.3), slide("two", 7, 0.35)] },
+      {
+        id: "f",
+        duration: 3,
+        choreography: { follow: false },
+        layers: [bg, slide("one", 1, 0.3), slide("two", 7, 0.35)],
+      },
     ]);
     const found = lintMotion(motionOf(v)).find((f) => f.rule === "focal-conflict");
     expect(found?.message).toContain("one");
     expect(found?.message).toContain("two");
+    // With the pack's lead and follow on, the same scene is sequenced and the finding is gone.
+    const followed = video([
+      { id: "f", duration: 3, layers: [bg, slide("one", 1, 0.3), slide("two", 7, 0.35)] },
+    ]);
+    expect(rules(followed)).not.toContain("focal-conflict");
     const sequenced = video([
       { id: "f", duration: 3, layers: [bg, slide("one", 1, 0.3), slide("two", 7, 1.4)] },
     ]);

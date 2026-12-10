@@ -103,6 +103,28 @@ function luminance(hex: string): number {
   return 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0);
 }
 
+/**
+ * Text protection (R1): a soft glow behind text in the pack color that contrasts with the text,
+ * so a line stays readable over a busy ground (chrome, a grid, a gradient). Empty when the pack
+ * does not protect text or a color is not a plain hex.
+ */
+export function protectionCss(
+  textColor: string,
+  candidates: readonly string[],
+  strength: number,
+): string {
+  const hex = /^#[0-9a-f]{6}$/i;
+  if (strength <= 0 || !hex.test(textColor)) return "";
+  const halo = candidates
+    .filter((c) => hex.test(c))
+    .sort((a, b) => contrastRatio(b, textColor) - contrastRatio(a, textColor))[0];
+  if (!halo || contrastRatio(halo, textColor) < 3) return "";
+  const n = Number.parseInt(halo.slice(1, 7), 16);
+  const rgb = `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+  const a = (k: number) => Math.round(Math.min(1, strength * k) * 1000) / 1000;
+  return `text-shadow:0 0 0.12em rgba(${rgb},${a(0.9)}),0 0 0.4em rgba(${rgb},${a(0.7)}),0 0 0.9em rgba(${rgb},${a(0.45)})`;
+}
+
 /** WCAG contrast ratio between two 6 digit hex colors, from 1 to 21. */
 export function contrastRatio(a: string, b: string): number {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];

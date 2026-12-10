@@ -284,7 +284,10 @@ const bigNumber = defineTemplate({
         fit: "fill",
         maxLines: 1,
         color: solid ? "ground" : "accent",
-        layout: L(box(1, 12, 2, 4), box(1, 12, 3, 3), undefined, { valign: "center" }),
+        layout: L(box(1, 12, 2, 4), box(1, 12, 1, 3), box(1, 12, 3, 3), {
+          social: true,
+          valign: "center",
+        }),
         in: anim("count", 0.1, {
           duration: 1.5,
           ease: "outExpo",
@@ -304,8 +307,11 @@ const bigNumber = defineTemplate({
         color: ink.color,
         fit: "fill",
         maxLines: 2,
-        layout: L(box(1, 12, 7, 2), box(1, 12, 7, 2), undefined, { valign: "start" }),
-        in: enter(0.7),
+        layout: L(box(1, 12, 7, 2), box(1, 12, 4, 2), box(1, 12, 7, 2), {
+          social: true,
+          valign: "start",
+        }),
+        in: enter(0.55),
       }),
     ];
     if (p.change) {
@@ -317,11 +323,12 @@ const bigNumber = defineTemplate({
           "shape",
           { kind: "rect", fill: solid ? "ground" : good ? "accent2" : "accent", radius: 0.5 },
           {
-            layout: L(box(1, 5, 9, 2), box(1, 9, 9, 1), undefined, {
+            layout: L(box(1, 5, 9, 2), box(1, 9, 6, 1), box(1, 9, 9, 1), {
+              social: true,
               valign: "center",
               overlap: true,
             }),
-            in: anim("pop", 1.2, { duration: 0.45 }),
+            in: anim("pop", 0.9, { duration: 0.45 }),
           },
         ),
         layer(
@@ -333,12 +340,13 @@ const bigNumber = defineTemplate({
             strokeWidth: 2.4,
           },
           {
-            layout: L(box(1, 1, 9, 2), box(1, 1, 9, 1), undefined, {
+            layout: L(box(1, 1, 9, 2), box(1, 1, 6, 1), box(1, 1, 9, 1), {
+              social: true,
               align: "center",
               valign: "center",
               overlap: true,
             }),
-            in: anim("pop", 1.3, { duration: 0.4 }),
+            in: anim("pop", 1.0, { duration: 0.4 }),
           },
         ),
         text("change", p.change.text, {
@@ -347,11 +355,12 @@ const bigNumber = defineTemplate({
           color: solid ? "ink" : "ground",
           fit: "fill",
           maxLines: 1,
-          layout: L(box(2, 4, 9, 2), box(2, 7, 9, 1), undefined, {
+          layout: L(box(2, 4, 9, 2), box(2, 7, 6, 1), box(2, 7, 9, 1), {
+            social: true,
             valign: "center",
             overlap: true,
           }),
-          in: enter(1.35),
+          in: enter(1.05),
         }),
       );
     }
@@ -361,8 +370,11 @@ const bigNumber = defineTemplate({
           role: "body",
           color: ink.muted,
           maxLines: 2,
-          layout: L(box(1, 9, 11, 1), box(1, 12, 11, 2), undefined, { valign: "center" }),
-          in: enter(1.7),
+          layout: L(box(1, 9, 11, 1), box(1, 12, 7, 1), box(1, 12, 11, 2), {
+            social: true,
+            valign: "start",
+          }),
+          in: enter(1.25),
         }),
       );
     }

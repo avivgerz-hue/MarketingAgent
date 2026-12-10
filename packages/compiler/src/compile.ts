@@ -54,6 +54,7 @@ import {
 } from "./defaults.js";
 import { DEFAULT_DIRECTION, flowOfTransition } from "./flow.js";
 import { planMagic } from "./magic.js";
+import { applyTechniques, type TechniqueHint } from "./techniques.js";
 import type {
   CompiledFilm,
   CompiledMagic,
@@ -64,7 +65,7 @@ import type {
 } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 14;
+export const COMPILER_VERSION = 15;
 
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
@@ -257,6 +258,9 @@ function compileScene(
           }
         : undefined;
       let animIn = authoredIn ? resolve("in", authoredIn, [...base, "in"]) : undefined;
+      // Lead and follow moves an entrance, authored or not, behind the hero it would fight.
+      const follow = hint?.technique?.follow;
+      if (animIn && follow) animIn = { ...animIn, at: follow.at };
       let animOut = authoredOut ? resolve("out", authoredOut, [...base, "out"]) : undefined;
       const during = (layer.during ?? []).flatMap((a, k) => {
         const resolved = resolve("during", a, [...base, "during", k]);
@@ -268,6 +272,19 @@ function compileScene(
             : { ...resolved, unit: "block" as Unit },
         ];
       });
+      // Emphasis beat: the accent words swell once the line has landed.
+      const accent = hint?.technique?.accent;
+      if (accent) {
+        during.push({
+          preset: "highlight",
+          at: accent.at,
+          duration: accent.duration,
+          ease: style.motion.ease.move,
+          unit: "words",
+          only: accent.only,
+          scale: accent.scale,
+        });
+      }
       // A magic move: the object travels on a layer of its own while this one is out of the way.
       const hideFrom = magic?.hideFrom?.get(layer.id);
       const hideUntil = magic?.hideUntil?.get(layer.id);
@@ -876,8 +893,33 @@ function compileScene(
             ? 1
             : (draft.layers.find((l) => l.id === layerId)?.counts[anim.unit] ?? 1),
       });
-  const hints = choreo.hints;
-  const choreography: ChoreoSummary | undefined = choreo.summary;
+  // R1 techniques: lead and follow, and the emphasis beat, from the pack's `techniques`.
+  const tech = overlay
+    ? new Map<string, TechniqueHint>()
+    : applyTechniques({
+        scene,
+        authored: (scene.layers ?? []) as Layer[],
+        infos: draft.layers,
+        plans: draft.plan.layers,
+        duration: timing.duration,
+        style,
+        canvas: { width: canvas.width, height: canvas.height },
+      });
+  const hints = new Map(choreo.hints);
+  for (const [id, h] of tech) hints.set(id, { ...(hints.get(id) ?? {}), technique: h });
+  const choreography: ChoreoSummary | undefined = choreo.summary
+    ? {
+        ...choreo.summary,
+        ...(tech.size > 0 ? { techniques: Object.fromEntries(tech) } : {}),
+      }
+    : tech.size > 0
+      ? {
+          order: "hero-first",
+          gap: 0,
+          decisions: [],
+          techniques: Object.fromEntries(tech),
+        }
+      : undefined;
   // The canonical build: its diagnostics, fonts and hash describe the scene itself.
   const canonical =
     hints.size > 0 ? assemble("s", { offsetSec: 0, durationSec: timing.duration }, hints) : draft;

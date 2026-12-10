@@ -19,7 +19,6 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
   const lineHeight = sizePx * spec.leading;
   const marker = props.marker ?? "dot";
   const gutter = marker === "none" ? 0 : sizePx * (marker === "number" ? 1.5 : 0.9);
-  const gap = (props.gap ?? 0.45) * lineHeight;
   const color = resolveColor(props.color, style, "ink");
   const emphasisColor = resolveColor(props.emphasis, style, "accent");
   const rect = layout.rect;
@@ -43,7 +42,21 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
   const common = props.stack
     ? Math.min(1, ...props.items.map((text) => layoutText(input(text, sizePx, "shrink")).scale))
     : 1;
-  const laid = props.items.map((text) => layoutText(input(text, sizePx * common, "none")));
+  // A list fits its box the way a title does: when the items are taller than the box, every item
+  // shrinks by the same factor, down to 70 percent (R1). Past that the overflow is reported.
+  const inkHeight = (items: ReturnType<typeof layoutText>[], size: number) =>
+    items.reduce((n, l) => n + l.lastBaseline - l.capTop, 0) +
+    (props.gap ?? 0.45) * size * spec.leading * (items.length - 1);
+  let fitScale = common;
+  let laid = props.items.map((text) => layoutText(input(text, sizePx * fitScale, "none")));
+  if (!props.stack) {
+    for (let pass = 0; pass < 4; pass += 1) {
+      const tall = inkHeight(laid, sizePx * fitScale);
+      if (tall <= rect.h + 0.5 || fitScale <= 0.7) break;
+      fitScale = Math.max(0.7, fitScale * Math.max(0.85, (rect.h / tall) * 0.98));
+      laid = props.items.map((text) => layoutText(input(text, sizePx * fitScale, "none")));
+    }
+  }
   for (const [i, item] of laid.entries()) {
     for (const problem of item.problems) {
       diagnostics.push(
@@ -58,6 +71,7 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
     }
   }
 
+  const gap = (props.gap ?? 0.45) * lineHeight * fitScale;
   // Each item is as tall as its cap-top to baseline span, so items are spaced by their ink.
   const inkOf = (l: (typeof laid)[number]) => l.lastBaseline - l.capTop;
   const itemTops: number[] = [];
@@ -112,7 +126,13 @@ export function buildList(layer: ListLayer, ctx: BuildContext): Built {
         tabularNumbers: false,
       });
       const firstBaseline = item.lastBaseline - (item.lines.length - 1) * item.lineHeight;
-      const mark = markerHtml(marker, i, sizePx, (firstBaseline + item.capTop) / 2, color);
+      const mark = markerHtml(
+        marker,
+        i,
+        sizePx * fitScale,
+        (firstBaseline + item.capTop) / 2,
+        color,
+      );
       const element = (left: number, top: number) =>
         `<div class="it" data-i style="left:${px(left)};top:${px(top)};width:${px(blockW)};height:${px(item.height)}">` +
         `${mark}<div class="tb" style="left:${px(gutter)};top:0;width:${px(item.width)};height:${px(item.height)}">${lines}</div></div>`;

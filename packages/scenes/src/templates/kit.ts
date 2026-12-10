@@ -203,6 +203,23 @@ export function timeOf(
 }
 
 /**
+ * The gap between the steps of a build. With the scene's length known, the steps spread over the
+ * first 65 percent of it (never slower than `most` seconds a step), so a long scene keeps
+ * unfolding; without it, the template's own rhythm.
+ */
+export function paceGap(
+  seconds: number | undefined,
+  steps: number,
+  start: number,
+  base: number,
+  most = 2.4,
+): number {
+  if (seconds === undefined || steps < 2) return base;
+  const spread = (seconds * 0.65 - start) / (steps - 1);
+  return Math.round(Math.max(base, Math.min(most, spread)) * 1000) / 1000;
+}
+
+/**
  * An entrance for one unit of a layer, inside its `during` list. This is how a diagram's steps,
  * a chart's labels or a list's rows arrive at the moments the narration reaches them.
  */

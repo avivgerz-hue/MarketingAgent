@@ -9,6 +9,7 @@ import {
   type BuildContext,
   diagnostic,
   elementId,
+  protectionCss,
   resolveColor,
   textToAlign,
 } from "../util.js";
@@ -115,6 +116,12 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
   const baseColor = resolveColor(props.color, style, "ink");
   const emphasisColor = resolveColor(props.emphasis, style, "accent");
 
+  // Text protection (R1): the pack's glow, in whichever of its ink and ground contrasts with the text.
+  const protect = protectionCss(
+    baseColor,
+    [resolveColor("ground", style, "ground"), resolveColor("ink", style, "ink")],
+    style.motion.techniques.protection,
+  );
   const inner = renderLines(result, {
     baseColor,
     emphasisColor,
@@ -126,7 +133,7 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
   });
   const html =
     `<div id="${id}" class="tb" style="left:${px(block.x)};top:${px(block.y)};width:${px(block.w)};height:${px(block.h)};` +
-    `color:${baseColor};${fontCss(font, result.sizePx, tracking, result.lineHeight)}">${inner}</div>`;
+    `color:${baseColor};${fontCss(font, result.sizePx, tracking, result.lineHeight)}${protect ? `;${protect}` : ""}">${inner}</div>`;
 
   const words = props.text
     .replace(/\*\*/g, "")

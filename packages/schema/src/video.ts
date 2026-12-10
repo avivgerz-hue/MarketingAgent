@@ -1682,6 +1682,12 @@ export const SceneSchema = z
           .describe(
             "hero-first enters the focal layer, then its support. build-up enters support first and the hero last. off leaves every start time as written. Default: from the genre beat.",
           ),
+        follow: z
+          .boolean()
+          .optional()
+          .describe(
+            "Lead and follow: when two hero elements start together, the smaller waits the pack's `techniques.follow` seconds. false keeps authored starts. Default: on.",
+          ),
         flow: z
           .enum(DIRECTIONS)
           .optional()

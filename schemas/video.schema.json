@@ -46389,6 +46389,10 @@
                   "off"
                 ]
               },
+              "follow": {
+                "description": "Lead and follow: when two hero elements start together, the smaller waits the pack's `techniques.follow` seconds. false keeps authored starts. Default: on.",
+                "type": "boolean"
+              },
               "flow": {
                 "description": "The way things travel across this scene's cuts. Default: from the transition.",
                 "type": "string",
