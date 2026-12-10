@@ -1,0 +1,19 @@
+{
+  "id": "p09-stats",
+  "kind": "prompt",
+  "prompt": "Make a 20 second video about our year: 40 customers, 3 countries, 1 team.",
+  "dir": "/tmp/ma-run-p09-stats-5pnMiT",
+  "seconds": 566,
+  "turns": 60,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || ls); marketingagent doctor --audio 2>&1 | tail -20; marketingagent intake \\\"20 second video about our year: 40 customers, 3",
+    "Bash: {\"command\":\"mkdir -p /tmp/ma-run-p09-stats-5pnMiT/work && cd /tmp/ma-run-p09-stats-5pnMiT/work && marketingagent concepts \\\"20 second data-story video about our",
+    "Bash: {\"command\":\"python3 -I - <<'E'\\nimport json\\nd=json.load(open('concepts.json'))\\ndef bn(v,label,context,suf=\\\"\\\"):\\n    return {\\\"template\\\":\\\"big-number\\\",\\\"pa",
+    "Bash: {\"command\":\"cd /tmp/claude-0/s/522652156506/scratchpad && sed -i 's/\\\"One small team. One big year. Here is our year in three numbers.\\\"/\\\"One small team. One b",
+    "Bash: {\"command\":\"for c in music snap sfx captions mix; do echo \\\"== $c\\\"; marketingagent $c 2>&1 | tail -6; done\"}",
+    "Bash: {\"command\":\"python3 -I - <<'E'\\nimport json\\nd=json.load(open('video.json'))\\nd.pop('video',None)\\nd['captions']={\\\"style\\\":\\\"word-highlight\\\",\\\"position\\\":\\\"up"
+  ],
+  "finalMessage": "The 20-second film is rendered in two shapes, 16:9 and 9:16, both with voice and music.\n\n- `/tmp/ma-run-p09-stats-5pnMiT/year-film/renders/16x9/your-product-master.mp4`\n- `/tmp/ma-run-p09-stats-5pnMiT/year-film/renders/9x16/your-product-master.mp4` (1080x1920, 30 fps)\n- Concept board: `/tmp/ma-run-p09-stats-5pnMiT/storyboard.png`\n\n**Choices**\n- **Concept:** I picked \"40, 3, 1\" from three. It opens on your three numbers as the hook, and its blue and yellow look is the clearest of the three.\n- **Look and sound:** It uses the flat-explainer style, the af_heart voice and tense cinematic music at 120 bpm.\n- **Scenes:** There are four. The opener reads \"40 customers. 3 countries. 1 team.\" Then 40 and 3 count up one at a time, and the film ends on \"1 team did it. Thank you.\"\n- **Placeholders:** The product name is a placeholder, so the file names say \"your-product\". Tell me the real company name and I'll update it.\n\n**Measurements**\n- **Loudness:** The mix is -14.0 LUFS with a true peak of -1.4 dBTP, and no samples clipped.\n- **Voice and music:** The voice sits 11.8 dB over the music while speaking. In the mix, 17 of 17 spoken words stay in sync, with 15 ms average drift.\n- **Layout check:** It shows 0 errors and 0 warnings on both shapes. Two pacing notes remain. One says the opening line carries three short sentences, which is the point of the hook. The other says the film's busiest moment lands at about 8.5 s instead of near the start.\n- **Critique pass:** It found 0 errors on bo"
+}
