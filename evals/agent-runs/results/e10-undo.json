@@ -1,0 +1,14 @@
+{
+  "id": "e10-undo",
+  "kind": "edit",
+  "prompt": "Make it punchier, then undo that and go back to the first version.",
+  "dir": "/tmp/ma-run-e10-undo-IplHwe",
+  "seconds": 37,
+  "turns": 11,
+  "passed": true,
+  "problems": [],
+  "denials": [
+    "Bash: {\"command\":\"(which marketingagent || ls .claude/skills/marketingagent) ; marketingagent versions 2>&1 | head -20; marketingagent edit \\\"make it punchier\\\" --dry"
+  ],
+  "finalMessage": "`video.json` is back to the original. I applied \"make it punchier\", then restored version 1, and the diff between v1 and the current file shows 0 changes.\n\n- **Punchier edit (v2):**\n  - It shortened the scenes: say, show and ship went from 3.0 s to 2.7 s, and outro from 2.5 s to 2.25 s.\n  - It added faster motion timings and set the music to 121 bpm, peaking early.\n- **Undo (v3):** The restore was saved as a new version, v3, so v2 is still in the history. `marketingagent restore 2` brings the punchy cut back.\n- **Not rendered:** I didn't render anything, and the project has no generated voice or music to go stale. The existing `renders/` folder is unchanged from before."
+}
