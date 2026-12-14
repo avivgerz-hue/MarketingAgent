@@ -249,6 +249,10 @@
             "exclusiveMinimum": 0,
             "maximum": 9007199254740991
           },
+          "distinct": {
+            "description": "Every scene of this beat needs its own item (a point, a step). With item counts given to the planner, the beat never gets more scenes than it has items, so it is not padded with repeats. Leave it off when a scene may reuse material (a demo flow that revisits one screen).",
+            "type": "boolean"
+          },
           "copy": {
             "description": "How to write the words for this beat.",
             "type": "string"
