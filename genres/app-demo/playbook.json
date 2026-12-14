@@ -26,7 +26,6 @@
       "templates": ["hero-title", "problem-statement"],
       "share": [0.06, 0.12],
       "seconds": [2.5, 4],
-      "maxScenes": 1,
       "copy": "'Schedule a team meeting in ten seconds.'"
     },
     {
@@ -35,8 +34,7 @@
       "purpose": "The whole interface, so the viewer knows where they are before anything moves.",
       "templates": ["demo", "app-shot", "product-reveal"],
       "share": [0.1, 0.18],
-      "seconds": [3.5, 5.5],
-      "maxScenes": 1
+      "seconds": [3.5, 5.5]
     },
     {
       "id": "flow",
@@ -61,8 +59,7 @@
       "purpose": "Where to try it.",
       "templates": ["cta-end-card"],
       "share": [0.08, 0.14],
-      "seconds": [3, 4.5],
-      "maxScenes": 1
+      "seconds": [3, 4.5]
     }
   ],
   "shotTypes": [

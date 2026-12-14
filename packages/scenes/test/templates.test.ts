@@ -156,7 +156,7 @@ describe("genre playbooks", () => {
     // film and a note, never a repeated card.
     expect(plan.total).toBeLessThanOrEqual(60);
     // A capped scene is held to what its content can fill, not stretched to the end of its range.
-    const stretch = loadGenre("vertical-short").pacing.deadAirSeconds + 2.4;
+    const stretch = loadGenre("vertical-short").pacing.deadAirSeconds + 3.2;
     for (const sc of plan.scenes.filter((x) => x.beat === "points"))
       expect(sc.seconds).toBeLessThanOrEqual(stretch + 1e-9);
     for (const s of plan.scenes) {

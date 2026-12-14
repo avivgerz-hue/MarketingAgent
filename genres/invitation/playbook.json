@@ -26,7 +26,6 @@
       "templates": ["invitation-open"],
       "share": [0.25, 0.35],
       "seconds": [3, 6],
-      "maxScenes": 1,
       "copy": "The event in four to six words. A name and an occasion."
     },
     {
@@ -45,7 +44,6 @@
       "templates": ["invitation-rsvp"],
       "share": [0.25, 0.35],
       "seconds": [3, 6],
-      "maxScenes": 1,
       "copy": "Who to tell, and by when."
     }
   ],

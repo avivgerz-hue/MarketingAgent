@@ -31,7 +31,6 @@
       "templates": ["comedy-two-shot"],
       "share": [0.15, 0.3],
       "seconds": [3, 8],
-      "maxScenes": 1,
       "copy": "Two or three short lines. Plain words. No jokes yet."
     },
     {
@@ -58,7 +57,6 @@
       "templates": ["comedy-single"],
       "share": [0.1, 0.2],
       "seconds": [2, 5],
-      "maxScenes": 1,
       "copy": "Seven words or fewer. The funny word is the last one."
     },
     {
@@ -67,8 +65,7 @@
       "purpose": "Hold on the face that takes it. A final small line or look is the tag.",
       "templates": ["comedy-reaction", "comedy-title"],
       "share": [0.08, 0.2],
-      "seconds": [1.5, 4],
-      "maxScenes": 1
+      "seconds": [1.5, 4]
     }
   ],
   "shotTypes": [

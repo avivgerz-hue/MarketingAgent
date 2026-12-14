@@ -865,8 +865,31 @@ Object.assign(SUBJECTS.pulsebeat, {
         { label: "Culprit", icon: "target" },
       ],
     },
+    {
+      kind: "flow",
+      headline: "From alert to **fix**",
+      steps: [
+        { label: "Alert", icon: "zap" },
+        { label: "Trace", icon: "layers" },
+        { label: "Patch", icon: "check" },
+      ],
+    },
   ],
   charts: [
+    {
+      kind: "bar",
+      insight: "Slow routes cost **real orders**",
+      title: "Checkout completion by response time, percent",
+      rows: [
+        { year: "Under 200 ms", pct: 94 },
+        { year: "200 to 500 ms", pct: 81 },
+        { year: "Over 500 ms", pct: 62 },
+      ],
+      format: "number",
+      unit: " %",
+      highlight: "Over 500 ms",
+      source: "Pulsebeat benchmark, 2025",
+    },
     {
       kind: "bar",
       insight: "Checkout is **four times** slower than the rest",
@@ -997,8 +1020,31 @@ Object.assign(SUBJECTS.northwind, {
         { label: "Cloud", icon: "cloud" },
       ],
     },
+    {
+      kind: "flow",
+      headline: "A restore, **start to finish**",
+      steps: [
+        { label: "Pick a day", icon: "calendar" },
+        { label: "Decrypt", icon: "lock" },
+        { label: "Back online", icon: "check" },
+      ],
+    },
   ],
   charts: [
+    {
+      kind: "bar",
+      insight: "Restore time **drops with practice**",
+      title: "Minutes to restore, by drills run",
+      rows: [
+        { year: "No drills", min: 240 },
+        { year: "Quarterly", min: 95 },
+        { year: "Monthly", min: 22 },
+      ],
+      format: "number",
+      unit: " min",
+      highlight: "Monthly",
+      source: "Northwind Vault status data",
+    },
     {
       kind: "bar",
       insight: "Untested backups **fail one in five**",
