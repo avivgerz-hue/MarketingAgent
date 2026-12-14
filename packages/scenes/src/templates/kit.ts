@@ -220,6 +220,24 @@ export function paceGap(
 }
 
 /**
+ * The moments a long scene gives its subject a small beat (a bump, a ring), so a scene that holds
+ * for many seconds keeps showing something new: one every `every` seconds from `first`, none in
+ * the last `tail` seconds, which belong to reading and the exit. Empty for a short scene or when
+ * the length is not known.
+ */
+export function holdBeats(
+  seconds: number | undefined,
+  first: number,
+  every = 2.4,
+  tail = 1.2,
+): number[] {
+  if (seconds === undefined) return [];
+  const out: number[] = [];
+  for (let t = first; t <= seconds - tail; t += every) out.push(Math.round(t * 1000) / 1000);
+  return out;
+}
+
+/**
  * An entrance for one unit of a layer, inside its `during` list. This is how a diagram's steps,
  * a chart's labels or a list's rows arrive at the moments the narration reaches them.
  */

@@ -226,3 +226,14 @@ describe("platform safe zones", () => {
     expect(zonesHit({ x: 70, y: 250, w: 280, h: 200 }, 540, 960, "tiktok")).toEqual([]);
   });
 });
+
+describe("holdBeats", () => {
+  it("gives a long scene a beat every few seconds and a short one none", async () => {
+    const { holdBeats } = await import("../src/templates/kit.js");
+    expect(holdBeats(undefined, 3)).toEqual([]);
+    expect(holdBeats(3, 3.2)).toEqual([]);
+    const beats = holdBeats(8, 3.2);
+    expect(beats).toEqual([3.2, 5.6]);
+    for (const t of beats) expect(t).toBeLessThanOrEqual(8 - 1.2);
+  });
+});

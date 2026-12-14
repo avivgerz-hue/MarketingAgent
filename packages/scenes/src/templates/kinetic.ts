@@ -9,6 +9,7 @@ import {
   type LocalTime,
   layer,
   localTime,
+  paceGap,
   shift,
   ToneParam,
   text,
@@ -132,9 +133,11 @@ const scalePunch = defineTemplate({
     })
     .strict(),
   example: { words: [{ text: "Fast" }, { text: "Simple" }, { text: "Yours", accent: true }] },
-  expand(p) {
+  expand(p, scene) {
     const ink = inkOn(p.tone);
-    const gap = p.gap ?? 0.5;
+    // Without a gap of its own, the words spread over the scene (up to a second a word, so each is
+    // read) instead of finishing in the first second and leaving the rest of the scene still.
+    const gap = p.gap ?? paceGap(scene.seconds, p.words.length, 0.1, 0.5, 1);
     const times = p.words.map((w, i) => timeOf(w.at, i, 0.1, gap));
     const layers = [background(p.tone)];
     p.words.forEach((word, i) => {

@@ -6,6 +6,7 @@ import {
   box,
   clean,
   enter,
+  holdBeats,
   inkOn,
   L,
   type LocalTime,
@@ -294,7 +295,7 @@ const featureCallout = defineTemplate({
     body: "Orbit reads everyone's calendar and proposes the slot that costs the least focus.",
     icon: "calendar",
   },
-  expand(p) {
+  expand(p, scene) {
     const ink = inkOn(p.tone);
     const variant = p.variant ?? "split";
     const showDevice = Boolean(p.device ?? p.screenshot);
@@ -304,6 +305,7 @@ const featureCallout = defineTemplate({
     const visBox = stacked ? box(4, 6, 2, 4) : textRight ? box(1, 5, 2, 10) : box(6, 7, 2, 10);
     const align = stacked ? "center" : "left";
     const layers = [background(p.tone)];
+    const beats = holdBeats(scene.seconds, 3.2);
     // The visual: a device, or a large icon on a card.
     if (showDevice) {
       const kind = p.device ?? "browser";
@@ -321,6 +323,9 @@ const featureCallout = defineTemplate({
             duration: 0.9,
             ease: "outExpo",
           }),
+          ...(beats.length > 0
+            ? { during: beats.map((at) => anim("bump", at, { duration: 0.6, scale: 1.03 })) }
+            : {}),
         }),
       );
     } else {
@@ -349,6 +354,10 @@ const featureCallout = defineTemplate({
               { align: "center", valign: "center", overlap: true, social: true },
             ),
             in: anim("pop", 0.25, { duration: 0.6 }),
+            // A long scene keeps showing something: the icon bumps again every few seconds.
+            ...(beats.length > 0
+              ? { during: beats.map((at) => anim("bump", at, { duration: 0.5, scale: 1.1 })) }
+              : {}),
           },
         ),
       );
