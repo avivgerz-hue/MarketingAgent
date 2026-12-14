@@ -1100,4 +1100,259 @@ Object.assign(SUBJECTS.northwind.code, {
   ],
 });
 
+Object.assign(SUBJECTS.pulsebeat.code, {
+  blocks: [
+    ...SUBJECTS.pulsebeat.code.blocks,
+    {
+      file: "sample.py",
+      lang: "python",
+      headline: "Sample the **slow ones** only",
+      code: "from pulsebeat import sample\n\nsample.slowest(percent=1)\nsample.keep(days=14)",
+      focus: [
+        { lines: [[3, 3]], at: 1.4, note: "Keep only the slowest one percent" },
+        { lines: [[4, 4]], at: 2.8, note: "Two weeks of history" },
+      ],
+    },
+    {
+      file: "tag.py",
+      lang: "python",
+      headline: "Tag a route with its **owner**",
+      code: '@trace(owner="payments")\ndef refund(order):\n    return gateway.refund(order)',
+      focus: [
+        { lines: [[1, 1]], at: 1.4, note: "The alert goes to payments" },
+        { lines: [[2, 3]], at: 2.8, note: "The code stays as it was" },
+      ],
+    },
+    {
+      file: "gate.sh",
+      lang: "bash",
+      headline: "Fail a build on a **slow route**",
+      code: "pulsebeat gate --route /checkout \\\n  --p99 200\necho $?",
+      focus: [
+        { lines: [[1, 2]], at: 1.4, note: "A limit in milliseconds" },
+        { lines: [[3, 3]], at: 3, note: "A non zero exit stops the deploy" },
+      ],
+    },
+    {
+      file: "export.yaml",
+      lang: "yaml",
+      headline: "Send traces **anywhere**",
+      code: "export:\n  otlp: https://collector.internal\n  sample: 0.05",
+      focus: [
+        { lines: [[2, 2]], at: 1.4, note: "Your own collector" },
+        { lines: [[3, 3]], at: 3, note: "Five percent of traffic" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.pulsebeat, {
+  features: [
+    ...SUBJECTS.pulsebeat.features,
+    {
+      title: "Alerts that **name a fix**",
+      short: "Alerts name a fix",
+      body: "Every alert points at the span that grew and the release that grew it.",
+      icon: "bell",
+    },
+  ],
+});
+Object.assign(SUBJECTS.pulsebeat, {
+  charts: [
+    ...SUBJECTS.pulsebeat.charts,
+    {
+      kind: "line",
+      insight: "Pages at night **fell by half**",
+      title: "Night pages per week",
+      rows: chartRows("pages", [
+        ["Jan", 18],
+        ["Feb", 14],
+        ["Mar", 11],
+        ["Apr", 9],
+      ]),
+      format: "number",
+      unit: "",
+      highlight: "Apr",
+      source: "Pulsebeat customer data",
+    },
+  ],
+});
+Object.assign(SUBJECTS.northwind.code, {
+  blocks: [
+    ...SUBJECTS.northwind.code.blocks,
+    {
+      file: "schedule.toml",
+      lang: "toml",
+      headline: "Back up on a **schedule**",
+      code: '[schedule]\nevery = "6h"\nkeep_days = 30',
+      focus: [
+        { lines: [[2, 2]], at: 1.4, note: "Every six hours" },
+        { lines: [[3, 3]], at: 3, note: "A month of history" },
+      ],
+    },
+    {
+      file: "drill.sh",
+      lang: "bash",
+      headline: "Run a **restore drill**",
+      code: "vault drill --sandbox\nvault drill --report",
+      focus: [
+        { lines: [[1, 1]], at: 1.4, note: "A copy, never your live data" },
+        { lines: [[2, 2]], at: 3, note: "A report you can file" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.ledgerly.code, {
+  blocks: [
+    {
+      file: "remind.js",
+      lang: "js",
+      headline: "A **polite** reminder rule",
+      code: 'ledgerly.remind(invoice, {\n  days: [3, 7, 14],\n  tone: "friendly",\n});',
+      focus: [
+        { lines: [[2, 2]], at: 1.4, note: "Three nudges" },
+        { lines: [[3, 3]], at: 3, note: "Firm only at the end" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.fernly.code, {
+  blocks: [
+    {
+      file: "schedule.ts",
+      lang: "ts",
+      headline: "Water by the **calendar**",
+      code: 'const plan = fernly.week(home);\nplan.skip("cactus");\nplan.send();',
+      focus: [
+        { lines: [[1, 1]], at: 1.4, note: "One plan for the week" },
+        { lines: [[2, 3]], at: 2.8, note: "Skip what is fine, send the rest" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.ledgerly, {
+  charts: [
+    {
+      kind: "bar",
+      insight: "Reminders **cut late payments**",
+      title: "Invoices paid late, percent",
+      rows: [
+        { year: "No reminders", pct: 41 },
+        { year: "One reminder", pct: 26 },
+        { year: "Three reminders", pct: 12 },
+      ],
+      format: "number",
+      unit: " %",
+      highlight: "Three reminders",
+      source: "Ledgerly customer data",
+    },
+  ],
+});
+
+Object.assign(SUBJECTS.pulsebeat.code, {
+  blocks: [
+    ...SUBJECTS.pulsebeat.code.blocks,
+    {
+      file: "baseline.py",
+      lang: "python",
+      headline: "Compare to a **baseline**",
+      code: 'from pulsebeat import baseline\n\nbaseline.set("checkout", days=7)\nbaseline.alert(over=1.5)',
+      focus: [
+        { lines: [[3, 3]], at: 1.4, note: "A week of normal" },
+        { lines: [[4, 4]], at: 2.8, note: "Alert at one and a half times" },
+      ],
+    },
+    {
+      file: "mute.sh",
+      lang: "bash",
+      headline: "Mute a **known** slow job",
+      code: "pulsebeat mute nightly-report \\\n  --until friday\npulsebeat list --muted",
+      focus: [
+        { lines: [[1, 2]], at: 1.4, note: "Quiet until Friday" },
+        { lines: [[3, 3]], at: 3, note: "Nothing is hidden for good" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.northwind.code, {
+  blocks: [
+    ...SUBJECTS.northwind.code.blocks,
+    {
+      file: "verify.sh",
+      lang: "bash",
+      headline: "Prove every backup **works**",
+      code: "vault verify --all\nvault verify --report ./proof.pdf",
+      focus: [
+        { lines: [[1, 1]], at: 1.4, note: "Every backup, checked" },
+        { lines: [[2, 2]], at: 3, note: "A report for the auditor" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.pulsebeat, {
+  charts: [
+    ...SUBJECTS.pulsebeat.charts,
+    {
+      kind: "bar",
+      insight: "One deploy caused **most slowdowns**",
+      title: "Slow requests by cause, percent",
+      rows: [
+        { year: "A release", pct: 58 },
+        { year: "Traffic", pct: 23 },
+        { year: "Hardware", pct: 11 },
+      ],
+      format: "number",
+      unit: " %",
+      highlight: "A release",
+      source: "Pulsebeat customer data",
+    },
+  ],
+});
+
+Object.assign(SUBJECTS.pulsebeat.code, {
+  blocks: [
+    ...SUBJECTS.pulsebeat.code.blocks,
+    {
+      file: "release.py",
+      lang: "python",
+      headline: "Tag every **release**",
+      code: 'from pulsebeat import release\n\nrelease.tag("v1.9")\nrelease.compare("v1.8")',
+      focus: [
+        { lines: [[3, 3]], at: 1.4, note: "Name what shipped" },
+        { lines: [[4, 4]], at: 2.8, note: "See what got slower" },
+      ],
+    },
+  ],
+});
+Object.assign(SUBJECTS.northwind.code, {
+  blocks: [
+    ...SUBJECTS.northwind.code.blocks,
+    {
+      file: "retain.toml",
+      lang: "toml",
+      headline: "Keep what the **law** asks",
+      code: "[retention]\nyears = 7\nlock = true",
+      focus: [
+        { lines: [[2, 2]], at: 1.4, note: "Seven years" },
+        { lines: [[3, 3]], at: 3, note: "Locked against deletion" },
+      ],
+    },
+  ],
+});
+
+Object.assign(SUBJECTS.pulsebeat.code, {
+  blocks: [
+    ...SUBJECTS.pulsebeat.code.blocks,
+    {
+      file: "cost.py",
+      lang: "python",
+      headline: "Price a **slow query**",
+      code: 'from pulsebeat import cost\n\ncost.of("select-orders")\ncost.per_day()',
+      focus: [
+        { lines: [[3, 3]], at: 1.4, note: "What one query costs" },
+        { lines: [[4, 4]], at: 2.8, note: "Multiplied by a day of traffic" },
+      ],
+    },
+  ],
+});
+
 export const SUBJECT_IDS = Object.keys(SUBJECTS);
