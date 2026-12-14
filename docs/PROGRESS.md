@@ -428,3 +428,35 @@ Watch out next session:
 ## Ratchet rounds
 
 - [ ] Repeating: eval, fix the lowest three, accept only if nothing regressed
+
+### R1 (2026-12-14)
+
+Mean MA Score over the 46 briefs: 67.5 to 82.6. No brief regressed against the old baseline; `evals/baseline.json` is the new one.
+
+| Brief | Before | After |
+| --- | --- | --- |
+| vertical-short-pulsebeat | 41.1 | 77.2 |
+| vertical-short-northwind | 42.3 | 61.2 |
+| vertical-short-ledgerly | 47.8 | 75.2 |
+| explainer-pulsebeat | 48.0 | 64.8 |
+| vertical-short-tessera | 50.8 | 69.6 |
+
+Root causes fixed (D113 to D122): long scenes now keep unfolding (hold beats, builds that pace themselves to the scene),
+text in pack colors stays readable (contrast floor), a capped beat stretches only so far, unreadable text does not ship,
+comparisons and recaps get the room they need, and every genre snaps cuts to the beat in the eval. Three techniques per pack
+(`motion.json`): lead and follow, an emphasis beat, text protection (stills in `docs/r1/`). Two weakest packs (paper cutout,
+Y2K chrome) got a design pass (before and after sheets in `docs/r1/`). Two rubric anchors and the machine table were tightened (D117).
+Compiler version is 20.
+
+What did not work or is still weak:
+
+- The energy-curve metric is sensitive: one hold bump a few tenths of a second earlier or longer moved two briefs across the
+  tolerance in opposite directions. Bump timing is now tuned, not principled; a per genre bump position would be better.
+- The vertical-short films gained 19 to 36 points but the four 9:16 shorts still score below 80, and their after headlines are
+  smaller than before (orphan shrink and a second line). Look at them before calling the format done.
+- The R1 video shows four of the five films: the before version of explainer-pulsebeat does not compile with the old engine.
+- The pre-release `r1-preview` could not be created: GitHub release writes are refused in this session type. The MP4 was sent in chat.
+- CI could not run: GitHub reports recent account payments failed, so no job starts. Only the owner can fix that.
+
+Next target: the four vertical shorts, explainer-pulsebeat, kinetic-type-pulsebeat (60.3) and logo-sting briefs (about 68).
+
