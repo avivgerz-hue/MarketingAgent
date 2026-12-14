@@ -492,6 +492,9 @@ What did not work or is still weak:
 - Before and after sheets for the two design pass packs are in `docs/r2/`. The neo brutalist cards are still empty in their
   lower half. There are no per technique still strips: a still frame showed no difference for breath (see `docs/r2/README.md`).
 - The R2 video shows three of the five films: the R1 renders of the two logo sting briefs were not kept.
+- The M11 "Three versions" film stays at MA Score 82.3 (9 warnings: on-screen text holds too briefly for the voice timed scenes,
+  and the music sits 5 dB under the voice). One attempt to fix it with longer pauses between voice lines and quieter music moved
+  two cuts off the beat and dropped it to 60.6, so it was reverted. The fix needs the planner to stretch scenes and snap cuts together.
 - The kinetic and logo sting energy metrics are still fragile: a bump a few tenths of a second off moves them.
 - The final stage of the full eval crashed once because the eval copy lacked `examples/`; the baseline had already been
   written. A second full run was stopped on purpose (two runs shared one work folder).
