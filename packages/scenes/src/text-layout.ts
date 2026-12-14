@@ -426,6 +426,15 @@ function layoutOnce(
   };
 }
 
+/** The last line is one word and under 30 percent of the widest line: the lint's orphan. */
+function hasOrphan(r: { lines: { words: unknown[]; width: number }[] }): boolean {
+  if (r.lines.length < 2) return false;
+  const last = r.lines[r.lines.length - 1];
+  if (!last || last.words.length !== 1) return false;
+  const widest = Math.max(...r.lines.map((l) => l.width));
+  return widest > 0 && last.width / widest < 0.3;
+}
+
 /** Lays out text in a box: breaks lines, balances them, and optionally shrinks to fit. */
 export function layoutText(input: TextLayoutInput): TextLayout {
   const font = MeasuredFont.of(input.font);
@@ -458,6 +467,17 @@ export function layoutText(input: TextLayoutInput): TextLayout {
     while (!fitsNow(result) && scale > floor) {
       scale *= 0.96;
       result = layoutOnce(input, input.sizePx * scale, tokens, font);
+    }
+  }
+  // A single short word left alone on the last line is worse than text a little smaller: when a
+  // shrink of up to a fifth sets the line with a companion, take it (and say so in the scale).
+  if ((input.fit === "shrink" || input.fit === "fill") && hasOrphan(result)) {
+    for (let trial = scale * 0.96; trial >= scale * 0.8 - 1e-9; trial *= 0.96) {
+      const next = layoutOnce(input, input.sizePx * trial, tokens, font);
+      if (!fitsNow(next) || hasOrphan(next)) continue;
+      scale = trial;
+      result = next;
+      break;
     }
   }
   const fits = fitsNow(result);

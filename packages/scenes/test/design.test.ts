@@ -46,6 +46,30 @@ const base = {
 };
 
 describe("type engine", () => {
+  it("shrinks a little rather than leave one short word alone on the last line", () => {
+    const wide = layoutText({
+      ...base,
+      upper: true,
+      text: "You are overwatering it",
+      maxWidth: 4000,
+    }).width;
+    const word = layoutText({ ...base, upper: true, text: "OVERWATERING", maxWidth: 4000 }).width;
+    expect(wide).toBeGreaterThan(word);
+    const maxWidth = word * 1.02;
+    const kept = layoutText({ ...base, upper: true, text: "You are overwatering it", maxWidth });
+    expect(kept.lines.map((l) => l.words.length)).toEqual([2, 1, 1]);
+    const fitted = layoutText({
+      ...base,
+      upper: true,
+      fit: "shrink",
+      text: "You are overwatering it",
+      maxWidth,
+    });
+    expect(fitted.lines.map((l) => l.words.length)).toEqual([2, 2]);
+    expect(fitted.scale).toBeGreaterThanOrEqual(0.8);
+    expect(fitted.fits).toBe(true);
+  });
+
   it("tightens tracking only at display sizes, smoothly, and never loosens it", () => {
     expect(opticalTracking(60, 0.03)).toBe(0);
     expect(opticalTracking(96, 0.03)).toBeCloseTo(0, 6);
