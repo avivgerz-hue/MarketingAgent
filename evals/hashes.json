@@ -359,7 +359,7 @@
      "label": "split>mix",
      "frame": 398,
      "dhash": "005428c0c0808000",
-     "color": "eddeddeddeeddcccaacaaeccddcddceedfeeedcfedfedeed"
+     "color": "eddeddeddeeddcccaacaaeccddcddceedfeeddcfedfedeed"
     },
     {
      "label": "mix>close",
@@ -429,7 +429,7 @@
     {
      "label": "growth>time",
      "frame": 578,
-     "dhash": "0161314101414941",
+     "dhash": "0161314101415941",
      "color": "245246246256246257147257146147147135146136136135"
     },
     {
@@ -595,7 +595,7 @@
      "label": "chaos>meet",
      "frame": 136,
      "dhash": "0000a0a000a00000",
-     "color": "ffffffffffffeedfffffffffffffffffffffffffffffffff"
+     "color": "ffffffffffffeddfffffffffffffffffffffffffffffffff"
     },
     {
      "label": "meet>how",
@@ -629,20 +629,20 @@
     {
      "label": "free",
      "frame": 55,
-     "dhash": "0080c08024000000",
-     "color": "fdbfebffbffbedadcaffbffbffcffcffcffbffbffbffbffb"
+     "dhash": "008080e024000000",
+     "color": "febfebffbffbecadcaffbffbffcffcffcffbffbffbffbffb"
     },
     {
      "label": "styles",
      "frame": 114,
-     "dhash": "0080c08024000000",
-     "color": "fdbfebffbffbecadcaffbffbffcffcffcffbffbffbffbffb"
+     "dhash": "0080808024000000",
+     "color": "febfebffbffbdcadcaffbffbffcffcffcffbffbffbffbffb"
     },
     {
      "label": "edit",
      "frame": 155,
-     "dhash": "006028c006000000",
-     "color": "35d24e24e24e24d34c24d24e46e67e57e24e24e24e24e24e"
+     "dhash": "006068c806000000",
+     "color": "34e24e24e24e34d34c24d24e46e67e57e24e24e24e24e24e"
     },
     {
      "label": "cta",
@@ -653,20 +653,20 @@
     {
      "label": "hook>free",
      "frame": 40,
-     "dhash": "0000000024000000",
-     "color": "fcbfebffbffbfdbffbffbffbfdbffcffcffbfdbffbffbffb"
+     "dhash": "0000400024000000",
+     "color": "fcbfebffbffbfdbfebffbffbfdbffcffcffbfdbffbffbffb"
     },
     {
      "label": "free>styles",
      "frame": 99,
-     "dhash": "0080000020000000",
-     "color": "fdbfebffbffbffbffbffbffbffcffcffbffbffbffbffbffb"
+     "dhash": "0080800020000000",
+     "color": "febfebffbffbfebfebffbffbffcffcffbffbffbffbffbffb"
     },
     {
      "label": "styles>edit",
      "frame": 139,
-     "dhash": "0060000026000000",
-     "color": "35d24e24e35e24e24e24e35e45e67e57e35e24e24e24e35e"
+     "dhash": "0060400026000000",
+     "color": "34e24e24e35e24e24e24e35e45e67e57e35e24e24e24e35e"
     },
     {
      "label": "edit>cta",
@@ -814,7 +814,7 @@
      "label": "slideshow>meet",
      "frame": 86,
      "dhash": "07074747474f0f0f",
-     "color": "111333aaa444555888ccc333445976aa9222111776998112"
+     "color": "011333aaa433555777ccc333445976aa9222111776998111"
     },
     {
      "label": "meet>one",
@@ -896,8 +896,8 @@
     {
      "label": "terminal>code",
      "frame": 249,
-     "dhash": "0060c0c0c4c4c400",
-     "color": "ffffffffffffccb777ccceeeaaa555bbbeeeeeeccceeefff"
+     "dhash": "00e0c0c0c4c4c400",
+     "color": "ffefeeffffffcbb777ccbeee9aa455bbaeeeeeeccbeeefff"
     },
     {
      "label": "code>cta",
@@ -974,7 +974,7 @@
      "label": "meet>best",
      "frame": 182,
      "dhash": "0036828686aa3e00",
-     "color": "ffffffffffffdddeeefffffffedfeefffeeeffffffffffff"
+     "color": "ffffffffffffdddeeefffffefedfeefffeeeffffffffffff"
     },
     {
      "label": "best>focus",
@@ -1056,8 +1056,8 @@
     {
      "label": "reveal>features",
      "frame": 180,
-     "dhash": "00088888e8080800",
-     "color": "ffffffffffffffffffeeeffffffffeeeefffffffffffffff"
+     "dhash": "00088888e8081818",
+     "color": "ffefffffefffffefffeedefefffffeeedffffffffffedfff"
     },
     {
      "label": "features>features-2",
@@ -1134,43 +1134,43 @@
      "label": "hook>problem",
      "frame": 38,
      "dhash": "0343432307070707",
-     "color": "222333999776554888bba555211444baa444111444aaa333"
+     "color": "112223999776544888bba555111444baa444011444aaa333"
     },
     {
      "label": "problem>eyes",
      "frame": 101,
      "dhash": "0303030327070707",
-     "color": "111222998776333777cbb666333654bba444111444aaa333"
+     "color": "011112998776333777bbb665222654bba444011444aaa333"
     },
     {
      "label": "eyes>graphs",
      "frame": 139,
      "dhash": "0303030307070707",
-     "color": "111222998776333555baa555111544bba444111444aaa333"
+     "color": "111112998776223555baa555111443bba444011444aaa333"
     },
     {
      "label": "graphs>checks",
      "frame": 214,
-     "dhash": "3c3d3d3b7d797978",
-     "color": "777aaa444211888888222111999766112111aa9555111111"
+     "dhash": "3c3f3d3b7d787978",
+     "color": "776aa9333211888888222111999666111111aa9554111011"
     },
     {
      "label": "checks>ways",
      "frame": 278,
      "dhash": "0303032307070707",
-     "color": "111222998776222444bba665122444bba444111444aaa333"
+     "color": "011222998776111444bba665112344bba444011444aaa333"
     },
     {
      "label": "ways>proof",
      "frame": 341,
      "dhash": "3c3c3a3a7a787878",
-     "color": "666998122011998887544112999666222111aa9554111011"
+     "color": "666998112001988887544111999666211111aa9554111001"
     },
     {
      "label": "proof>cta",
      "frame": 391,
      "dhash": "3c3c3e3e3a787878",
-     "color": "666998122011988aa9654111a99877334111aa9554111011"
+     "color": "666998112001988aa9643111a99877334111aa9554111001"
     }
    ]
   },
@@ -1186,32 +1186,32 @@
     {
      "label": "m0",
      "frame": 52,
-     "dhash": "0060346400000000",
-     "color": "224114114114235336225114114114013114114114114114"
+     "dhash": "0060647400000000",
+     "color": "124114114114335336225114114114013114114114114114"
     },
     {
      "label": "m1",
      "frame": 83,
      "dhash": "008088a040800000",
-     "color": "acebefbefbefacdabdacebefbefbdfbefbefaefbefbefaef"
+     "color": "bdfbefbefbefabdabdacebefbefbdfbefbefaefbefbefaef"
     },
     {
      "label": "m2",
      "frame": 149,
-     "dhash": "0080c0c860800000",
-     "color": "acebefbefbefaceacdadebefbefbdfbefbefaefbefbefaef"
+     "dhash": "008080c860800000",
+     "color": "bdfbefbefbefabdacdadebefbefbdfbefbefaefbefbefaef"
     },
     {
      "label": "m3",
      "frame": 224,
-     "dhash": "008098c840800000",
-     "color": "acebefbefbefacebcdbcebefbdfbdfbefbefaefbefbefaef"
+     "dhash": "008080c840800000",
+     "color": "adfbefbefbefacebcdbcebefbdfbdfbefbefaefbefbefaef"
     },
     {
      "label": "fix",
      "frame": 298,
      "dhash": "0040583000000000",
-     "color": "63d52c52d52d64d65d53c52d52c52c52c52d52d52d52d52d"
+     "color": "63d52c52d52d65d65d53c52d52c52c52c52d52d52d52d52d"
     },
     {
      "label": "loop",
@@ -1223,7 +1223,7 @@
      "label": "hook>m0",
      "frame": 33,
      "dhash": "0070c00000c06000",
-     "color": "c37a26a16c16214114114214314013013214c16a16a16c16"
+     "color": "c37a26a16c16314114114214314013013214c16a16a16c16"
     },
     {
      "label": "m0>m1",
@@ -1234,26 +1234,26 @@
     {
      "label": "m1>m2",
      "frame": 140,
-     "dhash": "0181010161010101",
+     "dhash": "0101010161010101",
      "color": "9acaceace9bdacecefbefadeacebdfbeface9bdaceace9bd"
     },
     {
      "label": "m2>m3",
      "frame": 206,
-     "dhash": "0018000060800000",
-     "color": "befbefbcebefadebefbefcefbefadfbdfbefbefaefaefbef"
+     "dhash": "0018080060800000",
+     "color": "befbefbdfbefadebefbdfcefbefadfbdfbefbefaefaefbef"
     },
     {
      "label": "m3>fix",
      "frame": 280,
-     "dhash": "8060808080808080",
-     "color": "64d53d53d64d53d53c53c63d53d53c53c53d64d53d53d64d"
+     "dhash": "8060608080808080",
+     "color": "64d53d53d64d63d53c53c63d53d53c53c53d64d53d53d64d"
     },
     {
      "label": "fix>loop",
      "frame": 320,
-     "dhash": "0050583000000000",
-     "color": "a3982a92982aa3983a92882a92982a92982a92982a92982a"
+     "dhash": "0050483000000000",
+     "color": "a2982a92982aa3983a92882a92982a92982a92982a92982a"
     }
    ]
   }
