@@ -209,7 +209,7 @@ export const SUBJECTS = {
         icon: "message-circle",
       },
       {
-        title: "One view of **what is owed**",
+        title: "One view of what is **owed**",
         short: "One view of what is owed",
         body: "See every client, every amount and every due date on a single screen.",
         icon: "database",
@@ -667,7 +667,7 @@ export const SUBJECTS = {
         icon: "zap",
       },
       {
-        title: "Encrypted **end to end**",
+        title: "**Encrypted** end to end",
         short: "Encrypted end to end",
         body: "Only you hold the keys, and Vault never sees your data.",
         icon: "shield-check",
@@ -698,7 +698,7 @@ export const SUBJECTS = {
     device: { kind: "laptop", screen: "dashboard" },
     chart: {
       kind: "hbar",
-      insight: "Restore time dropped **from days to minutes**",
+      insight: "Restore time dropped to **minutes**",
       title: "Median restore time, minutes",
       rows: chartRows("minutes", [
         ["Tape", 2880],
@@ -718,7 +718,7 @@ export const SUBJECTS = {
       context: "Across 14 million restores.",
     },
     insight: {
-      statement: "A backup you never tested is **a hope, not a plan**.",
+      statement: "A backup you never tested is **a hope**.",
       detail: "Vault runs a dry restore every week and tells you the result.",
       icon: "shield-check",
     },
@@ -1022,7 +1022,7 @@ Object.assign(SUBJECTS.northwind, {
     },
     {
       kind: "flow",
-      headline: "A restore, **start to finish**",
+      headline: "A restore, start to **finish**",
       steps: [
         { label: "Pick a day", icon: "calendar" },
         { label: "Decrypt", icon: "lock" },
@@ -1033,7 +1033,7 @@ Object.assign(SUBJECTS.northwind, {
   charts: [
     {
       kind: "bar",
-      insight: "Restore time **drops with practice**",
+      insight: "Restore time **drops** with practice",
       title: "Minutes to restore, by drills run",
       rows: [
         { year: "No drills", min: 240 },
@@ -1047,7 +1047,7 @@ Object.assign(SUBJECTS.northwind, {
     },
     {
       kind: "bar",
-      insight: "Untested backups **fail one in five**",
+      insight: "Untested backups fail one in **five**",
       title: "Restores that worked first time, percent",
       rows: [
         { year: "Never tested", pct: 79 },
@@ -1149,7 +1149,7 @@ Object.assign(SUBJECTS.pulsebeat, {
   features: [
     ...SUBJECTS.pulsebeat.features,
     {
-      title: "Alerts that **name a fix**",
+      title: "Alerts that name **a fix**",
       short: "Alerts name a fix",
       body: "Every alert points at the span that grew and the release that grew it.",
       icon: "bell",
@@ -1161,7 +1161,7 @@ Object.assign(SUBJECTS.pulsebeat, {
     ...SUBJECTS.pulsebeat.charts,
     {
       kind: "line",
-      insight: "Pages at night **fell by half**",
+      insight: "Pages at night fell by **half**",
       title: "Night pages per week",
       rows: chartRows("pages", [
         ["Jan", 18],
@@ -1233,7 +1233,7 @@ Object.assign(SUBJECTS.ledgerly, {
   charts: [
     {
       kind: "bar",
-      insight: "Reminders **cut late payments**",
+      insight: "Reminders cut late **payments**",
       title: "Invoices paid late, percent",
       rows: [
         { year: "No reminders", pct: 41 },

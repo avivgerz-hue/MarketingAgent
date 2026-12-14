@@ -57,8 +57,8 @@ const MAKERS = {
     title: "Before and after",
     leftLabel: "Before",
     rightLabel: `With ${s.name}`,
-    left: s.compare.left,
-    right: s.compare.right,
+    left: s.compare.left.slice(0, 2),
+    right: s.compare.right.slice(0, 2),
   }),
   chart: (s, n) => {
     const c = nth(s.chart, s.charts, n);

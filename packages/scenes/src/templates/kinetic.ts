@@ -4,6 +4,7 @@ import {
   background,
   box,
   enter,
+  holdBeats,
   inkOn,
   L,
   type LocalTime,
@@ -157,7 +158,17 @@ const scalePunch = defineTemplate({
           }),
           in: anim("punch", times[i] as LocalTime, { unit: "block", duration: 0.35, scale: 1.5 }),
           ...(last
-            ? {}
+            ? {
+                // The last word stays on screen to the end of the scene: it beats again while it waits.
+                ...(typeof times[i] === "number" &&
+                holdBeats(scene.seconds, times[i] + 1.4).length > 0
+                  ? {
+                      during: holdBeats(scene.seconds, (times[i] as number) + 1.4).map((at) =>
+                        anim("bump", at, { duration: 0.5, scale: 1.08 }),
+                      ),
+                    }
+                  : {}),
+              }
             : {
                 out: anim("fade", shift(times[i + 1] as LocalTime, -0.04), {
                   duration: 0.04,
