@@ -489,8 +489,8 @@ gained a rule about exits and camera speed (D126). Compiler version is 23.
 
 What did not work or is still weak:
 
-- No before and after sheets or per technique still strips were made for the two design pass packs (neo brutalist, retro
-  synthwave); the changes are described in D127 but only checked by the eval and by looking at sheets during the work.
+- Before and after sheets for the two design pass packs are in `docs/r2/`. The neo brutalist cards are still empty in their
+  lower half. There are no per technique still strips: a still frame showed no difference for breath (see `docs/r2/README.md`).
 - The R2 video shows three of the five films: the R1 renders of the two logo sting briefs were not kept.
 - The kinetic and logo sting energy metrics are still fragile: a bump a few tenths of a second off moves them.
 - The final stage of the full eval crashed once because the eval copy lacked `examples/`; the baseline had already been
