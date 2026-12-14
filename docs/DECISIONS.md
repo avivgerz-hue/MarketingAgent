@@ -1054,3 +1054,17 @@ Compiler 18.
 The text engine shrinks a line, down to 80 percent, to remove an orphan (a last line of one short word). The 9:16 floor
 fades before the platform UI. A 3D world is the setting for type, so `text-over-media` ignores it. The contact sheet's
 transition overlay carries its own time window, so a one frame slice no longer leaks its tween into later segments.
+
+### D121. A design pass on the two weakest packs (R1)
+
+Paper cutout and Y2K chrome scored lowest on the style review. Paper cutout: the hill layers sat at full strength under
+the lower third, so they are lighter and lower contrast; the eyebrow label moved from a tiny script face to the pack's
+text face; small print is darker. Y2K chrome: the sheen is calmer behind text and the label colors pass contrast.
+The sheets before and after are in `docs/r1/`. The change lives in the packs' tokens and motion files, never in a film.
+
+### D122. Every film snaps its cuts to the beat in the eval (R1)
+
+The eval's stand-in agent now runs `snap` for every genre, not only the ones that cut on the beat. A genre that does
+not cut on the beat is still better with its cuts on the music's grid, and the critique measures it. Why: the planner
+changes made scenes longer, which moved cuts off the grid in genres that never snapped, and the cut-on-beat metric
+regressed for no reason a viewer would accept.
