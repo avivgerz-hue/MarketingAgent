@@ -48,7 +48,7 @@ const heroTitle = defineTemplate({
     subtitle: "The calendar that plans itself.",
     tone: "ground",
   },
-  expand(p) {
+  expand(p, scene) {
     const center = p.align === "center";
     const ink = inkOn(p.tone);
     const align = center ? "center" : "left";
@@ -93,6 +93,13 @@ const heroTitle = defineTemplate({
           { valign: "center", social: true },
         ),
         in: enter(0.15),
+        ...(holdBeats(scene.seconds, 2.4).length > 0
+          ? {
+              during: holdBeats(scene.seconds, 2.4).map((at) =>
+                anim("bump", at, { duration: 0.6, scale: 1.025 }),
+              ),
+            }
+          : {}),
       }),
     );
     if (p.subtitle) {
@@ -132,7 +139,7 @@ const problemStatement = defineTemplate({
     statement: "Your week is a **puzzle** nobody asked you to solve.",
     points: ["Double bookings", "Endless back and forth", "Zero focus time"],
   },
-  expand(p) {
+  expand(p, scene) {
     const ink = inkOn(p.tone);
     const hasPoints = (p.points?.length ?? 0) > 0;
     const layers = [
@@ -151,6 +158,13 @@ const problemStatement = defineTemplate({
           { valign: hasPoints ? "end" : "center", social: true },
         ),
         in: enter(0),
+        ...(holdBeats(scene.seconds, 2.6).length > 0
+          ? {
+              during: holdBeats(scene.seconds, 2.6).map((at) =>
+                anim("bump", at, { duration: 0.6, scale: 1.02 }),
+              ),
+            }
+          : {}),
       }),
     ];
     if (hasPoints) {

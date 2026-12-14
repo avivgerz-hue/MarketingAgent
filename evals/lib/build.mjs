@@ -54,7 +54,6 @@ const MAKERS = {
   "stat-proof": (s) => ({ ...s.proof, tone: "accent" }),
   "cta-end-card": (s) => ({ ...s.cta, tone: "accent" }),
   comparison: (s) => ({
-    title: "Before and after",
     leftLabel: "Before",
     rightLabel: `With ${s.name}`,
     left: s.compare.left.slice(0, 2),

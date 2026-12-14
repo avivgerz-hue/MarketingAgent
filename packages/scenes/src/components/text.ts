@@ -115,12 +115,21 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
   };
   const id = elementId(ctx);
   const rawColor = resolveColor(props.color, style, "ink");
-  // Small text in a pack color stays readable on the pack's grounds (gradients included).
-  const baseColor =
-    role === "label" || role === "caption"
-      ? legibleOnGrounds(rawColor, style.colors.ink, [style.colors.ground, style.colors.groundLift])
-      : rawColor;
-  const emphasisColor = resolveColor(props.emphasis, style, "accent");
+  // Text in a pack accent or muted color stays readable on the pack's grounds (gradients included).
+  const tinted = props.color === "accent" || props.color === "accent2" || props.color === "muted";
+  const baseColor = tinted
+    ? legibleOnGrounds(rawColor, style.colors.ink, [style.colors.ground, style.colors.groundLift])
+    : rawColor;
+  const rawEmphasis = resolveColor(props.emphasis, style, "accent");
+  const emphasisColor =
+    props.emphasis === undefined || props.emphasis === "accent" || props.emphasis === "accent2"
+      ? legibleOnGrounds(
+          rawEmphasis,
+          style.colors.ink,
+          [style.colors.ground, style.colors.groundLift],
+          4.0,
+        )
+      : rawEmphasis;
 
   // Text protection (R1): the pack's glow, in whichever of its ink and ground contrasts with the text.
   const protect = protectionCss(

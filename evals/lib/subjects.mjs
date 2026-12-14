@@ -94,8 +94,8 @@ export const SUBJECTS = {
       context: "Measured across 1,200 teams.",
     },
     insight: {
-      statement: "Teams that plan with Tessera keep **19 hours** a week for deep work.",
-      detail: "Most of it comes back from meetings that no longer need a reply chain.",
+      statement: "Planning keeps **19 hours** a week for deep work.",
+      detail: "It comes back from meetings with no reply chain.",
       icon: "trending-up",
     },
     concept: {
@@ -128,7 +128,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Give tasks a slot", "Protect focus time", "Let software do the haggling"],
+      points: ["Give tasks a slot", "Protect focus time", "Let software haggle"],
     },
     kinetic: {
       statement: "Your **week** is a **puzzle**.",
@@ -251,8 +251,8 @@ export const SUBJECTS = {
       context: "Across 9,000 independent businesses.",
     },
     insight: {
-      statement: "Freelancers who automate reminders get paid **12 days** sooner.",
-      detail: "Politeness on a schedule beats a hard word at the end.",
+      statement: "Automated reminders get you paid **12 days** sooner.",
+      detail: "Politeness on a schedule beats a hard word.",
       icon: "trending-up",
     },
     concept: {
@@ -413,7 +413,7 @@ export const SUBJECTS = {
     },
     insight: {
       statement: "Ninety percent of slowness comes from **one query**.",
-      detail: "Pulsebeat names it on the first slow trace.",
+      detail: "Pulsebeat names it on the first trace.",
       icon: "zap",
     },
     concept: {
@@ -446,7 +446,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Measure the median", "Trace the slow one", "Fix the cause, not the graph"],
+      points: ["Measure the median", "Trace the slow one", "Fix the cause"],
     },
     kinetic: {
       statement: "Every **millisecond** is a **choice**.",
@@ -564,8 +564,8 @@ export const SUBJECTS = {
       context: "In 31 countries.",
     },
     insight: {
-      statement: "Most houseplants die from **too much water**, not too little.",
-      detail: "A schedule that adapts to light beats a fixed weekly rhythm.",
+      statement: "Most houseplants die from **too much water**.",
+      detail: "A light-aware schedule beats a fixed one.",
       icon: "trending-up",
     },
     concept: {
@@ -719,7 +719,7 @@ export const SUBJECTS = {
     },
     insight: {
       statement: "A backup you never tested is **a hope**.",
-      detail: "Vault runs a dry restore every week and tells you the result.",
+      detail: "Vault restores weekly and tells you.",
       icon: "shield-check",
     },
     concept: {
@@ -752,7 +752,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Test the restore", "Hold your own keys", "Keep one copy far away"],
+      points: ["Test the restore", "Hold your own keys", "Keep a far copy"],
     },
     kinetic: {
       statement: "Every **backup** is a **promise**.",
