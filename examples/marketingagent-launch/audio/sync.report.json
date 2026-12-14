@@ -1,9 +1,9 @@
 {
   "words": 72,
   "aligned": 72,
-  "rawMeanAbsMs": 72.4,
-  "rawMedianMs": -72.5,
-  "driftMeanAbsMs": 8.2,
+  "rawMeanAbsMs": 71.7,
+  "rawMedianMs": -75,
+  "driftMeanAbsMs": 8.9,
   "driftMedianMs": 0,
   "driftMaxMs": 60,
   "alignerBiasMs": -77.5,

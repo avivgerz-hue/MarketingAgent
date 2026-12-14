@@ -818,7 +818,7 @@ export function shimmerFinding(
     frame,
     timeSec: round(scene.start + at),
     message: `"${layer.id}" in scene "${scene.id}" shimmers while it drifts slowly (frame ${frame}): its edges jitter by ${(rms / scale).toFixed(2)} px around a smooth path.`,
-    fix: 'Hold it still, or move it faster with an ease. A slow scale or drift of text crawls on whole pixels; if the camera push is the cause, lower style.overrides.motion.camera.pushIn or use a scene "camera" move that pans instead of zooming.',
+    fix: 'Hold it still, or move it faster with an ease. A slow scale or drift of text crawls on whole pixels; if the camera push is the cause, give the scene its own "camera" move that pans instead of zooming, or a faster move with an ease.',
     details: { rmsPx: round(rms / scale, 3) },
   };
 }
