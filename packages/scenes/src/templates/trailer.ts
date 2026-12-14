@@ -279,9 +279,12 @@ export const trailerTitle3d = defineTemplate({
           tracking: 0.3,
           case: "upper",
           in: anim("fade", Math.min(duration - 1.5, 2.8), { duration: 0.9 }),
-          during: holdBeats(duration, Math.min(duration - 1.5, 2.8) + 1.9, 1.8, 0.8).map((at) =>
-            anim("bump", at, { duration: 0.8, scale: 1.04 }),
-          ),
+          during: holdBeats(
+            duration >= 7.5 ? duration : undefined,
+            Math.min(duration - 1.5, 2.8) + 1.9,
+            1.8,
+            0.8,
+          ).map((at) => anim("bump", at, { duration: 0.8, scale: 1.04 })),
           layout: L(box(2, 10, 10, 1), box(1, 12, 10, 1), undefined, { valign: "center" }),
         }),
       );
