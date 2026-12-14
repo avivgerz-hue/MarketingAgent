@@ -90,3 +90,10 @@ user about anything marked **not built**, and offer the closest thing that works
 | Comedy genre: timing rules in data (beat before, hold after, sting on the punchline) and a lint for them | works. It checks timing, not whether the joke is funny |
 | Whiteboard: the pen writes at a steady speed and a hand with a marker follows its tip (`pen` entrance, `hand` layer) | works |
 | Invitations: event blocks, seeded confetti, balloons and sparkles (`party` layer), birthday, wedding, holiday and team formats, 9:16 first | works. Facts come from the user; nothing is invented |
+
+## R1 additions (works)
+
+| What | State |
+| --- | --- |
+| Planner stretch cap with `hold` beats; `holdBeats` in templates; contrast floor for accent and muted text; orphan shrink in the type engine | works |
+| Lint rules `repeated-copy`, `accent-overload`, `text-over-media`; pack techniques lead and follow, emphasis beat, text protection | works |

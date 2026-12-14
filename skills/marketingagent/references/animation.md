@@ -475,3 +475,18 @@ Strips below were rendered in Soft Gradient SaaS at draft quality, six frames fr
 - Shape kind `blob` (`seed`, `points`, `irregularity`) and the `liquid` preset make a blob that breathes.
 - `shape-reveal` with `shape` circle, ellipse, diamond or star uncovers a layer through that shape.
 - `luma-dissolve` is a true luminance matte now: a seeded cloud of grey, thresholded with a soft edge.
+
+## Long scenes keep unfolding (R1)
+
+A scene that is long (more than about five seconds) must keep showing something. Templates do this for you:
+feature callouts, big numbers, code diffs, hero titles, problem statements, trailer lines and the last punched word
+give their subject a small beat (a bump or swell) every 2.4 s through the scene (`holdBeats` in the template kit).
+Builds (diagrams, icon grids, punched words, code focus steps) spread over the scene instead of finishing early, and
+a punched word gets its reading time from its word count. Consequences for you:
+
+- Give a scene the length its words need (about 0.6 s a word, counted twice). A comparison with 10 words wants 8 s;
+  cut the words before you stretch the scene.
+- A beat marked `hold: true` in a genre playbook (a logo, a trailer title) may stay still on purpose; the planner will
+  stretch it. Any other capped beat stretches at most the genre's dead air allowance plus 4.5 s.
+- Accent, second accent and muted text is mixed toward the pack ink until it reaches 6.2 to 1 on the pack's grounds
+  (4.6 to 1 for accented words), so a label on a soft gradient stays readable. You do not set this.
