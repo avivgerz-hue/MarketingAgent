@@ -34,7 +34,7 @@ const MAKERS = {
   "problem-statement": (s) => ({ statement: s.problem.statement }),
   "product-reveal": (s) => ({
     headline: "Everything in **one view**",
-    subhead: s.pitch,
+    subhead: s.reveal,
     device: s.device.kind,
     screen: s.device.screen,
   }),
@@ -49,7 +49,7 @@ const MAKERS = {
   },
   "benefit-list": (s) => ({
     title: `Why teams **switch**`,
-    items: s.features.map((f) => ({ title: f.short, icon: f.icon })),
+    items: s.benefits.map((title, i) => ({ title, icon: s.features[i % s.features.length].icon })),
   }),
   "stat-proof": (s) => ({ ...s.proof, tone: "accent" }),
   "cta-end-card": (s) => ({ ...s.cta, tone: "accent" }),

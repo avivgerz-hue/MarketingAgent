@@ -1355,4 +1355,35 @@ Object.assign(SUBJECTS.pulsebeat.code, {
   ],
 });
 
+// Lines the stand in agent uses where a campaign needs a second thing to say besides its tagline
+// and its feature titles (a reveal's subhead, the points of a benefit list).
+const SECOND_LINES = {
+  lumen: {
+    reveal: "Light that follows you",
+    benefits: ["Sunrise on a schedule", "Warm at night", "One tap dim", "Quiet by design"],
+  },
+  tessera: {
+    reveal: "Every meeting finds a slot",
+    benefits: ["Fewer emails", "Mornings back", "Zones handled", "One shared view"],
+  },
+  ledgerly: {
+    reveal: "Invoices that chase themselves",
+    benefits: ["Paid sooner", "No awkward emails", "Clear month end", "Taxes sorted"],
+  },
+  pulsebeat: {
+    reveal: "Slow queries, found fast",
+    benefits: ["Fewer 3am pages", "Fixes, not noise", "Costs you can see", "Quiet dashboards"],
+  },
+  fernly: {
+    reveal: "Every plant on schedule",
+    benefits: ["Water on time", "Light that fits", "Fewer lost plants", "Calm shelves"],
+  },
+  northwind: {
+    reveal: "Backups you can trust",
+    benefits: ["Calm on bad days", "Proven restores", "Keys you hold", "Nothing to babysit"],
+  },
+};
+for (const [id, lines] of Object.entries(SECOND_LINES))
+  if (SUBJECTS[id]) Object.assign(SUBJECTS[id], lines);
+
 export const SUBJECT_IDS = Object.keys(SUBJECTS);
