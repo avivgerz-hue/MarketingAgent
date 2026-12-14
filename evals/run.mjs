@@ -28,7 +28,6 @@ import {
   loadProject,
   snapCuts,
 } from "@marketingagent/project";
-import { loadGenre } from "@marketingagent/scenes";
 import { buildVideo } from "./lib/build.mjs";
 import { compareRun } from "./lib/ratchet.mjs";
 import { buildFromSource } from "./lib/source.mjs";
@@ -129,11 +128,10 @@ async function runBrief(brief) {
   if (video.audio && !noAudio) {
     const music = await timed("music", () => buildMusic(project, services, { legacy }));
     project = music.project;
-    const genre = loadGenre(brief.genre);
-    if (genre.pacing.cutsOnBeat) {
-      const snapped = await timed("snap", () => snapCuts(project, 0.3, true));
-      project = snapped.project;
-    }
+    // Every genre benefits from cuts that sit on the music's beats; a genre that cuts on the beat
+    // is simply held to it harder by the critique.
+    const snapped = await timed("snap", () => snapCuts(project, 0.3, true));
+    project = snapped.project;
     await timed("sfx", () => buildSfx(project, services, { mode: legacy ? "classic" : "auto" }));
     await timed("mix", () => buildMix(project, services, { legacy }));
     project = await loadProject(dir);

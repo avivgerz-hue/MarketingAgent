@@ -265,6 +265,9 @@ function planWithItems(brief, playbook, s) {
   return plan;
 }
 
+/** Templates that carry a lot of words need a scene long enough to read them twice. */
+const MIN_SECONDS = { comparison: 6.5, diagram: 8 };
+
 /** Builds the video.json for a brief. */
 export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
   const s = subjects[brief.subject];
@@ -320,7 +323,10 @@ export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
   const used = new Map();
   const beatUses = new Map();
   const scenes = plan.scenes.map((planned, i) => {
-    const known = buildable(planned.templates, brief.genre);
+    const buildableHere = buildable(planned.templates, brief.genre);
+    // A director does not put two columns of text on a card that is only up for five seconds.
+    const roomy = buildableHere.filter((x) => planned.seconds >= (MIN_SECONDS[x] ?? 0));
+    const known = roomy.length > 0 ? roomy : buildableHere;
     // A real director uses every template a beat allows before showing one twice (R1); the legacy
     // pipeline always took the first.
     const k = beatUses.get(planned.beat) ?? 0;

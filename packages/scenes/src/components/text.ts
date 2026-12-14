@@ -118,7 +118,12 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
   // Text in a pack accent or muted color stays readable on the pack's grounds (gradients included).
   const tinted = props.color === "accent" || props.color === "accent2" || props.color === "muted";
   const baseColor = tinted
-    ? legibleOnGrounds(rawColor, style.colors.ink, [style.colors.ground, style.colors.groundLift])
+    ? legibleOnGrounds(
+        rawColor,
+        style.colors.ink,
+        [style.colors.ground, style.colors.groundLift],
+        5.6,
+      )
     : rawColor;
   const rawEmphasis = resolveColor(props.emphasis, style, "accent");
   const emphasisColor =
