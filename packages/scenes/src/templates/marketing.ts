@@ -632,7 +632,8 @@ const statProof = defineTemplate({
       layers.push(
         text("source", p.source, {
           role: "body",
-          scale: 0.9, weight: 600,
+          scale: 0.9,
+          weight: 600,
           color: ink.muted,
           maxLines: 2,
           layout: L(box(1, quote ? 6 : 8, 10, 1), box(1, 12, 7, 1), undefined, {
