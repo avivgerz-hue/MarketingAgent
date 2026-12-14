@@ -80,7 +80,7 @@
       "purpose": "One more hit after the title: the date, the place, the promise.",
       "templates": ["trailer-stinger"],
       "share": [0.04, 0.1],
-      "seconds": [1.8, 3.5],
+      "seconds": [2.2, 3.5],
       "maxScenes": 1,
       "hold": true
     },

@@ -292,7 +292,7 @@ const bigNumber = defineTemplate({
           valign: "center",
         }),
         during: holdBeats(scene.seconds, 2.8, 2).map((at) =>
-          anim("bump", at, { duration: 0.6, scale: 1.04 }),
+          anim("bump", at, { duration: 0.4, scale: 1.04 }),
         ),
         in: anim("count", 0.1, {
           duration: 1.5,

@@ -93,10 +93,10 @@ const heroTitle = defineTemplate({
           { valign: "center", social: true },
         ),
         in: enter(0.15),
-        ...(holdBeats(scene.seconds, 3.2).length > 0
+        ...(holdBeats(scene.seconds, 2.4).length > 0
           ? {
-              during: holdBeats(scene.seconds, 3.2).map((at) =>
-                anim("bump", at, { duration: 0.4, scale: 1.025 }),
+              during: holdBeats(scene.seconds, 2.4).map((at) =>
+                anim("bump", at, { duration: 0.22, scale: 1.025 }),
               ),
             }
           : {}),
@@ -632,8 +632,7 @@ const statProof = defineTemplate({
       layers.push(
         text("source", p.source, {
           role: "body",
-          scale: 0.9,
-          weight: 600,
+          scale: 0.8,
           color: ink.muted,
           maxLines: 2,
           layout: L(box(1, quote ? 6 : 8, 10, 1), box(1, 12, 7, 1), undefined, {
