@@ -16,30 +16,34 @@
  },
  "briefs": {
   "app-demo-fernly": {
-   "score": 81.4,
+   "score": 91.7,
+   "subscores": {
+    "hook": 100,
+    "message": 83.1,
+    "rhythm": 87.5,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 1,
+    "checkWarnings": 0,
     "lintErrors": 0,
     "lintWarnings": 0,
-    "readingMargin": 0.858,
-    "minContrast": 6.91,
+    "readingMargin": 1.005,
+    "minContrast": 6.93,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.557,
-    "energyDistance": 0.269,
+    "stillShare": 0.512,
+    "energyDistance": 0.228,
     "lufsOff": 0,
-    "truePeakDb": -1.4,
+    "truePeakDb": -1.3,
     "captionDriftMs": null,
-    "cutOnBeatMs": 222.2,
-    "renderSecPerFilmSec": 0.701
+    "cutOnBeatMs": 16.6,
+    "renderSecPerFilmSec": 0.73
    },
    "expectFailures": 0,
-   "findings": {
-    "hold-too-short:warning": 1
-   },
+   "findings": {},
    "durationSec": 30
   },
   "app-demo-fieldnotes": {
@@ -74,763 +78,871 @@
    "durationSec": 29.5
   },
   "app-demo-ledgerly": {
-   "score": 76.2,
+   "score": 89.3,
+   "subscores": {
+    "hook": 100,
+    "message": 74.1,
+    "rhythm": 87.5,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 4,
-    "readingMargin": 1.213,
+    "lintWarnings": 0,
+    "readingMargin": 1.238,
     "minContrast": 4.53,
     "linearShare": 0,
     "maxSimultaneous": 1,
-    "peakConcurrent": 3,
+    "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.722,
-    "energyDistance": 0.267,
-    "lufsOff": 0.2,
-    "truePeakDb": -1.5,
+    "stillShare": 0.671,
+    "energyDistance": 0.256,
+    "lufsOff": 0,
+    "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 139.8,
-    "renderSecPerFilmSec": 0.734
+    "cutOnBeatMs": 7.7,
+    "renderSecPerFilmSec": 0.412
    },
    "expectFailures": 0,
-   "findings": {
-    "dead-air:warning": 4
-   },
-   "durationSec": 45
+   "findings": {},
+   "durationSec": 44.9
   },
   "app-demo-northwind": {
-   "score": 60.1,
+   "score": 84.3,
+   "subscores": {
+    "hook": 100,
+    "message": 77,
+    "rhythm": 100,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 4,
+    "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 7,
-    "readingMargin": 0.763,
-    "minContrast": 3.16,
+    "lintWarnings": 1,
+    "readingMargin": 1.068,
+    "minContrast": 4.2,
     "linearShare": 0,
-    "maxSimultaneous": 1,
+    "maxSimultaneous": 2,
     "peakConcurrent": 4,
     "concurrentLimit": 5,
-    "stillShare": 0.612,
-    "energyDistance": 0.218,
+    "stillShare": 0.617,
+    "energyDistance": 0.248,
     "lufsOff": 0,
-    "truePeakDb": -1.4,
+    "truePeakDb": -1.3,
     "captionDriftMs": null,
-    "cutOnBeatMs": 119.8,
-    "renderSecPerFilmSec": 0.911
+    "cutOnBeatMs": 8.8,
+    "renderSecPerFilmSec": 0.614
    },
    "expectFailures": 0,
    "findings": {
-    "hold-too-short:warning": 4,
-    "low-contrast:warning": 2,
-    "dead-air:warning": 5
+    "low-contrast:warning": 1
    },
-   "durationSec": 60.3
+   "durationSec": 57
   },
   "app-demo-pulsebeat": {
-   "score": 66.6,
+   "score": 93.3,
+   "subscores": {
+    "hook": 100,
+    "message": 100,
+    "rhythm": 87.5,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 3,
+    "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 7,
-    "readingMargin": 0.645,
-    "minContrast": 5.47,
+    "lintWarnings": 0,
+    "readingMargin": 1.466,
+    "minContrast": 5.89,
     "linearShare": 0,
-    "maxSimultaneous": 3,
-    "peakConcurrent": 3,
+    "maxSimultaneous": 4,
+    "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.635,
-    "energyDistance": 0.274,
+    "stillShare": 0.685,
+    "energyDistance": 0.251,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 156.2,
-    "renderSecPerFilmSec": 0.752
+    "cutOnBeatMs": 11,
+    "renderSecPerFilmSec": 0.397
    },
    "expectFailures": 0,
-   "findings": {
-    "hold-too-short:warning": 3,
-    "frozen-frame:warning": 7
-   },
-   "durationSec": 90.4
+   "findings": {},
+   "durationSec": 89
   },
   "app-demo-tessera": {
-   "score": 69.3,
+   "score": 83.2,
+   "subscores": {
+    "hook": 100,
+    "message": 82.7,
+    "rhythm": 87.5,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 1,
+    "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 2,
-    "readingMargin": 0.891,
-    "minContrast": 3.1,
+    "lintWarnings": 1,
+    "readingMargin": 0.99,
+    "minContrast": 4.3,
     "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 3,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 4,
     "concurrentLimit": 5,
-    "stillShare": 0.58,
-    "energyDistance": 0.263,
+    "stillShare": 0.488,
+    "energyDistance": 0.257,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 116.7,
-    "renderSecPerFilmSec": 0.617
+    "cutOnBeatMs": 0,
+    "renderSecPerFilmSec": 0.704
    },
    "expectFailures": 0,
    "findings": {
-    "hold-too-short:warning": 1,
-    "low-contrast:warning": 2
+    "low-contrast:warning": 1
    },
    "durationSec": 30
   },
   "code-walkthrough-fernly": {
-   "score": 54.1,
+   "score": 87.5,
+   "subscores": {
+    "hook": 80,
+    "message": 100,
+    "rhythm": 80.8,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 5,
+    "checkWarnings": 1,
     "lintErrors": 0,
-    "lintWarnings": 9,
-    "readingMargin": 0.303,
-    "minContrast": 3.14,
+    "lintWarnings": 1,
+    "readingMargin": 1.382,
+    "minContrast": 4.64,
     "linearShare": 0,
     "maxSimultaneous": 3,
-    "peakConcurrent": 3,
+    "peakConcurrent": 4,
     "concurrentLimit": 5,
-    "stillShare": 0.719,
-    "energyDistance": 0.493,
+    "stillShare": 0.599,
+    "energyDistance": 0.396,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 120.9,
-    "renderSecPerFilmSec": 1
+    "cutOnBeatMs": 3.8,
+    "renderSecPerFilmSec": 0.674
    },
    "expectFailures": 0,
    "findings": {
-    "low-contrast:warning": 6,
-    "code-small:warning": 2,
-    "hold-too-short:warning": 3,
-    "dead-air:warning": 3
+    "code-small:warning": 1,
+    "missing-exit:warning": 1
    },
-   "durationSec": 45.2
+   "durationSec": 45
   },
   "code-walkthrough-ledgerly": {
-   "score": 74.3,
+   "score": 95.3,
+   "subscores": {
+    "hook": 80,
+    "message": 92,
+    "rhythm": 93.1,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 5,
+    "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 2,
-    "readingMargin": 0.33,
-    "minContrast": 6.98,
+    "lintWarnings": 0,
+    "readingMargin": 1.462,
+    "minContrast": 6.97,
+    "linearShare": 0,
+    "maxSimultaneous": 3,
+    "peakConcurrent": 4,
+    "concurrentLimit": 4,
+    "stillShare": 0.573,
+    "energyDistance": 0.398,
+    "lufsOff": 0,
+    "truePeakDb": -1.4,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 9.9,
+    "renderSecPerFilmSec": 0.526
+   },
+   "expectFailures": 0,
+   "findings": {},
+   "durationSec": 60
+  },
+  "code-walkthrough-northwind": {
+   "score": 89.1,
+   "subscores": {
+    "hook": 80,
+    "message": 95.8,
+    "rhythm": 82.1,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 1,
+    "readingMargin": 1.16,
+    "minContrast": 6.12,
+    "linearShare": 0,
+    "maxSimultaneous": 4,
+    "peakConcurrent": 4,
+    "concurrentLimit": 4,
+    "stillShare": 0.686,
+    "energyDistance": 0.377,
+    "lufsOff": 0,
+    "truePeakDb": -1.4,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 8.7,
+    "renderSecPerFilmSec": 0.346
+   },
+   "expectFailures": 0,
+   "findings": {
+    "frozen-frame:warning": 1
+   },
+   "durationSec": 87
+  },
+  "code-walkthrough-pulsebeat": {
+   "score": 94.5,
+   "subscores": {
+    "hook": 80,
+    "message": 76,
+    "rhythm": 84.8,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 1.299,
+    "minContrast": 6.35,
     "linearShare": 0,
     "maxSimultaneous": 3,
     "peakConcurrent": 3,
     "concurrentLimit": 4,
-    "stillShare": 0.62,
-    "energyDistance": 0.436,
+    "stillShare": 0.703,
+    "energyDistance": 0.339,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 231.6,
-    "renderSecPerFilmSec": 0.752
+    "cutOnBeatMs": 8.3,
+    "renderSecPerFilmSec": 0.314
    },
    "expectFailures": 0,
-   "findings": {
-    "hold-too-short:warning": 5,
-    "dead-air:warning": 2
-   },
-   "durationSec": 60.2
+   "findings": {},
+   "durationSec": 105
   },
-  "code-walkthrough-northwind": {
-   "score": 52.9,
+  "code-walkthrough-tessera": {
+   "score": 88.3,
+   "subscores": {
+    "hook": 80,
+    "message": 92.9,
+    "rhythm": 75.5,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 5,
-    "lintErrors": 1,
-    "lintWarnings": 8,
-    "readingMargin": 0.206,
-    "minContrast": 5.47,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 1.063,
+    "minContrast": 6.47,
     "linearShare": 0,
     "maxSimultaneous": 4,
     "peakConcurrent": 3,
     "concurrentLimit": 4,
-    "stillShare": 0.731,
-    "energyDistance": 0.501,
+    "stillShare": 0.587,
+    "energyDistance": 0.472,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 160.4,
-    "renderSecPerFilmSec": 0.631
+    "cutOnBeatMs": 12.2,
+    "renderSecPerFilmSec": 0.553
    },
    "expectFailures": 0,
-   "findings": {
-    "frozen-frame:error": 1,
-    "hold-too-short:warning": 5,
-    "frozen-frame:warning": 3,
-    "dead-air:warning": 5
-   },
-   "durationSec": 89.9
+   "findings": {},
+   "durationSec": 30
   },
-  "code-walkthrough-pulsebeat": {
-   "score": 62.9,
-   "metrics": {
-    "checkErrors": 6,
-    "checkWarnings": 8,
-    "lintErrors": 0,
-    "lintWarnings": 0,
-    "readingMargin": 0.127,
-    "minContrast": null,
-    "linearShare": 0,
-    "maxSimultaneous": 3,
-    "peakConcurrent": 3,
-    "concurrentLimit": 4,
-    "stillShare": 0.713,
-    "energyDistance": 0.42,
-    "lufsOff": 0,
-    "truePeakDb": -1.4,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 146.1,
-    "renderSecPerFilmSec": null
+  "comedy-lumen": {
+   "score": 94.9,
+   "subscores": {
+    "hook": 60,
+    "message": 100,
+    "rhythm": 99.2,
+    "sound": 100
    },
-   "expectFailures": 0,
-   "findings": {
-    "text-overflow:error": 3,
-    "overlap:error": 3,
-    "hold-too-short:warning": 8
-   },
-   "durationSec": 120.4
-  },
-  "code-walkthrough-tessera": {
-   "score": 73,
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 4,
     "lintErrors": 0,
     "lintWarnings": 0,
-    "readingMargin": 0.165,
-    "minContrast": 5.63,
-    "linearShare": 0,
-    "maxSimultaneous": 4,
-    "peakConcurrent": 3,
-    "concurrentLimit": 4,
-    "stillShare": 0.635,
-    "energyDistance": 0.442,
-    "lufsOff": 0.2,
-    "truePeakDb": -1.6,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 108.2,
-    "renderSecPerFilmSec": 0.514
-   },
-   "expectFailures": 0,
-   "findings": {
-    "hold-too-short:warning": 4
-   },
-   "durationSec": 30.1
-  },
-  "comedy-lumen": {
-   "score": 87.5,
-   "subscores": {
-    "hook": 60,
-    "message": 100,
-    "rhythm": 65,
-    "sound": 100
-   },
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 6,
-    "lintErrors": 0,
-    "lintWarnings": 0,
-    "readingMargin": null,
-    "minContrast": null,
-    "linearShare": 0.5,
+    "readingMargin": 1.401,
+    "minContrast": 12.72,
+    "linearShare": 0.467,
     "maxSimultaneous": 4,
     "peakConcurrent": 3,
     "concurrentLimit": 7,
     "stillShare": 0,
-    "energyDistance": 0.288,
+    "energyDistance": 0.311,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 53.8,
-    "renderSecPerFilmSec": 0.592
+    "cutOnBeatMs": 8.4,
+    "renderSecPerFilmSec": 0.694
    },
    "expectFailures": 0,
    "findings": {
-    "no-speech:warning": 6
+    "no-speech:warning": 4
    },
-   "durationSec": 19.9
+   "durationSec": 20.2
   },
   "data-story-fernly": {
-   "score": 71.4,
+   "score": 84.2,
+   "subscores": {
+    "hook": 80,
+    "message": 86.2,
+    "rhythm": 74.5,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 2,
+    "checkWarnings": 1,
     "lintErrors": 0,
     "lintWarnings": 0,
-    "readingMargin": 0.713,
-    "minContrast": 4.79,
+    "readingMargin": 0.841,
+    "minContrast": 6.28,
     "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 2,
-    "concurrentLimit": 5,
-    "stillShare": 0.812,
-    "energyDistance": 0.502,
-    "lufsOff": 0.1,
-    "truePeakDb": -1.4,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 164.4,
-    "renderSecPerFilmSec": 0.667
-   },
-   "expectFailures": 0,
-   "findings": {
-    "hold-too-short:warning": 2
-   },
-   "durationSec": 30.2
-  },
-  "data-story-ledgerly": {
-   "score": 66.5,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 3,
-    "lintErrors": 0,
-    "lintWarnings": 1,
-    "readingMargin": 0.795,
-    "minContrast": 3.11,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
+    "maxSimultaneous": 2,
     "peakConcurrent": 3,
     "concurrentLimit": 5,
-    "stillShare": 0.675,
-    "energyDistance": 0.419,
+    "stillShare": 0.735,
+    "energyDistance": 0.432,
     "lufsOff": 0.1,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 173.5,
-    "renderSecPerFilmSec": 1.051
+    "cutOnBeatMs": 25.6,
+    "renderSecPerFilmSec": 0.695
    },
    "expectFailures": 0,
    "findings": {
-    "low-contrast:warning": 1,
-    "hold-too-short:warning": 3
+    "hold-too-short:warning": 1
    },
-   "durationSec": 45
+   "durationSec": 27.5
   },
-  "data-story-northwind": {
-   "score": 67.2,
+  "data-story-ledgerly": {
+   "score": 83.9,
+   "subscores": {
+    "hook": 80,
+    "message": 67,
+    "rhythm": 77.1,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 7,
+    "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 2,
-    "readingMargin": 0.517,
+    "lintWarnings": 0,
+    "readingMargin": 0.999,
+    "minContrast": 4.85,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 3,
+    "concurrentLimit": 5,
+    "stillShare": 0.692,
+    "energyDistance": 0.449,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.4,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 7.4,
+    "renderSecPerFilmSec": 0.683
+   },
+   "expectFailures": 0,
+   "findings": {},
+   "durationSec": 39.6
+  },
+  "data-story-northwind": {
+   "score": 79.3,
+   "subscores": {
+    "hook": 80,
+    "message": 45,
+    "rhythm": 89.5,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 1,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 0.798,
     "minContrast": 4.53,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 3,
     "concurrentLimit": 4,
-    "stillShare": 0.754,
-    "energyDistance": 0.423,
-    "lufsOff": 0,
+    "stillShare": 0.757,
+    "energyDistance": 0.45,
+    "lufsOff": 0.1,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 128.1,
-    "renderSecPerFilmSec": 0.829
+    "cutOnBeatMs": 2.4,
+    "renderSecPerFilmSec": 0.434
    },
    "expectFailures": 0,
    "findings": {
-    "hold-too-short:warning": 7,
-    "wall-of-text:warning": 2
+    "hold-too-short:warning": 1
    },
-   "durationSec": 59.9
+   "durationSec": 55
   },
   "data-story-pulsebeat": {
-   "score": 66.4,
+   "score": 89.2,
+   "subscores": {
+    "hook": 80,
+    "message": 42.7,
+    "rhythm": 83.3,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 18,
+    "checkWarnings": 0,
     "lintErrors": 0,
     "lintWarnings": 0,
-    "readingMargin": 0.705,
-    "minContrast": 4.99,
+    "readingMargin": 0.989,
+    "minContrast": 6.44,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.616,
-    "energyDistance": 0.419,
-    "lufsOff": 0,
+    "stillShare": 0.717,
+    "energyDistance": 0.36,
+    "lufsOff": 0.1,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 195.5,
-    "renderSecPerFilmSec": 0.755
+    "cutOnBeatMs": 10.1,
+    "renderSecPerFilmSec": 0.409
    },
    "expectFailures": 0,
    "findings": {
-    "hold-too-short:warning": 18,
     "too-many-fonts:info": 1
    },
-   "durationSec": 89.7
+   "durationSec": 85.1
   },
   "data-story-tessera": {
-   "score": 70.2,
+   "score": 86,
+   "subscores": {
+    "hook": 80,
+    "message": 88.6,
+    "rhythm": 89.8,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 2,
+    "checkWarnings": 1,
     "lintErrors": 0,
-    "lintWarnings": 1,
-    "readingMargin": 0.556,
-    "minContrast": 4.65,
+    "lintWarnings": 0,
+    "readingMargin": 0.919,
+    "minContrast": 6.3,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 2,
     "concurrentLimit": 4,
-    "stillShare": 0.804,
-    "energyDistance": 0.471,
-    "lufsOff": 0,
+    "stillShare": 0.744,
+    "energyDistance": 0.446,
+    "lufsOff": 0.1,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 154.2,
-    "renderSecPerFilmSec": 0.506
+    "cutOnBeatMs": 9.7,
+    "renderSecPerFilmSec": 0.498
    },
    "expectFailures": 0,
    "findings": {
-    "hold-too-short:warning": 2,
-    "wall-of-text:warning": 1
+    "hold-too-short:warning": 1
    },
-   "durationSec": 30.1
+   "durationSec": 27.4
   },
   "explainer-fernly": {
-   "score": 60.9,
+   "score": 94.1,
+   "subscores": {
+    "hook": 80,
+    "message": 100,
+    "rhythm": 79.9,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 3,
-    "lintErrors": 0,
-    "lintWarnings": 6,
-    "readingMargin": 0.345,
-    "minContrast": 4.01,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 7,
-    "stillShare": 0.64,
-    "energyDistance": 0.513,
-    "lufsOff": 0.1,
-    "truePeakDb": -1.1,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 155.2,
-    "renderSecPerFilmSec": 0.862
-   },
-   "expectFailures": 0,
-   "findings": {
-    "low-contrast:warning": 4,
-    "hold-too-short:warning": 3,
-    "dead-air:warning": 2,
-    "too-many-fonts:info": 1
-   },
-   "durationSec": 45.1
-  },
-  "explainer-ledgerly": {
-   "score": 59.9,
-   "metrics": {
-    "checkErrors": 2,
-    "checkWarnings": 7,
-    "lintErrors": 0,
-    "lintWarnings": 2,
-    "readingMargin": 0.218,
-    "minContrast": null,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 4,
-    "stillShare": 0.575,
-    "energyDistance": 0.412,
-    "lufsOff": 0.2,
-    "truePeakDb": -1.2,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 207.3,
-    "renderSecPerFilmSec": null
-   },
-   "expectFailures": 0,
-   "findings": {
-    "text-overflow:error": 2,
-    "hold-too-short:warning": 7,
-    "wall-of-text:warning": 2
-   },
-   "durationSec": 60.4
-  },
-  "explainer-northwind": {
-   "score": 66,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 8,
-    "lintErrors": 0,
-    "lintWarnings": 4,
-    "readingMargin": 0.405,
-    "minContrast": 5.38,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 5,
-    "stillShare": 0.661,
-    "energyDistance": 0.444,
-    "lufsOff": 0.1,
-    "truePeakDb": -1.2,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 127.2,
-    "renderSecPerFilmSec": 0.977
-   },
-   "expectFailures": 0,
-   "findings": {
-    "hold-too-short:warning": 8,
-    "dead-air:warning": 4
-   },
-   "durationSec": 90.37
-  },
-  "explainer-pulsebeat": {
-   "score": 48,
-   "metrics": {
-    "checkErrors": 6,
-    "checkWarnings": 12,
-    "lintErrors": 0,
-    "lintWarnings": 8,
-    "readingMargin": 0.282,
-    "minContrast": null,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 5,
-    "stillShare": 0.61,
-    "energyDistance": 0.559,
-    "lufsOff": 0.3,
-    "truePeakDb": -1.2,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 166.2,
-    "renderSecPerFilmSec": null
-   },
-   "expectFailures": 0,
-   "findings": {
-    "text-overflow:error": 3,
-    "overlap:error": 3,
-    "hold-too-short:warning": 12,
-    "dead-air:warning": 5,
-    "wall-of-text:warning": 3,
-    "too-many-fonts:info": 1
-   },
-   "durationSec": 120.2
-  },
-  "explainer-tessera": {
-   "score": 73.3,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 2,
+    "checkWarnings": 0,
     "lintErrors": 0,
     "lintWarnings": 0,
-    "readingMargin": 0.275,
-    "minContrast": 5.14,
+    "readingMargin": 1.45,
+    "minContrast": 6.55,
     "linearShare": 0,
     "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 5,
-    "stillShare": 0.644,
-    "energyDistance": 0.437,
-    "lufsOff": 0.2,
+    "peakConcurrent": 5,
+    "concurrentLimit": 7,
+    "stillShare": 0.632,
+    "energyDistance": 0.409,
+    "lufsOff": 0.1,
     "truePeakDb": -1.2,
     "captionDriftMs": null,
-    "cutOnBeatMs": 173.6,
-    "renderSecPerFilmSec": 0.647
+    "cutOnBeatMs": 8.2,
+    "renderSecPerFilmSec": 0.503
    },
    "expectFailures": 0,
    "findings": {
-    "hold-too-short:warning": 2
+    "too-many-fonts:info": 1
    },
-   "durationSec": 30.33
+   "durationSec": 44
   },
-  "invitation-lumen": {
-   "score": 70.6,
+  "explainer-ledgerly": {
+   "score": 74.4,
    "subscores": {
-    "hook": 100,
-    "message": 85,
-    "rhythm": 32.8,
+    "hook": 80,
+    "message": 53,
+    "rhythm": 85.5,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 1,
+    "checkWarnings": 2,
+    "lintErrors": 0,
+    "lintWarnings": 2,
+    "readingMargin": 0.778,
+    "minContrast": null,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 5,
+    "concurrentLimit": 4,
+    "stillShare": 0.596,
+    "energyDistance": 0.328,
+    "lufsOff": 0.2,
+    "truePeakDb": -1.2,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 7.5,
+    "renderSecPerFilmSec": null
+   },
+   "expectFailures": 0,
+   "findings": {
+    "text-overflow:error": 1,
+    "too-busy:warning": 1,
+    "hold-too-short:warning": 2,
+    "dead-air:warning": 1
+   },
+   "durationSec": 60
+  },
+  "explainer-northwind": {
+   "score": 78.5,
+   "subscores": {
+    "hook": 80,
+    "message": 45.6,
+    "rhythm": 79.8,
     "sound": 100
    },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 3,
     "lintErrors": 0,
-    "lintWarnings": 1,
-    "readingMargin": 0.514,
-    "minContrast": 4.2,
+    "lintWarnings": 4,
+    "readingMargin": 0.82,
+    "minContrast": 6.2,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 5,
+    "concurrentLimit": 5,
+    "stillShare": 0.692,
+    "energyDistance": 0.389,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.2,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 22.2,
+    "renderSecPerFilmSec": 0.596
+   },
+   "expectFailures": 0,
+   "findings": {
+    "frozen-frame:warning": 2,
+    "dead-air:warning": 2,
+    "hold-too-short:warning": 3
+   },
+   "durationSec": 90.4
+  },
+  "explainer-pulsebeat": {
+   "score": 64.8,
+   "subscores": {
+    "hook": 80,
+    "message": 37,
+    "rhythm": 94,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 7,
+    "lintErrors": 0,
+    "lintWarnings": 8,
+    "readingMargin": 0.636,
+    "minContrast": 3.61,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 4,
+    "concurrentLimit": 5,
+    "stillShare": 0.638,
+    "energyDistance": 0.386,
+    "lufsOff": 0.3,
+    "truePeakDb": -1.2,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 9.8,
+    "renderSecPerFilmSec": 0.339
+   },
+   "expectFailures": 0,
+   "findings": {
+    "low-contrast:warning": 8,
+    "hold-too-short:warning": 7
+   },
+   "durationSec": 119.7
+  },
+  "explainer-tessera": {
+   "score": 85,
+   "subscores": {
+    "hook": 80,
+    "message": 77,
+    "rhythm": 96.9,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 2,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 0.692,
+    "minContrast": 6.26,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 4,
+    "concurrentLimit": 5,
+    "stillShare": 0.617,
+    "energyDistance": 0.341,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.2,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 20.3,
+    "renderSecPerFilmSec": 0.648
+   },
+   "expectFailures": 0,
+   "findings": {
+    "hold-too-short:warning": 2
+   },
+   "durationSec": 30.13
+  },
+  "invitation-lumen": {
+   "score": 86.6,
+   "subscores": {
+    "hook": 100,
+    "message": 85,
+    "rhythm": 86.2,
+    "sound": 100
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 3,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 0.506,
+    "minContrast": 6.88,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 2,
     "concurrentLimit": 7,
     "stillShare": 0.573,
-    "energyDistance": 0.332,
+    "energyDistance": 0.319,
     "lufsOff": 0,
     "truePeakDb": -1.3,
     "captionDriftMs": null,
-    "cutOnBeatMs": 116.6,
-    "renderSecPerFilmSec": 0.639
+    "cutOnBeatMs": 0,
+    "renderSecPerFilmSec": 0.826
    },
    "expectFailures": 0,
    "findings": {
     "hold-too-short:warning": 3,
-    "low-contrast:warning": 1,
     "too-many-fonts:info": 1
    },
    "durationSec": 15
   },
   "kinetic-type-fernly": {
-   "score": 66.1,
+   "score": 85,
+   "subscores": {
+    "hook": 100,
+    "message": 80.3,
+    "rhythm": 68.9,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 3,
-    "lintErrors": 1,
-    "lintWarnings": 1,
-    "readingMargin": 0.138,
-    "minContrast": 4.07,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 0.91,
+    "minContrast": 6.49,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 2,
     "concurrentLimit": 6,
-    "stillShare": 0.553,
-    "energyDistance": 0.579,
-    "lufsOff": 0,
-    "truePeakDb": -1.8,
+    "stillShare": 0.561,
+    "energyDistance": 0.566,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 5.6,
-    "renderSecPerFilmSec": 0.749
+    "renderSecPerFilmSec": 0.705
    },
    "expectFailures": 0,
-   "findings": {
-    "clipped-text:error": 1,
-    "hold-too-short:warning": 3,
-    "dead-air:warning": 1
-   },
+   "findings": {},
    "durationSec": 15
   },
   "kinetic-type-ledgerly": {
-   "score": 75.6,
+   "score": 77.1,
+   "subscores": {
+    "hook": 100,
+    "message": 53,
+    "rhythm": 80.9,
+    "sound": 96.7
+   },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 5,
     "lintErrors": 0,
     "lintWarnings": 1,
-    "readingMargin": 0.073,
+    "readingMargin": 0.487,
     "minContrast": 4.53,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.501,
-    "energyDistance": 0.499,
-    "lufsOff": 0.1,
-    "truePeakDb": -2.7,
+    "stillShare": 0.534,
+    "energyDistance": 0.395,
+    "lufsOff": 0,
+    "truePeakDb": -2.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 10,
-    "renderSecPerFilmSec": 0.583
+    "cutOnBeatMs": 6.7,
+    "renderSecPerFilmSec": 0.564
    },
    "expectFailures": 0,
    "findings": {
-    "hold-too-short:warning": 5,
-    "dead-air:warning": 1
+    "dead-air:warning": 1,
+    "hold-too-short:warning": 5
    },
    "durationSec": 19.9
   },
   "kinetic-type-northwind": {
-   "score": 61.8,
+   "score": 76.9,
+   "subscores": {
+    "hook": 100,
+    "message": 77.8,
+    "rhythm": 99.7,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 6,
-    "lintErrors": 1,
-    "lintWarnings": 6,
-    "readingMargin": 0.138,
+    "checkWarnings": 1,
+    "lintErrors": 0,
+    "lintWarnings": 4,
+    "readingMargin": 0.828,
     "minContrast": 4.64,
     "linearShare": 0,
     "maxSimultaneous": 3,
     "peakConcurrent": 3,
     "concurrentLimit": 6,
-    "stillShare": 0.572,
-    "energyDistance": 0.413,
-    "lufsOff": 0,
-    "truePeakDb": -3,
+    "stillShare": 0.62,
+    "energyDistance": 0.304,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 23.6,
-    "renderSecPerFilmSec": 0.42
+    "cutOnBeatMs": 18.6,
+    "renderSecPerFilmSec": 0.33
    },
    "expectFailures": 0,
    "findings": {
-    "clipped-text:error": 1,
-    "hold-too-short:warning": 6,
-    "off-beat-cut:warning": 2,
-    "dead-air:warning": 4
+    "dead-air:warning": 3,
+    "hold-too-short:warning": 1,
+    "off-beat-cut:warning": 1
    },
-   "durationSec": 30.57
+   "durationSec": 30.3
   },
   "kinetic-type-pulsebeat": {
-   "score": 56,
+   "score": 60.3,
+   "subscores": {
+    "hook": 100,
+    "message": 69,
+    "rhythm": 79.4,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 5,
+    "checkWarnings": 1,
     "lintErrors": 3,
-    "lintWarnings": 1,
-    "readingMargin": 0.138,
-    "minContrast": 6.91,
+    "lintWarnings": 0,
+    "readingMargin": 0.614,
+    "minContrast": 6.93,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.479,
-    "energyDistance": 0.469,
-    "lufsOff": 0.2,
-    "truePeakDb": -2.5,
+    "stillShare": 0.535,
+    "energyDistance": 0.347,
+    "lufsOff": 0,
+    "truePeakDb": -2.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 41.3,
-    "renderSecPerFilmSec": 0.895
+    "cutOnBeatMs": 45.9,
+    "renderSecPerFilmSec": 0.532
    },
    "expectFailures": 0,
    "findings": {
-    "off-beat-cut:error": 1,
     "dead-air:error": 2,
-    "dead-air:warning": 1,
-    "hold-too-short:warning": 5
+    "off-beat-cut:error": 1,
+    "hold-too-short:warning": 1
    },
-   "durationSec": 44.6
+   "durationSec": 45.1
   },
   "kinetic-type-tessera": {
-   "score": 65.8,
+   "score": 83.4,
+   "subscores": {
+    "hook": 100,
+    "message": 94.1,
+    "rhythm": 99.9,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 6,
-    "lintErrors": 1,
+    "checkWarnings": 0,
+    "lintErrors": 0,
     "lintWarnings": 3,
-    "readingMargin": 0.138,
+    "readingMargin": 1.104,
     "minContrast": 4.64,
     "linearShare": 0,
     "maxSimultaneous": 3,
     "peakConcurrent": 3,
     "concurrentLimit": 6,
-    "stillShare": 0.563,
-    "energyDistance": 0.408,
-    "lufsOff": 0,
-    "truePeakDb": -2.2,
+    "stillShare": 0.62,
+    "energyDistance": 0.301,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 23.6,
-    "renderSecPerFilmSec": 0.414
+    "cutOnBeatMs": 18.6,
+    "renderSecPerFilmSec": 0.324
    },
    "expectFailures": 0,
    "findings": {
-    "clipped-text:error": 1,
-    "hold-too-short:warning": 6,
-    "off-beat-cut:warning": 2,
-    "dead-air:warning": 1
+    "dead-air:warning": 2,
+    "off-beat-cut:warning": 1
    },
-   "durationSec": 30.57
+   "durationSec": 30.3
   },
   "logo-sting-fernly": {
    "score": 70.9,
+   "subscores": {
+    "hook": 80,
+    "message": 85,
+    "rhythm": 71.9,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 1,
     "checkWarnings": 1,
@@ -844,8 +956,8 @@
     "concurrentLimit": 6,
     "stillShare": 0.459,
     "energyDistance": 0.701,
-    "lufsOff": 0.4,
-    "truePeakDb": -2,
+    "lufsOff": 0.3,
+    "truePeakDb": -1.7,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.3,
     "renderSecPerFilmSec": null
@@ -860,24 +972,30 @@
   },
   "logo-sting-ledgerly": {
    "score": 81.2,
+   "subscores": {
+    "hook": 80,
+    "message": 85,
+    "rhythm": 73.8,
+    "sound": 96.7
+   },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 1,
     "lintErrors": 0,
     "lintWarnings": 1,
     "readingMargin": 0.562,
-    "minContrast": 17.47,
+    "minContrast": 17.62,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 2,
     "concurrentLimit": 4,
     "stillShare": 0.438,
     "energyDistance": 0.674,
-    "lufsOff": 0.1,
-    "truePeakDb": -3.2,
+    "lufsOff": 0.2,
+    "truePeakDb": -2.1,
     "captionDriftMs": null,
     "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 0.88
+    "renderSecPerFilmSec": 0.784
    },
    "expectFailures": 0,
    "findings": {
@@ -887,38 +1005,13 @@
    "durationSec": 8
   },
   "logo-sting-northwind": {
-   "score": 64.6,
-   "metrics": {
-    "checkErrors": 2,
-    "checkWarnings": 4,
-    "lintErrors": 0,
-    "lintWarnings": 2,
-    "readingMargin": 0,
-    "minContrast": null,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 2,
-    "concurrentLimit": 4,
-    "stillShare": 0.033,
-    "energyDistance": 0.799,
-    "lufsOff": 0,
-    "truePeakDb": -3.5,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 25,
-    "renderSecPerFilmSec": null
+   "score": 67.9,
+   "subscores": {
+    "hook": 80,
+    "message": 85,
+    "rhythm": 69.1,
+    "sound": 100
    },
-   "expectFailures": 0,
-   "findings": {
-    "animation-overlap:error": 2,
-    "hold-too-short:warning": 3,
-    "linear-easing:warning": 1,
-    "animation-past-end:warning": 1,
-    "scene-too-short:warning": 1
-   },
-   "durationSec": 3.03
-  },
-  "logo-sting-pulsebeat": {
-   "score": 66.1,
    "metrics": {
     "checkErrors": 2,
     "checkWarnings": 4,
@@ -929,26 +1022,67 @@
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 2,
-    "concurrentLimit": 6,
+    "concurrentLimit": 4,
     "stillShare": 0.033,
-    "energyDistance": 0.806,
-    "lufsOff": 0.2,
-    "truePeakDb": -3,
+    "energyDistance": 0.741,
+    "lufsOff": 0,
+    "truePeakDb": -3.2,
     "captionDriftMs": null,
-    "cutOnBeatMs": 25,
+    "cutOnBeatMs": 8.3,
     "renderSecPerFilmSec": null
    },
    "expectFailures": 0,
    "findings": {
     "animation-overlap:error": 2,
     "hold-too-short:warning": 3,
-    "animation-past-end:warning": 1,
-    "scene-too-short:warning": 1
+    "linear-easing:warning": 1,
+    "animation-past-end:warning": 1
+   },
+   "durationSec": 3.03
+  },
+  "logo-sting-pulsebeat": {
+   "score": 69.3,
+   "subscores": {
+    "hook": 80,
+    "message": 85,
+    "rhythm": 68.6,
+    "sound": 96.7
+   },
+   "metrics": {
+    "checkErrors": 2,
+    "checkWarnings": 4,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 0,
+    "minContrast": null,
+    "linearShare": 0,
+    "maxSimultaneous": 1,
+    "peakConcurrent": 2,
+    "concurrentLimit": 6,
+    "stillShare": 0.033,
+    "energyDistance": 0.748,
+    "lufsOff": 0.2,
+    "truePeakDb": -2.4,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 8.3,
+    "renderSecPerFilmSec": null
+   },
+   "expectFailures": 0,
+   "findings": {
+    "animation-overlap:error": 2,
+    "hold-too-short:warning": 3,
+    "animation-past-end:warning": 1
    },
    "durationSec": 3.03
   },
   "logo-sting-tessera": {
    "score": 82,
+   "subscores": {
+    "hook": 80,
+    "message": 85,
+    "rhythm": 65.1,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 1,
@@ -963,10 +1097,10 @@
     "stillShare": 0.51,
     "energyDistance": 0.62,
     "lufsOff": 0.5,
-    "truePeakDb": -3,
+    "truePeakDb": -2.5,
     "captionDriftMs": null,
     "cutOnBeatMs": 16.7,
-    "renderSecPerFilmSec": 0.864
+    "renderSecPerFilmSec": 0.784
    },
    "expectFailures": 0,
    "findings": {
@@ -976,144 +1110,163 @@
    "durationSec": 10
   },
   "product-launch-fernly": {
-   "score": 57.6,
+   "score": 90.4,
+   "subscores": {
+    "hook": 100,
+    "message": 84.3,
+    "rhythm": 67.9,
+    "sound": 99.7
+   },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 0,
-    "lintErrors": 4,
+    "lintErrors": 0,
     "lintWarnings": 0,
-    "readingMargin": 1.076,
-    "minContrast": 6.87,
+    "readingMargin": 1.043,
+    "minContrast": 6.75,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.58,
-    "energyDistance": 0.396,
-    "lufsOff": 0,
-    "truePeakDb": -1.3,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 227.8,
-    "renderSecPerFilmSec": 0.545
-   },
-   "expectFailures": 0,
-   "findings": {
-    "off-beat-cut:error": 4
-   },
-   "durationSec": 30
-  },
-  "product-launch-ledgerly": {
-   "score": 75.6,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 4,
-    "lintErrors": 0,
-    "lintWarnings": 1,
-    "readingMargin": 0.553,
-    "minContrast": 4.53,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 4,
-    "stillShare": 0.636,
-    "energyDistance": 0.525,
-    "lufsOff": 0,
-    "truePeakDb": -1.4,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 11.5,
-    "renderSecPerFilmSec": 0.737
-   },
-   "expectFailures": 0,
-   "findings": {
-    "hold-too-short:warning": 4,
-    "dead-air:warning": 1
-   },
-   "durationSec": 45.3
-  },
-  "product-launch-northwind": {
-   "score": 62.6,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 3,
-    "lintErrors": 0,
-    "lintWarnings": 8,
-    "readingMargin": 0.557,
-    "minContrast": 3.16,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 5,
-    "stillShare": 0.613,
-    "energyDistance": 0.567,
+    "stillShare": 0.525,
+    "energyDistance": 0.401,
     "lufsOff": 0,
     "truePeakDb": -1.2,
     "captionDriftMs": null,
-    "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 0.934
+    "cutOnBeatMs": 6.9,
+    "renderSecPerFilmSec": 0.562
    },
    "expectFailures": 0,
-   "findings": {
-    "low-contrast:warning": 6,
-    "hold-too-short:warning": 3,
-    "dead-air:warning": 2
-   },
-   "durationSec": 60
+   "findings": {},
+   "durationSec": 30
   },
-  "product-launch-pulsebeat": {
-   "score": 56.1,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 5,
-    "lintErrors": 2,
-    "lintWarnings": 4,
-    "readingMargin": 0.753,
-    "minContrast": 5.62,
-    "linearShare": 0,
-    "maxSimultaneous": 1,
-    "peakConcurrent": 4,
-    "concurrentLimit": 4,
-    "stillShare": 0.578,
-    "energyDistance": 0.507,
-    "lufsOff": 0,
-    "truePeakDb": -1.3,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 39.9,
-    "renderSecPerFilmSec": 0.809
+  "product-launch-ledgerly": {
+   "score": 87.3,
+   "subscores": {
+    "hook": 100,
+    "message": 71.2,
+    "rhythm": 98.3,
+    "sound": 94
    },
-   "expectFailures": 0,
-   "findings": {
-    "off-beat-cut:error": 2,
-    "hold-too-short:warning": 5,
-    "dead-air:warning": 4,
-    "too-many-fonts:info": 1
-   },
-   "durationSec": 90
-  },
-  "product-launch-tessera": {
-   "score": 72.6,
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 5,
-    "readingMargin": 0.99,
-    "minContrast": 2.94,
+    "lintWarnings": 0,
+    "readingMargin": 1.139,
+    "minContrast": 4.53,
     "linearShare": 0,
-    "maxSimultaneous": 1,
+    "maxSimultaneous": 2,
     "peakConcurrent": 4,
-    "concurrentLimit": 5,
-    "stillShare": 0.625,
-    "energyDistance": 0.431,
-    "lufsOff": 0,
-    "truePeakDb": -1.4,
+    "concurrentLimit": 4,
+    "stillShare": 0.646,
+    "energyDistance": 0.325,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.3,
     "captionDriftMs": null,
-    "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 0.646
+    "cutOnBeatMs": 6.7,
+    "renderSecPerFilmSec": 0.405
+   },
+   "expectFailures": 0,
+   "findings": {},
+   "durationSec": 44.9
+  },
+  "product-launch-northwind": {
+   "score": 83.5,
+   "subscores": {
+    "hook": 100,
+    "message": 69.7,
+    "rhythm": 82.3,
+    "sound": 98.4
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 1,
+    "readingMargin": 1.089,
+    "minContrast": 4.2,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 5,
+    "concurrentLimit": 5,
+    "stillShare": 0.547,
+    "energyDistance": 0.375,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.1,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 6.5,
+    "renderSecPerFilmSec": 0.623
    },
    "expectFailures": 0,
    "findings": {
-    "low-contrast:warning": 4,
-    "dead-air:warning": 1
+    "low-contrast:warning": 1
+   },
+   "durationSec": 54.5
+  },
+  "product-launch-pulsebeat": {
+   "score": 90.9,
+   "subscores": {
+    "hook": 100,
+    "message": 73.8,
+    "rhythm": 59,
+    "sound": 98
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 1.225,
+    "minContrast": 6.5,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 4,
+    "concurrentLimit": 4,
+    "stillShare": 0.568,
+    "energyDistance": 0.529,
+    "lufsOff": 0,
+    "truePeakDb": -1.3,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 8.7,
+    "renderSecPerFilmSec": 0.526
+   },
+   "expectFailures": 0,
+   "findings": {
+    "too-many-fonts:info": 1
+   },
+   "durationSec": 78.5
+  },
+  "product-launch-tessera": {
+   "score": 85.1,
+   "subscores": {
+    "hook": 100,
+    "message": 88.3,
+    "rhythm": 69.3,
+    "sound": 97.2
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 0,
+    "lintErrors": 0,
+    "lintWarnings": 1,
+    "readingMargin": 1.177,
+    "minContrast": 4.3,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 4,
+    "concurrentLimit": 5,
+    "stillShare": 0.519,
+    "energyDistance": 0.382,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.2,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 9.5,
+    "renderSecPerFilmSec": 0.712
+   },
+   "expectFailures": 0,
+   "findings": {
+    "low-contrast:warning": 1
    },
    "durationSec": 30
   },
@@ -1151,7 +1304,7 @@
    "durationSec": 30
   },
   "repo-pocket": {
-   "score": 78.4,
+   "score": 80.1,
    "subscores": {
     "hook": 100,
     "message": 87.9,
@@ -1162,31 +1315,30 @@
     "checkErrors": 0,
     "checkWarnings": 1,
     "lintErrors": 0,
-    "lintWarnings": 3,
+    "lintWarnings": 2,
     "readingMargin": 0.896,
     "minContrast": 6.74,
     "linearShare": 0,
     "maxSimultaneous": 2,
     "peakConcurrent": 6,
     "concurrentLimit": 4,
-    "stillShare": 0.627,
+    "stillShare": 0.58,
     "energyDistance": null,
     "lufsOff": null,
     "truePeakDb": null,
     "captionDriftMs": null,
     "cutOnBeatMs": null,
-    "renderSecPerFilmSec": 0.699
+    "renderSecPerFilmSec": 0.649
    },
    "expectFailures": 0,
    "findings": {
     "too-busy:warning": 2,
-    "hold-too-short:warning": 1,
-    "dead-air:warning": 1
+    "hold-too-short:warning": 1
    },
    "durationSec": 30
   },
   "title-lumen": {
-   "score": 86.8,
+   "score": 86.3,
    "subscores": {
     "hook": 100,
     "message": 95.1,
@@ -1210,7 +1362,7 @@
     "truePeakDb": -2.9,
     "captionDriftMs": null,
     "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 2.693
+    "renderSecPerFilmSec": 3.261
    },
    "expectFailures": 0,
    "findings": {
@@ -1219,11 +1371,11 @@
    "durationSec": 12
   },
   "trailer-lumen": {
-   "score": 86.7,
+   "score": 86.2,
    "subscores": {
     "hook": 85.8,
-    "message": 73.3,
-    "rhythm": 77.6,
+    "message": 89.3,
+    "rhythm": 77.1,
     "sound": 100
    },
    "metrics": {
@@ -1237,13 +1389,13 @@
     "maxSimultaneous": 1,
     "peakConcurrent": 1,
     "concurrentLimit": 4,
-    "stillShare": 0.658,
-    "energyDistance": 0.442,
+    "stillShare": 0.631,
+    "energyDistance": 0.448,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 3.1,
-    "renderSecPerFilmSec": 3.192
+    "renderSecPerFilmSec": 3.754
    },
    "expectFailures": 0,
    "findings": {
@@ -1252,177 +1404,182 @@
    "durationSec": 29.8
   },
   "vertical-short-fernly": {
-   "score": 57.3,
+   "score": 85.9,
+   "subscores": {
+    "hook": 100,
+    "message": 34,
+    "rhythm": 87.5,
+    "sound": 96.7
+   },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 4,
-    "lintErrors": 8,
-    "lintWarnings": 4,
-    "readingMargin": 0,
-    "minContrast": 5.81,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "readingMargin": 0.24,
+    "minContrast": 6.7,
     "linearShare": 0,
     "maxSimultaneous": 3,
     "peakConcurrent": 3,
     "concurrentLimit": 6,
-    "stillShare": 0.77,
-    "energyDistance": 0.246,
+    "stillShare": 0.542,
+    "energyDistance": 0.27,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 19.6,
-    "renderSecPerFilmSec": 0.849
+    "cutOnBeatMs": 8.5,
+    "renderSecPerFilmSec": 0.813
    },
    "expectFailures": 0,
    "findings": {
-    "orphan-word:error": 1,
-    "unsafe-zone:error": 7,
-    "hold-too-short:warning": 3,
-    "linear-easing:warning": 1,
-    "off-beat-cut:warning": 1,
-    "dead-air:warning": 1,
-    "animation-past-end:warning": 1,
-    "scene-too-short:warning": 1
+    "hold-too-short:warning": 4
    },
-   "durationSec": 20.23
+   "durationSec": 20.17
   },
   "vertical-short-ledgerly": {
-   "score": 47.8,
+   "score": 75.2,
+   "subscores": {
+    "hook": 100,
+    "message": 45,
+    "rhythm": 75,
+    "sound": 100
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 9,
-    "lintErrors": 3,
-    "lintWarnings": 25,
-    "readingMargin": 0,
-    "minContrast": 1.45,
+    "checkWarnings": 5,
+    "lintErrors": 0,
+    "lintWarnings": 2,
+    "readingMargin": 0.508,
+    "minContrast": 3.79,
     "linearShare": 0,
     "maxSimultaneous": 2,
-    "peakConcurrent": 5,
+    "peakConcurrent": 3,
     "concurrentLimit": 7,
-    "stillShare": 0.731,
-    "energyDistance": 0.28,
-    "lufsOff": 0,
+    "stillShare": 0.575,
+    "energyDistance": 0.263,
+    "lufsOff": 0.1,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 9.6,
-    "renderSecPerFilmSec": 0.586
+    "cutOnBeatMs": 10.3,
+    "renderSecPerFilmSec": 0.529
    },
    "expectFailures": 0,
    "findings": {
-    "low-contrast:error": 2,
-    "unsafe-zone:error": 1,
-    "dead-air:warning": 6,
-    "low-contrast:warning": 5,
-    "focal-conflict:warning": 7,
-    "unsafe-zone:warning": 7,
     "hold-too-short:warning": 5,
-    "platform-ui:warning": 3,
-    "animation-past-end:warning": 1,
+    "low-contrast:warning": 1,
+    "dead-air:warning": 1,
     "too-many-fonts:info": 1
    },
    "durationSec": 30.1
   },
   "vertical-short-northwind": {
-   "score": 42.3,
+   "score": 61.2,
+   "subscores": {
+    "hook": 100,
+    "message": 19.6,
+    "rhythm": 100,
+    "sound": 96.7
+   },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 22,
-    "lintErrors": 11,
-    "lintWarnings": 25,
-    "readingMargin": 0,
-    "minContrast": 2.95,
-    "linearShare": 0,
-    "maxSimultaneous": 3,
-    "peakConcurrent": 4,
-    "concurrentLimit": 6,
-    "stillShare": 0.709,
-    "energyDistance": 0.276,
-    "lufsOff": 0,
-    "truePeakDb": -1.4,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 19.9,
-    "renderSecPerFilmSec": 0.627
-   },
-   "expectFailures": 0,
-   "findings": {
-    "unsafe-zone:error": 11,
-    "hold-too-short:warning": 15,
-    "focal-conflict:warning": 11,
-    "dead-air:warning": 8,
-    "off-beat-cut:warning": 3,
-    "platform-ui:warning": 6,
-    "low-contrast:warning": 1,
-    "frozen-frame:warning": 1,
-    "animation-past-end:warning": 1,
-    "scene-too-short:warning": 1
-   },
-   "durationSec": 45.33
-  },
-  "vertical-short-pulsebeat": {
-   "score": 41.1,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 29,
-    "lintErrors": 2,
-    "lintWarnings": 23,
-    "readingMargin": 0.092,
-    "minContrast": 1.27,
-    "linearShare": 0,
-    "maxSimultaneous": 2,
-    "peakConcurrent": 5,
-    "concurrentLimit": 6,
-    "stillShare": 0.63,
-    "energyDistance": 0.211,
-    "lufsOff": 0,
-    "truePeakDb": -1.4,
-    "captionDriftMs": null,
-    "cutOnBeatMs": 17,
-    "renderSecPerFilmSec": 0.973
-   },
-   "expectFailures": 0,
-   "findings": {
-    "low-contrast:error": 1,
-    "clipped-text:error": 1,
-    "hold-too-short:warning": 20,
-    "low-contrast:warning": 5,
-    "focal-conflict:warning": 15,
-    "off-beat-cut:warning": 2,
-    "platform-ui:warning": 9,
-    "unsafe-zone:warning": 1
-   },
-   "durationSec": 59.5
-  },
-  "vertical-short-tessera": {
-   "score": 50.8,
-   "metrics": {
-    "checkErrors": 0,
-    "checkWarnings": 11,
-    "lintErrors": 8,
-    "lintWarnings": 10,
-    "readingMargin": 0.58,
+    "checkWarnings": 2,
+    "lintErrors": 0,
+    "lintWarnings": 16,
+    "readingMargin": 0.852,
     "minContrast": 4.64,
     "linearShare": 0,
     "maxSimultaneous": 3,
-    "peakConcurrent": 4,
+    "peakConcurrent": 3,
     "concurrentLimit": 6,
-    "stillShare": 0.727,
-    "energyDistance": 0.217,
+    "stillShare": 0.66,
+    "energyDistance": 0.17,
     "lufsOff": 0,
     "truePeakDb": -1.4,
     "captionDriftMs": null,
-    "cutOnBeatMs": 24.1,
-    "renderSecPerFilmSec": 0.427
+    "cutOnBeatMs": 19.8,
+    "renderSecPerFilmSec": 0.259
    },
    "expectFailures": 0,
    "findings": {
-    "unsafe-zone:error": 8,
-    "hold-too-short:warning": 8,
-    "focal-conflict:warning": 7,
-    "off-beat-cut:warning": 1,
-    "platform-ui:warning": 3,
-    "dead-air:warning": 1,
-    "frozen-frame:warning": 1
+    "frozen-frame:warning": 6,
+    "unsafe-zone:warning": 7,
+    "off-beat-cut:warning": 2,
+    "hold-too-short:warning": 2,
+    "dead-air:warning": 1
    },
-   "durationSec": 30.4
+   "durationSec": 42.8
+  },
+  "vertical-short-pulsebeat": {
+   "score": 77.2,
+   "subscores": {
+    "hook": 100,
+    "message": 18,
+    "rhythm": 87.5,
+    "sound": 96.7
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 3,
+    "lintErrors": 0,
+    "lintWarnings": 2,
+    "readingMargin": 0.651,
+    "minContrast": 4.23,
+    "linearShare": 0,
+    "maxSimultaneous": 2,
+    "peakConcurrent": 3,
+    "concurrentLimit": 6,
+    "stillShare": 0.63,
+    "energyDistance": 0.187,
+    "lufsOff": 0,
+    "truePeakDb": -1.4,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 7.7,
+    "renderSecPerFilmSec": 0.766
+   },
+   "expectFailures": 0,
+   "findings": {
+    "hold-too-short:warning": 3,
+    "orphan-word:warning": 1,
+    "dead-air:warning": 1
+   },
+   "durationSec": 51.5
+  },
+  "vertical-short-tessera": {
+   "score": 69.6,
+   "subscores": {
+    "hook": 100,
+    "message": 26,
+    "rhythm": 100,
+    "sound": 96.7
+   },
+   "metrics": {
+    "checkErrors": 0,
+    "checkWarnings": 5,
+    "lintErrors": 0,
+    "lintWarnings": 8,
+    "readingMargin": 0.666,
+    "minContrast": 4.64,
+    "linearShare": 0,
+    "maxSimultaneous": 3,
+    "peakConcurrent": 3,
+    "concurrentLimit": 6,
+    "stillShare": 0.634,
+    "energyDistance": 0.202,
+    "lufsOff": 0,
+    "truePeakDb": -1.4,
+    "captionDriftMs": null,
+    "cutOnBeatMs": 15.9,
+    "renderSecPerFilmSec": 0.405
+   },
+   "expectFailures": 0,
+   "findings": {
+    "hold-too-short:warning": 5,
+    "unsafe-zone:warning": 5,
+    "off-beat-cut:warning": 1,
+    "frozen-frame:warning": 1,
+    "dead-air:warning": 1
+   },
+   "durationSec": 30.33
   },
   "whiteboard-lumen": {
    "score": 91.9,
@@ -1449,7 +1606,7 @@
     "truePeakDb": -1.2,
     "captionDriftMs": null,
     "cutOnBeatMs": null,
-    "renderSecPerFilmSec": 0.542
+    "renderSecPerFilmSec": 0.714
    },
    "expectFailures": 0,
    "findings": {},
