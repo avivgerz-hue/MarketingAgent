@@ -114,13 +114,16 @@ const beatCard = defineTemplate({
   title: "Beat card",
   description:
     "One punchy point: an optional number or icon, a few big words and a small line of support.",
-  use: "The body of a short, one card per point, two to three seconds each. Keep the headline under seven words. A number badge makes a countdown or a list feel finished.",
+  use: "The body of a short, one card per point, two to three seconds each. Keep the headline under seven words and the support line at four or fewer (a three second card holds about four words twice). A number badge makes a countdown or a list feel finished.",
   params: z
     .object({
       number: z.number().int().min(1).max(99).optional().describe("A badge: 1, 2, 3."),
       icon: z.string().optional().describe("An icon instead of a number."),
       headline: Words("The point.", 70),
-      support: Words("One small line of support.", 100).optional(),
+      support: Words(
+        "One small line of support: four words at most in a three second card, because a viewer reads it twice at about 0.6 s a word.",
+        100,
+      ).optional(),
       tone: ToneParam,
     })
     .strict(),

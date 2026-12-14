@@ -100,7 +100,7 @@ export const SUBJECTS = {
     },
     concept: {
       term: "**Time** blocking",
-      definition: "Giving each task a fixed slot in the calendar, so the day has a shape.",
+      definition: "A fixed calendar slot for every task.",
       icon: "calendar",
     },
     diagram: {
@@ -148,10 +148,10 @@ export const SUBJECTS = {
       beats: [
         {
           headline: "It hides the **real cost**",
-          support: "Every meeting steals the hour before it.",
+          support: "Meetings steal prep time.",
         },
-        { headline: "It never says **no**", support: "Free slots are not free time." },
-        { headline: "It needs a **plan**", support: "Block focus first, meetings second." },
+        { headline: "It never says **no**", support: "Free is not free." },
+        { headline: "It needs a **plan**", support: "Focus first, meetings second." },
       ],
       handle: "@tessera.app",
       action: "Follow for part 2",
@@ -257,7 +257,7 @@ export const SUBJECTS = {
     },
     concept: {
       term: "**Net 30** terms",
-      definition: "A promise to pay within thirty days of the invoice date.",
+      definition: "A promise to pay within thirty days.",
       icon: "calendar",
     },
     diagram: {
@@ -305,10 +305,10 @@ export const SUBJECTS = {
       beats: [
         {
           headline: "Send at **project end**",
-          support: "The invoice is ready before the client replies.",
+          support: "Ready before they reply.",
         },
-        { headline: "Remind with **manners**", support: "Three polite nudges, then a firm one." },
-        { headline: "Watch **one screen**", support: "Everything owed, in one place." },
+        { headline: "Remind with **manners**", support: "Three nudges, one firm." },
+        { headline: "Watch **one screen**", support: "Everything owed, one place." },
       ],
       handle: "@ledgerly.io",
       action: "Follow for part 2",
@@ -418,7 +418,7 @@ export const SUBJECTS = {
     },
     concept: {
       term: "**Latency**",
-      definition: "The time between a request and its answer, and the number your users feel.",
+      definition: "The wait between a request and its answer.",
       icon: "zap",
     },
     diagram: {
@@ -464,9 +464,9 @@ export const SUBJECTS = {
       hook: "Your app is **slow** for one reason",
       payoff: "Find the **one query**",
       beats: [
-        { headline: "It is **one query**", support: "One slow query drags the whole request." },
-        { headline: "It hides in **averages**", support: "Look at the slowest one percent." },
-        { headline: "It ships in **a deploy**", support: "Check the timeline before you guess." },
+        { headline: "It is **one query**", support: "One query drags everything." },
+        { headline: "It hides in **averages**", support: "Check the slowest percent." },
+        { headline: "It ships in **a deploy**", support: "Check the timeline first." },
       ],
       handle: "@pulsebeat.dev",
       action: "Follow for part 2",
@@ -570,7 +570,7 @@ export const SUBJECTS = {
     },
     concept: {
       term: "**Overwatering**",
-      definition: "Giving a plant water before its soil has dried, which drowns the roots.",
+      definition: "Watering before the soil has dried.",
       icon: "cloud",
     },
     diagram: {
@@ -616,9 +616,9 @@ export const SUBJECTS = {
       hook: "You are **overwatering** it",
       payoff: "Water **less**, check more",
       beats: [
-        { headline: "Check the **soil**", support: "Dry two knuckles down? Then water." },
+        { headline: "Check the **soil**", support: "Two knuckles dry? Water." },
         { headline: "Match the **light**", support: "Bright windows drink faster." },
-        { headline: "Use a **schedule**", support: "Let an app remember for you." },
+        { headline: "Use a **schedule**", support: "An app can remind." },
       ],
       handle: "@fernly.app",
       action: "Follow for part 2",
@@ -724,7 +724,7 @@ export const SUBJECTS = {
     },
     concept: {
       term: "**RTO**",
-      definition: "Recovery time objective: how long you can be down before it hurts.",
+      definition: "How long you can be down.",
       icon: "zap",
     },
     diagram: {
@@ -770,9 +770,9 @@ export const SUBJECTS = {
       hook: "Your backup is **untested**",
       payoff: "Restore it **this week**",
       beats: [
-        { headline: "Test the **restore**", support: "A backup you never restored is a guess." },
-        { headline: "Hold your **keys**", support: "Encryption you cannot unlock is a trap." },
-        { headline: "Keep a copy **far away**", support: "One building is one point of failure." },
+        { headline: "Test the **restore**", support: "Untested is a guess." },
+        { headline: "Hold your **keys**", support: "Lost keys, lost data." },
+        { headline: "Keep a copy **far away**", support: "One site, one failure." },
       ],
       handle: "@northwind.cloud",
       action: "Follow for part 2",
@@ -842,7 +842,7 @@ Object.assign(SUBJECTS.pulsebeat, {
   concepts: [
     {
       term: "**p99**",
-      definition: "The time the slowest one percent of requests take. It is what users remember.",
+      definition: "The time the slowest one percent take.",
       icon: "target",
     },
   ],
@@ -924,10 +924,10 @@ Object.assign(SUBJECTS.pulsebeat, {
 Object.assign(SUBJECTS.pulsebeat.short, {
   beats: [
     ...SUBJECTS.pulsebeat.short.beats,
-    { headline: "Averages **lie**", support: "The mean hides the users who left." },
-    { headline: "Logs **are not** traces", support: "A log says what, a trace says where." },
-    { headline: "Set a **budget**", support: "200 ms for checkout, and an alert past it." },
-    { headline: "Watch the **deploy**", support: "Most slowdowns arrive with a release." },
+    { headline: "Averages **lie**", support: "Means hide who left." },
+    { headline: "Logs **are not** traces", support: "Traces say where." },
+    { headline: "Set a **budget**", support: "200 ms, then alert." },
+    { headline: "Watch the **deploy**", support: "Slowdowns follow releases." },
   ],
 });
 Object.assign(SUBJECTS.pulsebeat.code, {
@@ -983,7 +983,7 @@ Object.assign(SUBJECTS.northwind, {
   concepts: [
     {
       term: "**RPO**",
-      definition: "Recovery point objective: how much recent work you can afford to lose.",
+      definition: "How much recent work you can lose.",
       icon: "clock",
     },
   ],
@@ -1025,8 +1025,8 @@ Object.assign(SUBJECTS.northwind, {
 Object.assign(SUBJECTS.northwind.short, {
   beats: [
     ...SUBJECTS.northwind.short.beats,
-    { headline: "Time the **restore**", support: "Know the minutes before the bad day." },
-    { headline: "Encrypt **before** upload", support: "The cloud should only see noise." },
+    { headline: "Time the **restore**", support: "Know your restore minutes." },
+    { headline: "Encrypt **before** upload", support: "The cloud sees noise." },
   ],
 });
 Object.assign(SUBJECTS.northwind.code, {
