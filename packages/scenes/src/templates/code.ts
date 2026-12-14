@@ -453,7 +453,7 @@ const terminalRun = defineTemplate({
           in: anim("type", 0.6, { unit: "chars", times: charTimes, duration: 0.01 }),
           // Once everything is typed the window keeps breathing until the scene ends.
           during: holdBeats(scene.seconds, t + 0.8, 2, 1.2).map((at) =>
-            anim("bump", at, { duration: 0.6, scale: 1.015 }),
+            anim("bump", at, { duration: 0.9, scale: 1.02 }),
           ),
         },
       ),

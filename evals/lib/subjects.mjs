@@ -1376,7 +1376,7 @@ const SECOND_LINES = {
       left: ["Email ping pong", "Lost mornings"],
       right: ["One shared slot", "Mornings back"],
     },
-    reveal: "Every meeting finds a slot",
+    reveal: "Meetings find slots",
     benefits: ["Fewer emails", "Mornings back", "Zones handled", "One shared view"],
   },
   ledgerly: {

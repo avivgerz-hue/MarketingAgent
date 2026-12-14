@@ -93,10 +93,10 @@ const heroTitle = defineTemplate({
           { valign: "center", social: true },
         ),
         in: enter(0.15),
-        ...(holdBeats(scene.seconds, 2.4).length > 0
+        ...(holdBeats(scene.seconds, 3.2).length > 0
           ? {
-              during: holdBeats(scene.seconds, 2.4).map((at) =>
-                anim("bump", at, { duration: 0.6, scale: 1.025 }),
+              during: holdBeats(scene.seconds, 3.2).map((at) =>
+                anim("bump", at, { duration: 0.4, scale: 1.025 }),
               ),
             }
           : {}),
@@ -161,7 +161,7 @@ const problemStatement = defineTemplate({
         ...(holdBeats(scene.seconds, 2.6).length > 0
           ? {
               during: holdBeats(scene.seconds, 2.6).map((at) =>
-                anim("bump", at, { duration: 0.6, scale: 1.02 }),
+                anim("bump", at, { duration: 0.4, scale: 1.02 }),
               ),
             }
           : {}),
@@ -338,7 +338,7 @@ const featureCallout = defineTemplate({
             ease: "outExpo",
           }),
           ...(beats.length > 0
-            ? { during: beats.map((at) => anim("bump", at, { duration: 0.6, scale: 1.03 })) }
+            ? { during: beats.map((at) => anim("bump", at, { duration: 0.4, scale: 1.03 })) }
             : {}),
         }),
       );
@@ -632,7 +632,7 @@ const statProof = defineTemplate({
       layers.push(
         text("source", p.source, {
           role: "body",
-          scale: 0.8,
+          scale: 0.9, weight: 600,
           color: ink.muted,
           maxLines: 2,
           layout: L(box(1, quote ? 6 : 8, 10, 1), box(1, 12, 7, 1), undefined, {
@@ -711,7 +711,9 @@ const comparison = defineTemplate({
     left: ["Ten emails to book one call", "Meetings eat the mornings", "Time zones by hand"],
     right: ["One link", "Focus blocks stay free", "Zones handled for you"],
   },
-  expand(p) {
+  expand(p, scene) {
+    const settled = 0.7 + 0.3 * (p.left.length + p.right.length) + 0.8;
+    const beats = holdBeats(scene.seconds, settled, 2);
     const nodes = [
       ...p.left.map((label) => ({ label, icon: p.leftIcon ?? "x", tone: "muted" as const })),
       ...p.right.map((label) => ({ label, icon: p.rightIcon ?? "check", tone: "accent" as const })),
@@ -725,6 +727,9 @@ const comparison = defineTemplate({
         {
           layout: L(box(1, 12, 2, 10), box(1, 12, 2, 10), undefined, { valign: "center" }),
           in: anim("pop", 0.2, { unit: "items", stagger: 0.3, duration: 0.5 }),
+          ...(beats.length > 0
+            ? { during: beats.map((at) => anim("bump", at, { duration: 0.4, scale: 1.02 })) }
+            : {}),
         },
       ),
     ];
