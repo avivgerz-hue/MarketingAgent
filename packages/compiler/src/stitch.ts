@@ -93,7 +93,16 @@ export function buildStitchedProject(
       }
       const overlayId = `o${n}`;
       const overlay = transitionOverlay(ref.type, overlayId);
-      if (overlay) hosts.push(overlay);
+      // The tween of a one frame slice is as long as the whole transition, so it runs on into the
+      // segments that follow. The overlay is only on screen for its own segment.
+      if (overlay) {
+        hosts.push(
+          overlay.replace(
+            `id="${overlayId}"`,
+            `id="${overlayId}" data-start="${seconds(cursor, rate)}" data-duration="${seconds(spec.frames * sub, rate)}" data-track-index="2"`,
+          ),
+        );
+      }
       plans.push({
         type: ref.type,
         direction: ref.direction,
