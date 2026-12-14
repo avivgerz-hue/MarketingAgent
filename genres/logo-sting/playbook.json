@@ -45,7 +45,8 @@
       "templates": ["logo-reveal", "logo-outro"],
       "share": [0.3, 0.5],
       "seconds": [1.5, 5.5],
-      "maxScenes": 1
+      "maxScenes": 1,
+      "hold": true
     },
     {
       "id": "exit",

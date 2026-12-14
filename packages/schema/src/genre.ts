@@ -38,6 +38,12 @@ const Beat = z
     ),
     seconds: range.describe("How long the beat's scene runs, in seconds."),
     optional: z.boolean().optional(),
+    hold: z
+      .boolean()
+      .optional()
+      .describe(
+        "A deliberate stillness (a logo holding on screen): the planner may stretch it to the end of its range even when the content is thin.",
+      ),
     maxScenes: z
       .number()
       .int()

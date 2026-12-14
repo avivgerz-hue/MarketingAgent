@@ -136,6 +136,13 @@ export function planGenre(
       have !== undefined && Number.isFinite(have) ? Math.max(1, Math.floor(have)) : Infinity;
     return Math.min(b.maxScenes ?? Infinity, fromItems);
   };
+  // A scene that has nothing more to say should not be stretched past what its content can fill:
+  // the dead air allowance plus the time a build and a read take. A capped beat is held to it.
+  const stretch = playbook.pacing.deadAirSeconds + 2.4;
+  const longest = (b: (typeof beats)[number]) =>
+    Number.isFinite(cap(b)) && !b.hold
+      ? Math.max(b.seconds[0], Math.min(b.seconds[1], stretch))
+      : b.seconds[1];
   // Share the length by weight, then give what a capped beat cannot hold to the beats that can.
   const alloc = new Map<string, number>();
   const weight = beats.reduce((n, b) => n + mid(b.share), 0);
@@ -144,7 +151,7 @@ export function planGenre(
     let spare = 0;
     const open: typeof beats = [];
     for (const b of beats) {
-      const most = cap(b) * b.seconds[1];
+      const most = cap(b) * longest(b);
       const has = alloc.get(b.id) as number;
       if (has > most + 1e-6) {
         spare += has - most;
@@ -172,7 +179,7 @@ export function planGenre(
         beat: beat.id,
         name: count > 1 ? `${beat.name} ${i + 1}` : beat.name,
         templates: beat.templates,
-        seconds: Math.round(Math.min(beat.seconds[1], Math.max(beat.seconds[0], each)) * 10) / 10,
+        seconds: Math.round(Math.min(longest(beat), Math.max(beat.seconds[0], each)) * 10) / 10,
         purpose: beat.purpose,
         copy: beat.copy,
       });
@@ -184,14 +191,16 @@ export function planGenre(
     const gap = total - sum;
     if (Math.abs(gap) < 0.05) break;
     const room = scenes.filter((s) => {
-      const range = beats.find((b) => b.id === s.beat)?.seconds as [number, number];
-      return gap > 0 ? s.seconds < range[1] - 0.05 : s.seconds > range[0] + 0.05;
+      const beat = beats.find((b) => b.id === s.beat) as (typeof beats)[number];
+      return gap > 0 ? s.seconds < longest(beat) - 0.05 : s.seconds > beat.seconds[0] + 0.05;
     });
     if (room.length === 0) break;
     for (const s of room) {
-      const range = beats.find((b) => b.id === s.beat)?.seconds as [number, number];
+      const beat = beats.find((b) => b.id === s.beat) as (typeof beats)[number];
       s.seconds =
-        Math.round(Math.min(range[1], Math.max(range[0], s.seconds + gap / room.length)) * 10) / 10;
+        Math.round(
+          Math.min(longest(beat), Math.max(beat.seconds[0], s.seconds + gap / room.length)) * 10,
+        ) / 10;
     }
   }
   const planned = Math.round(scenes.reduce((n, s) => n + s.seconds, 0) * 10) / 10;
