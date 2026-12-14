@@ -172,7 +172,7 @@ export function applyTechniques(input: TechniqueInput): Map<string, TechniqueHin
   }
   // ---- breath ----------------------------------------------------------------------------------
   const breath = input.style.motion.craft.breath;
-  if (breath > 1) {
+  if (breath > 1 && setting?.breath !== false) {
     let busyUntil = 0;
     for (const plan of input.plans) {
       const info = infoOf.get(plan.id);

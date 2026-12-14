@@ -54,6 +54,9 @@
             "ease": "drift"
           }
         ]
+      },
+      "choreography": {
+        "breath": false
       }
     }
   ]

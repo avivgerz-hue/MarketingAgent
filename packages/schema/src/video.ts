@@ -1688,6 +1688,12 @@ export const SceneSchema = z
           .describe(
             "Lead and follow: when two hero elements start together, the smaller waits the pack's `techniques.follow` seconds. false keeps authored starts. Default: on.",
           ),
+        breath: z
+          .boolean()
+          .optional()
+          .describe(
+            "Breath: a scene that has fully landed swells its lead text by the pack's `craft.breath`. false keeps it perfectly still. Default: on.",
+          ),
         flow: z
           .enum(DIRECTIONS)
           .optional()

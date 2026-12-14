@@ -656,7 +656,10 @@ add("frozen-frames", {
   stage: "pixels",
   expect: [{ rule: "frozen-frame", severity: "error", scene: "still" }],
   video: film("frozen-frames", [
-    scene("still", 9, [title("h", "Hold still", { at: 0.1 })], { camera: STATIC }),
+    scene("still", 9, [title("h", "Hold still", { at: 0.1 })], {
+      camera: STATIC,
+      choreography: { breath: false },
+    }),
   ]),
 });
 
