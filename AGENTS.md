@@ -52,7 +52,7 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 | `styles/` | One folder per style pack (`tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`, `README.md`), the reference film (`reference/`), bundled fonts (`fonts/`, with `fonts.json`), icon license (`icons/`) |
 | `genres/` | Genre playbooks (`playbook.json` per genre, with pacing: beats on cuts, dead air allowance) |
 | `examples/` | `hello`: a 10 second silent kinetic typography film. `launch-30s`: a 30 second voiced, scored, captioned launch teaser. Specs only, renders and generated audio are ignored by git |
-| `evals/` | 40 briefs, `pnpm eval`, the MA Score and its committed baseline, the ratchet, the bad film museum (`evals/bad`), perceptual hashes of the examples |
+| `evals/` | 48 briefs, `pnpm eval`, the MA Score and its committed baseline, the ratchet, the bad film museum (`evals/bad`), perceptual hashes of the examples |
 | `site/` | Reserved. See the README |
 | `skills/marketingagent/` | The installable Agent Skill: `SKILL.md` and `references/` |
 | `docs/` | `SPEC.md`, `QUALITY_BAR.md`, `ROADMAP.md`, `PROGRESS.md`, `DECISIONS.md` |
@@ -78,7 +78,7 @@ pnpm check:determinism # the same frame in two processes has identical pixels
 pnpm doctor           # what is installed, with fix steps
 pnpm smoke            # doctor + renders a 5 second title card and verifies the pixels
 pnpm eval             # the quick eval subset against evals/baseline.json (fails on a regression)
-pnpm eval --subset full   # all 40 briefs;  pnpm eval:accept raises the baseline
+pnpm eval --subset full   # all 48 briefs;  pnpm eval:accept raises the baseline
 pnpm eval:museum      # the bad film museum
 ```
 

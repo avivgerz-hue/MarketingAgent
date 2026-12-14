@@ -5,7 +5,7 @@
  * evals/baseline.json and fails when anything got worse beyond the documented tolerance.
  *
  *   pnpm eval                      the quick subset (8 briefs)
- *   pnpm eval --subset full        all 40 briefs
+ *   pnpm eval --subset full        all 48 briefs
  *   pnpm eval --only a,b           named briefs
  *   pnpm eval:accept               raise the baseline to this run (never lowers a score)
  *   node evals/run.mjs --accept-new [--only ids]   record briefs that are not in the baseline yet, change nothing else

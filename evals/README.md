@@ -4,7 +4,7 @@ Two things live here: a suite that scores films, and a museum of films that must
 
 ```bash
 pnpm eval                       # the quick subset: 8 briefs, about 10 minutes on 4 cores
-pnpm eval --subset full         # all 43 briefs
+pnpm eval --subset full         # all 48 briefs
 pnpm eval --only tessera-ids    # named briefs, comma separated
 pnpm eval:accept                # raise the baseline to this run (never over a regression)
 pnpm eval:museum                # the bad film museum, as a test
@@ -12,8 +12,8 @@ pnpm eval:museum                # the bad film museum, as a test
 
 ## Briefs (`evals/briefs/`)
 
-43 briefs: 40 one line briefs (eight genres by five fictional campaigns, each with its own shape, length and
-style) and 3 that start from real material (see below). A brief says what a finished film must have: its duration range, its aspect, its genre, and
+48 briefs: 40 one line briefs (eight genres by five fictional campaigns, each with its own shape, length and
+style), 3 that start from real material (see below) and 5 single briefs for the other genres (comedy, invitation, title, trailer, whiteboard). A brief says what a finished film must have: its duration range, its aspect, its genre, and
 `mustHave` (a hook, a call to action, a chart, a device, code, a logo). `evals/briefs/make.mjs`
 writes them from the playbooks; the campaigns' copy is in `evals/lib/subjects.mjs`. The 8 briefs
 with `"quick": true` are the CI subset.

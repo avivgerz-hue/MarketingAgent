@@ -318,7 +318,7 @@ for every rule and its fix):
 
 It also draws the images an agent looks at (contact sheet, onion skin strips, motion graphs,
 attention maps, a whole film timeline, the audio) and writes a rubric of ten dimensions to score.
-`pnpm eval` scores 40 briefs (the MA Score, 0 to 100, objective only) against a baseline that only
+`pnpm eval` scores 48 briefs (the MA Score, 0 to 100, objective only) against a baseline that only
 moves up; `evals/bad/` holds 30 deliberately broken films that must be rejected; `evals/hashes.json`
 holds perceptual hashes of the example films.
 
@@ -410,7 +410,7 @@ get a launch or code walkthrough video of it.
 
 - Unit tests for every pure module, end to end tests that really render, and a determinism test
   that renders twice and compares decoded frames.
-- `evals/` (built in M6) holds 40 briefs with expected properties (length, aspect, genre, must have
+- `evals/` (built in M6) holds 48 briefs with expected properties (length, aspect, genre, must have
   elements), the MA Score computed from objective metrics, a committed baseline and a ratchet, the
   bad film museum, and perceptual hashes of the examples. Evals run the real pipeline.
 - Every session ships a real video (Definition of Done), which doubles as a regression artifact.

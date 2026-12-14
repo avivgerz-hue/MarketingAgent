@@ -144,7 +144,7 @@ in the same list.
 
 `evals/bad/` holds 30 deliberately broken films, each wrong in one way, each with `case.json`
 saying what must be reported. Run `marketingagent critique evals/bad/<id>` to see the message, the
-strip and the graph of a failure, then look at its fix. `evals/briefs/` holds 40 briefs and
+strip and the graph of a failure, then look at its fix. `evals/briefs/` holds 48 briefs and
 `pnpm eval` scores them: the MA Score (0 to 100) is computed from measurements only, and a
 committed baseline stops any change from making a film worse.
 

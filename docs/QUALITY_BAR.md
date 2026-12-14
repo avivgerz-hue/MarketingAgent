@@ -201,4 +201,4 @@ frames and the mix. Every finding names the scene, the element, the frame and th
 | Anything not in a rule | The rubric above, filled in by the agent after looking at every image |
 
 Deliberately broken films for every rule above are in `evals/bad/`; a test makes `critique` reject
-each one. `pnpm eval` scores 40 briefs and a committed baseline stops quality from slipping.
+each one. `pnpm eval` scores 48 briefs and a committed baseline stops quality from slipping.
