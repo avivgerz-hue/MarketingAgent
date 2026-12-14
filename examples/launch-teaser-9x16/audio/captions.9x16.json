@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "aspect": "9:16",
+  "maxCharsPerLine": 24,
+  "maxLines": 2,
+  "cues": [
+    {
+      "id": "c1",
+      "start": 0.23,
+      "end": 1.38,
+      "text": "One line.",
+      "lines": [
+        [
+          {
+            "text": "One",
+            "start": 0.23,
+            "end": 0.43
+          },
+          {
+            "text": "line.",
+            "start": 0.48,
+            "end": 1.03
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "start": 1.53,
+      "end": 2.73,
+      "text": "One film.",
+      "lines": [
+        [
+          {
+            "text": "One",
+            "start": 1.53,
+            "end": 1.73
+          },
+          {
+            "text": "film.",
+            "start": 1.805,
+            "end": 2.38
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "start": 2.91,
+      "end": 5.05,
+      "text": "Free. Local.",
+      "lines": [
+        [
+          {
+            "text": "Free.",
+            "start": 2.91,
+            "end": 3.485
+          },
+          {
+            "text": "Local.",
+            "start": 4.025,
+            "end": 4.7
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c4",
+      "start": 5.21,
+      "end": 6.235,
+      "text": "Yours.",
+      "lines": [
+        [
+          {
+            "text": "Yours.",
+            "start": 5.21,
+            "end": 5.885
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c5",
+      "start": 6.625,
+      "end": 8.025,
+      "text": "Twelve styles.",
+      "lines": [
+        [
+          {
+            "text": "Twelve",
+            "start": 6.625,
+            "end": 6.925
+          },
+          {
+            "text": "styles.",
+            "start": 6.975,
+            "end": 7.675
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c6",
+      "start": 8.125,
+      "end": 9.35,
+      "text": "Any genre.",
+      "lines": [
+        [
+          {
+            "text": "Any",
+            "start": 8.125,
+            "end": 8.3
+          },
+          {
+            "text": "genre.",
+            "start": 8.35,
+            "end": 9.0
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c7",
+      "start": 9.48,
+      "end": 11.055,
+      "text": "Edit by saying so.",
+      "lines": [
+        [
+          {
+            "text": "Edit",
+            "start": 9.48,
+            "end": 9.68
+          },
+          {
+            "text": "by",
+            "start": 9.73,
+            "end": 9.83
+          },
+          {
+            "text": "saying",
+            "start": 9.88,
+            "end": 10.18
+          },
+          {
+            "text": "so.",
+            "start": 10.255,
+            "end": 10.705
+          }
+        ]
+      ]
+    },
+    {
+      "id": "c8",
+      "start": 11.85,
+      "end": 13.475,
+      "text": "Teach your agent video.",
+      "lines": [
+        [
+          {
+            "text": "Teach",
+            "start": 11.85,
+            "end": 12.075
+          },
+          {
+            "text": "your",
+            "start": 12.1,
+            "end": 12.2
+          },
+          {
+            "text": "agent",
+            "start": 12.25,
+            "end": 12.525
+          },
+          {
+            "text": "video.",
+            "start": 12.55,
+            "end": 13.125
+          }
+        ]
+      ]
+    }
+  ],
+  "warnings": []
+}

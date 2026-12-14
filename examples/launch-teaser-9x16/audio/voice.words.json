@@ -1,0 +1,834 @@
+{
+ "version": 2,
+ "words": [
+  {
+   "text": "One",
+   "start": 0.23,
+   "end": 0.43,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "line.",
+   "start": 0.48,
+   "end": 1.03,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "One",
+   "start": 1.53,
+   "end": 1.73,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "film.",
+   "start": 1.805,
+   "end": 2.38,
+   "line": "hook",
+   "index": 3
+  },
+  {
+   "text": "Free.",
+   "start": 2.91,
+   "end": 3.485,
+   "line": "free",
+   "index": 0
+  },
+  {
+   "text": "Local.",
+   "start": 4.025,
+   "end": 4.7,
+   "line": "free",
+   "index": 1
+  },
+  {
+   "text": "Yours.",
+   "start": 5.21,
+   "end": 5.885,
+   "line": "free",
+   "index": 2
+  },
+  {
+   "text": "Twelve",
+   "start": 6.6251,
+   "end": 6.9251,
+   "line": "styles",
+   "index": 0
+  },
+  {
+   "text": "styles.",
+   "start": 6.9751,
+   "end": 7.6751,
+   "line": "styles",
+   "index": 1
+  },
+  {
+   "text": "Any",
+   "start": 8.1251,
+   "end": 8.3001,
+   "line": "styles",
+   "index": 2
+  },
+  {
+   "text": "genre.",
+   "start": 8.3501,
+   "end": 9.0001,
+   "line": "styles",
+   "index": 3
+  },
+  {
+   "text": "Edit",
+   "start": 9.4801,
+   "end": 9.6801,
+   "line": "edit",
+   "index": 0
+  },
+  {
+   "text": "by",
+   "start": 9.7301,
+   "end": 9.8301,
+   "line": "edit",
+   "index": 1
+  },
+  {
+   "text": "saying",
+   "start": 9.8801,
+   "end": 10.1801,
+   "line": "edit",
+   "index": 2
+  },
+  {
+   "text": "so.",
+   "start": 10.2551,
+   "end": 10.7051,
+   "line": "edit",
+   "index": 3
+  },
+  {
+   "text": "Teach",
+   "start": 11.8501,
+   "end": 12.0751,
+   "line": "cta",
+   "index": 0
+  },
+  {
+   "text": "your",
+   "start": 12.1001,
+   "end": 12.2001,
+   "line": "cta",
+   "index": 1
+  },
+  {
+   "text": "agent",
+   "start": 12.2501,
+   "end": 12.5251,
+   "line": "cta",
+   "index": 2
+  },
+  {
+   "text": "video.",
+   "start": 12.5501,
+   "end": 13.1251,
+   "line": "cta",
+   "index": 3
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "One line. One film.",
+   "voice": "af_heart",
+   "speed": 1.1,
+   "start": 0.15,
+   "end": 2.555,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "free",
+   "text": "Free. Local. Yours.",
+   "voice": "af_heart",
+   "speed": 1.1,
+   "start": 2.805,
+   "end": 6.0601,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "styles",
+   "text": "Twelve styles. Any genre.",
+   "voice": "af_heart",
+   "speed": 1.1,
+   "start": 6.5601,
+   "end": 9.1751,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "edit",
+   "text": "Edit by saying so.",
+   "voice": "af_heart",
+   "speed": 1.1,
+   "start": 9.4251,
+   "end": 10.8801,
+   "cached": true,
+   "unknownWords": []
+  },
+  {
+   "id": "cta",
+   "text": "Teach your agent video.",
+   "voice": "af_heart",
+   "speed": 1.1,
+   "start": 11.7801,
+   "end": 13.2751,
+   "cached": true,
+   "unknownWords": []
+  }
+ ],
+ "phonemes": [
+  {
+   "p": "w",
+   "start": 0.23,
+   "end": 0.28,
+   "line": "hook"
+  },
+  {
+   "p": "ˈ",
+   "start": 0.28,
+   "end": 0.33,
+   "line": "hook"
+  },
+  {
+   "p": "ʌ",
+   "start": 0.33,
+   "end": 0.38,
+   "line": "hook"
+  },
+  {
+   "p": "n",
+   "start": 0.38,
+   "end": 0.43,
+   "line": "hook"
+  },
+  {
+   "p": " ",
+   "start": 0.43,
+   "end": 0.48,
+   "line": "hook"
+  },
+  {
+   "p": "l",
+   "start": 0.48,
+   "end": 0.53,
+   "line": "hook"
+  },
+  {
+   "p": "ˈ",
+   "start": 0.53,
+   "end": 0.63,
+   "line": "hook"
+  },
+  {
+   "p": "I",
+   "start": 0.63,
+   "end": 0.705,
+   "line": "hook"
+  },
+  {
+   "p": "n",
+   "start": 0.705,
+   "end": 1.03,
+   "line": "hook"
+  },
+  {
+   "p": ".",
+   "start": 1.03,
+   "end": 1.205,
+   "line": "hook"
+  },
+  {
+   "p": "w",
+   "start": 1.53,
+   "end": 1.58,
+   "line": "hook"
+  },
+  {
+   "p": "ˈ",
+   "start": 1.58,
+   "end": 1.63,
+   "line": "hook"
+  },
+  {
+   "p": "ʌ",
+   "start": 1.63,
+   "end": 1.68,
+   "line": "hook"
+  },
+  {
+   "p": "n",
+   "start": 1.68,
+   "end": 1.73,
+   "line": "hook"
+  },
+  {
+   "p": " ",
+   "start": 1.73,
+   "end": 1.805,
+   "line": "hook"
+  },
+  {
+   "p": "f",
+   "start": 1.805,
+   "end": 1.855,
+   "line": "hook"
+  },
+  {
+   "p": "ˈ",
+   "start": 1.855,
+   "end": 1.905,
+   "line": "hook"
+  },
+  {
+   "p": "ɪ",
+   "start": 1.905,
+   "end": 1.98,
+   "line": "hook"
+  },
+  {
+   "p": "l",
+   "start": 1.98,
+   "end": 2.055,
+   "line": "hook"
+  },
+  {
+   "p": "m",
+   "start": 2.055,
+   "end": 2.38,
+   "line": "hook"
+  },
+  {
+   "p": ".",
+   "start": 2.38,
+   "end": 2.555,
+   "line": "hook"
+  },
+  {
+   "p": "f",
+   "start": 2.91,
+   "end": 2.96,
+   "line": "free"
+  },
+  {
+   "p": "ɹ",
+   "start": 2.96,
+   "end": 3.01,
+   "line": "free"
+  },
+  {
+   "p": "ˈ",
+   "start": 3.01,
+   "end": 3.135,
+   "line": "free"
+  },
+  {
+   "p": "i",
+   "start": 3.135,
+   "end": 3.485,
+   "line": "free"
+  },
+  {
+   "p": ".",
+   "start": 3.485,
+   "end": 3.685,
+   "line": "free"
+  },
+  {
+   "p": "l",
+   "start": 4.025,
+   "end": 4.075,
+   "line": "free"
+  },
+  {
+   "p": "ˈ",
+   "start": 4.075,
+   "end": 4.125,
+   "line": "free"
+  },
+  {
+   "p": "O",
+   "start": 4.125,
+   "end": 4.2,
+   "line": "free"
+  },
+  {
+   "p": "k",
+   "start": 4.2,
+   "end": 4.275,
+   "line": "free"
+  },
+  {
+   "p": "ə",
+   "start": 4.275,
+   "end": 4.35,
+   "line": "free"
+  },
+  {
+   "p": "l",
+   "start": 4.35,
+   "end": 4.7,
+   "line": "free"
+  },
+  {
+   "p": ".",
+   "start": 4.7,
+   "end": 4.875,
+   "line": "free"
+  },
+  {
+   "p": "j",
+   "start": 5.21,
+   "end": 5.26,
+   "line": "free"
+  },
+  {
+   "p": "ˈ",
+   "start": 5.26,
+   "end": 5.335,
+   "line": "free"
+  },
+  {
+   "p": "ɔ",
+   "start": 5.335,
+   "end": 5.435,
+   "line": "free"
+  },
+  {
+   "p": "ɹ",
+   "start": 5.435,
+   "end": 5.535,
+   "line": "free"
+  },
+  {
+   "p": "z",
+   "start": 5.535,
+   "end": 5.885,
+   "line": "free"
+  },
+  {
+   "p": ".",
+   "start": 5.885,
+   "end": 6.06,
+   "line": "free"
+  },
+  {
+   "p": "t",
+   "start": 6.6251,
+   "end": 6.6751,
+   "line": "styles"
+  },
+  {
+   "p": "w",
+   "start": 6.6751,
+   "end": 6.7251,
+   "line": "styles"
+  },
+  {
+   "p": "ˈ",
+   "start": 6.7251,
+   "end": 6.7751,
+   "line": "styles"
+  },
+  {
+   "p": "ɛ",
+   "start": 6.7751,
+   "end": 6.8251,
+   "line": "styles"
+  },
+  {
+   "p": "l",
+   "start": 6.8251,
+   "end": 6.8751,
+   "line": "styles"
+  },
+  {
+   "p": "v",
+   "start": 6.8751,
+   "end": 6.9251,
+   "line": "styles"
+  },
+  {
+   "p": " ",
+   "start": 6.9251,
+   "end": 6.9751,
+   "line": "styles"
+  },
+  {
+   "p": "s",
+   "start": 6.9751,
+   "end": 7.0251,
+   "line": "styles"
+  },
+  {
+   "p": "t",
+   "start": 7.0251,
+   "end": 7.0751,
+   "line": "styles"
+  },
+  {
+   "p": "ˈ",
+   "start": 7.0751,
+   "end": 7.1751,
+   "line": "styles"
+  },
+  {
+   "p": "I",
+   "start": 7.1751,
+   "end": 7.2751,
+   "line": "styles"
+  },
+  {
+   "p": "l",
+   "start": 7.2751,
+   "end": 7.3501,
+   "line": "styles"
+  },
+  {
+   "p": "z",
+   "start": 7.3501,
+   "end": 7.6751,
+   "line": "styles"
+  },
+  {
+   "p": ".",
+   "start": 7.6751,
+   "end": 7.8251,
+   "line": "styles"
+  },
+  {
+   "p": "ˈ",
+   "start": 8.1251,
+   "end": 8.1751,
+   "line": "styles"
+  },
+  {
+   "p": "ɛ",
+   "start": 8.1751,
+   "end": 8.2001,
+   "line": "styles"
+  },
+  {
+   "p": "n",
+   "start": 8.2001,
+   "end": 8.2501,
+   "line": "styles"
+  },
+  {
+   "p": "i",
+   "start": 8.2501,
+   "end": 8.3001,
+   "line": "styles"
+  },
+  {
+   "p": " ",
+   "start": 8.3001,
+   "end": 8.3501,
+   "line": "styles"
+  },
+  {
+   "p": "ʒ",
+   "start": 8.3501,
+   "end": 8.4001,
+   "line": "styles"
+  },
+  {
+   "p": "ˈ",
+   "start": 8.4001,
+   "end": 8.4751,
+   "line": "styles"
+  },
+  {
+   "p": "ɑ",
+   "start": 8.4751,
+   "end": 8.5251,
+   "line": "styles"
+  },
+  {
+   "p": "n",
+   "start": 8.5251,
+   "end": 8.6001,
+   "line": "styles"
+  },
+  {
+   "p": "ɹ",
+   "start": 8.6001,
+   "end": 8.6751,
+   "line": "styles"
+  },
+  {
+   "p": "ə",
+   "start": 8.6751,
+   "end": 9.0001,
+   "line": "styles"
+  },
+  {
+   "p": ".",
+   "start": 9.0001,
+   "end": 9.1751,
+   "line": "styles"
+  },
+  {
+   "p": "ˈ",
+   "start": 9.4801,
+   "end": 9.5301,
+   "line": "edit"
+  },
+  {
+   "p": "ɛ",
+   "start": 9.5301,
+   "end": 9.5551,
+   "line": "edit"
+  },
+  {
+   "p": "d",
+   "start": 9.5551,
+   "end": 9.6051,
+   "line": "edit"
+  },
+  {
+   "p": "ə",
+   "start": 9.6051,
+   "end": 9.6551,
+   "line": "edit"
+  },
+  {
+   "p": "t",
+   "start": 9.6551,
+   "end": 9.6801,
+   "line": "edit"
+  },
+  {
+   "p": " ",
+   "start": 9.6801,
+   "end": 9.7301,
+   "line": "edit"
+  },
+  {
+   "p": "b",
+   "start": 9.7301,
+   "end": 9.7801,
+   "line": "edit"
+  },
+  {
+   "p": "I",
+   "start": 9.7801,
+   "end": 9.8301,
+   "line": "edit"
+  },
+  {
+   "p": " ",
+   "start": 9.8301,
+   "end": 9.8801,
+   "line": "edit"
+  },
+  {
+   "p": "s",
+   "start": 9.8801,
+   "end": 9.9301,
+   "line": "edit"
+  },
+  {
+   "p": "ˈ",
+   "start": 9.9301,
+   "end": 10.0051,
+   "line": "edit"
+  },
+  {
+   "p": "A",
+   "start": 10.0051,
+   "end": 10.0801,
+   "line": "edit"
+  },
+  {
+   "p": "ɪ",
+   "start": 10.0801,
+   "end": 10.1301,
+   "line": "edit"
+  },
+  {
+   "p": "ŋ",
+   "start": 10.1301,
+   "end": 10.1801,
+   "line": "edit"
+  },
+  {
+   "p": " ",
+   "start": 10.1801,
+   "end": 10.2551,
+   "line": "edit"
+  },
+  {
+   "p": "s",
+   "start": 10.2551,
+   "end": 10.3051,
+   "line": "edit"
+  },
+  {
+   "p": "ˌ",
+   "start": 10.3051,
+   "end": 10.4051,
+   "line": "edit"
+  },
+  {
+   "p": "O",
+   "start": 10.4051,
+   "end": 10.7051,
+   "line": "edit"
+  },
+  {
+   "p": ".",
+   "start": 10.7051,
+   "end": 10.8801,
+   "line": "edit"
+  },
+  {
+   "p": "t",
+   "start": 11.8501,
+   "end": 11.9001,
+   "line": "cta"
+  },
+  {
+   "p": "ˈ",
+   "start": 11.9001,
+   "end": 11.9501,
+   "line": "cta"
+  },
+  {
+   "p": "i",
+   "start": 11.9501,
+   "end": 12.0251,
+   "line": "cta"
+  },
+  {
+   "p": "ʧ",
+   "start": 12.0251,
+   "end": 12.0751,
+   "line": "cta"
+  },
+  {
+   "p": " ",
+   "start": 12.0751,
+   "end": 12.1001,
+   "line": "cta"
+  },
+  {
+   "p": "j",
+   "start": 12.1001,
+   "end": 12.1251,
+   "line": "cta"
+  },
+  {
+   "p": "ʊ",
+   "start": 12.1251,
+   "end": 12.1501,
+   "line": "cta"
+  },
+  {
+   "p": "ɹ",
+   "start": 12.1501,
+   "end": 12.2001,
+   "line": "cta"
+  },
+  {
+   "p": " ",
+   "start": 12.2001,
+   "end": 12.2501,
+   "line": "cta"
+  },
+  {
+   "p": "ˈ",
+   "start": 12.2501,
+   "end": 12.3251,
+   "line": "cta"
+  },
+  {
+   "p": "A",
+   "start": 12.3251,
+   "end": 12.4001,
+   "line": "cta"
+  },
+  {
+   "p": "ʤ",
+   "start": 12.4001,
+   "end": 12.4501,
+   "line": "cta"
+  },
+  {
+   "p": "ᵊ",
+   "start": 12.4501,
+   "end": 12.4751,
+   "line": "cta"
+  },
+  {
+   "p": "n",
+   "start": 12.4751,
+   "end": 12.5001,
+   "line": "cta"
+  },
+  {
+   "p": "t",
+   "start": 12.5001,
+   "end": 12.5251,
+   "line": "cta"
+  },
+  {
+   "p": " ",
+   "start": 12.5251,
+   "end": 12.5501,
+   "line": "cta"
+  },
+  {
+   "p": "v",
+   "start": 12.5501,
+   "end": 12.5751,
+   "line": "cta"
+  },
+  {
+   "p": "ˈ",
+   "start": 12.5751,
+   "end": 12.6001,
+   "line": "cta"
+  },
+  {
+   "p": "ɪ",
+   "start": 12.6001,
+   "end": 12.6251,
+   "line": "cta"
+  },
+  {
+   "p": "d",
+   "start": 12.6251,
+   "end": 12.7001,
+   "line": "cta"
+  },
+  {
+   "p": "i",
+   "start": 12.7001,
+   "end": 12.8001,
+   "line": "cta"
+  },
+  {
+   "p": "O",
+   "start": 12.8001,
+   "end": 13.1251,
+   "line": "cta"
+  },
+  {
+   "p": ".",
+   "start": 13.1251,
+   "end": 13.2751,
+   "line": "cta"
+  }
+ ]
+}

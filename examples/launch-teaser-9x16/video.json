@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "launch-teaser",
+    "title": "MarketingAgent teaser",
+    "fps": 30,
+    "aspects": [
+      "9:16"
+    ],
+    "seed": 15,
+    "genre": "vertical-short"
+  },
+  "style": {
+    "pack": "neo-brutalist"
+  },
+  "audio": {
+    "voice": {
+      "voice": "af_heart",
+      "speed": 1.1,
+      "leadIn": 0.15,
+      "gap": 0.1,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "One line. One film.",
+          "pauseAfter": 0.25
+        },
+        {
+          "id": "free",
+          "text": "Free. Local. Yours.",
+          "pauseAfter": 0.5
+        },
+        {
+          "id": "styles",
+          "text": "Twelve styles. Any genre.",
+          "pauseAfter": 0.25
+        },
+        {
+          "id": "edit",
+          "text": "Edit by saying so.",
+          "pauseAfter": 0.9
+        },
+        {
+          "id": "cta",
+          "text": "Teach your agent video.",
+          "pauseAfter": 0.2
+        }
+      ]
+    },
+    "music": {
+      "mood": "minimal-tech",
+      "seed": 15
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "template": "hook-card",
+      "params": {
+        "hook": "One line. **One film.**",
+        "tag": "Stop scrolling",
+        "tone": "accent"
+      },
+      "duration": 2.905,
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      },
+      "start": 0
+    },
+    {
+      "id": "free",
+      "template": "beat-card",
+      "params": {
+        "icon": "zap",
+        "headline": "**Free.** Local. Yours."
+      },
+      "duration": 4.455,
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      },
+      "start": 2.405
+    },
+    {
+      "id": "styles",
+      "template": "beat-card",
+      "params": {
+        "number": 12,
+        "headline": "**Styles.** Any genre."
+      },
+      "duration": 3.1317,
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      },
+      "start": 6.36
+    },
+    {
+      "id": "edit",
+      "template": "beat-card",
+      "params": {
+        "icon": "pencil",
+        "headline": "Edit by **saying so**",
+        "tone": "accent2"
+      },
+      "duration": 2.9883,
+      "transitionOut": {
+        "type": "auto",
+        "duration": 0.5
+      },
+      "start": 8.9917
+    },
+    {
+      "id": "cta",
+      "template": "loop-card",
+      "params": {
+        "text": "Teach your agent video.",
+        "hook": "One line. **One film.**",
+        "tone": "accent"
+      },
+      "duration": 4.395,
+      "start": 11.48
+    }
+  ],
+  "markers": {
+    "words": [
+      {
+        "text": "One",
+        "start": 0.23,
+        "end": 0.43
+      },
+      {
+        "text": "line.",
+        "start": 0.48,
+        "end": 1.03
+      },
+      {
+        "text": "One",
+        "start": 1.53,
+        "end": 1.73
+      },
+      {
+        "text": "film.",
+        "start": 1.805,
+        "end": 2.38
+      },
+      {
+        "text": "Free.",
+        "start": 2.91,
+        "end": 3.485
+      },
+      {
+        "text": "Local.",
+        "start": 4.025,
+        "end": 4.7
+      },
+      {
+        "text": "Yours.",
+        "start": 5.21,
+        "end": 5.885
+      },
+      {
+        "text": "Twelve",
+        "start": 6.6251,
+        "end": 6.9251
+      },
+      {
+        "text": "styles.",
+        "start": 6.9751,
+        "end": 7.6751
+      },
+      {
+        "text": "Any",
+        "start": 8.1251,
+        "end": 8.3001
+      },
+      {
+        "text": "genre.",
+        "start": 8.3501,
+        "end": 9.0001
+      },
+      {
+        "text": "Edit",
+        "start": 9.4801,
+        "end": 9.6801
+      },
+      {
+        "text": "by",
+        "start": 9.7301,
+        "end": 9.8301
+      },
+      {
+        "text": "saying",
+        "start": 9.8801,
+        "end": 10.1801
+      },
+      {
+        "text": "so.",
+        "start": 10.2551,
+        "end": 10.7051
+      },
+      {
+        "text": "Teach",
+        "start": 11.8501,
+        "end": 12.0751
+      },
+      {
+        "text": "your",
+        "start": 12.1001,
+        "end": 12.2001
+      },
+      {
+        "text": "agent",
+        "start": 12.2501,
+        "end": 12.5251
+      },
+      {
+        "text": "video.",
+        "start": 12.5501,
+        "end": 13.1251
+      }
+    ],
+    "tempo": {
+      "bpm": 136.1345,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  }
+}
