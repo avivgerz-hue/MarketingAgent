@@ -4,9 +4,7 @@
     "id": "launch-teaser",
     "title": "MarketingAgent teaser",
     "fps": 30,
-    "aspects": [
-      "9:16"
-    ],
+    "aspects": ["9:16"],
     "seed": 15,
     "genre": "vertical-short"
   },
