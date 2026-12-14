@@ -1032,3 +1032,25 @@ Message and CTA at 10 now requires that no line is shown twice (a bookend except
 Hierarchy at 10 now requires that the accent marks one to three words. Both became rules (`repeated-copy`,
 `accent-overload`), so the anchor and the machine agree. Why: the five weakest films all lost most of their Message
 score to padding and noise that a person spots in one look, and the bar did not name it.
+
+### D118. A capped beat may stretch only so far, unless it is a hold (R1)
+
+`planGenre` stretches a capped beat's scenes to at most the genre's dead air allowance plus 4.5 s. A beat marked
+`hold: true` in its playbook (a logo sting, the trailer's title and cold open) may run to its full length, because the
+stillness is the point. Why: stretching every capped scene to its maximum made films that sat still, and the dead air
+rule rightly refused them. A scene that is long gets help from its template, not from a longer stand-in: feature
+callouts, big numbers, code diffs, hero titles and punched words give the subject a small beat every 2.4 s
+(`holdBeats`), so a long scene keeps unfolding without going busy.
+
+### D119. Text in a pack color stays readable (R1)
+
+Accent, second accent and muted text mix toward the pack ink, in 5 percent steps, until they reach 5.6 to 1 (4.6 to 1
+for accented words inside a line) against the pack's ground and lifted ground. A color that already passes is left
+alone, so packs with strong accents keep their look; a soft gradient pack no longer prints a 2.9 to 1 eyebrow.
+Compiler 18.
+
+### D120. Text that cannot be read does not ship, and 3D is not media (R1)
+
+The text engine shrinks a line, down to 80 percent, to remove an orphan (a last line of one short word). The 9:16 floor
+fades before the platform UI. A 3D world is the setting for type, so `text-over-media` ignores it. The contact sheet's
+transition overlay carries its own time window, so a one frame slice no longer leaks its tween into later segments.
