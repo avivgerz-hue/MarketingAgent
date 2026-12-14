@@ -163,7 +163,7 @@ const MAKERS = {
   }),
   "file-tree": (s) => ({
     root: s.name.toLowerCase().split(" ")[0],
-    headline: "What is **in the folder**",
+    headline: "What is in the **folder**",
     paths: s.code.tree,
     highlight: [s.code.tree[0]],
   }),
@@ -248,7 +248,7 @@ function planWithItems(brief, playbook, s) {
     const used = new Map();
     const short = {};
     for (const planned of plan.scenes) {
-      const known = buildable(planned.templates, brief.genre);
+      const known = roomyFor(buildable(planned.templates, brief.genre), planned);
       const t = known.find(
         (x) => (used.get(slot(x, planned.beat)) ?? 0) < budget(x, planned.beat, s),
       );
@@ -267,6 +267,11 @@ function planWithItems(brief, playbook, s) {
 
 /** Templates that carry a lot of words need a scene long enough to read them twice. */
 const MIN_SECONDS = { comparison: 6.5, diagram: 8 };
+/** A director does not put two columns of text on a card that is only up for a few seconds. */
+function roomyFor(templates, planned) {
+  const roomy = templates.filter((x) => planned.seconds >= (MIN_SECONDS[x] ?? 0));
+  return roomy.length > 0 ? roomy : templates;
+}
 
 /** Builds the video.json for a brief. */
 export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
@@ -323,10 +328,7 @@ export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
   const used = new Map();
   const beatUses = new Map();
   const scenes = plan.scenes.map((planned, i) => {
-    const buildableHere = buildable(planned.templates, brief.genre);
-    // A director does not put two columns of text on a card that is only up for five seconds.
-    const roomy = buildableHere.filter((x) => planned.seconds >= (MIN_SECONDS[x] ?? 0));
-    const known = roomy.length > 0 ? roomy : buildableHere;
+    const known = roomyFor(buildable(planned.templates, brief.genre), planned);
     // A real director uses every template a beat allows before showing one twice (R1); the legacy
     // pipeline always took the first.
     const k = beatUses.get(planned.beat) ?? 0;

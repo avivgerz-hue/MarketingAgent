@@ -138,14 +138,20 @@ const scalePunch = defineTemplate({
     const ink = inkOn(p.tone);
     // Without a gap of its own, the words spread over the scene (up to a second a word, so each is
     // read) instead of finishing in the first second and leaving the rest of the scene still.
-    const steps = Math.max(1, p.words.length - 1);
-    // A word needs about a second to land and be read; the last one needs the same before the end.
-    const floor =
-      scene.seconds === undefined
-        ? 0.5
-        : Math.max(0.5, Math.min(1.1, (scene.seconds - 1.1) / steps));
-    const gap = p.gap ?? paceGap(scene.seconds, p.words.length, 0.1, floor, 1.4);
-    const times = p.words.map((w, i) => timeOf(w.at, i, 0.1, gap));
+    // A word needs a beat to land and then its reading time (about 0.6 s a word, twice over). The
+    // scene's length is shared out by those needs; a gap of the template's own wins when given.
+    const need = p.words.map((w) => 0.45 + 0.6 * w.text.trim().split(/\s+/).length);
+    const lead = need.slice(0, -1);
+    const fits =
+      scene.seconds === undefined || lead.length === 0
+        ? 1
+        : Math.min(1.35, Math.max(0.5, (scene.seconds - 1.2) / lead.reduce((a, b) => a + b, 0)));
+    let clock = 0.1;
+    const times = p.words.map((w, i) => {
+      const at = Math.round(clock * 1000) / 1000;
+      clock += (need[i] ?? 1) * fits;
+      return p.gap !== undefined ? timeOf(w.at, i, 0.1, p.gap) : timeOf(w.at, i, at, 0);
+    });
     const layers = [background(p.tone)];
     p.words.forEach((word, i) => {
       const last = i === p.words.length - 1;

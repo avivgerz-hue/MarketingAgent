@@ -276,7 +276,7 @@ const bigNumber = defineTemplate({
   },
   expand(p, scene) {
     // A long scene lets the pieces arrive one by one; a short one (a vertical short) keeps them tight.
-    const late = (scene.seconds ?? 0) >= 6 ? 1 : 0;
+    const late = (scene.seconds ?? 0) >= 4 ? 1 : 0;
     const ink = inkOn(p.tone);
     const solid = p.tone === "accent" || p.tone === "accent2" || p.tone === "ink";
     const layers = [

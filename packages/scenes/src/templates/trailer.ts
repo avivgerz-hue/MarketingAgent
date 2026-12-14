@@ -1,6 +1,18 @@
 import type { Layer } from "@marketingagent/schema";
 import { z } from "zod";
-import { anim, background, box, clean, L, layer, localTime, text, title, Words } from "./kit.js";
+import {
+  anim,
+  background,
+  box,
+  clean,
+  holdBeats,
+  L,
+  layer,
+  localTime,
+  text,
+  title,
+  Words,
+} from "./kit.js";
 import { defineTemplate, type TemplateScene } from "./types.js";
 
 /**
@@ -113,6 +125,10 @@ export const trailerColdOpen = defineTemplate({
           align: "center",
           in: anim("fade", duration * 0.2, { duration: 0.6 }),
           out: anim("fade", duration - 0.7, { duration: 0.5 }),
+          // The line keeps breathing while the camera drifts: a slow swell every 1.8 s.
+          during: holdBeats(duration, duration * 0.2 + 1.8, 1.8, 1.2).map((at) =>
+            anim("bump", at, { duration: 0.8, scale: 1.04 }),
+          ),
           layout: L(box(2, 10, 10, 2), box(1, 12, 9, 2), undefined, { valign: "center" }),
         }),
       );
@@ -263,6 +279,9 @@ export const trailerTitle3d = defineTemplate({
           tracking: 0.3,
           case: "upper",
           in: anim("fade", Math.min(duration - 1.5, 2.8), { duration: 0.9 }),
+          during: holdBeats(duration, Math.min(duration - 1.5, 2.8) + 1.9, 1.8, 0.8).map((at) =>
+            anim("bump", at, { duration: 0.8, scale: 1.04 }),
+          ),
           layout: L(box(2, 10, 10, 1), box(1, 12, 10, 1), undefined, { valign: "center" }),
         }),
       );

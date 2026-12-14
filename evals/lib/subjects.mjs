@@ -128,7 +128,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Give tasks a slot", "Protect focus time", "Let software haggle"],
+      points: ["Slot every task", "Protect focus", "Let software haggle"],
     },
     kinetic: {
       statement: "Your **week** is a **puzzle**.",
@@ -285,7 +285,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Invoice at once", "Remind on a schedule", "Watch one dashboard"],
+      points: ["Invoice at once", "Remind on schedule", "Watch one dashboard"],
     },
     kinetic: {
       statement: "Chasing **payments** is not your **job**.",
@@ -446,7 +446,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Measure the median", "Trace the slow one", "Fix the cause"],
+      points: ["Measure the median", "Trace slow ones", "Fix the cause"],
     },
     kinetic: {
       statement: "Every **millisecond** is a **choice**.",
@@ -598,7 +598,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Check the soil first", "Match water to light", "Let a schedule help"],
+      points: ["Check the soil", "Match water to light", "Plan the watering"],
     },
     kinetic: {
       statement: "Plants **thrive** when you **plan**.",
@@ -752,7 +752,7 @@ export const SUBJECTS = {
     },
     recap: {
       title: "What to **remember**",
-      points: ["Test the restore", "Hold your own keys", "Keep a far copy"],
+      points: ["Test restores", "Hold your keys", "Keep a far copy"],
     },
     kinetic: {
       statement: "Every **backup** is a **promise**.",

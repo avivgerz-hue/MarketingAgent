@@ -122,7 +122,7 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
         rawColor,
         style.colors.ink,
         [style.colors.ground, style.colors.groundLift],
-        5.6,
+        6.2,
       )
     : rawColor;
   const rawEmphasis = resolveColor(props.emphasis, style, "accent");

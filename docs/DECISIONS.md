@@ -1044,7 +1044,7 @@ callouts, big numbers, code diffs, hero titles and punched words give the subjec
 
 ### D119. Text in a pack color stays readable (R1)
 
-Accent, second accent and muted text mix toward the pack ink, in 5 percent steps, until they reach 5.6 to 1 (4.6 to 1
+Accent, second accent and muted text mix toward the pack ink, in 5 percent steps, until they reach 6.2 to 1 (4.6 to 1
 for accented words inside a line) against the pack's ground and lifted ground. A color that already passes is left
 alone, so packs with strong accents keep their look; a soft gradient pack no longer prints a 2.9 to 1 eyebrow.
 Compiler 18.
