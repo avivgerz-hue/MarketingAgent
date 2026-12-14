@@ -27,8 +27,7 @@
       "share": [0.06, 0.12],
       "seconds": [1.5, 3],
       "maxScenes": 1,
-      "copy": "Eight words or fewer. A reason to keep watching, not an introduction.",
-      "distinct": true
+      "copy": "Eight words or fewer. A reason to keep watching, not an introduction."
     },
     {
       "id": "points",
@@ -37,8 +36,7 @@
       "templates": ["beat-card"],
       "share": [0.5, 0.7],
       "seconds": [2.5, 4.5],
-      "copy": "A short headline and one line of support.",
-      "distinct": true
+      "copy": "A short headline and one line of support."
     },
     {
       "id": "proof",
@@ -47,8 +45,7 @@
       "templates": ["big-number", "stat-proof"],
       "share": [0.08, 0.18],
       "seconds": [2.5, 4],
-      "optional": true,
-      "distinct": true
+      "optional": true
     },
     {
       "id": "payoff",
@@ -57,8 +54,7 @@
       "templates": ["beat-card", "big-number"],
       "share": [0.1, 0.2],
       "seconds": [2.5, 4.5],
-      "maxScenes": 1,
-      "distinct": true
+      "maxScenes": 1
     },
     {
       "id": "loop",
@@ -67,8 +63,7 @@
       "templates": ["loop-card", "follow-card"],
       "share": [0.06, 0.12],
       "seconds": [2.5, 4.5],
-      "maxScenes": 1,
-      "distinct": true
+      "maxScenes": 1
     }
   ],
   "shotTypes": [

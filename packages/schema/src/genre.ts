@@ -46,12 +46,6 @@ const Beat = z
       .describe(
         "The most scenes this beat may take. 1 for a beat that says one thing (a hook, a call to action): a longer film gives it more time, never a second copy.",
       ),
-    distinct: z
-      .boolean()
-      .optional()
-      .describe(
-        "Every scene of this beat needs its own item (a point, a step). With item counts given to the planner, the beat never gets more scenes than it has items, so it is not padded with repeats. Leave it off when a scene may reuse material (a demo flow that revisits one screen).",
-      ),
     copy: z.string().optional().describe("How to write the words for this beat."),
   })
   .strict()

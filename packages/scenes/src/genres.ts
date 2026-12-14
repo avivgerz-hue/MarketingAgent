@@ -133,9 +133,7 @@ export function planGenre(
   const cap = (b: (typeof beats)[number]) => {
     const have = items[b.id];
     const fromItems =
-      b.distinct && have !== undefined && Number.isFinite(have)
-        ? Math.max(1, Math.floor(have))
-        : Infinity;
+      have !== undefined && Number.isFinite(have) ? Math.max(1, Math.floor(have)) : Infinity;
     return Math.min(b.maxScenes ?? Infinity, fromItems);
   };
   // Share the length by weight, then give what a capped beat cannot hold to the beats that can.
@@ -164,7 +162,7 @@ export function planGenre(
     const fitted = Math.max(wanted, Math.ceil(allocated / beat.seconds[1] - 1e-6));
     const count = Math.max(1, Math.min(fitted, cap(beat)));
     const have = items[beat.id];
-    if (beat.distinct && have !== undefined && count >= Math.floor(have) && fitted > count)
+    if (have !== undefined && count >= Math.floor(have) && fitted > count)
       notes.push(
         `${beat.id}: ${count} scene${count === 1 ? "" : "s"} for ${count} item${count === 1 ? "" : "s"} (the length asked for ${fitted}).`,
       );

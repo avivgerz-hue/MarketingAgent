@@ -27,8 +27,7 @@
       "share": [0.07, 0.14],
       "seconds": [3, 5],
       "maxScenes": 1,
-      "copy": "'How does a bank make money from your money?'",
-      "distinct": true
+      "copy": "'How does a bank make money from your money?'"
     },
     {
       "id": "concept",
@@ -37,8 +36,7 @@
       "templates": ["concept-card", "metaphor"],
       "share": [0.12, 0.2],
       "seconds": [4, 7],
-      "copy": "A ten year old could repeat it.",
-      "distinct": true
+      "copy": "A ten year old could repeat it."
     },
     {
       "id": "mechanism",
@@ -47,8 +45,7 @@
       "templates": ["diagram", "icon-grid"],
       "share": [0.3, 0.45],
       "seconds": [6, 12],
-      "copy": "Three to five steps. Each label two to four words.",
-      "distinct": true
+      "copy": "Three to five steps. Each label two to four words."
     },
     {
       "id": "example",
@@ -57,8 +54,7 @@
       "templates": ["comparison", "chart", "metaphor"],
       "share": [0.1, 0.2],
       "seconds": [4, 8],
-      "optional": true,
-      "distinct": true
+      "optional": true
     },
     {
       "id": "recap",
@@ -67,8 +63,7 @@
       "templates": ["recap"],
       "share": [0.08, 0.15],
       "seconds": [4, 7],
-      "maxScenes": 1,
-      "distinct": true
+      "maxScenes": 1
     },
     {
       "id": "next",
@@ -78,8 +73,7 @@
       "share": [0.05, 0.1],
       "seconds": [3, 4],
       "maxScenes": 1,
-      "optional": true,
-      "distinct": true
+      "optional": true
     }
   ],
   "shotTypes": [
