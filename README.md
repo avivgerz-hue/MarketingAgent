@@ -112,8 +112,8 @@ Check each project's current terms before you decide.
 ## How good is it, honestly
 
 We judge our own films with `marketingagent critique` on 48 briefs, and a change that lowers a brief's
-score fails CI. The mean MA Score is **67.5 out of 100** (best 91.9, worst 41.1). Vertical shorts are the weakest
-genre at 47.9, and whiteboard, comedy and title films the strongest. That score is a regression guard
+score fails CI. The mean MA Score is **84.7 out of 100** (best 95.3, worst 74.4). Vertical shorts (79.1), kinetic type
+(79.6) and logo stings (80.5) are the weakest genres, and comedy, whiteboard and code walkthrough films the strongest. That score is a regression guard
 we wrote, not proof that the films are good, and it cannot hear. Per genre results and the bad film museum (films we broke on purpose to
 prove the rules catch them) are on the [evals page](https://avivgerz-hue.github.io/marketingagent/evals.html).
 `docs/PERFORMANCE.md` lists what is slower than we want.

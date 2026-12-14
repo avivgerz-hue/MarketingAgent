@@ -14,6 +14,10 @@ Release notes for a tag are this file's section for that version (`node scripts/
 - A clip cache size limit with least recently used trimming, and `cache` to look at or empty it.
 - Contributor guides, issue and pull request templates, code of conduct, security policy and privacy statement.
 
+### Changed
+
+- Ratchet rounds R1 and R2: the mean MA Score over the 48 briefs rose from 67.5 to 84.7. Per pack techniques (lead and follow, an emphasis beat, text protection, breath, tidy exits, an eased camera), hold beats in long scenes, a contrast floor for text, a calmer retro synthwave light sweep and better vertical short and logo sting templates. A scene can turn the breath off with `choreography.breath: false`.
+
 ### Fixed
 
 - `diff` sheets no longer draw the newer version on both sides.

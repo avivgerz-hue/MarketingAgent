@@ -19,7 +19,7 @@ Things I care about:
 - 12 look-and-motion style packs and 11 genres (launch, explainer, app demo, kinetic type, logo sting,
   vertical short and more).
 
-Honest limits: our own quality score averages 67.5 over 48 test briefs, a 30 second master with motion
+Honest limits: our own quality score averages 84.7 over 48 test briefs, a 30 second master with motion
 blur takes about 8.5 minutes on a 4 core laptop, and it cannot hear its own audio, so sound is checked
 from measurements.
 

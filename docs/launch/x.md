@@ -14,7 +14,7 @@
 4. 12 style packs, 11 genres, same input gives the same frames, every dependency is permissively
    licensed.
 
-5. Honest numbers: 48 test briefs average 67.5 on our own score. A 30 second master with motion blur
+5. Honest numbers: 48 test briefs average 84.7 on our own score. A 30 second master with motion blur
    takes about 8.5 minutes on 4 CPU cores. It cannot listen, so it measures sound instead.
 
 6. MIT. https://github.com/avivgerz-hue/marketingagent

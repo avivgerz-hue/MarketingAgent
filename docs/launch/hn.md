@@ -23,11 +23,11 @@ What it is:
 - A critique command that draws strips, graphs and attention maps, because an agent cannot watch a video.
 
 What it is not, yet:
-- Our own eval (48 briefs, a score from our critique tool) averages 67.5 out of 100. The best brief
-  scores 91.9 and the worst 41.1. That is a regression guard for us, not proof that the films are good.
+- Our own eval (48 briefs, a score from our critique tool) averages 84.7 out of 100. The best brief
+  scores 95.3 and the worst 74.4. That is a regression guard for us, not proof that the films are good.
 - A 30 second master with motion blur takes about 8.5 minutes on 4 CPU cores. Without blur, about 3.
   Numbers are in docs/PERFORMANCE.md.
-- The agent installers are tested on Linux, and the Windows and macOS test suites pass in CI, but I have
+- Everything is tested on Linux. The Windows and macOS CI jobs are written but have not run yet, and I have
   not tested each agent's skill folder on a live install of every agent.
 - It cannot listen. Sound is judged from spectrograms and loudness numbers.
 
