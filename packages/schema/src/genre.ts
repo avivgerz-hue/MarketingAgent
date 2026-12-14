@@ -42,7 +42,7 @@ const Beat = z
       .boolean()
       .optional()
       .describe(
-        "A deliberate stillness (a logo holding on screen): the planner may stretch it to the end of its range even when the content is thin.",
+        "The scene is meant to carry time (a logo holding on screen, a trailer title): the planner may stretch it to the end of its range even when the content is thin.",
       ),
     maxScenes: z
       .number()

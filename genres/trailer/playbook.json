@@ -31,7 +31,8 @@
       "share": [0.08, 0.2],
       "seconds": [3, 8],
       "maxScenes": 1,
-      "copy": "One quiet line, or none."
+      "copy": "One quiet line, or none.",
+      "hold": true
     },
     {
       "id": "title-sequence",
@@ -42,7 +43,8 @@
       "seconds": [4, 11],
       "maxScenes": 1,
       "optional": true,
-      "copy": "Role and name. The most important name goes last."
+      "copy": "Role and name. The most important name goes last.",
+      "hold": true
     },
     {
       "id": "build",
@@ -69,7 +71,8 @@
       "templates": ["trailer-title-3d"],
       "share": [0.1, 0.22],
       "seconds": [4, 8],
-      "maxScenes": 1
+      "maxScenes": 1,
+      "hold": true
     },
     {
       "id": "stinger",
@@ -78,7 +81,8 @@
       "templates": ["trailer-stinger"],
       "share": [0.04, 0.1],
       "seconds": [1.8, 3.5],
-      "maxScenes": 1
+      "maxScenes": 1,
+      "hold": true
     },
     {
       "id": "end-card",
@@ -88,7 +92,8 @@
       "share": [0.03, 0.12],
       "seconds": [3, 9],
       "maxScenes": 1,
-      "optional": true
+      "optional": true,
+      "hold": true
     }
   ],
   "shotTypes": [

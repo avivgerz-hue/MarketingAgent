@@ -469,7 +469,8 @@ export function lintStructure(
   // Text laid over a picture (a screenshot, a photo, a 3D scene) is readable only on the frames
   // where the picture happens to be calm, unless something protects it: a plate between them, or
   // the pack's text protection glow.
-  const MEDIA = new Set(["image", "device", "demo", "illustration", "scene3d"]);
+  // A 3D world is the setting the type is composed for, not a picture it competes with.
+  const MEDIA = new Set(["image", "device", "demo", "illustration"]);
   const PLATES = new Set(["shape", "card", "callout"]);
   const protection = film.style.motion.techniques.protection;
   if (protection <= 0) {

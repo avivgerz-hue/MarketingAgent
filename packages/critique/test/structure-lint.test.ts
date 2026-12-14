@@ -95,6 +95,19 @@ describe("structure lint", () => {
     expect(find(lint(v), "no-hook")).toBeUndefined();
   });
 
+  it("text-over-media: a 3D world behind the type is the setting, not a picture", () => {
+    const world = {
+      id: "world",
+      component: "scene3d",
+      props: { objects: [{ id: "s", kind: "sphere", radius: 1 }] },
+      layout: { default: { x: 1, y: 1, w: 12, h: 12 } },
+    } as never;
+    const v = video([
+      { id: "a", duration: 5, layers: [bg, world, title("h", "Hello there", { at: 0.4 })] },
+    ]);
+    expect(find(lint(v), "text-over-media")).toBeUndefined();
+  });
+
   it("no-hook: a character on screen from the start is the hook", () => {
     const who = {
       id: "who",
