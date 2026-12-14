@@ -264,8 +264,15 @@ function planWithItems(brief, playbook, s) {
   return plan;
 }
 
+/** Genres whose stand-in agent writes only as many scenes as it has distinct content for. */
+const HONEST_GENRES = new Set(["vertical-short", "explainer"]);
+
 /** Builds the video.json for a brief. */
 export function buildVideo(brief, subjects = SUBJECTS, options = {}) {
+  // The honest stand-in (items, template rotation) is R1's work on the genres whose films were the
+  // weakest. The other genres keep the earlier stand-in until their own round.
+  if (options.legacy !== true && !HONEST_GENRES.has(brief.genre))
+    options = { ...options, legacy: true };
   const s = subjects[brief.subject];
   if (!s) throw new Error(`Unknown subject "${brief.subject}" in ${brief.id}.`);
   const playbook = loadGenre(brief.genre);
