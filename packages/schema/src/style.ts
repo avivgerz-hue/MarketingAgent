@@ -370,6 +370,27 @@ export const MotionPackSchema = z
       .strict()
       .default({ follow: 0, accentBeat: 1, protection: 0 })
       .describe("Professional techniques this pack applies by default (R1)."),
+    craft: z
+      .object({
+        breath: z
+          .number()
+          .min(1)
+          .max(1.12)
+          .describe(
+            "Breath: the scale a scene's lead element swells to, every couple of seconds, while the scene would otherwise hold perfectly still. 1 for none.",
+          ),
+        tidyExits: z
+          .boolean()
+          .describe("Tidy exits: an exit never starts before its entrance has finished."),
+        easeCamera: z
+          .boolean()
+          .describe(
+            "Eased camera: a camera move never runs at constant speed, a linear move is eased in and out.",
+          ),
+      })
+      .strict()
+      .default({ breath: 1, tidyExits: false, easeCamera: false })
+      .describe("Three more techniques a pack applies by default (R2)."),
     lint: z
       .object({
         maxConcurrent: z

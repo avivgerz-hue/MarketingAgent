@@ -97,3 +97,9 @@ user about anything marked **not built**, and offer the closest thing that works
 | --- | --- |
 | Planner stretch cap with `hold` beats; `holdBeats` in templates; contrast floor for accent and muted text; orphan shrink in the type engine | works |
 | Lint rules `repeated-copy`, `accent-overload`, `text-over-media`; pack techniques lead and follow, emphasis beat, text protection | works |
+
+## R2 additions (works)
+
+- Pack `craft`: breath, tidy exits, eased camera (see animation.md). Compiler 22.
+- `logo-outro` fits a short scene; logo stings use normal sound density; explainer chart scenes get 6 to 9 seconds.
+- `unsafe-zone` no longer counts a faint ground pattern as detail.

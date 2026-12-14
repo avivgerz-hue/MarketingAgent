@@ -143,7 +143,7 @@ const beatCard = defineTemplate({
           "shape",
           { kind: "ellipse", fill: solid ? "ground" : "accent" },
           {
-            layout: L(box(1, 2, 3, 2), box(1, 3, 1, 2), undefined, {
+            layout: L(box(1, 2, 3, 2), box(1, 3, 2, 2), undefined, {
               social: true,
               align: "start",
               valign: "center",
@@ -160,7 +160,7 @@ const beatCard = defineTemplate({
             "icon",
             { name: p.icon, color: solid ? "accent" : "ground", strokeWidth: 2.2 },
             {
-              layout: L(box(1, 2, 3, 2), box(1, 3, 1, 2), undefined, {
+              layout: L(box(1, 2, 3, 2), box(1, 3, 2, 2), undefined, {
                 social: true,
                 align: "center",
                 valign: "center",
@@ -184,7 +184,7 @@ const beatCard = defineTemplate({
             align: "center",
             fit: "fill",
             maxLines: 1,
-            layout: L(box(1, 2, 3, 2), box(1, 3, 1, 2), undefined, {
+            layout: L(box(1, 2, 3, 2), box(1, 3, 2, 2), undefined, {
               social: true,
               align: "center",
               valign: "center",
@@ -208,7 +208,7 @@ const beatCard = defineTemplate({
         maxLines: 5,
         layout: L(
           box(hasBadge ? 4 : 1, hasBadge ? 9 : 12, 3, p.support ? 5 : 7),
-          box(1, 12, hasBadge ? 3 : 1, p.support ? 3 : 5),
+          box(1, 12, hasBadge ? 4 : 2, p.support ? 3 : 5),
           undefined,
           { social: true, valign: "center" },
         ),
@@ -223,7 +223,7 @@ const beatCard = defineTemplate({
           color: ink.muted,
           fit: "fill",
           maxLines: 3,
-          layout: L(box(hasBadge ? 4 : 1, hasBadge ? 9 : 12, 8, 2), box(1, 12, 6, 2), undefined, {
+          layout: L(box(hasBadge ? 4 : 1, hasBadge ? 9 : 12, 8, 2), box(1, 12, 7, 2), undefined, {
             social: true,
             valign: "start",
           }),

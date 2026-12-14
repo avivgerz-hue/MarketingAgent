@@ -73,7 +73,7 @@ describe("choreographer", () => {
     for (const layer of scene?.layers.filter((l) => !l.background) ?? []) {
       expect(layer.animations.find((a) => a.slot === "in")?.at).toBe(0.5);
     }
-    expect(scene?.choreography).toBeUndefined();
+    expect(scene?.choreography?.decisions ?? []).toEqual([]);
   });
 
   it("order off keeps everything at the authored default", () => {

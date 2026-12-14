@@ -1068,3 +1068,41 @@ The eval's stand-in agent now runs `snap` for every genre, not only the ones tha
 not cut on the beat is still better with its cuts on the music's grid, and the critique measures it. Why: the planner
 changes made scenes longer, which moved cuts off the grid in genres that never snapped, and the cut-on-beat metric
 regressed for no reason a viewer would accept.
+
+### D123. Three more pack techniques: breath, tidy exits, eased camera (R2)
+
+Set per pack in `motion.json` under `craft`. Breath: a scene whose every element has landed and that would otherwise hold
+perfectly still swells its lead text to `breath` (1.02 to 1.04) every two seconds. It is marked as ambient, so it clears
+`frozen-frame` but does not count as something new for `dead-air`: a long scene with nothing to say is still reported.
+Tidy exits: an exit never starts before its entrance has finished (it moves the exit later when there is room, and the
+`animation-overlap` error stays for the case where there is none). Eased camera: an authored camera move that is fast and
+at constant speed is eased in and out. Packs that carry their own camera drift (cinematic dark, flat explainer and others)
+do not breathe. Compiler 21.
+
+### D124. A short outro adapts; a sting says less (R2)
+
+`logo-outro` now reads its scene's length: a short outro shortens its exit, brings the URL in sooner and lets it stay to
+the end, so nothing is still arriving when the logo leaves (the old outro ran its URL entrance past the end of a 0.9 s
+scene). The logo sting plays its sound effects at `normal` density, because a three second film cannot carry `rich`.
+The playbook's exit beat is 1.8 to 2.6 s. Explainer examples (charts) are capped at three scenes of 6 to 9 seconds, which is
+what reading ten chart words needs. The chart's source line uses the pack ink, because the muted color failed on the
+chart panel (3.6 to 1).
+
+### D125. The platform zone rule ignores faint ground texture (R2)
+
+`unsafe-zone` counted a dotted ground (neo brutalist) as detail under the apps' own interface, so every vertical short in
+that pack failed it. The edge test now needs a strong edge (0.5 of the luma range, was 0.25). Text and shapes are far above
+that; a ground pattern at half strength is below it. The museum film for the rule still fails.
+
+### D126. Tighter bar: exits and camera moves (R2)
+
+The quality bar now says an exit never overlaps its own entrance and a wide camera move is never constant speed. Both are
+already enforced (`animation-overlap` is an error, `linear-easing` a warning), and the compiler now repairs them for packs
+that set `craft.tidyExits` and `craft.easeCamera`, so a film that follows the bar no longer pays for it in lint warnings.
+
+### D127. Retro synthwave: a calmer sweep, a floor on every card (R2)
+
+The `light-sweep` transition lifted the outgoing scene to 140 percent brightness, which blew a headline out to white. It
+peaks at 120 percent now (compiler 23). A solid accent ground in a pack whose pattern is `horizon` also draws the floor, so
+hook and loop cards keep the pack's identity instead of reading as flat hot pink. Neo brutalist: `beat-card` content sits
+lower and centered in the frame (rows 2 to 7), because vertical cards used only the top third.

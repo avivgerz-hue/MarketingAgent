@@ -22,6 +22,8 @@ export interface TechniqueHint {
   follow?: { at: number; leader: string } | undefined;
   /** Emphasis beat: when the accent words swell, which words, and how far. */
   accent?: { at: number; duration: number; only: number[]; scale: number } | undefined;
+  /** Breath: when the lead element swells while the scene would otherwise hold still. */
+  breath?: { at: number[]; duration: number; scale: number } | undefined;
 }
 
 export interface TechniqueInput {
@@ -61,6 +63,11 @@ const TOGETHER = 0.1;
 const ACCENT_DURATION = 0.45;
 /** The most accent words a beat may lift: more than three and nothing stands out. */
 const ACCENT_MAX_WORDS = 3;
+/** Breath: seconds of stillness before the first swell, between swells, kept free at the end, and the length of one. */
+const BREATH_FIRST = 1.4;
+const BREATH_EVERY = 2;
+const BREATH_TAIL = 1.2;
+const BREATH_DURATION = 0.6;
 
 /** A hero element, by the same test the critic's focal-conflict rule uses. */
 export function isHeroInfo(info: LayerInfo, canvas: { width: number; height: number }): boolean {
@@ -161,6 +168,44 @@ export function applyTechniques(input: TechniqueInput): Map<string, TechniqueHin
       const until = plan.out ? plan.out.at : input.duration;
       if (at + ACCENT_DURATION + 0.3 > until) continue;
       hint(layer.id).accent = { at, duration: ACCENT_DURATION, only, scale: t.accentBeat };
+    }
+  }
+  // ---- breath ----------------------------------------------------------------------------------
+  const breath = input.style.motion.craft.breath;
+  if (breath > 1) {
+    let busyUntil = 0;
+    for (const plan of input.plans) {
+      const info = infoOf.get(plan.id);
+      if (!info || info.background || info.fixed) continue;
+      if (plan.in) busyUntil = Math.max(busyUntil, finish(plan.id, plan.in));
+      for (const a of plan.during ?? []) {
+        if (a.preset === "idle" || a.preset === "shader" || a.preset === "scene3d") continue;
+        busyUntil = Math.max(busyUntil, a.at + a.duration);
+      }
+    }
+    // The lead: the biggest line of text that is still on screen when the stillness starts.
+    const lead = input.authored
+      .filter((layer) => !layer.hidden && !layer.parent)
+      .map((layer) => ({ layer, info: infoOf.get(layer.id), plan: planOf.get(layer.id) }))
+      .filter(
+        (c) =>
+          c.info?.text &&
+          c.plan?.in &&
+          (c.layer.component === "title" || c.layer.component === "text") &&
+          !(c.layer.during ?? []).length &&
+          (!c.plan.out || c.plan.out.at > busyUntil + BREATH_FIRST),
+      )
+      .sort((a, b) => (b.info?.text?.sizePx ?? 0) - (a.info?.text?.sizePx ?? 0))[0];
+    if (lead) {
+      const until = (lead.plan?.out ? lead.plan.out.at : input.duration) - BREATH_TAIL;
+      const at: number[] = [];
+      for (let t = busyUntil + BREATH_FIRST; t <= until; t += BREATH_EVERY) {
+        at.push(Math.round(t * 1000) / 1000);
+      }
+      // A scene that does not hold still for a full beat needs no help.
+      if (at.length > 0 && busyUntil + BREATH_EVERY < input.duration - BREATH_TAIL) {
+        hint(lead.layer.id).breath = { at, duration: BREATH_DURATION, scale: breath };
+      }
     }
   }
   return out;

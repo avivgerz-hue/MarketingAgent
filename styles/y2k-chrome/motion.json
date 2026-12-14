@@ -151,6 +151,11 @@
     "accentBeat": 1.08,
     "protection": 0.7
   },
+  "craft": {
+    "breath": 1,
+    "tidyExits": true,
+    "easeCamera": true
+  },
   "lint": {
     "maxConcurrent": 6
   }

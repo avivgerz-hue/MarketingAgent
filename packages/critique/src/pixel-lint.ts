@@ -554,7 +554,7 @@ export function lintStills(
                 Math.abs((luma[i + 1] as number) - (luma[i - 1] as number)) +
                 Math.abs((luma[i + image.width] as number) - (luma[i - image.width] as number));
               n += 1;
-              if (g > 0.25) edges += 1;
+              if (g > 0.5) edges += 1;
             }
           }
           const density = n > 0 ? edges / n : 0;

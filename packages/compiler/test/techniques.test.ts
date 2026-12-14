@@ -103,3 +103,69 @@ describe("R1 techniques", () => {
     expect(html("swiss-minimal")).not.toContain("text-shadow:0 0 0.12em");
   });
 });
+
+describe("R2 craft: breath, tidy exits, eased camera", () => {
+  const still = (pack: string, extra = {}) =>
+    film([title("head", "A still headline", 0.2, 3, { id: "head" })], pack, {
+      duration: 8,
+      ...extra,
+    });
+  const bumps = (s: ReturnType<typeof scene>) =>
+    s?.layers.find((l) => l.id === "head")?.animations.filter((a) => a.preset === "bump") ?? [];
+
+  it("every pack states its craft", () => {
+    for (const id of ["swiss-minimal", "neo-brutalist", "terminal-code", "cinematic-dark"]) {
+      const craft = loadStylePack(id).motion.craft;
+      expect(craft.tidyExits).toBe(true);
+      expect(craft.breath).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("a scene that would hold still gets a swell on its lead, where the pack asks for it", () => {
+    expect(bumps(scene(still("neo-brutalist"))).length).toBeGreaterThan(1);
+    expect(bumps(scene(still("cinematic-dark"))).length).toBe(0);
+  });
+
+  it("a scene that keeps moving gets none", () => {
+    const busy = film(
+      [
+        title("head", "A moving headline", 0.2, 3, {
+          during: [
+            { preset: "bump", at: 2, duration: 0.5 },
+            { preset: "bump", at: 4, duration: 0.5 },
+            { preset: "bump", at: 6, duration: 0.5 },
+          ],
+        }),
+      ],
+      "neo-brutalist",
+      { duration: 8 },
+    );
+    expect(bumps(scene(busy)).length).toBe(3);
+  });
+
+  it("an exit never starts before its entrance has finished", () => {
+    const early = film(
+      [
+        title("head", "Leaves too early", 0.2, 3, {
+          in: { preset: "pop", at: 0.2, duration: 1.2 },
+          out: { preset: "fade", at: 0.6, duration: 0.4 },
+        }),
+      ],
+      "swiss-minimal",
+      { duration: 4 },
+    );
+    const s = scene(early);
+    const inn = entry(s, "head");
+    const out = s?.layers.find((l) => l.id === "head")?.animations.find((a) => a.slot === "out");
+    expect(out?.at ?? 0).toBeGreaterThanOrEqual((inn?.finish ?? 0) - 0.001);
+  });
+
+  it("a fast linear camera move is eased", () => {
+    const moved = film([title("head", "Camera move", 0.2, 3)], "swiss-minimal", {
+      duration: 4,
+      camera: { moves: [{ at: 0, duration: 1.2, to: { zoom: 1.3 }, ease: "drift" }] },
+    });
+    const move = scene(moved)?.camera[0];
+    expect(move?.ease).toBe("inOut");
+  });
+});

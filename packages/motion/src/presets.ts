@@ -116,6 +116,8 @@ export interface PlanAnimation {
   squash?: number | undefined;
   /** Degrees the unit leans back against its sideways speed. */
   drag?: number | undefined;
+  /** A quiet swell the pack adds so a held scene is not frozen: not something starting, not counted as activity. */
+  breath?: boolean | undefined;
   /** For idle: drift amplitude in canvas pixels. */
   amplitude?: number | undefined;
   /** The overlapping action this animation was given: seconds it lags its parent. For the critic. */

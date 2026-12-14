@@ -54,7 +54,7 @@
       "purpose": "A quick reverse of the reveal, or a cut to the film.",
       "templates": ["logo-outro"],
       "share": [0.08, 0.2],
-      "seconds": [0.5, 1],
+      "seconds": [1.8, 2.6],
       "maxScenes": 1,
       "optional": true
     }
@@ -97,7 +97,7 @@
     "bpm": [96, 124],
     "level": -8
   },
-  "sfx": "rich",
+  "sfx": "normal",
   "captions": {
     "default": "off"
   },

@@ -490,3 +490,16 @@ a punched word gets its reading time from its word count. Consequences for you:
   stretch it. Any other capped beat stretches at most the genre's dead air allowance plus 4.5 s.
 - Accent, second accent and muted text is mixed toward the pack ink until it reaches 6.2 to 1 on the pack's grounds
   (4.6 to 1 for accented words), so a label on a soft gradient stays readable. You do not set this.
+
+## Breath, tidy exits and eased camera (R2)
+
+Three techniques a pack applies without being asked, under `craft` in its `motion.json`.
+
+- **Breath** (`craft.breath`, 1 to 1.12): once everything in a scene has landed, the lead headline swells a few percent every
+  two seconds, so a held scene is not a frozen picture. Swiss minimal, neo brutalist, terminal code and whiteboard sketch
+  breathe; packs with a camera drift do not. It is quiet on purpose: it does not count as new activity, so `dead-air` still
+  asks for more content or a shorter scene.
+- **Tidy exits** (`craft.tidyExits`): an exit that would start before its entrance has finished is moved to just after it.
+- **Eased camera** (`craft.easeCamera`): a fast camera move at constant speed is eased in and out.
+
+Turn breath off for one scene with `"choreography": { "order": "off" }`.

@@ -374,12 +374,12 @@ export function applyTransition(tl: Timeline, plan: TransitionPlan): void {
       tl.fromTo(
         from,
         { filter: "brightness(1)" },
-        { filter: "brightness(1.4)" },
+        { filter: "brightness(1.2)" },
         { at, duration: cross - at, ease: resolveEase("in") },
       );
       tl.fromTo(
         to,
-        { filter: "brightness(1.4)" },
+        { filter: "brightness(1.2)" },
         { filter: "brightness(1)" },
         { at: cross, duration: at + duration - cross, ease: resolveEase("out") },
       );

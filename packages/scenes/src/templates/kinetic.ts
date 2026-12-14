@@ -484,9 +484,16 @@ const statementReveal = defineTemplate({
     })
     .strict(),
   example: { text: "Every **frame** is a pure function of **time**.", stagger: 0.14 },
-  expand(p) {
+  expand(p, scene) {
     const ink = inkOn(p.tone);
     const align = p.align ?? "left";
+    // A statement that has landed and is held for a long time swells once or twice, so the beat
+    // does not go still while the music goes on.
+    const start = typeof p.at === "number" ? p.at : 0.2;
+    const landed = start + (p.stagger ?? 0.12) * p.text.split(/\s+/).length + 0.5;
+    const beats = holdBeats(scene.seconds, landed + 1.2, 2.4).filter(
+      () => (scene.seconds ?? 0) > 4.8,
+    );
     return {
       layers: [
         background(p.tone),
@@ -504,6 +511,9 @@ const statementReveal = defineTemplate({
             stagger: p.stagger ?? 0.12,
             duration: 0.5,
           }),
+          ...(beats.length > 0
+            ? { during: beats.map((at) => anim("bump", at, { duration: 0.35, scale: 1.03 })) }
+            : {}),
         }),
       ],
     };

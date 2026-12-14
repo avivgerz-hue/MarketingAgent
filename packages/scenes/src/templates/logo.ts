@@ -361,10 +361,14 @@ const logoOutro = defineTemplate({
     url: "orbit.app",
     tone: "ground",
   },
-  expand(p) {
+  expand(p, scene) {
     const ink = inkOn(p.tone);
-    const leave = p.leave ?? 0.9;
+    // A short outro (a three second sting) shortens its exit and brings the URL in sooner, so
+    // nothing is still arriving when it leaves.
+    const length = scene.seconds ?? 5;
+    const leave = Math.min(p.leave ?? 0.9, Math.max(0.4, length * 0.4));
     const exitAt: LocalTime = { fromEnd: leave + 0.05 };
+    const urlAt = Math.max(0.3, Math.min(0.7, length - leave - 0.05 - 0.6));
     const hasMark = Boolean(p.d || p.src);
     const out: Animation =
       !hasMark && (p.style === "stroke" || p.style === "assemble" || p.style === "mask")
@@ -430,8 +434,8 @@ const logoOutro = defineTemplate({
           fit: "fill",
           maxLines: 1,
           layout: L(box(3, 8, 9, 2), box(1, 12, 9, 1), undefined, { valign: "center" }),
-          in: enter(0.7),
-          out: anim("fade", exitAt, { duration: 0.4, unit: "lines" }),
+          in: enter(urlAt),
+          ...(length >= 2 ? { out: anim("fade", exitAt, { duration: 0.4, unit: "lines" }) } : {}),
         }),
       );
     }

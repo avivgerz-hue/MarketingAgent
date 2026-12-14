@@ -230,7 +230,7 @@ const chart = defineTemplate({
       layers.push(
         text("source", `Source: ${p.source}`, {
           role: "caption",
-          color: ink.muted,
+          color: ink.color,
           maxLines: 1,
           layout: L(box(1, 12, 12, 1), box(1, 12, 12, 1), undefined, { valign: "end" }),
           in: enter(0.8),

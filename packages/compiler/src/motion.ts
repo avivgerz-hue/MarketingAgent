@@ -198,6 +198,7 @@ function summarize(
     // anything, so it is not counted as something starting or something moving.
     ambient:
       AMBIENT_PRESETS.has(anim.preset) ||
+      anim.breath === true ||
       (slot === "during" && anim.preset === "tween" && anim.duration >= 1.5),
   };
 }

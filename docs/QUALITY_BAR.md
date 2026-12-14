@@ -13,6 +13,9 @@ standard does not depend on anyone remembering it.
 - **One idea per beat.** A scene carries one message. If the script needs "and" twice, split it.
 - **Entrances are quick, exits are quicker.** Entrance motion lasts 0.25 to 0.9 s. Exits last 60
   to 70 percent of the entrance. Nothing eases in for more than 1.2 s.
+- **An exit never overlaps its own entrance.** An element starts to leave only after it has finished
+  arriving, and a camera move that is longer than a second and wider than 12 percent is eased, never
+  constant speed.
 - **Stagger, do not unison.** Several items entering together are offset by 30 to 80 ms each, and
   a stagger never adds more than 0.6 s in total.
 - **Cut on the beat.** With music, scene cuts land within 80 ms of a beat. With voice only, cuts

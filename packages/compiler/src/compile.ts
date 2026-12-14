@@ -65,7 +65,7 @@ import type {
 } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 20;
+export const COMPILER_VERSION = 23;
 
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
@@ -284,6 +284,21 @@ function compileScene(
           only: accent.only,
           scale: accent.scale,
         });
+      }
+      // Breath: the lead element swells a little while the whole scene would otherwise hold still.
+      const breath = hint?.technique?.breath;
+      if (breath) {
+        for (const at of breath.at) {
+          during.push({
+            preset: "bump",
+            at,
+            duration: breath.duration,
+            ease: style.motion.ease.move,
+            unit: "block",
+            scale: breath.scale,
+            breath: true,
+          });
+        }
       }
       // A magic move: the object travels on a layer of its own while this one is out of the way.
       const hideFrom = magic?.hideFrom?.get(layer.id);
@@ -504,6 +519,13 @@ function compileScene(
       for (const anim of [animIn, animOut, ...during]) {
         if (anim && MOVING_PRESETS.has(anim.preset)) {
           moving.push([anim.at, finishTime(anim, countOf(anim.unit))]);
+        }
+      }
+      // Tidy exits: a pack that asks for it never starts an exit before the entrance has finished.
+      if (style.motion.craft.tidyExits && animIn && animOut) {
+        const done = Math.round(finishTime(animIn, countOf(animIn.unit)) * 1000) / 1000;
+        if (done > animOut.at + 0.001 && done + animOut.duration <= timing.duration + 0.02) {
+          animOut = { ...animOut, at: done };
         }
       }
       if (animIn && animOut && finishTime(animIn, countOf(animIn.unit)) > animOut.at + 0.001) {
@@ -825,7 +847,14 @@ function compileScene(
         ]),
         duration: move.duration,
         to: move.to,
-        ease: move.ease ?? style.motion.ease.move,
+        ease:
+          style.motion.craft.easeCamera &&
+          scene.camera &&
+          move.ease === "drift" &&
+          (Math.abs((move.to?.zoom ?? 1) - 1) > 0.12 ||
+            (move.duration < 2 && Math.abs((move.to?.zoom ?? 1) - 1) > 0.04))
+            ? "inOut"
+            : (move.ease ?? style.motion.ease.move),
         ...("focus" in move && move.focus ? { focus: move.focus } : {}),
       }));
       plan.camera = {

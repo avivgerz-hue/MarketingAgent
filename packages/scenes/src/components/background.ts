@@ -138,7 +138,7 @@ export function buildBackground(layer: BackgroundLayer, ctx: BuildContext): Buil
     : `background:${base}`;
   const shade = style.mode === "dark" ? mixWithBlack(base, 0.5) : mixWithBlack(base, 0.22);
   const pattern =
-    kind === "pack"
+    kind === "pack" || (kind === "solid" && style.ground.pattern === "horizon")
       ? patternLayers(
           style.ground.pattern,
           style,

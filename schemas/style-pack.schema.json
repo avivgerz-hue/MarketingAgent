@@ -2765,6 +2765,37 @@
           ],
           "additionalProperties": false
         },
+        "craft": {
+          "default": {
+            "breath": 1,
+            "tidyExits": false,
+            "easeCamera": false
+          },
+          "description": "Three more techniques a pack applies by default (R2).",
+          "type": "object",
+          "properties": {
+            "breath": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1.12,
+              "description": "Breath: the scale a scene's lead element swells to, every couple of seconds, while the scene would otherwise hold perfectly still. 1 for none."
+            },
+            "tidyExits": {
+              "type": "boolean",
+              "description": "Tidy exits: an exit never starts before its entrance has finished."
+            },
+            "easeCamera": {
+              "type": "boolean",
+              "description": "Eased camera: a camera move never runs at constant speed, a linear move is eased in and out."
+            }
+          },
+          "required": [
+            "breath",
+            "tidyExits",
+            "easeCamera"
+          ],
+          "additionalProperties": false
+        },
         "lint": {
           "default": {
             "maxConcurrent": 4

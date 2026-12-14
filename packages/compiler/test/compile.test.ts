@@ -175,7 +175,10 @@ describe("diagnostics", () => {
   it("reports animation timing mistakes", () => {
     const clash = film();
     const headline = clash.scenes[0]?.layers?.[1] as Extract<Layer, { component: "title" }>;
+    // A short exit is moved to after the entrance (tidy exits); one that cannot move is reported.
     headline.out = { preset: "rise", at: 0.3, duration: 0.4 };
+    expect(codes(clash)).not.toContain("animation-overlap");
+    headline.out = { preset: "rise", at: 0.3, duration: 3.9 };
     expect(codes(clash)).toContain("animation-overlap");
     const past = film();
     (past.scenes[0]?.layers?.[1] as Extract<Layer, { component: "title" }>).in = {
