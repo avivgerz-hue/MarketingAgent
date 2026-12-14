@@ -291,7 +291,7 @@ const bigNumber = defineTemplate({
           social: true,
           valign: "center",
         }),
-        during: holdBeats(scene.seconds, 3.4).map((at) =>
+        during: holdBeats(scene.seconds, 2.8, 2).map((at) =>
           anim("bump", at, { duration: 0.6, scale: 1.04 }),
         ),
         in: anim("count", 0.1, {

@@ -25,7 +25,7 @@
       "purpose": "State the job to be done, as the user would say it.",
       "templates": ["hero-title", "problem-statement"],
       "share": [0.06, 0.12],
-      "seconds": [2.5, 4],
+      "seconds": [4, 5],
       "maxScenes": 1,
       "copy": "'Schedule a team meeting in ten seconds.'"
     },

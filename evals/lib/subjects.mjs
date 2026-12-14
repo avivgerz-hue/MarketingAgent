@@ -254,7 +254,7 @@ export const SUBJECTS = {
     bigNumber: {
       value: 2400000,
       prefix: "$",
-      label: "collected for freelancers last month",
+      label: "collected last month",
       change: { text: "+22% vs last month", direction: "up" },
       context: "Across 9,000 independent businesses.",
     },
@@ -946,8 +946,8 @@ Object.assign(SUBJECTS.pulsebeat, {
   ],
   insights: [
     {
-      statement: "Users feel the **slowest** request, not the average.",
-      detail: "That is why Pulsebeat sorts by p99, not by the mean.",
+      statement: "Users feel the **slowest** request.",
+      detail: "So Pulsebeat sorts by p99.",
       icon: "target",
     },
   ],
@@ -1070,8 +1070,8 @@ Object.assign(SUBJECTS.northwind, {
   ],
   insights: [
     {
-      statement: "Downtime costs more than **storage** ever will.",
-      detail: "An hour down outweighs a year of backups for most teams.",
+      statement: "Downtime costs more than **storage**.",
+      detail: "An hour down outweighs a year of backups.",
       icon: "clock",
     },
   ],

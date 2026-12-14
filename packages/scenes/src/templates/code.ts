@@ -207,7 +207,7 @@ const codeBlock = defineTemplate({
       (m, s) => (typeof s.at === "number" ? Math.max(m, s.at) : m),
       1.5,
     );
-    for (const beat of holdBeats(scene.seconds, lastStep + 2.4))
+    for (const beat of holdBeats(scene.seconds, lastStep + 1.6, 2))
       during.push(anim("bump", beat, { duration: 0.6, scale: 1.015 }));
     const notes = focus.filter((f) => f.note);
     layers.push(
@@ -451,6 +451,10 @@ const terminalRun = defineTemplate({
             { align: "center", valign: "center" },
           ),
           in: anim("type", 0.6, { unit: "chars", times: charTimes, duration: 0.01 }),
+          // Once everything is typed the window keeps breathing until the scene ends.
+          during: holdBeats(scene.seconds, t + 0.8, 2, 1.2).map((at) =>
+            anim("bump", at, { duration: 0.6, scale: 1.015 }),
+          ),
         },
       ),
     );
