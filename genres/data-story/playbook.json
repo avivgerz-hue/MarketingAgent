@@ -34,7 +34,7 @@
       "purpose": "The main chart, with the one thing to see highlighted.",
       "templates": ["chart"],
       "share": [0.25, 0.4],
-      "seconds": [6, 10]
+      "seconds": [7.5, 10]
     },
     {
       "id": "turn",

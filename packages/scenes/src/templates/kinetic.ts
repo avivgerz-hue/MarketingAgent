@@ -300,7 +300,7 @@ const splitScreen = defineTemplate({
     right: { text: "**Fast**", tone: "accent" },
     versus: "vs",
   },
-  expand(p) {
+  expand(p, scene) {
     const fillOf = (t: string | undefined, fallback: "accent" | "ink") => t ?? fallback;
     const onTone = (t: string) => (t === "surface" ? "ink" : "ground");
     const lt = fillOf(p.left.tone, "ink");
@@ -345,6 +345,9 @@ const splitScreen = defineTemplate({
           overlap: true,
         }),
         in: enter(0.5),
+        during: holdBeats(scene.seconds, 2.2).map((at) =>
+          anim("bump", at, { duration: 0.6, scale: 1.04 }),
+        ),
       }),
       title("right-text", p.right.text, {
         role: "display",
@@ -360,6 +363,9 @@ const splitScreen = defineTemplate({
           overlap: true,
         }),
         in: enter(0.8),
+        during: holdBeats(scene.seconds, 3.1).map((at) =>
+          anim("bump", at, { duration: 0.6, scale: 1.04 }),
+        ),
       }),
     ];
     if (p.versus) {

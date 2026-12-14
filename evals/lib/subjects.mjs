@@ -11,7 +11,15 @@ export const SUBJECTS = {
     tagline: "Wake up to light.",
     trailer: {
       open: "Mornings begin in darkness.",
-      cards: ["Dark gives way", "slowly", "Then all at once", "Every morning", "Begins in light"],
+      cards: [
+        "Dark gives way",
+        "slowly",
+        "Then all at once",
+        "Every morning",
+        "Begins in light",
+        "Quiet first",
+        "Then gold",
+      ],
       title: "LUMEN",
       tagline: "Wake up to light",
       stinger: "Spring 2027",
@@ -131,7 +139,7 @@ export const SUBJECTS = {
       points: ["Slot tasks", "Protect focus", "Delegate haggling"],
     },
     kinetic: {
-      statement: "Your **week** is a **puzzle**.",
+      statement: "Your **week**, solved.",
       lines: ["Plan", "less", "do more"],
       words: ["Calm", "Fitted", "Yours"],
       swap: {
@@ -169,7 +177,7 @@ export const SUBJECTS = {
       headline: "Book a slot in **three lines**",
       code: 'import { tessera } from "tessera";\n\nconst slot = await tessera.bestSlot(team, 30);\nawait tessera.book(slot);',
       focus: [
-        { lines: [[3, 3]], at: 1.4, note: "Ask for the best slot" },
+        { lines: [[3, 3]], at: 1.4, note: "Best slot first" },
         { lines: [[4, 4]], at: 2.8, note: "Book it" },
       ],
       diff: " async function book(team) {\n-  const slot = team[0].freeSlots[0];\n+  const slot = await tessera.bestSlot(team, 30);\n   return tessera.book(slot);\n }",
@@ -288,7 +296,7 @@ export const SUBJECTS = {
       points: ["Invoice instantly", "Remind politely", "Watch dashboards"],
     },
     kinetic: {
-      statement: "Chasing **payments** is not your **job**.",
+      statement: "Chasing is not **work**.",
       lines: ["Send", "it", "get paid"],
       words: ["Paid", "On time", "Calm"],
       swap: {
@@ -449,7 +457,7 @@ export const SUBJECTS = {
       points: ["Measure medians", "Trace slow ones", "Fix causes"],
     },
     kinetic: {
-      statement: "Every **millisecond** is a **choice**.",
+      statement: "Every **millisecond** counts.",
       lines: ["Find", "the slow", "part"],
       words: ["Fast", "Clear", "Fixed"],
       swap: {
@@ -601,7 +609,7 @@ export const SUBJECTS = {
       points: ["Check soil", "Match light", "Plan watering"],
     },
     kinetic: {
-      statement: "Plants **thrive** when you **plan**.",
+      statement: "Plants **thrive** on plans.",
       lines: ["Water", "when", "needed"],
       words: ["Green", "Calm", "Alive"],
       swap: {
@@ -755,7 +763,7 @@ export const SUBJECTS = {
       points: ["Test restores", "Hold keys", "Keep copies"],
     },
     kinetic: {
-      statement: "Every **backup** is a **promise**.",
+      statement: "Backups are **promises**.",
       lines: ["Back", "it", "up"],
       words: ["Safe", "Fast", "Yours"],
       swap: {
@@ -790,7 +798,7 @@ export const SUBJECTS = {
       headline: "Restore in **one command**",
       code: 'vault restore --at "2025-03-01 09:00" \\\n  --to ./recovered\nvault verify ./recovered',
       focus: [
-        { lines: [[1, 2]], at: 1.4, note: "Pick a point in time" },
+        { lines: [[1, 2]], at: 1.4, note: "Pick a time" },
         { lines: [[3, 3]], at: 3, note: "Check it matches" },
       ],
       diff: " vault backup --encrypt\n-vault backup --keys-in-cloud\n+vault backup --keys-local",
@@ -982,13 +990,13 @@ Object.assign(SUBJECTS.pulsebeat.code, {
       code: '[alerts.checkout]\nowner = "payments-team"\np99_ms = 200\nsuggest_fix = true',
       focus: [
         { lines: [[2, 2]], at: 1.4, note: "One owner per route" },
-        { lines: [[3, 4]], at: 3, note: "A limit and a suggested fix" },
+        { lines: [[3, 4]], at: 3, note: "Limit and fix" },
       ],
     },
   ],
 });
 Object.assign(SUBJECTS.pulsebeat.kinetic, {
-  statements: ["The **slowest** request is the one they **remember**."],
+  statements: ["The **slowest** request **wins**."],
   stacks: [["Trace", "it.", "Fix it."]],
   punches: [["Measure", "Trace", "Fix"]],
 });
@@ -1083,7 +1091,7 @@ Object.assign(SUBJECTS.northwind.code, {
       headline: "Test it **every week**",
       code: 'vault schedule --dry-run \\\n  --every "mon 03:00"\nvault report --last',
       focus: [
-        { lines: [[1, 2]], at: 1.4, note: "A restore nobody waits for" },
+        { lines: [[1, 2]], at: 1.4, note: "No waiting" },
         { lines: [[3, 3]], at: 3, note: "Proof it worked" },
       ],
     },
@@ -1109,7 +1117,7 @@ Object.assign(SUBJECTS.pulsebeat.code, {
       headline: "Sample the **slow ones** only",
       code: "from pulsebeat import sample\n\nsample.slowest(percent=1)\nsample.keep(days=14)",
       focus: [
-        { lines: [[3, 3]], at: 1.4, note: "Keep only the slowest one percent" },
+        { lines: [[3, 3]], at: 1.4, note: "Slowest one percent" },
         { lines: [[4, 4]], at: 2.8, note: "Two weeks of history" },
       ],
     },
@@ -1119,8 +1127,8 @@ Object.assign(SUBJECTS.pulsebeat.code, {
       headline: "Tag a route with its **owner**",
       code: '@trace(owner="payments")\ndef refund(order):\n    return gateway.refund(order)',
       focus: [
-        { lines: [[1, 1]], at: 1.4, note: "The alert goes to payments" },
-        { lines: [[2, 3]], at: 2.8, note: "The code stays as it was" },
+        { lines: [[1, 1]], at: 1.4, note: "Alert goes out" },
+        { lines: [[2, 3]], at: 2.8, note: "Code unchanged" },
       ],
     },
     {
@@ -1130,7 +1138,7 @@ Object.assign(SUBJECTS.pulsebeat.code, {
       code: "pulsebeat gate --route /checkout \\\n  --p99 200\necho $?",
       focus: [
         { lines: [[1, 2]], at: 1.4, note: "A limit in milliseconds" },
-        { lines: [[3, 3]], at: 3, note: "A non zero exit stops the deploy" },
+        { lines: [[3, 3]], at: 3, note: "Failure stops deploys" },
       ],
     },
     {
@@ -1195,8 +1203,8 @@ Object.assign(SUBJECTS.northwind.code, {
       headline: "Run a **restore drill**",
       code: "vault drill --sandbox\nvault drill --report",
       focus: [
-        { lines: [[1, 1]], at: 1.4, note: "A copy, never your live data" },
-        { lines: [[2, 2]], at: 3, note: "A report you can file" },
+        { lines: [[1, 1]], at: 1.4, note: "A copy, never live" },
+        { lines: [[2, 2]], at: 3, note: "A fileable report" },
       ],
     },
   ],
@@ -1210,7 +1218,7 @@ Object.assign(SUBJECTS.ledgerly.code, {
       code: 'ledgerly.remind(invoice, {\n  days: [3, 7, 14],\n  tone: "friendly",\n});',
       focus: [
         { lines: [[2, 2]], at: 1.4, note: "Three nudges" },
-        { lines: [[3, 3]], at: 3, note: "Firm only at the end" },
+        { lines: [[3, 3]], at: 3, note: "Firm at the end" },
       ],
     },
   ],
@@ -1223,8 +1231,8 @@ Object.assign(SUBJECTS.fernly.code, {
       headline: "Water by the **calendar**",
       code: 'const plan = fernly.week(home);\nplan.skip("cactus");\nplan.send();',
       focus: [
-        { lines: [[1, 1]], at: 1.4, note: "One plan for the week" },
-        { lines: [[2, 3]], at: 2.8, note: "Skip what is fine, send the rest" },
+        { lines: [[1, 1]], at: 1.4, note: "One weekly plan" },
+        { lines: [[2, 3]], at: 2.8, note: "Send only the rest" },
       ],
     },
   ],
@@ -1258,7 +1266,7 @@ Object.assign(SUBJECTS.pulsebeat.code, {
       code: 'from pulsebeat import baseline\n\nbaseline.set("checkout", days=7)\nbaseline.alert(over=1.5)',
       focus: [
         { lines: [[3, 3]], at: 1.4, note: "A week of normal" },
-        { lines: [[4, 4]], at: 2.8, note: "Alert at one and a half times" },
+        { lines: [[4, 4]], at: 2.8, note: "Alert at 1.5 times" },
       ],
     },
     {
@@ -1268,7 +1276,7 @@ Object.assign(SUBJECTS.pulsebeat.code, {
       code: "pulsebeat mute nightly-report \\\n  --until friday\npulsebeat list --muted",
       focus: [
         { lines: [[1, 2]], at: 1.4, note: "Quiet until Friday" },
-        { lines: [[3, 3]], at: 3, note: "Nothing is hidden for good" },
+        { lines: [[3, 3]], at: 3, note: "Nothing hidden" },
       ],
     },
   ],
@@ -1283,7 +1291,7 @@ Object.assign(SUBJECTS.northwind.code, {
       code: "vault verify --all\nvault verify --report ./proof.pdf",
       focus: [
         { lines: [[1, 1]], at: 1.4, note: "Every backup, checked" },
-        { lines: [[2, 2]], at: 3, note: "A report for the auditor" },
+        { lines: [[2, 2]], at: 3, note: "Auditor report" },
       ],
     },
   ],
@@ -1349,7 +1357,7 @@ Object.assign(SUBJECTS.pulsebeat.code, {
       code: 'from pulsebeat import cost\n\ncost.of("select-orders")\ncost.per_day()',
       focus: [
         { lines: [[3, 3]], at: 1.4, note: "What one query costs" },
-        { lines: [[4, 4]], at: 2.8, note: "Multiplied by a day of traffic" },
+        { lines: [[4, 4]], at: 2.8, note: "Times a day" },
       ],
     },
   ],

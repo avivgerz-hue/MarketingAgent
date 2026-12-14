@@ -202,6 +202,13 @@ const codeBlock = defineTemplate({
           ease: "out",
         });
     });
+    // After the last step the code keeps breathing, so a long scene never goes still.
+    const lastStep = focus.reduce(
+      (m, s) => (typeof s.at === "number" ? Math.max(m, s.at) : m),
+      1.5,
+    );
+    for (const beat of holdBeats(scene.seconds, lastStep + 2.4))
+      during.push(anim("bump", beat, { duration: 0.6, scale: 1.015 }));
     const notes = focus.filter((f) => f.note);
     layers.push(
       layer(
