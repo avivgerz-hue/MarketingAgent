@@ -464,3 +464,38 @@ What did not work or is still weak:
 
 Next target: the four vertical shorts, explainer-pulsebeat, kinetic-type-pulsebeat (60.3) and logo-sting briefs (about 68).
 
+
+### R2 (2026-12-14)
+
+Mean MA Score over the 46 briefs: 82.7 to 84.7. No brief regressed against the R1 baseline; `evals/baseline.json` is the new one.
+
+| Brief | Before | After |
+| --- | --- | --- |
+| kinetic-type-pulsebeat | 60.3 | 75.8 |
+| vertical-short-northwind | 61.2 | 78.3 |
+| explainer-pulsebeat | 64.8 | 82.0 |
+| logo-sting-northwind | 67.9 | 79.8 |
+| logo-sting-pulsebeat | 69.3 | 80.9 |
+
+Also better: logo-sting-fernly 70.9 to 78.5, vertical-short-tessera 69.6 to 77.5, vertical-short-pulsebeat 77.2 to 78.2.
+
+Three new techniques per pack, under `craft` in `motion.json` (D123): breath (a scene that has everything on screen swells its
+lead text every two seconds, marked ambient), tidy exits (an exit never starts before its entrance ends) and eased camera
+(a fast constant speed camera move is eased). Other root causes (D124, D125, D127): a short logo outro adapts its exit and URL
+to its length, the logo sting plays at normal sound density, explainer examples are capped at three scenes, chart source text
+uses the pack ink, the platform zone rule ignores a faint ground texture, the retro synthwave light sweep peaks at 120 percent
+brightness (was 140) and its solid accent cards draw the floor. Neo brutalist vertical cards are centered in the frame. The bar
+gained a rule about exits and camera speed (D126). Compiler version is 23.
+
+What did not work or is still weak:
+
+- No before and after sheets or per technique still strips were made for the two design pass packs (neo brutalist, retro
+  synthwave); the changes are described in D127 but only checked by the eval and by looking at sheets during the work.
+- The R2 video shows three of the five films: the R1 renders of the two logo sting briefs were not kept.
+- The kinetic and logo sting energy metrics are still fragile: a bump a few tenths of a second off moves them.
+- The final stage of the full eval crashed once because the eval copy lacked `examples/`; the baseline had already been
+  written. A second full run was stopped on purpose (two runs shared one work folder).
+- `r2-preview` could not be created (release writes are refused in this session type). CI cannot start (GitHub billing).
+
+Next target: vertical-short-ledgerly, vertical-short-pulsebeat and vertical-short-tessera (all under 80), and the message
+sub-score (mean 74.8), which is the weakest across the set.

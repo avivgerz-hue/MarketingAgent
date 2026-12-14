@@ -40,7 +40,7 @@
     "truePeakDb": -1.3,
     "captionDriftMs": null,
     "cutOnBeatMs": 16.6,
-    "renderSecPerFilmSec": 0.73
+    "renderSecPerFilmSec": 0.729
    },
    "expectFailures": 0,
    "findings": {},
@@ -102,7 +102,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 7.7,
-    "renderSecPerFilmSec": 0.412
+    "renderSecPerFilmSec": 0.398
    },
    "expectFailures": 0,
    "findings": {},
@@ -133,7 +133,7 @@
     "truePeakDb": -1.3,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.8,
-    "renderSecPerFilmSec": 0.614
+    "renderSecPerFilmSec": 0.59
    },
    "expectFailures": 0,
    "findings": {
@@ -166,7 +166,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 11,
-    "renderSecPerFilmSec": 0.397
+    "renderSecPerFilmSec": 0.373
    },
    "expectFailures": 0,
    "findings": {},
@@ -197,7 +197,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 0.704
+    "renderSecPerFilmSec": 0.613
    },
    "expectFailures": 0,
    "findings": {
@@ -230,7 +230,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 3.8,
-    "renderSecPerFilmSec": 0.674
+    "renderSecPerFilmSec": 0.675
    },
    "expectFailures": 0,
    "findings": {
@@ -264,14 +264,14 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 9.9,
-    "renderSecPerFilmSec": 0.526
+    "renderSecPerFilmSec": 0.508
    },
    "expectFailures": 0,
    "findings": {},
    "durationSec": 60
   },
   "code-walkthrough-northwind": {
-   "score": 89.1,
+   "score": 90.4,
    "subscores": {
     "hook": 80,
     "message": 95.8,
@@ -282,7 +282,7 @@
     "checkErrors": 0,
     "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 1,
+    "lintWarnings": 0,
     "readingMargin": 1.16,
     "minContrast": 6.12,
     "linearShare": 0,
@@ -295,12 +295,10 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.7,
-    "renderSecPerFilmSec": 0.346
+    "renderSecPerFilmSec": 0.351
    },
    "expectFailures": 0,
-   "findings": {
-    "frozen-frame:warning": 1
-   },
+   "findings": {},
    "durationSec": 87
   },
   "code-walkthrough-pulsebeat": {
@@ -328,7 +326,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.3,
-    "renderSecPerFilmSec": 0.314
+    "renderSecPerFilmSec": 0.315
    },
    "expectFailures": 0,
    "findings": {},
@@ -359,7 +357,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 12.2,
-    "renderSecPerFilmSec": 0.553
+    "renderSecPerFilmSec": 0.495
    },
    "expectFailures": 0,
    "findings": {},
@@ -390,7 +388,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.4,
-    "renderSecPerFilmSec": 0.694
+    "renderSecPerFilmSec": 0.633
    },
    "expectFailures": 0,
    "findings": {
@@ -399,7 +397,7 @@
    "durationSec": 20.2
   },
   "data-story-fernly": {
-   "score": 84.2,
+   "score": 85.1,
    "subscores": {
     "hook": 80,
     "message": 86.2,
@@ -412,7 +410,7 @@
     "lintErrors": 0,
     "lintWarnings": 0,
     "readingMargin": 0.841,
-    "minContrast": 6.28,
+    "minContrast": 6.64,
     "linearShare": 0,
     "maxSimultaneous": 2,
     "peakConcurrent": 3,
@@ -423,7 +421,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 25.6,
-    "renderSecPerFilmSec": 0.695
+    "renderSecPerFilmSec": 0.693
    },
    "expectFailures": 0,
    "findings": {
@@ -456,7 +454,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 7.4,
-    "renderSecPerFilmSec": 0.683
+    "renderSecPerFilmSec": 0.673
    },
    "expectFailures": 0,
    "findings": {},
@@ -487,7 +485,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 2.4,
-    "renderSecPerFilmSec": 0.434
+    "renderSecPerFilmSec": 0.437
    },
    "expectFailures": 0,
    "findings": {
@@ -496,7 +494,7 @@
    "durationSec": 55
   },
   "data-story-pulsebeat": {
-   "score": 89.2,
+   "score": 89.9,
    "subscores": {
     "hook": 80,
     "message": 42.7,
@@ -509,7 +507,7 @@
     "lintErrors": 0,
     "lintWarnings": 0,
     "readingMargin": 0.989,
-    "minContrast": 6.44,
+    "minContrast": 6.67,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 4,
@@ -520,7 +518,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 10.1,
-    "renderSecPerFilmSec": 0.409
+    "renderSecPerFilmSec": 0.41
    },
    "expectFailures": 0,
    "findings": {
@@ -529,7 +527,7 @@
    "durationSec": 85.1
   },
   "data-story-tessera": {
-   "score": 86,
+   "score": 86.3,
    "subscores": {
     "hook": 80,
     "message": 88.6,
@@ -542,7 +540,7 @@
     "lintErrors": 0,
     "lintWarnings": 0,
     "readingMargin": 0.919,
-    "minContrast": 6.3,
+    "minContrast": 6.41,
     "linearShare": 0,
     "maxSimultaneous": 1,
     "peakConcurrent": 2,
@@ -553,7 +551,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 9.7,
-    "renderSecPerFilmSec": 0.498
+    "renderSecPerFilmSec": 0.473
    },
    "expectFailures": 0,
    "findings": {
@@ -586,7 +584,7 @@
     "truePeakDb": -1.2,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.2,
-    "renderSecPerFilmSec": 0.503
+    "renderSecPerFilmSec": 0.479
    },
    "expectFailures": 0,
    "findings": {
@@ -631,7 +629,7 @@
    "durationSec": 60
   },
   "explainer-northwind": {
-   "score": 78.5,
+   "score": 78.7,
    "subscores": {
     "hook": 80,
     "message": 45.6,
@@ -644,7 +642,7 @@
     "lintErrors": 0,
     "lintWarnings": 4,
     "readingMargin": 0.82,
-    "minContrast": 6.2,
+    "minContrast": 6.26,
     "linearShare": 0,
     "maxSimultaneous": 2,
     "peakConcurrent": 5,
@@ -655,7 +653,7 @@
     "truePeakDb": -1.2,
     "captionDriftMs": null,
     "cutOnBeatMs": 22.2,
-    "renderSecPerFilmSec": 0.596
+    "renderSecPerFilmSec": 0.546
    },
    "expectFailures": 0,
    "findings": {
@@ -666,38 +664,37 @@
    "durationSec": 90.4
   },
   "explainer-pulsebeat": {
-   "score": 64.8,
+   "score": 82,
    "subscores": {
     "hook": 80,
-    "message": 37,
-    "rhythm": 94,
+    "message": 77.9,
+    "rhythm": 93.6,
     "sound": 100
    },
    "metrics": {
     "checkErrors": 0,
-    "checkWarnings": 7,
+    "checkWarnings": 0,
     "lintErrors": 0,
-    "lintWarnings": 8,
-    "readingMargin": 0.636,
-    "minContrast": 3.61,
+    "lintWarnings": 1,
+    "readingMargin": 1.098,
+    "minContrast": 3.65,
     "linearShare": 0,
     "maxSimultaneous": 2,
     "peakConcurrent": 4,
     "concurrentLimit": 5,
-    "stillShare": 0.638,
-    "energyDistance": 0.386,
-    "lufsOff": 0.3,
-    "truePeakDb": -1.2,
+    "stillShare": 0.659,
+    "energyDistance": 0.391,
+    "lufsOff": 0.1,
+    "truePeakDb": -1.1,
     "captionDriftMs": null,
-    "cutOnBeatMs": 9.8,
-    "renderSecPerFilmSec": 0.339
+    "cutOnBeatMs": 6.9,
+    "renderSecPerFilmSec": 0.312
    },
    "expectFailures": 0,
    "findings": {
-    "low-contrast:warning": 8,
-    "hold-too-short:warning": 7
+    "low-contrast:warning": 1
    },
-   "durationSec": 119.7
+   "durationSec": 106
   },
   "explainer-tessera": {
    "score": 85,
@@ -724,7 +721,7 @@
     "truePeakDb": -1.2,
     "captionDriftMs": null,
     "cutOnBeatMs": 20.3,
-    "renderSecPerFilmSec": 0.648
+    "renderSecPerFilmSec": 0.609
    },
    "expectFailures": 0,
    "findings": {
@@ -757,7 +754,7 @@
     "truePeakDb": -1.3,
     "captionDriftMs": null,
     "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 0.826
+    "renderSecPerFilmSec": 0.666
    },
    "expectFailures": 0,
    "findings": {
@@ -791,7 +788,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 5.6,
-    "renderSecPerFilmSec": 0.705
+    "renderSecPerFilmSec": 0.691
    },
    "expectFailures": 0,
    "findings": {},
@@ -822,7 +819,7 @@
     "truePeakDb": -2.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 6.7,
-    "renderSecPerFilmSec": 0.564
+    "renderSecPerFilmSec": 0.48
    },
    "expectFailures": 0,
    "findings": {
@@ -856,7 +853,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 18.6,
-    "renderSecPerFilmSec": 0.33
+    "renderSecPerFilmSec": 0.282
    },
    "expectFailures": 0,
    "findings": {
@@ -867,17 +864,17 @@
    "durationSec": 30.3
   },
   "kinetic-type-pulsebeat": {
-   "score": 60.3,
+   "score": 75.8,
    "subscores": {
     "hook": 100,
     "message": 69,
-    "rhythm": 79.4,
+    "rhythm": 78,
     "sound": 100
    },
    "metrics": {
     "checkErrors": 0,
     "checkWarnings": 1,
-    "lintErrors": 3,
+    "lintErrors": 1,
     "lintWarnings": 0,
     "readingMargin": 0.614,
     "minContrast": 6.93,
@@ -885,17 +882,16 @@
     "maxSimultaneous": 1,
     "peakConcurrent": 4,
     "concurrentLimit": 4,
-    "stillShare": 0.535,
-    "energyDistance": 0.347,
+    "stillShare": 0.52,
+    "energyDistance": 0.367,
     "lufsOff": 0,
     "truePeakDb": -2.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 45.9,
-    "renderSecPerFilmSec": 0.532
+    "renderSecPerFilmSec": 0.486
    },
    "expectFailures": 0,
    "findings": {
-    "dead-air:error": 2,
     "off-beat-cut:error": 1,
     "hold-too-short:warning": 1
    },
@@ -926,7 +922,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 18.6,
-    "renderSecPerFilmSec": 0.324
+    "renderSecPerFilmSec": 0.311
    },
    "expectFailures": 0,
    "findings": {
@@ -936,7 +932,7 @@
    "durationSec": 30.3
   },
   "logo-sting-fernly": {
-   "score": 70.9,
+   "score": 78.5,
    "subscores": {
     "hook": 80,
     "message": 85,
@@ -944,7 +940,7 @@
     "sound": 100
    },
    "metrics": {
-    "checkErrors": 1,
+    "checkErrors": 0,
     "checkWarnings": 1,
     "lintErrors": 0,
     "lintWarnings": 1,
@@ -960,11 +956,10 @@
     "truePeakDb": -1.7,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.3,
-    "renderSecPerFilmSec": null
+    "renderSecPerFilmSec": 1.023
    },
    "expectFailures": 0,
    "findings": {
-    "animation-overlap:error": 1,
     "energy-curve-mismatch:warning": 1,
     "hold-too-short:warning": 1
    },
@@ -995,7 +990,7 @@
     "truePeakDb": -2.1,
     "captionDriftMs": null,
     "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 0.784
+    "renderSecPerFilmSec": 0.745
    },
    "expectFailures": 0,
    "findings": {
@@ -1005,15 +1000,15 @@
    "durationSec": 8
   },
   "logo-sting-northwind": {
-   "score": 67.9,
+   "score": 79.8,
    "subscores": {
     "hook": 80,
     "message": 85,
-    "rhythm": 69.1,
+    "rhythm": 69.7,
     "sound": 100
    },
    "metrics": {
-    "checkErrors": 2,
+    "checkErrors": 0,
     "checkWarnings": 4,
     "lintErrors": 0,
     "lintWarnings": 1,
@@ -1024,16 +1019,15 @@
     "peakConcurrent": 2,
     "concurrentLimit": 4,
     "stillShare": 0.033,
-    "energyDistance": 0.741,
+    "energyDistance": 0.733,
     "lufsOff": 0,
-    "truePeakDb": -3.2,
+    "truePeakDb": -2.9,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.3,
-    "renderSecPerFilmSec": null
+    "renderSecPerFilmSec": 1.521
    },
    "expectFailures": 0,
    "findings": {
-    "animation-overlap:error": 2,
     "hold-too-short:warning": 3,
     "linear-easing:warning": 1,
     "animation-past-end:warning": 1
@@ -1041,15 +1035,15 @@
    "durationSec": 3.03
   },
   "logo-sting-pulsebeat": {
-   "score": 69.3,
+   "score": 80.9,
    "subscores": {
     "hook": 80,
     "message": 85,
-    "rhythm": 68.6,
-    "sound": 96.7
+    "rhythm": 68.3,
+    "sound": 100
    },
    "metrics": {
-    "checkErrors": 2,
+    "checkErrors": 0,
     "checkWarnings": 4,
     "lintErrors": 0,
     "lintWarnings": 0,
@@ -1060,16 +1054,15 @@
     "peakConcurrent": 2,
     "concurrentLimit": 6,
     "stillShare": 0.033,
-    "energyDistance": 0.748,
+    "energyDistance": 0.753,
     "lufsOff": 0.2,
     "truePeakDb": -2.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.3,
-    "renderSecPerFilmSec": null
+    "renderSecPerFilmSec": 1.455
    },
    "expectFailures": 0,
    "findings": {
-    "animation-overlap:error": 2,
     "hold-too-short:warning": 3,
     "animation-past-end:warning": 1
    },
@@ -1100,7 +1093,7 @@
     "truePeakDb": -2.5,
     "captionDriftMs": null,
     "cutOnBeatMs": 16.7,
-    "renderSecPerFilmSec": 0.784
+    "renderSecPerFilmSec": 0.694
    },
    "expectFailures": 0,
    "findings": {
@@ -1134,7 +1127,7 @@
     "truePeakDb": -1.2,
     "captionDriftMs": null,
     "cutOnBeatMs": 6.9,
-    "renderSecPerFilmSec": 0.562
+    "renderSecPerFilmSec": 0.499
    },
    "expectFailures": 0,
    "findings": {},
@@ -1165,7 +1158,7 @@
     "truePeakDb": -1.3,
     "captionDriftMs": null,
     "cutOnBeatMs": 6.7,
-    "renderSecPerFilmSec": 0.405
+    "renderSecPerFilmSec": 0.356
    },
    "expectFailures": 0,
    "findings": {},
@@ -1196,7 +1189,7 @@
     "truePeakDb": -1.1,
     "captionDriftMs": null,
     "cutOnBeatMs": 6.5,
-    "renderSecPerFilmSec": 0.623
+    "renderSecPerFilmSec": 0.574
    },
    "expectFailures": 0,
    "findings": {
@@ -1229,7 +1222,7 @@
     "truePeakDb": -1.3,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.7,
-    "renderSecPerFilmSec": 0.526
+    "renderSecPerFilmSec": 0.455
    },
    "expectFailures": 0,
    "findings": {
@@ -1262,7 +1255,7 @@
     "truePeakDb": -1.2,
     "captionDriftMs": null,
     "cutOnBeatMs": 9.5,
-    "renderSecPerFilmSec": 0.712
+    "renderSecPerFilmSec": 0.614
    },
    "expectFailures": 0,
    "findings": {
@@ -1328,7 +1321,7 @@
     "truePeakDb": null,
     "captionDriftMs": null,
     "cutOnBeatMs": null,
-    "renderSecPerFilmSec": 0.649
+    "renderSecPerFilmSec": 0.586
    },
    "expectFailures": 0,
    "findings": {
@@ -1338,7 +1331,7 @@
    "durationSec": 30
   },
   "title-lumen": {
-   "score": 86.3,
+   "score": 86.8,
    "subscores": {
     "hook": 100,
     "message": 95.1,
@@ -1362,7 +1355,7 @@
     "truePeakDb": -2.9,
     "captionDriftMs": null,
     "cutOnBeatMs": 0,
-    "renderSecPerFilmSec": 3.261
+    "renderSecPerFilmSec": 2.681
    },
    "expectFailures": 0,
    "findings": {
@@ -1371,7 +1364,7 @@
    "durationSec": 12
   },
   "trailer-lumen": {
-   "score": 86.2,
+   "score": 86.7,
    "subscores": {
     "hook": 85.8,
     "message": 89.3,
@@ -1395,7 +1388,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 3.1,
-    "renderSecPerFilmSec": 3.754
+    "renderSecPerFilmSec": 3.131
    },
    "expectFailures": 0,
    "findings": {
@@ -1404,7 +1397,7 @@
    "durationSec": 29.8
   },
   "vertical-short-fernly": {
-   "score": 85.9,
+   "score": 86.4,
    "subscores": {
     "hook": 100,
     "message": 34,
@@ -1417,7 +1410,7 @@
     "lintErrors": 0,
     "lintWarnings": 0,
     "readingMargin": 0.24,
-    "minContrast": 6.7,
+    "minContrast": 6.88,
     "linearShare": 0,
     "maxSimultaneous": 3,
     "peakConcurrent": 3,
@@ -1428,7 +1421,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 8.5,
-    "renderSecPerFilmSec": 0.813
+    "renderSecPerFilmSec": 0.719
    },
    "expectFailures": 0,
    "findings": {
@@ -1461,7 +1454,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 10.3,
-    "renderSecPerFilmSec": 0.529
+    "renderSecPerFilmSec": 0.499
    },
    "expectFailures": 0,
    "findings": {
@@ -1473,7 +1466,7 @@
    "durationSec": 30.1
   },
   "vertical-short-northwind": {
-   "score": 61.2,
+   "score": 78.3,
    "subscores": {
     "hook": 100,
     "message": 19.6,
@@ -1484,7 +1477,7 @@
     "checkErrors": 0,
     "checkWarnings": 2,
     "lintErrors": 0,
-    "lintWarnings": 16,
+    "lintWarnings": 3,
     "readingMargin": 0.852,
     "minContrast": 4.64,
     "linearShare": 0,
@@ -1497,12 +1490,10 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 19.8,
-    "renderSecPerFilmSec": 0.259
+    "renderSecPerFilmSec": 0.265
    },
    "expectFailures": 0,
    "findings": {
-    "frozen-frame:warning": 6,
-    "unsafe-zone:warning": 7,
     "off-beat-cut:warning": 2,
     "hold-too-short:warning": 2,
     "dead-air:warning": 1
@@ -1510,7 +1501,7 @@
    "durationSec": 42.8
   },
   "vertical-short-pulsebeat": {
-   "score": 77.2,
+   "score": 78.2,
    "subscores": {
     "hook": 100,
     "message": 18,
@@ -1523,7 +1514,7 @@
     "lintErrors": 0,
     "lintWarnings": 2,
     "readingMargin": 0.651,
-    "minContrast": 4.23,
+    "minContrast": 4.6,
     "linearShare": 0,
     "maxSimultaneous": 2,
     "peakConcurrent": 3,
@@ -1534,7 +1525,7 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 7.7,
-    "renderSecPerFilmSec": 0.766
+    "renderSecPerFilmSec": 0.597
    },
    "expectFailures": 0,
    "findings": {
@@ -1545,7 +1536,7 @@
    "durationSec": 51.5
   },
   "vertical-short-tessera": {
-   "score": 69.6,
+   "score": 77.5,
    "subscores": {
     "hook": 100,
     "message": 26,
@@ -1556,7 +1547,7 @@
     "checkErrors": 0,
     "checkWarnings": 5,
     "lintErrors": 0,
-    "lintWarnings": 8,
+    "lintWarnings": 2,
     "readingMargin": 0.666,
     "minContrast": 4.64,
     "linearShare": 0,
@@ -1569,14 +1560,12 @@
     "truePeakDb": -1.4,
     "captionDriftMs": null,
     "cutOnBeatMs": 15.9,
-    "renderSecPerFilmSec": 0.405
+    "renderSecPerFilmSec": 0.284
    },
    "expectFailures": 0,
    "findings": {
     "hold-too-short:warning": 5,
-    "unsafe-zone:warning": 5,
     "off-beat-cut:warning": 1,
-    "frozen-frame:warning": 1,
     "dead-air:warning": 1
    },
    "durationSec": 30.33
@@ -1606,7 +1595,7 @@
     "truePeakDb": -1.2,
     "captionDriftMs": null,
     "cutOnBeatMs": null,
-    "renderSecPerFilmSec": 0.714
+    "renderSecPerFilmSec": 0.499
    },
    "expectFailures": 0,
    "findings": {},
