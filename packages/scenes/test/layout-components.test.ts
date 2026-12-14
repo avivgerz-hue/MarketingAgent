@@ -345,3 +345,17 @@ describe("other components", () => {
     expect(duo.html).toContain("radial-gradient");
   });
 });
+
+describe("the horizon floor", () => {
+  const synth = resolveStyle("retro-synthwave");
+  const bg = { id: "bg", component: "background", props: {} } as Layer;
+  const build = (aspect: "16:9" | "9:16") => {
+    const base = ctxFor(aspect, bg);
+    return buildLayer(bg, { ...base, style: synth }).html;
+  };
+
+  it("fades out before the platform's bottom band in a tall frame only", () => {
+    expect(build("9:16")).toContain("mask-image:linear-gradient(180deg");
+    expect(build("16:9")).not.toContain("mask-image:linear-gradient(180deg");
+  });
+});

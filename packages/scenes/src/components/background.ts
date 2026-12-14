@@ -146,6 +146,12 @@ export function buildBackground(layer: BackgroundLayer, ctx: BuildContext): Buil
           style.ground.strength,
         )
       : [];
+  // The floor of a tall frame runs under the platform's own buttons and captions. Its lines fade out
+  // before that band, so the detail there is the platform's, not ours.
+  const portraitFade =
+    style.ground.pattern === "horizon" && canvas.height > canvas.width * 1.3
+      ? ";-webkit-mask-image:linear-gradient(180deg, #000 0%, #000 74%, transparent 90%);mask-image:linear-gradient(180deg, #000 0%, #000 74%, transparent 90%)"
+      : "";
   // A shader is a small canvas stretched over the frame and redrawn from the clock.
   let canvasHtml = "";
   if (props.shader) {
@@ -166,7 +172,7 @@ export function buildBackground(layer: BackgroundLayer, ctx: BuildContext): Buil
   }
   const html =
     `<div id="${id}" class="bg" style="${ground}">` +
-    pattern.map((css) => `<div class="fx" style="${css}"></div>`).join("") +
+    pattern.map((css) => `<div class="fx" style="${css}${portraitFade}"></div>`).join("") +
     canvasHtml +
     (vignette > 0
       ? `<div class="fx" style="background:radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 45%, ${shade.replace("rgb(", "rgba(").replace(")", `, ${round(vignette, 3)})`)} 100%)"></div>`
