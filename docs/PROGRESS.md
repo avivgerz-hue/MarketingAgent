@@ -405,10 +405,14 @@ Built and tested:
 
 Not done (the next session starts here):
 
-- [ ] The 60 second showreel, the 15 second 9:16 teaser and the 30 second "repo to video" demo are not made, so
-  the README's showreel and GIF links do not resolve yet. Nothing has been iterated to 9 on every rubric dimension.
-- [ ] No pre-release `v1.0.0-rc1` exists, so the release assets and the release workflow have not run on a tag.
-- [ ] The stranger test (fresh container, README only, under 10 minutes) was not run.
+- [x] The 60 second showreel, the 15 second 9:16 teaser (`examples/launch-teaser-9x16`), the 30 second repo to video demo and the
+  two README GIFs are made and were sent to the owner. They were made with the pre R1 engine and not re-rendered.
+- [ ] The README links to `releases/download/v1.0.0-rc1/` do not resolve until the owner runs `docs/launch/RELEASE.md`
+  (release writes are refused to build sessions). Nothing has been iterated to 9 on every rubric dimension.
+- [ ] No pre-release `v1.0.0-rc1` exists (see above), so the release workflow has not run on a tag. CI cannot start at all:
+  GitHub reports failed account payments.
+- [~] Stranger test: a fresh clone, install, build, doctor, init, check and draft render took 36 s on a warm package cache (no
+  agent). The cloud session meant to run the README as a stranger was stopped on a permission prompt, so the agent run is not done.
 - [ ] Master with motion blur is 509 s for 30 s of film (target 300 s). Held frame reuse and hardware encoding were not built.
 - [ ] The installers write to documented skill folders but were not tested against live installs of Codex, Cursor,
   Gemini CLI or OpenCode, and `install.ps1` was never run on Windows.
