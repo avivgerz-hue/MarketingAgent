@@ -299,16 +299,21 @@ add("focal-conflict", {
   stage: "plan",
   expect: [{ rule: "focal-conflict", severity: "warning", scene: "duel" }],
   video: film("focal-conflict", [
-    scene("duel", 4, [
-      title("one", "Big idea one", {
-        box: [2, 10, 1, 4],
-        extra: { in: { preset: "pop", at: 0.3, duration: 0.6 } },
-      }),
-      title("two", "Big idea two", {
-        box: [2, 10, 7, 4],
-        extra: { in: { preset: "pop", at: 0.35, duration: 0.6 } },
-      }),
-    ]),
+    scene(
+      "duel",
+      4,
+      [
+        title("one", "Big idea one", {
+          box: [2, 10, 1, 4],
+          extra: { in: { preset: "pop", at: 0.3, duration: 0.6 } },
+        }),
+        title("two", "Big idea two", {
+          box: [2, 10, 7, 4],
+          extra: { in: { preset: "pop", at: 0.35, duration: 0.6 } },
+        }),
+      ],
+      { choreography: { follow: false } },
+    ),
   ]),
 });
 
