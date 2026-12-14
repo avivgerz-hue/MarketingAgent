@@ -138,7 +138,13 @@ const scalePunch = defineTemplate({
     const ink = inkOn(p.tone);
     // Without a gap of its own, the words spread over the scene (up to a second a word, so each is
     // read) instead of finishing in the first second and leaving the rest of the scene still.
-    const gap = p.gap ?? paceGap(scene.seconds, p.words.length, 0.1, 0.5, 1);
+    const steps = Math.max(1, p.words.length - 1);
+    // A word needs about a second to land and be read; the last one needs the same before the end.
+    const floor =
+      scene.seconds === undefined
+        ? 0.5
+        : Math.max(0.5, Math.min(1.1, (scene.seconds - 1.1) / steps));
+    const gap = p.gap ?? paceGap(scene.seconds, p.words.length, 0.1, floor, 1.4);
     const times = p.words.map((w, i) => timeOf(w.at, i, 0.1, gap));
     const layers = [background(p.tone)];
     p.words.forEach((word, i) => {

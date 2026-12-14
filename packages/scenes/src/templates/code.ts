@@ -6,6 +6,7 @@ import {
   box,
   clean,
   enter,
+  holdBeats,
   L,
   layer,
   localTime,
@@ -136,6 +137,20 @@ const codeBlock = defineTemplate({
   expand(p, scene) {
     const lines = codeLines(readCode(p, scene.read));
     const total = lines.length;
+    // Focus steps are authored for a short scene. A longer one spreads them over its length so each
+    // note stays up long enough to be read twice (never faster than authored).
+    const authored = p.focus ?? [];
+    const focus = (() => {
+      const num = (t: unknown) => (typeof t === "number" ? t : undefined);
+      const first = num(authored[0]?.at);
+      const last = num(authored.at(-1)?.at);
+      if (authored.length < 2 || scene.seconds === undefined) return authored;
+      if (first === undefined || last === undefined) return authored;
+      const slot = (scene.seconds - 1.2 - first) / authored.length;
+      const mean = (last - first) / (authored.length - 1);
+      if (slot <= mean) return authored;
+      return authored.map((s, i) => ({ ...s, at: Math.round((first + i * slot) * 10) / 10 }));
+    })();
     const layers = [background("ground")];
     const withHeadline = Boolean(p.headline);
     if (p.headline) {
@@ -161,7 +176,7 @@ const codeBlock = defineTemplate({
     } else {
       intro = anim("fade", 0.3, { unit: "block", duration: 0.5 });
     }
-    (p.focus ?? []).forEach((step) => {
+    focus.forEach((step) => {
       const lit = new Set(expandSet(step.lines));
       const dimmed: number[] = [];
       const lightened: number[] = [];
@@ -187,7 +202,7 @@ const codeBlock = defineTemplate({
           ease: "out",
         });
     });
-    const notes = (p.focus ?? []).filter((f) => f.note);
+    const notes = focus.filter((f) => f.note);
     layers.push(
       layer(
         "code",
@@ -206,8 +221,8 @@ const codeBlock = defineTemplate({
       ),
     );
     notes.forEach((step, i) => {
-      const n = (p.focus ?? []).indexOf(step);
-      const next = (p.focus ?? [])[n + 1];
+      const n = focus.indexOf(step);
+      const next = focus[n + 1];
       layers.push(
         text(`note-${i + 1}`, step.note as string, {
           role: "subhead",
@@ -255,7 +270,7 @@ const codeDiff = defineTemplate({
     diff: " function total(items: number[]) {\n-  return items.reduce((a, b) => a + b);\n+  return items.reduce((a, b) => a + b, 0);\n }",
     at: 1.8,
   },
-  expand(p) {
+  expand(p, scene) {
     const raw = p.diff.replace(/\n+$/, "").split("\n");
     const code: string[] = [];
     const add: number[] = [];
@@ -305,6 +320,9 @@ const codeDiff = defineTemplate({
         at,
         duration: 0.5,
       });
+    // Once the change has landed, the block keeps breathing so a long scene never goes still.
+    for (const beat of holdBeats(scene.seconds, (typeof at === "number" ? at : 1.6) + 2.4))
+      during.push(anim("bump", beat, { duration: 0.6, scale: 1.02 }));
     layers.push(
       layer(
         "code",

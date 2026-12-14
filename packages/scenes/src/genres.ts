@@ -138,7 +138,7 @@ export function planGenre(
   };
   // A scene that has nothing more to say should not be stretched past what its content can fill:
   // the dead air allowance plus the time a build and a read take. A capped beat is held to it.
-  const stretch = playbook.pacing.deadAirSeconds + 3.5;
+  const stretch = playbook.pacing.deadAirSeconds + 4.5;
   const longest = (b: (typeof beats)[number]) =>
     Number.isFinite(cap(b)) && !b.hold
       ? Math.max(b.seconds[0], Math.min(b.seconds[1], stretch))

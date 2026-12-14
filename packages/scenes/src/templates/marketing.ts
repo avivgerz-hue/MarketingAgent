@@ -584,7 +584,10 @@ const statProof = defineTemplate({
         maxLines: 1,
         color:
           p.tone === "accent" || p.tone === "accent2" || p.tone === "ink" ? "ground" : "accent",
-        layout: L(box(1, quote ? 6 : 11, 2, 4), box(1, 12, 2, 4), undefined, { valign: "center" }),
+        layout: L(box(1, quote ? 6 : 11, 2, 4), box(1, 12, 1, 3), undefined, {
+          valign: "center",
+          social: true,
+        }),
         in: anim("count", 0.1, {
           duration: 1.4,
           ease: "outExpo",
@@ -604,7 +607,10 @@ const statProof = defineTemplate({
         color: ink.color,
         maxLines: 3,
         fit: "fill",
-        layout: L(box(1, quote ? 6 : 9, 7, 3), box(1, 12, 7, 3), undefined, { valign: "start" }),
+        layout: L(box(1, quote ? 6 : 9, 7, 3), box(1, 12, 4, 3), undefined, {
+          valign: "start",
+          social: true,
+        }),
         in: enter(0.7),
       }),
     ];
@@ -615,7 +621,10 @@ const statProof = defineTemplate({
           scale: 0.8,
           color: ink.muted,
           maxLines: 2,
-          layout: L(box(1, quote ? 6 : 8, 10, 1), box(1, 12, 10, 1), undefined, { valign: "end" }),
+          layout: L(box(1, quote ? 6 : 8, 10, 1), box(1, 12, 7, 1), undefined, {
+            valign: "end",
+            social: true,
+          }),
           in: enter(1.2),
         }),
       );

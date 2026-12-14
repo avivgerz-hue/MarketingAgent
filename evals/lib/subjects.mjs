@@ -687,7 +687,7 @@ export const SUBJECTS = {
       source: "Status data",
     },
     cta: {
-      headline: "Back up. **Breathe.**",
+      headline: "Rest **easy.**",
       action: "Start a free trial",
       url: "northwind.cloud",
     },

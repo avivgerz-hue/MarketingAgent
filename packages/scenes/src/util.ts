@@ -130,3 +130,37 @@ export function contrastRatio(a: string, b: string): number {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
   return (light + 0.05) / (dark + 0.05);
 }
+
+/**
+ * Small text in a pack color (an eyebrow in the accent, a source line in the muted ink) must stay
+ * readable on the pack's grounds, which may be gradients. Mixes the color toward the pack ink in
+ * small steps until it reaches `min` against the worst of the grounds. Colors that already pass
+ * are returned unchanged, so packs with strong accents keep their look.
+ */
+export function legibleOnGrounds(
+  color: string,
+  ink: string,
+  grounds: readonly string[],
+  min = 4.8,
+): string {
+  const hex = /^#[0-9a-f]{6}$/i;
+  if (!hex.test(color) || !hex.test(ink)) return color;
+  const ok = grounds.filter((g) => hex.test(g));
+  const worst = (c: string) => Math.min(...ok.map((g) => contrastRatio(c, g)));
+  if (ok.length === 0 || worst(color) >= min) return color;
+  const channels = (h: string) => [1, 3, 5].map((i) => Number.parseInt(h.slice(i, i + 2), 16));
+  const a = channels(color);
+  const b = channels(ink);
+  for (let step = 1; step <= 20; step++) {
+    const k = step / 20;
+    const mixed = `#${a
+      .map((v, i) =>
+        Math.round(v + ((b[i] as number) - v) * k)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")}`;
+    if (worst(mixed) >= min) return mixed;
+  }
+  return ink;
+}

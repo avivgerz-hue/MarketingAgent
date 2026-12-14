@@ -535,7 +535,7 @@ const recap = defineTemplate({
           },
           {
             layout: L(box(1, 11, 4, 8), box(1, 12, 4, 8), undefined, { valign: "center" }),
-            in: enter(0.6, { stagger: 0.7 }),
+            in: enter(0.6, { stagger: 0.5 }),
           },
         ),
       ],

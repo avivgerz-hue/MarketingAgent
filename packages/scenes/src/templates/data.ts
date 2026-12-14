@@ -6,6 +6,7 @@ import {
   box,
   clean,
   enter,
+  holdBeats,
   inkOn,
   L,
   type LocalTime,
@@ -273,7 +274,9 @@ const bigNumber = defineTemplate({
     change: { text: "+18% vs last month", direction: "up" },
     context: "Crossed the target three weeks early.",
   },
-  expand(p) {
+  expand(p, scene) {
+    // A long scene lets the pieces arrive one by one; a short one (a vertical short) keeps them tight.
+    const late = (scene.seconds ?? 0) >= 6 ? 1 : 0;
     const ink = inkOn(p.tone);
     const solid = p.tone === "accent" || p.tone === "accent2" || p.tone === "ink";
     const layers = [
@@ -288,6 +291,9 @@ const bigNumber = defineTemplate({
           social: true,
           valign: "center",
         }),
+        during: holdBeats(scene.seconds, 3.4).map((at) =>
+          anim("bump", at, { duration: 0.6, scale: 1.04 }),
+        ),
         in: anim("count", 0.1, {
           duration: 1.5,
           ease: "outExpo",
@@ -328,7 +334,7 @@ const bigNumber = defineTemplate({
               valign: "center",
               overlap: true,
             }),
-            in: anim("pop", 0.9, { duration: 0.45 }),
+            in: anim("pop", 0.9 + late * 0.3, { duration: 0.45 }),
           },
         ),
         layer(
@@ -346,7 +352,7 @@ const bigNumber = defineTemplate({
               valign: "center",
               overlap: true,
             }),
-            in: anim("pop", 1.0, { duration: 0.4 }),
+            in: anim("pop", 1.0 + late * 0.4, { duration: 0.4 }),
           },
         ),
         text("change", p.change.text, {
@@ -360,7 +366,7 @@ const bigNumber = defineTemplate({
             valign: "center",
             overlap: true,
           }),
-          in: enter(1.05),
+          in: enter(1.05 + late * 0.55),
         }),
       );
     }
@@ -374,7 +380,7 @@ const bigNumber = defineTemplate({
             social: true,
             valign: "start",
           }),
-          in: enter(1.25),
+          in: enter(1.25 + late * 0.75),
         }),
       );
     }

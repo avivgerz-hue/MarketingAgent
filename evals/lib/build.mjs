@@ -34,7 +34,7 @@ const MAKERS = {
   "problem-statement": (s) => ({ statement: s.problem.statement }),
   "product-reveal": (s) => ({
     headline: "Everything in **one view**",
-    subhead: s.tagline,
+    subhead: s.pitch,
     device: s.device.kind,
     screen: s.device.screen,
   }),
@@ -73,12 +73,14 @@ const MAKERS = {
       source: c.source,
     };
   },
-  "big-number": (s) => ({
+  "big-number": (s, _n, brief) => ({
     value: s.bigNumber.value,
     prefix: s.bigNumber.prefix,
     label: s.bigNumber.label,
-    change: s.bigNumber.change,
-    context: s.bigNumber.context,
+    // a three second card holds the number and what it measures, nothing to read besides
+    ...(brief?.genre === "vertical-short"
+      ? {}
+      : { change: s.bigNumber.change, context: s.bigNumber.context }),
   }),
   "insight-callout": (s, n) => nth(s.insight, s.insights, n),
   "concept-card": (s, n) => {

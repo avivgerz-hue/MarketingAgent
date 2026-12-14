@@ -62,7 +62,7 @@
       "purpose": "The takeaways in the same words used earlier.",
       "templates": ["recap"],
       "share": [0.08, 0.15],
-      "seconds": [4, 7],
+      "seconds": [6, 8],
       "maxScenes": 1
     },
     {

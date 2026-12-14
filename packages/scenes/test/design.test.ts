@@ -327,3 +327,13 @@ describe("text along a path", () => {
     expect(buildLayer(bad, ctx(bad)).diagnostics.map((d) => d.code)).toContain("bad-path");
   });
 });
+
+describe("legibleOnGrounds", () => {
+  it("leaves a color that passes alone and darkens one that does not", async () => {
+    const { legibleOnGrounds, contrastRatio } = await import("../src/util.js");
+    expect(legibleOnGrounds("#2a1f1d", "#2a1f1d", ["#fbf6f0"])).toBe("#2a1f1d");
+    const out = legibleOnGrounds("#e0755c", "#2a1f1d", ["#fbf6f0", "#fff1e6"]);
+    expect(out).not.toBe("#e0755c");
+    expect(contrastRatio(out, "#fff1e6")).toBeGreaterThanOrEqual(4.8);
+  });
+});

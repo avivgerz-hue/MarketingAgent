@@ -9,6 +9,7 @@ import {
   type BuildContext,
   diagnostic,
   elementId,
+  legibleOnGrounds,
   protectionCss,
   resolveColor,
   textToAlign,
@@ -113,7 +114,12 @@ export function buildText(layer: TextLayer, ctx: BuildContext): Built {
     h: result.inkBottom - result.capTop,
   };
   const id = elementId(ctx);
-  const baseColor = resolveColor(props.color, style, "ink");
+  const rawColor = resolveColor(props.color, style, "ink");
+  // Small text in a pack color stays readable on the pack's grounds (gradients included).
+  const baseColor =
+    role === "label" || role === "caption"
+      ? legibleOnGrounds(rawColor, style.colors.ink, [style.colors.ground, style.colors.groundLift])
+      : rawColor;
   const emphasisColor = resolveColor(props.emphasis, style, "accent");
 
   // Text protection (R1): the pack's glow, in whichever of its ink and ground contrasts with the text.
