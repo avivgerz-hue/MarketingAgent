@@ -26,6 +26,7 @@
       "templates": ["hero-title", "problem-statement"],
       "share": [0.08, 0.15],
       "seconds": [2.5, 4],
+      "maxScenes": 1,
       "copy": "Six words or fewer. A promise ('Plan your week in one click') or a sting ('Your week is a puzzle')."
     },
     {
@@ -35,6 +36,7 @@
       "templates": ["problem-statement"],
       "share": [0.1, 0.2],
       "seconds": [3, 5],
+      "maxScenes": 1,
       "copy": "One sentence plus up to three fragments. No jargon."
     },
     {
@@ -44,6 +46,7 @@
       "templates": ["product-reveal", "hero-title"],
       "share": [0.12, 0.2],
       "seconds": [3.5, 5.5],
+      "maxScenes": 1,
       "copy": "Name the product once, then say what it does in a clause."
     },
     {
@@ -72,6 +75,7 @@
       "templates": ["cta-end-card", "logo-outro"],
       "share": [0.1, 0.18],
       "seconds": [3, 5],
+      "maxScenes": 1,
       "copy": "A verb and a destination. Hold at least three seconds."
     }
   ],
