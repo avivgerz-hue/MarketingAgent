@@ -28,7 +28,7 @@ const MAKERS = {
       : {
           eyebrow: n === 0 ? "Introducing" : "Meet",
           title: `Meet **${s.name}**`,
-          subtitle: s.tagline,
+          ...((planned?.seconds ?? 99) < 4.5 ? {} : { subtitle: s.tagline }),
           tone: tone(n),
         },
   "problem-statement": (s) => ({ statement: s.problem.statement }),
@@ -55,9 +55,9 @@ const MAKERS = {
   "cta-end-card": (s) => ({ ...s.cta, tone: "accent" }),
   comparison: (s) => ({
     leftLabel: "Before",
-    rightLabel: `With ${s.name}`,
-    left: s.compare.left.slice(0, 2),
-    right: s.compare.right.slice(0, 2),
+    rightLabel: "After",
+    left: s.shortCompare.left,
+    right: s.shortCompare.right,
   }),
   chart: (s, n) => {
     const c = nth(s.chart, s.charts, n);
@@ -72,12 +72,12 @@ const MAKERS = {
       source: c.source,
     };
   },
-  "big-number": (s, _n, brief) => ({
+  "big-number": (s, _n, brief, planned) => ({
     value: s.bigNumber.value,
     prefix: s.bigNumber.prefix,
     label: s.bigNumber.label,
-    // a three second card holds the number and what it measures, nothing to read besides
-    ...(brief?.genre === "vertical-short"
+    // a short card holds the number and what it measures, nothing to read besides
+    ...(brief?.genre === "vertical-short" || (planned?.seconds ?? 99) < 6
       ? {}
       : { change: s.bigNumber.change, context: s.bigNumber.context }),
   }),
@@ -266,7 +266,7 @@ function planWithItems(brief, playbook, s) {
 }
 
 /** Templates that carry a lot of words need a scene long enough to read them twice. */
-const MIN_SECONDS = { comparison: 6.5, diagram: 8 };
+const MIN_SECONDS = { comparison: 7, diagram: 8 };
 /** A director does not put two columns of text on a card that is only up for a few seconds. */
 function roomyFor(templates, planned) {
   const roomy = templates.filter((x) => planned.seconds >= (MIN_SECONDS[x] ?? 0));

@@ -327,7 +327,7 @@ const bigNumber = defineTemplate({
         layer(
           "pill",
           "shape",
-          { kind: "rect", fill: solid ? "ground" : good ? "accent2" : "accent", radius: 0.5 },
+          { kind: "rect", fill: solid ? "ground" : "ink", radius: 0.5 },
           {
             layout: L(box(1, 5, 9, 2), box(1, 9, 6, 1), box(1, 9, 9, 1), {
               social: true,

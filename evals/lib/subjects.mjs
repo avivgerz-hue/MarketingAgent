@@ -11,7 +11,7 @@ export const SUBJECTS = {
     tagline: "Wake up to light.",
     trailer: {
       open: "Mornings begin in darkness.",
-      cards: ["Dark gives way", "slowly", "Then all at once"],
+      cards: ["Dark gives way", "slowly", "Then all at once", "Every morning", "Begins in light"],
       title: "LUMEN",
       tagline: "Wake up to light",
       stinger: "Spring 2027",
@@ -124,11 +124,11 @@ export const SUBJECTS = {
       a: { icon: "calendar", label: "A calendar" },
       b: { icon: "house", label: "A tidy house" },
       relation: "is like",
-      caption: "Everything has a room, so nothing ends up on the floor.",
+      caption: "Every task has a room.",
     },
     recap: {
       title: "What to **remember**",
-      points: ["Slot every task", "Protect focus", "Let software haggle"],
+      points: ["Slot tasks", "Protect focus", "Delegate haggling"],
     },
     kinetic: {
       statement: "Your **week** is a **puzzle**.",
@@ -184,7 +184,7 @@ export const SUBJECTS = {
       },
       tree: ["tessera.json", "plans/week.json", "out/summary.md"],
       tex: "T = \\frac{n(n-1)}{2}",
-      caption: "Every pair of people is one more thing to agree on.",
+      caption: "Every pair is one more thing.",
     },
   },
   ledgerly: {
@@ -281,11 +281,11 @@ export const SUBJECTS = {
       a: { icon: "send", label: "An invoice" },
       b: { icon: "house", label: "A bill at a cafe" },
       relation: "is like",
-      caption: "It is polite to ask, and easier when the bill arrives on time.",
+      caption: "Asking politely gets you paid.",
     },
     recap: {
       title: "What to **remember**",
-      points: ["Invoice at once", "Remind on schedule", "Watch one dashboard"],
+      points: ["Invoice instantly", "Remind politely", "Watch dashboards"],
     },
     kinetic: {
       statement: "Chasing **payments** is not your **job**.",
@@ -341,7 +341,7 @@ export const SUBJECTS = {
       },
       tree: ["ledgerly.json", "clients/acme.json", "out/0147.pdf"],
       tex: "d = \\frac{a}{r}",
-      caption: "Days to payment shrink as the reminder rate grows.",
+      caption: "Reminders shorten the wait.",
     },
   },
   pulsebeat: {
@@ -442,11 +442,11 @@ export const SUBJECTS = {
       a: { icon: "database", label: "A database" },
       b: { icon: "house", label: "A busy kitchen" },
       relation: "is like",
-      caption: "One slow dish holds up every table.",
+      caption: "One slow dish stalls every table.",
     },
     recap: {
       title: "What to **remember**",
-      points: ["Measure the median", "Trace slow ones", "Fix the cause"],
+      points: ["Measure medians", "Trace slow ones", "Fix causes"],
     },
     kinetic: {
       statement: "Every **millisecond** is a **choice**.",
@@ -499,7 +499,7 @@ export const SUBJECTS = {
       },
       tree: ["pulsebeat.toml", "traces/checkout.json", "out/report.html"],
       tex: "p_{99} = x_{\\lceil 0.99n \\rceil}",
-      caption: "The slowest one percent is what your users remember.",
+      caption: "Users remember the slowest one percent.",
     },
   },
   fernly: {
@@ -594,11 +594,11 @@ export const SUBJECTS = {
       a: { icon: "cloud", label: "Watering" },
       b: { icon: "house", label: "Feeding a pet" },
       relation: "is like",
-      caption: "More is not kinder. The right amount, at the right time, is.",
+      caption: "Right amount, right time.",
     },
     recap: {
       title: "What to **remember**",
-      points: ["Check the soil", "Match water to light", "Plan the watering"],
+      points: ["Check soil", "Match light", "Plan watering"],
     },
     kinetic: {
       statement: "Plants **thrive** when you **plan**.",
@@ -648,7 +648,7 @@ export const SUBJECTS = {
       },
       tree: ["fernly.json", "rooms/kitchen.json", "out/week.pdf"],
       tex: "w = k \\cdot L \\cdot (1 - s)",
-      caption: "Water need rises with light and falls with soil moisture.",
+      caption: "Water follows light and soil.",
     },
   },
   northwind: {
@@ -748,11 +748,11 @@ export const SUBJECTS = {
       a: { icon: "database", label: "A backup" },
       b: { icon: "house", label: "A spare key" },
       relation: "is like",
-      caption: "Worth nothing until the day you are locked out.",
+      caption: "Worthless until you are locked out.",
     },
     recap: {
       title: "What to **remember**",
-      points: ["Test restores", "Hold your keys", "Keep a far copy"],
+      points: ["Test restores", "Hold keys", "Keep copies"],
     },
     kinetic: {
       statement: "Every **backup** is a **promise**.",
@@ -802,7 +802,7 @@ export const SUBJECTS = {
       },
       tree: ["vault.toml", "keys/local.key", "out/restore.log"],
       tex: "RTO = t_{restore} + t_{verify}",
-      caption: "Downtime is the restore plus the proof it worked.",
+      caption: "Downtime is restore plus proof.",
     },
   },
 };
@@ -1359,26 +1359,47 @@ Object.assign(SUBJECTS.pulsebeat.code, {
 // and its feature titles (a reveal's subhead, the points of a benefit list).
 const SECOND_LINES = {
   lumen: {
+    shortCompare: { left: ["Alarm shock", "Darkness"], right: ["Slow sunrise", "Calm"] },
     reveal: "Light that follows you",
     benefits: ["Sunrise on a schedule", "Warm at night", "One tap dim", "Quiet by design"],
   },
   tessera: {
+    shortCompare: {
+      left: ["Email ping pong", "Lost mornings"],
+      right: ["One shared slot", "Mornings back"],
+    },
     reveal: "Every meeting finds a slot",
     benefits: ["Fewer emails", "Mornings back", "Zones handled", "One shared view"],
   },
   ledgerly: {
+    shortCompare: {
+      left: ["Chasing payments", "Month end panic"],
+      right: ["Auto reminders", "Calm books"],
+    },
     reveal: "Invoices that chase themselves",
     benefits: ["Paid sooner", "No awkward emails", "Clear month end", "Taxes sorted"],
   },
   pulsebeat: {
+    shortCompare: {
+      left: ["Guessing slow", "Night pages"],
+      right: ["Named causes", "Quiet nights"],
+    },
     reveal: "Slow queries, found fast",
     benefits: ["Fewer 3am pages", "Fixes, not noise", "Costs you can see", "Quiet dashboards"],
   },
   fernly: {
+    shortCompare: {
+      left: ["Water by guess", "Yellow leaves"],
+      right: ["Water on time", "Green leaves"],
+    },
     reveal: "Every plant on schedule",
     benefits: ["Water on time", "Light that fits", "Fewer lost plants", "Calm shelves"],
   },
   northwind: {
+    shortCompare: {
+      left: ["Days to restore", "Keys in drawers"],
+      right: ["Minutes to restore", "Keys you hold"],
+    },
     reveal: "Backups you can trust",
     benefits: ["Calm on bad days", "Proven restores", "Keys you hold", "Nothing to babysit"],
   },
