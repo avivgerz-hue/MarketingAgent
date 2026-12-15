@@ -117,12 +117,12 @@ We judge our own films with `marketingagent critique` on 48 briefs, and a change
 score fails CI. The mean MA Score is **84.7 out of 100** (best 95.3, worst 74.4). Vertical shorts (79.1), kinetic type
 (79.6) and logo stings (80.5) are the weakest genres, and comedy, whiteboard and code walkthrough films the strongest. That score is a regression guard
 we wrote, not proof that the films are good, and it cannot hear. Per genre results and the bad film museum (films we broke on purpose to
-prove the rules catch them) are on the [evals page](https://avivgerz-hue.github.io/marketingagent/evals.html).
+prove the rules catch them) are on the [evals page](https://avivgerz-hue.github.io/MarketingAgent/evals.html).
 `docs/PERFORMANCE.md` lists what is slower than we want.
 
 ## Docs and contributing
 
-The [documentation site](https://avivgerz-hue.github.io/marketingagent/) is built from this repository.
+The [documentation site](https://avivgerz-hue.github.io/MarketingAgent/) is built from this repository.
 Add a style pack with `marketingagent styles add <git url or folder>`. Read [CONTRIBUTING.md](CONTRIBUTING.md)
 for the checklists (style pack, genre, component) and [AGENTS.md](AGENTS.md) for the rules. Security issues:
 [SECURITY.md](SECURITY.md). What the tool does and does not send anywhere: [PRIVACY.md](PRIVACY.md).
