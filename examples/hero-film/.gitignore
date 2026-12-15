@@ -3,3 +3,4 @@ exports/
 .marketingagent/
 audio/*.wav
 audio/.cache/
+audio/recorded/

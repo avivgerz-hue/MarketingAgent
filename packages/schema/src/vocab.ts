@@ -281,7 +281,7 @@ export const FILM_ID_PATTERN = /^[a-z][a-z0-9-]*$/;
 
 // ---- audio ------------------------------------------------------------------------------------
 
-export const VOICE_PROVIDERS = ["kokoro", "chatterbox"] as const;
+export const VOICE_PROVIDERS = ["kokoro", "chatterbox", "recorded"] as const;
 export const MUSIC_MOODS = [
   "corporate-uplifting",
   "warm-acoustic",

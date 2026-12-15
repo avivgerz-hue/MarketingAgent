@@ -44,7 +44,7 @@ Re-run only the steps whose inputs changed: voice lines are cached per line, sce
 
 | Field | Meaning |
 | --- | --- |
-| `voice.provider` | `kokoro` (default, CPU) or `chatterbox` (GPU only, has `emotion` per line) |
+| `voice.provider` | `kokoro` (default, CPU), `chatterbox` (GPU only, has `emotion` per line), or `recorded` (your own recordings: one file per line in `audio/recorded/<line id>.mp3`, force aligned, so word times, captions and retime all work; this is how to use a voice from a paid tool you run by hand) |
 | `voice.voice` | An id from `marketingagent voice --list`. Default `af_heart`. Lines may set their own |
 | `voice.lines[].text` | Exactly what is said, and exactly what captions show. `[pause 0.5]` adds silence |
 | `voice.lines[].pauseAfter` | Silence after the line. Default `gap`. Use it to leave room for a scene change |

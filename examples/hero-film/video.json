@@ -21,7 +21,7 @@
   "scenes": [
     {
       "id": "montage",
-      "duration": 2.7417,
+      "duration": 1.8573,
       "layers": [
         {
           "id": "bg",
@@ -364,7 +364,7 @@
     },
     {
       "id": "slam",
-      "duration": 2.15,
+      "duration": 2.9274,
       "layers": [
         {
           "id": "bg",
@@ -435,11 +435,11 @@
       "transitionOut": {
         "type": "zoom-through"
       },
-      "start": 2.2417
+      "start": 1.3573
     },
     {
       "id": "prompt",
-      "duration": 2.1,
+      "duration": 2.128,
       "template": "terminal-run",
       "params": {
         "title": "agent",
@@ -458,11 +458,11 @@
       "transitionOut": {
         "type": "whip-pan"
       },
-      "start": 3.8917
+      "start": 3.7847
     },
     {
       "id": "wall",
-      "duration": 3.82,
+      "duration": 4.5406,
       "camera": {
         "moves": [
           {
@@ -787,11 +787,11 @@
       "transitionOut": {
         "type": "glitch"
       },
-      "start": 5.4917
+      "start": 5.4127
     },
     {
       "id": "stats",
-      "duration": 4.6166,
+      "duration": 3.731,
       "layers": [
         {
           "id": "bg",
@@ -878,11 +878,11 @@
       "transitionOut": {
         "type": "iris"
       },
-      "start": 8.8117
+      "start": 9.4533
     },
     {
       "id": "phones",
-      "duration": 2.9617,
+      "duration": 2.9597,
       "camera": {
         "moves": [
           {
@@ -999,11 +999,11 @@
       "transitionOut": {
         "type": "light-sweep"
       },
-      "start": 12.9283
+      "start": 12.6853
     },
     {
       "id": "cta",
-      "duration": 4.375,
+      "duration": 4.306,
       "choreography": {
         "breath": false
       },
@@ -1121,11 +1121,12 @@
           }
         }
       ],
-      "start": 15.39
+      "start": 15.144
     }
   ],
   "audio": {
     "voice": {
+      "provider": "recorded",
       "speed": 1.08,
       "gap": 0.1,
       "leadIn": 0.1,
@@ -1194,152 +1195,152 @@
     "words": [
       {
         "text": "This",
-        "start": 0.175,
-        "end": 0.375
+        "start": 0.1,
+        "end": 0.4
       },
       {
         "text": "was",
-        "start": 0.425,
-        "end": 0.575
+        "start": 0.4,
+        "end": 0.56
       },
       {
         "text": "made",
-        "start": 0.625,
-        "end": 0.9
+        "start": 0.56,
+        "end": 0.77
       },
       {
         "text": "by",
-        "start": 0.95,
-        "end": 1.125
+        "start": 0.77,
+        "end": 0.91
       },
       {
         "text": "an",
-        "start": 1.175,
-        "end": 1.275
+        "start": 0.91,
+        "end": 1
       },
       {
         "text": "agent.",
-        "start": 1.35,
-        "end": 2.175
+        "start": 1.12,
+        "end": 1.82
       },
       {
         "text": "From",
-        "start": 2.575,
-        "end": 2.75
+        "start": 2.0441,
+        "end": 2.4741
       },
       {
         "text": "one",
-        "start": 2.825,
-        "end": 3.1
+        "start": 2.4741,
+        "end": 3.0141
       },
       {
         "text": "sentence.",
-        "start": 3.175,
-        "end": 3.925
+        "start": 3.0141,
+        "end": 4.1141
       },
       {
         "text": "Just",
-        "start": 4.225,
-        "end": 4.475
+        "start": 4.3684,
+        "end": 4.6784
       },
       {
         "text": "ask.",
-        "start": 4.55,
-        "end": 4.925
+        "start": 4.6784,
+        "end": 5.1784
       },
       {
         "text": "Launch",
-        "start": 5.59,
-        "end": 5.965
+        "start": 5.9461,
+        "end": 6.4161
       },
       {
         "text": "films.",
-        "start": 6.04,
-        "end": 6.565
+        "start": 6.4161,
+        "end": 7.0861
       },
       {
         "text": "Explainers.",
-        "start": 6.955,
-        "end": 7.805
+        "start": 7.2361,
+        "end": 8.1161
       },
       {
         "text": "Data",
-        "start": 8.195,
-        "end": 8.52
+        "start": 8.2861,
+        "end": 8.6361
       },
       {
         "text": "stories.",
-        "start": 8.595,
-        "end": 9.195
+        "start": 8.6361,
+        "end": 9.4161
       },
       {
         "text": "Twelve",
-        "start": 9.445,
-        "end": 9.845
+        "start": 9.5204,
+        "end": 10.0004
       },
       {
         "text": "styles.",
-        "start": 9.895,
-        "end": 10.47
+        "start": 10.0004,
+        "end": 10.6904
       },
       {
         "text": "Eleven",
-        "start": 10.84,
-        "end": 11.315
+        "start": 10.9704,
+        "end": 11.4704
       },
       {
         "text": "genres.",
-        "start": 11.39,
-        "end": 12.09
+        "start": 11.4704,
+        "end": 12.1704
       },
       {
         "text": "Free.",
-        "start": 12.495,
-        "end": 12.82
+        "start": 12.3404,
+        "end": 13.0604
       },
       {
         "text": "Any",
-        "start": 13.09,
-        "end": 13.34
+        "start": 13.3615,
+        "end": 13.6215
       },
       {
         "text": "screen.",
-        "start": 13.415,
-        "end": 13.94
+        "start": 13.6215,
+        "end": 14.2415
       },
       {
         "text": "Say",
-        "start": 15.415,
-        "end": 15.615
+        "start": 15.5441,
+        "end": 15.8741
       },
       {
         "text": "what",
-        "start": 15.665,
-        "end": 15.765
+        "start": 15.8741,
+        "end": 16.0541
       },
       {
         "text": "you",
-        "start": 15.815,
-        "end": 15.89
+        "start": 16.0541,
+        "end": 16.1341
       },
       {
         "text": "want",
-        "start": 15.94,
-        "end": 16.09
+        "start": 16.1341,
+        "end": 16.3241
       },
       {
         "text": "to",
-        "start": 16.115,
-        "end": 16.165
+        "start": 16.3241,
+        "end": 16.3841
       },
       {
         "text": "see.",
-        "start": 16.24,
-        "end": 16.865
+        "start": 16.3841,
+        "end": 16.8541
       }
     ],
     "tempo": {
-      "bpm": 72.8499,
+      "bpm": 74.0995,
       "offset": 0,
       "beatsPerBar": 4
     }

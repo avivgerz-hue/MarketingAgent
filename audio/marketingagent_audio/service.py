@@ -47,8 +47,32 @@ def voice_provider(name: str) -> VoiceProvider:
 
         return MockProvider()
     raise AudioError(
-        f'Unknown voice provider "{name}".', "unknown-provider", "Use kokoro, chatterbox or mock."
+        f'Unknown voice provider "{name}".',
+        "unknown-provider",
+        "Use kokoro, chatterbox, recorded or mock.",
     )
+
+
+def recorded_provider(lines: list[VoiceLineSpec], directory: Path) -> VoiceProvider:
+    from .voice.recorded import RecordedProvider, find_recording
+    from .voice.synth import split_directives
+
+    files: dict[str, Path] = {}
+    missing: list[str] = []
+    for spec in lines:
+        found = find_recording(directory, spec.id)
+        if found is None:
+            missing.append(spec.id)
+        else:
+            files[split_directives(spec.text)[0]] = found
+    if missing:
+        raise AudioError(
+            f"No recording for: {', '.join(missing)}.",
+            "missing-recording",
+            f"Put one audio file per line in {directory}, named after the line id "
+            "(for example montage.mp3).",
+        )
+    return RecordedProvider(files)
 
 
 def run_voice(req: dict) -> dict:
@@ -69,7 +93,7 @@ def run_voice(req: dict) -> dict:
                 for v in CATALOG
             ],
         }
-    provider = voice_provider(req.get("provider", "kokoro"))
+    provider_name = req.get("provider", "kokoro")
     lines = [
         VoiceLineSpec(
             id=str(_need(item, "id")),
@@ -83,6 +107,10 @@ def run_voice(req: dict) -> dict:
         for item in _need(req, "lines")
     ]
     out_dir = Path(req.get("outDir", "audio"))
+    if provider_name == "recorded":
+        provider = recorded_provider(lines, Path(req.get("recordedDir", out_dir / "recorded")))
+    else:
+        provider = voice_provider(provider_name)
     build = build_voice_track(
         provider,
         lines,

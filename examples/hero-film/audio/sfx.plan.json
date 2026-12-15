@@ -1,7 +1,7 @@
 {
  "version": 1,
  "material": "synth",
- "duration": 19.766666666666666,
+ "duration": 19.433333333333334,
  "placed": [
   {
    "ref": "montage/m0",
@@ -32,43 +32,15 @@
    "clipSeconds": 0.22
   },
   {
-   "ref": "montage/m2",
-   "kind": "entrance",
-   "sound": "pop",
-   "role": "tap",
-   "eventT": 0.747,
-   "t": 0.7397,
-   "peakT": 0.747,
-   "syncMs": 0.0,
-   "gainDb": -22.9,
-   "pan": 0.0,
-   "send": 0.2,
-   "clipSeconds": 0.22
-  },
-  {
-   "ref": "montage/m4",
-   "kind": "entrance",
-   "sound": "pop",
-   "role": "tap",
-   "eventT": 1.347,
-   "t": 1.3365,
-   "peakT": 1.347,
-   "syncMs": 0.0,
-   "gainDb": -21.79,
-   "pan": 0.0,
-   "send": 0.2,
-   "clipSeconds": 0.22
-  },
-  {
    "ref": "slam/l1",
    "kind": "entrance",
    "sound": "pop",
    "role": "tap",
-   "eventT": 2.373,
-   "t": 2.358,
-   "peakT": 2.373,
+   "eventT": 1.507,
+   "t": 1.4986,
+   "peakT": 1.507,
    "syncMs": 0.0,
-   "gainDb": -18.25,
+   "gainDb": -22.84,
    "pan": 0.0,
    "send": 0.2,
    "clipSeconds": 0.22
@@ -78,11 +50,11 @@
    "kind": "transition",
    "sound": "whoosh",
    "role": "move",
-   "eventT": 2.483,
-   "t": 1.9504,
-   "peakT": 2.483,
+   "eventT": 1.617,
+   "t": 1.0862,
+   "peakT": 1.617,
    "syncMs": 0.0,
-   "gainDb": -13.37,
+   "gainDb": -15.49,
    "pan": 0.0,
    "send": 0.3,
    "clipSeconds": 0.95
@@ -92,39 +64,53 @@
    "kind": "transition",
    "sound": "swish",
    "role": "move",
-   "eventT": 2.503,
-   "t": 2.3964,
-   "peakT": 2.503,
+   "eventT": 1.637,
+   "t": 1.5297,
+   "peakT": 1.637,
    "syncMs": 0.0,
-   "gainDb": -25.46,
+   "gainDb": -28.95,
    "pan": 0.0,
    "send": 0.2,
    "clipSeconds": 0.22
   },
   {
-   "ref": "slam/l2",
+   "ref": "montage/m6",
    "kind": "entrance",
-   "sound": "swish",
-   "role": "move",
-   "eventT": 2.883,
-   "t": 2.635,
-   "peakT": 2.883,
+   "sound": "pop",
+   "role": "tap",
+   "eventT": 1.947,
+   "t": 1.9406,
+   "peakT": 1.947,
    "syncMs": 0.0,
-   "gainDb": -24.58,
+   "gainDb": -22.3,
    "pan": 0.0,
-   "send": 0.15,
-   "clipSeconds": 0.45
+   "send": 0.2,
+   "clipSeconds": 0.22
+  },
+  {
+   "ref": "montage/m8",
+   "kind": "entrance",
+   "sound": "pop",
+   "role": "tap",
+   "eventT": 2.547,
+   "t": 2.5397,
+   "peakT": 2.547,
+   "syncMs": 0.0,
+   "gainDb": -21.67,
+   "pan": 0.0,
+   "send": 0.2,
+   "clipSeconds": 0.22
   },
   {
    "ref": "slam>prompt",
    "kind": "transition",
    "sound": "whoosh",
    "role": "move",
-   "eventT": 4.15,
-   "t": 3.6601,
-   "peakT": 4.15,
+   "eventT": 4.05,
+   "t": 3.4251,
+   "peakT": 4.05,
    "syncMs": 0.0,
-   "gainDb": -15.79,
+   "gainDb": -16.03,
    "pan": 0.0,
    "send": 0.3,
    "clipSeconds": 0.95
@@ -134,11 +120,11 @@
    "kind": "transition",
    "sound": "swish",
    "role": "move",
-   "eventT": 4.17,
-   "t": 4.0658,
-   "peakT": 4.17,
+   "eventT": 4.07,
+   "t": 3.9585,
+   "peakT": 4.07,
    "syncMs": 0.0,
-   "gainDb": -28.27,
+   "gainDb": -27.79,
    "pan": 0.0,
    "send": 0.2,
    "clipSeconds": 0.22
@@ -148,54 +134,54 @@
    "kind": "entrance",
    "sound": "swish",
    "role": "move",
-   "eventT": 4.25,
-   "t": 3.9935,
-   "peakT": 4.25,
+   "eventT": 4.15,
+   "t": 3.8926,
+   "peakT": 4.15,
    "syncMs": 0.0,
-   "gainDb": -25.93,
+   "gainDb": -26.55,
    "pan": 0.0,
    "send": 0.15,
    "clipSeconds": 0.5
+  },
+  {
+   "ref": "wall/t0",
+   "kind": "entrance",
+   "sound": "pop",
+   "role": "tap",
+   "eventT": 5.572,
+   "t": 5.5594,
+   "peakT": 5.572,
+   "syncMs": 0.0,
+   "gainDb": -19.48,
+   "pan": -0.462,
+   "send": 0.2,
+   "clipSeconds": 0.22
   },
   {
    "ref": "prompt>wall",
    "kind": "transition",
    "sound": "whoosh",
    "role": "move",
-   "eventT": 5.75,
-   "t": 5.333,
-   "peakT": 5.75,
+   "eventT": 5.667,
+   "t": 5.1096,
+   "peakT": 5.667,
    "syncMs": 0.0,
-   "gainDb": -16.4,
+   "gainDb": -14.62,
    "pan": 0.0,
    "send": 0.3,
-   "clipSeconds": 0.95
+   "clipSeconds": 1.013
   },
   {
    "ref": "prompt>wall",
    "kind": "transition",
    "sound": "swish",
    "role": "move",
-   "eventT": 5.77,
-   "t": 5.6454,
-   "peakT": 5.77,
+   "eventT": 5.687,
+   "t": 5.5624,
+   "peakT": 5.687,
    "syncMs": 0.0,
-   "gainDb": -28.62,
+   "gainDb": -26.74,
    "pan": 0.0,
-   "send": 0.2,
-   "clipSeconds": 0.22
-  },
-  {
-   "ref": "wall/t6",
-   "kind": "entrance",
-   "sound": "pop",
-   "role": "tap",
-   "eventT": 6.632,
-   "t": 6.6278,
-   "peakT": 6.632,
-   "syncMs": 0.0,
-   "gainDb": -20.58,
-   "pan": 0.154,
    "send": 0.2,
    "clipSeconds": 0.22
   },
@@ -204,53 +190,39 @@
    "kind": "entrance",
    "sound": "swish",
    "role": "move",
-   "eventT": 6.65,
-   "t": 6.2784,
-   "peakT": 6.65,
+   "eventT": 6.55,
+   "t": 6.1865,
+   "peakT": 6.55,
    "syncMs": 0.0,
-   "gainDb": -19.59,
+   "gainDb": -24.19,
    "pan": 0.0,
    "send": 0.18,
    "clipSeconds": 0.7
-  },
-  {
-   "ref": "stats/s1",
-   "kind": "entrance",
-   "sound": "pop",
-   "role": "tap",
-   "eventT": 8.972,
-   "t": 8.9621,
-   "peakT": 8.972,
-   "syncMs": 0.0,
-   "gainDb": -22.88,
-   "pan": 0.0,
-   "send": 0.2,
-   "clipSeconds": 0.22
   },
   {
    "ref": "wall>stats",
    "kind": "transition",
    "sound": "glitch",
    "role": "impact",
-   "eventT": 9.067,
-   "t": 8.7713,
-   "peakT": 9.067,
+   "eventT": 9.7,
+   "t": 9.5968,
+   "peakT": 9.7,
    "syncMs": 0.0,
-   "gainDb": -21.27,
+   "gainDb": -20.25,
    "pan": 0.0,
    "send": 0.3,
-   "clipSeconds": 0.533
+   "clipSeconds": 0.467
   },
   {
    "ref": "stats/s2",
    "kind": "entrance",
    "sound": "pop",
    "role": "tap",
-   "eventT": 9.772,
-   "t": 9.7618,
-   "peakT": 9.772,
+   "eventT": 10.439,
+   "t": 10.429,
+   "peakT": 10.439,
    "syncMs": 0.0,
-   "gainDb": -22.84,
+   "gainDb": -22.87,
    "pan": 0.0,
    "send": 0.2,
    "clipSeconds": 0.22
@@ -260,11 +232,11 @@
    "kind": "entrance",
    "sound": "pop",
    "role": "tap",
-   "eventT": 10.572,
-   "t": 10.5561,
-   "peakT": 10.572,
+   "eventT": 11.239,
+   "t": 11.2278,
+   "peakT": 11.239,
    "syncMs": 0.0,
-   "gainDb": -19.58,
+   "gainDb": -23.95,
    "pan": 0.0,
    "send": 0.2,
    "clipSeconds": 0.22
@@ -274,25 +246,25 @@
    "kind": "transition",
    "sound": "swish",
    "role": "move",
-   "eventT": 13.167,
-   "t": 12.7629,
-   "peakT": 13.167,
+   "eventT": 12.95,
+   "t": 12.3882,
+   "peakT": 12.95,
    "syncMs": 0.0,
-   "gainDb": -21.43,
+   "gainDb": -21.57,
    "pan": 0.0,
    "send": 0.3,
-   "clipSeconds": 0.887
+   "clipSeconds": 0.95
   },
   {
    "ref": "phones/p0",
    "kind": "entrance",
    "sound": "whoosh",
    "role": "move",
-   "eventT": 13.263,
-   "t": 12.8884,
-   "peakT": 13.263,
+   "eventT": 13.03,
+   "t": 12.657,
+   "peakT": 13.03,
    "syncMs": 0.0,
-   "gainDb": -22.51,
+   "gainDb": -22.72,
    "pan": -0.47,
    "send": 0.28,
    "clipSeconds": 0.8
@@ -302,11 +274,11 @@
    "kind": "entrance",
    "sound": "whoosh",
    "role": "move",
-   "eventT": 13.623,
-   "t": 13.2034,
-   "peakT": 13.623,
+   "eventT": 13.39,
+   "t": 12.9769,
+   "peakT": 13.39,
    "syncMs": 0.0,
-   "gainDb": -22.69,
+   "gainDb": -21.92,
    "pan": 0.351,
    "send": 0.28,
    "clipSeconds": 0.8
@@ -316,17 +288,23 @@
    "kind": "transition",
    "sound": "sparkle",
    "role": "move",
-   "eventT": 15.65,
-   "t": 15.5249,
-   "peakT": 15.65,
+   "eventT": 15.4,
+   "t": 15.237,
+   "peakT": 15.4,
    "syncMs": 0.0,
-   "gainDb": -23.55,
+   "gainDb": -22.43,
    "pan": 0.0,
    "send": 0.3,
-   "clipSeconds": 0.5
+   "clipSeconds": 0.533
   }
  ],
  "dropped": [
+  {
+   "ref": "montage/m2",
+   "t": 0.747,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
   {
    "ref": "montage/m3",
    "t": 1.047,
@@ -334,14 +312,20 @@
    "reason": "too many sounds in one second"
   },
   {
-   "ref": "montage/m5",
-   "t": 1.647,
+   "ref": "montage/m4",
+   "t": 1.347,
    "kind": "entrance",
    "reason": "too many sounds in one second"
   },
   {
-   "ref": "montage/m6",
-   "t": 1.947,
+   "ref": "montage/m5",
+   "t": 1.647,
+   "kind": "entrance",
+   "reason": "same sound just played"
+  },
+  {
+   "ref": "slam/l2",
+   "t": 2.017,
    "kind": "entrance",
    "reason": "too many sounds in one second"
   },
@@ -352,14 +336,8 @@
    "reason": "too many sounds in one second"
   },
   {
-   "ref": "montage/m8",
-   "t": 2.547,
-   "kind": "entrance",
-   "reason": "same sound just played"
-  },
-  {
    "ref": "cta/h",
-   "t": 15.65,
+   "t": 15.383,
    "kind": "entrance",
    "reason": "masked by a bigger sound at the same moment"
   },
@@ -367,101 +345,107 @@
    "ref": "montage/hook",
    "t": 0.363,
    "kind": "entrance",
-   "reason": "too many sounds in one second"
+   "reason": "same sound just played"
+  },
+  {
+   "ref": "stats/s1",
+   "t": 9.639,
+   "kind": "entrance",
+   "reason": "masked by a bigger sound at the same moment"
   },
   {
    "ref": "phones/p1",
-   "t": 13.443,
+   "t": 13.21,
    "kind": "entrance",
    "reason": "same sound just played"
   },
   {
    "ref": "phones/t",
-   "t": 13.133,
+   "t": 12.9,
    "kind": "entrance",
    "reason": "too many sounds in one second"
   },
   {
    "ref": "prompt/terminal",
-   "t": 4.5,
-   "kind": "entrance",
-   "reason": "under the voice and not important"
-  },
-  {
-   "ref": "wall/t0",
-   "t": 5.672,
+   "t": 4.4,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
   {
    "ref": "wall/t1",
-   "t": 5.832,
+   "t": 5.732,
    "kind": "entrance",
-   "reason": "under the voice and not important"
+   "reason": "too many sounds in one second"
   },
   {
    "ref": "wall/t2",
-   "t": 5.992,
+   "t": 5.892,
    "kind": "entrance",
-   "reason": "under the voice and not important"
+   "reason": "too many sounds in one second"
   },
   {
    "ref": "wall/t3",
-   "t": 6.152,
+   "t": 6.052,
    "kind": "entrance",
-   "reason": "under the voice and not important"
+   "reason": "too many sounds in one second"
   },
   {
    "ref": "wall/t4",
-   "t": 6.312,
+   "t": 6.212,
    "kind": "entrance",
-   "reason": "under the voice and not important"
+   "reason": "too many sounds in one second"
   },
   {
    "ref": "wall/t5",
-   "t": 6.472,
+   "t": 6.372,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "wall/t6",
+   "t": 6.532,
+   "kind": "entrance",
+   "reason": "too many sounds in one second"
+  },
+  {
+   "ref": "wall/t7",
+   "t": 6.692,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
   {
-   "ref": "wall/t7",
-   "t": 6.792,
-   "kind": "entrance",
-   "reason": "same sound just played"
-  },
-  {
    "ref": "wall/t8",
-   "t": 6.952,
+   "t": 6.852,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
   {
    "ref": "wall/t9",
-   "t": 7.112,
+   "t": 7.012,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
   {
    "ref": "wall/t10",
-   "t": 7.272,
+   "t": 7.172,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
   {
    "ref": "wall/t11",
-   "t": 7.432,
+   "t": 7.332,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
   {
    "ref": "cta/url",
-   "t": 16.72,
+   "t": 16.453,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
   {
    "ref": "cta/btxt",
-   "t": 16.52,
+   "t": 16.253,
    "kind": "entrance",
    "reason": "under the voice and not important"
   },
@@ -469,11 +453,11 @@
    "ref": "montage/band",
    "t": 0.238,
    "kind": "entrance",
-   "reason": "too many sounds in one second"
+   "reason": "under the voice and not important"
   },
   {
    "ref": "cta/btn",
-   "t": 16.281,
+   "t": 16.014,
    "kind": "entrance",
    "reason": "under the voice and not important"
   }

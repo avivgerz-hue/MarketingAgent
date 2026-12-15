@@ -57,7 +57,7 @@ export const voiceCommand: Command = {
   name: "voice",
   summary:
     "Speak the script in video.json (audio.voice.lines) with the local voice, and put the word times in the markers.",
-  usage: `${PRODUCT.cli} voice [project-dir] [--voice <id>] [--speed <n>] [--provider kokoro|chatterbox] [--list] [--json]`,
+  usage: `${PRODUCT.cli} voice [project-dir] [--voice <id>] [--speed <n>] [--provider kokoro|chatterbox|recorded] [--list] [--json]`,
   positionals: [0, 1],
   options: {
     json: JSON_OPTION,
@@ -71,7 +71,7 @@ export const voiceCommand: Command = {
     provider: {
       type: "string",
       value: "<name>",
-      description: "kokoro (CPU, default) or chatterbox (GPU).",
+      description: "kokoro (CPU, default), chatterbox (GPU), or recorded (your own audio/recorded/<line id>.mp3 files).",
     },
   },
   async run(args, io, deps): Promise<CommandResult> {

@@ -1,6 +1,6 @@
 {
   "file": "/home/user/MarketingAgent/examples/hero-film/audio/mix.wav",
-  "seconds": 19.767,
+  "seconds": 19.433,
   "target": {
     "name": "social",
     "lufs": -14,
@@ -9,7 +9,7 @@
   "measured": {
     "integratedLufs": -14,
     "truePeakDb": -1.4,
-    "loudnessRange": 2.1,
+    "loudnessRange": 1.4,
     "samplePeakDb": -1.4,
     "clippedSamples": 0
   },
@@ -18,21 +18,21 @@
       "targetLufs": -14,
       "targetTp": -1.4,
       "integratedLufs": -14,
-      "loudnessRange": 2.1,
+      "loudnessRange": 1.4,
       "truePeakDb": -1.4
     }
   ],
   "gains": {
-    "voiceDb": 5.3,
-    "musicDb": 3.5,
+    "voiceDb": 5.13,
+    "musicDb": 3.62,
     "sfxDb": 0
   },
   "pass": true,
   "balance": {
-    "stemSeconds": 19.72,
-    "quietSeconds": 2.53,
-    "voiceToMusicDb": 12.23,
-    "musicDuckDb": 9.93
+    "stemSeconds": 19.43,
+    "quietSeconds": 2.08,
+    "voiceToMusicDb": 11.33,
+    "musicDuckDb": 8.48
   },
   "ducking": {},
   "stemDucking": {
@@ -43,7 +43,7 @@
       "lead": 15,
       "fx": 10
     },
-    "speechShare": 0.786,
-    "phrases": 8
+    "speechShare": 0.812,
+    "phrases": 3
   }
 }

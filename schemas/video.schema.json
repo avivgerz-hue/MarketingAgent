@@ -1160,7 +1160,8 @@
               "type": "string",
               "enum": [
                 "kokoro",
-                "chatterbox"
+                "chatterbox",
+                "recorded"
               ]
             },
             "voice": {
