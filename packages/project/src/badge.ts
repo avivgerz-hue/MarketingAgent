@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { PRODUCT } from "@marketingagent/engine";
 import { parseVideo, type VideoJson } from "@marketingagent/schema";
 import { ProjectError, projectPaths } from "./project.js";

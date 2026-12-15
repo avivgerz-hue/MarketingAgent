@@ -7,7 +7,6 @@ import {
   imageSize,
   type LogoAnalysis,
   parseSvgLogo,
-  type RevealStyle,
 } from "@marketingagent/scenes";
 import { parseVideo, resolveTiming, type VideoJson } from "@marketingagent/schema";
 import { initProject, ProjectError, projectPaths, toPosix } from "./project.js";

@@ -322,7 +322,7 @@ const bigNumber = defineTemplate({
     ];
     if (p.change) {
       const up = (p.change.direction ?? "up") === "up";
-      const good = p.change.good ?? up;
+      const _good = p.change.good ?? up;
       layers.push(
         layer(
           "pill",

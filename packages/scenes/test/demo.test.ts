@@ -206,7 +206,7 @@ describe("planDemo", () => {
     expect(scroll?.scroll).toBeDefined();
     const sc = scroll?.scroll;
     expect(sc && sc.t1 > sc.t0).toBe(true);
-    expect(sc && sc.to).not.toBe(sc?.from);
+    expect(sc?.to).not.toBe(sc?.from);
   });
 
   it("reports events for sound: clicks, typing, scrolls, zooms", () => {

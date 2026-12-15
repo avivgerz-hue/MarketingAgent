@@ -5,7 +5,7 @@
  *
  *   node evals/briefs/make.mjs
  */
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadGenre } from "@marketingagent/scenes";

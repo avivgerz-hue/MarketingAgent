@@ -474,7 +474,7 @@ export function composeScenes(
   const seconds = drafts.map((d) => Math.max(1.5, Math.round((d.weight / total) * length * 2) / 2));
   const drift = Math.round((length - seconds.reduce((s, v) => s + v, 0)) * 2) / 2;
   const grow = drafts.findIndex((d) => d.id === (chosen[0]?.id ?? "does"));
-  seconds[grow >= 0 ? grow : 0] = (seconds[grow >= 0 ? grow : 0] as number) + drift;
+  seconds[Math.max(grow, 0)] = (seconds[Math.max(grow, 0)] as number) + drift;
 
   return {
     scenes: drafts.map((d, i) => ({

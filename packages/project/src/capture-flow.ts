@@ -317,7 +317,7 @@ const ELEMENT_INFO = (el: any) => {
   const fontPx = Number.parseFloat(cs.fontSize) || 16;
   return {
     tag: String(el.tagName).toLowerCase(),
-    text: String(el.innerText || el.value || "").slice(0, 80),
+    text: String(el.textContent || el.value || "").slice(0, 80),
     fontPx,
     lineHeightPx: Number.parseFloat(cs.lineHeight) || fontPx * 1.25,
   };

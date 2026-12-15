@@ -277,10 +277,10 @@ function layoutOnce(
       for (let k = 1; k <= count; k += 1) {
         for (let j = k; j <= n; j += 1) {
           for (let i = k - 1; i < j; i += 1) {
-            const prev = best[k - 1]![i] as number;
+            const prev = best[k - 1]?.[i] as number;
             if (!Number.isFinite(prev)) continue;
             const c = prev + cost(i, j, k === count && j === n);
-            if (c < (best[k]![j] as number)) {
+            if (c < (best[k]?.[j] as number)) {
               best[k]![j] = c;
               from[k]![j] = i;
             }
@@ -291,9 +291,9 @@ function layoutOnce(
       let j = n;
       for (let k = count; k >= 1; k -= 1) {
         breaks.unshift(j);
-        j = from[k]![j] as number;
+        j = from[k]?.[j] as number;
       }
-      return { total: best[count]![n] as number, breaks };
+      return { total: best[count]?.[n] as number, breaks };
     };
     const base = solve(lines.length);
     const more = lines.length + 1 <= n ? solve(lines.length + 1) : base;
@@ -430,7 +430,7 @@ function layoutOnce(
 function hasOrphan(r: { lines: { words: unknown[]; width: number }[] }): boolean {
   if (r.lines.length < 2) return false;
   const last = r.lines[r.lines.length - 1];
-  if (!last || last.words.length !== 1) return false;
+  if (last?.words.length !== 1) return false;
   const widest = Math.max(...r.lines.map((l) => l.width));
   return widest > 0 && last.width / widest < 0.3;
 }

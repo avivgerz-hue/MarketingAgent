@@ -94,7 +94,7 @@ export interface MotionMetrics {
 export function motionMetrics(
   motion: MotionFilm,
   energyTarget: EnergyTarget,
-  pace: PaceStandard = DEFAULT_PACE,
+  _pace: PaceStandard = DEFAULT_PACE,
   readings: Reading[] = readingsOf(motion),
 ): MotionMetrics {
   let moves = 0;

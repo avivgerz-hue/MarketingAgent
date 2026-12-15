@@ -71,7 +71,8 @@ export const voiceCommand: Command = {
     provider: {
       type: "string",
       value: "<name>",
-      description: "kokoro (CPU, default), chatterbox (GPU), or recorded (your own audio/recorded/<line id>.mp3 files).",
+      description:
+        "kokoro (CPU, default), chatterbox (GPU), or recorded (your own audio/recorded/<line id>.mp3 files).",
     },
   },
   async run(args, io, deps): Promise<CommandResult> {

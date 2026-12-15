@@ -84,7 +84,7 @@ const RETEMPLATE: Record<string, (text: string, scene: Scene) => Record<string, 
 
 function valid(template: string, params: unknown): boolean {
   const t = getTemplate(template);
-  return t !== undefined && t.params.safeParse(params).success;
+  return t?.params.safeParse(params).success === true;
 }
 
 /** Candidate variants of a scene, in a fixed order a seed can shuffle. */

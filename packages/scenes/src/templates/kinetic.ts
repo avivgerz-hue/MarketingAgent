@@ -10,7 +10,6 @@ import {
   type LocalTime,
   layer,
   localTime,
-  paceGap,
   shift,
   ToneParam,
   text,

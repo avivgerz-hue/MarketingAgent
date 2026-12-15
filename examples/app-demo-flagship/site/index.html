@@ -32,7 +32,7 @@
   .stat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; flex:1; }
   .stat b { font-size:26px; display:block; letter-spacing:-0.02em; }
   .stat span { color:var(--muted); }
-  .bad { background:var(--red)!important; outline:3px dashed rgba(229,72,77,.35); }
+  .bad { background:var(--red); outline:3px dashed rgba(229,72,77,.35); }
   .modal { position:fixed; inset:0; background:rgba(15,17,23,.45); display:none; align-items:center; justify-content:center; }
   .modal.show { display:flex; }
   .dialog { background:#fff; width:460px; border-radius:20px; padding:28px; box-shadow:0 30px 80px rgba(0,0,0,.3); }
@@ -65,9 +65,9 @@
 <script>
   const days = ["Mon","Tue","Wed","Thu","Fri"];
   const grid = document.getElementById("grid");
-  grid.innerHTML = '<div class="hd"></div>' + days.map(d => '<div class="hd">'+d+'</div>').join("");
+  grid.innerHTML = `<div class="hd"></div>${days.map(d => `<div class="hd">${d}</div>`).join("")}`;
   for (let r = 0; r < 8; r++) {
-    grid.insertAdjacentHTML("beforeend", '<div class="hr">'+(9+r)+':00</div>' + days.map(() => '<div class="cell"></div>').join(""));
+    grid.insertAdjacentHTML("beforeend", `<div class="hr">${9+r}:00</div>${days.map(() => '<div class="cell"></div>').join("")}`);
   }
   const colors = ["#5b5bf0","#12a46f","#e0558a","#f5a524","#2b8cff"];
   const messy = [
@@ -85,12 +85,12 @@
     const colW = (g.width - 60) / 5, rowH = (g.height - 36) / 8;
     for (const [d,h,len,name,c,bad,focus] of list) {
       const e = document.createElement("div");
-      e.className = "ev" + (bad ? " bad" : "");
-      e.style.left = (60 + d*colW + 4) + "px"; e.style.top = (36 + h*rowH + 3) + "px";
-      e.style.width = (colW - 8) + "px"; e.style.height = (len*rowH - 6) + "px";
+      e.className = `ev${bad ? " bad" : ""}`;
+      e.style.left = `${60 + d*colW + 4}px`; e.style.top = `${36 + h*rowH + 3}px`;
+      e.style.width = `${colW - 8}px`; e.style.height = `${len*rowH - 6}px`;
       e.style.background = focus ? "repeating-linear-gradient(135deg,#d9f4e8,#d9f4e8 8px,#c8eedd 8px,#c8eedd 16px)" : colors[c % 5];
       if (focus) e.style.color = "#0b7a52";
-      e.innerHTML = name + (focus ? "<small>Protected</small>" : "<small>"+(9+h)+":00</small>");
+      e.innerHTML = name + (focus ? "<small>Protected</small>" : `<small>${9+h}:00</small>`);
       grid.appendChild(e);
     }
   }

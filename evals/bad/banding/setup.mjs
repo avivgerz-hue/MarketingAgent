@@ -29,7 +29,7 @@ if (mode === "ramp") {
   writeFileSync(
     ppm,
     Buffer.concat([
-      Buffer.from("P6\n" + rampWidth + " " + rampHeight + "\n255\n"),
+      Buffer.from(`P6\n${rampWidth} ${rampHeight}\n255\n`),
       ...Array.from({ length: rampHeight }, () => row),
     ]),
   );

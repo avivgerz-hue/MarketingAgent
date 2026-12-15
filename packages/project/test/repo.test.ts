@@ -195,7 +195,7 @@ describe("words for the screen", () => {
 
   it("fits a snippet to a code scene or says it does not", () => {
     expect(fitSnippet("a = 1\nb = 2")).toBe("a = 1\nb = 2");
-    expect(fitSnippet("x".repeat(80) + "\n" + "y".repeat(80))).toBeUndefined();
+    expect(fitSnippet(`${"x".repeat(80)}\n${"y".repeat(80)}`)).toBeUndefined();
     expect(fitSnippet("one line")).toBeUndefined();
     expect(
       fitSnippet(Array.from({ length: 30 }, (_, i) => `line ${i}`).join("\n")),
