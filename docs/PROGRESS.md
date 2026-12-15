@@ -502,3 +502,12 @@ What did not work or is still weak:
 
 Next target: vertical-short-ledgerly, vertical-short-pulsebeat and vertical-short-tessera (all under 80), and the message
 sub-score (mean 74.8), which is the weakest across the set.
+
+## Hero film rebuild
+
+The README hero is now a real-footage montage (`examples/hero-film`), not text on a grid. Open
+bug found on the way: on `cinematic-dark` masters of `hero-film` and `marketingagent-launch`, the
+light-leak finishing stage turns the near-black ground purple (about 78, 0, 96 instead of 10, 11, 14).
+`the-eye` and `logo-sting-flagship` are not affected, and the cause is not found yet. The hero film
+turns leaks off. Next session: reproduce with `still --master`, fix `packages/project/src/finish.ts`,
+then drop the override.

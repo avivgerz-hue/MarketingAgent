@@ -2,154 +2,1126 @@
   "schema": 1,
   "meta": {
     "id": "hero-film",
-    "title": "MarketingAgent: say what you want to see",
+    "title": "MarketingAgent: all of this, from one sentence",
     "fps": 30,
-    "aspects": ["16:9", "9:16"],
+    "aspects": [
+      "16:9"
+    ],
     "seed": 2026,
     "genre": "kinetic-type"
   },
   "style": {
-    "pack": "retro-synthwave"
+    "pack": "cinematic-dark",
+    "overrides": {
+      "finish": {
+        "leaks": 0
+      }
+    }
   },
   "scenes": [
     {
-      "id": "hook",
-      "duration": 4.4783,
-      "template": "scale-punch",
-      "params": {
-        "words": [
-          {
-            "text": "AGENTS"
+      "id": "montage",
+      "duration": 2.7417,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "m0",
+          "component": "image",
+          "props": {
+            "src": "assets/f/demo1.jpg",
+            "fit": "cover"
           },
-          {
-            "text": "WRITE"
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
           },
-          {
-            "text": "CODE."
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 0.1,
+            "duration": 0.26
           },
-          {
-            "text": "NOW:",
-            "accent": true
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 0.37,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m1",
+          "component": "image",
+          "props": {
+            "src": "assets/f/expl1.jpg",
+            "fit": "cover"
           },
-          {
-            "text": "FILMS.",
-            "accent": true
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 0.4,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 0.67,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "component": "image",
+          "props": {
+            "src": "assets/f/data1.jpg",
+            "fit": "cover"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 0.7,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 0.97,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "component": "image",
+          "props": {
+            "src": "assets/f/code1.jpg",
+            "fit": "cover"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 1,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 1.27,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "component": "image",
+          "props": {
+            "src": "assets/f/launch1.jpg",
+            "fit": "cover"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 1.3,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 1.57,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "component": "image",
+          "props": {
+            "src": "assets/f/expl2.jpg",
+            "fit": "cover"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 1.6,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 1.87,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "component": "image",
+          "props": {
+            "src": "assets/f/data2.jpg",
+            "fit": "cover"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 1.9,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 2.17,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "component": "image",
+          "props": {
+            "src": "assets/f/demo3.jpg",
+            "fit": "cover"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 2.2,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 2.47,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "m8",
+          "component": "image",
+          "props": {
+            "src": "assets/f/kin1.jpg",
+            "fit": "cover"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 12
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.14,
+            "at": 2.5,
+            "duration": 0.26
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.06,
+              "at": 2.77,
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "id": "band",
+          "component": "shape",
+          "props": {
+            "kind": "rect",
+            "fill": "ground"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 5,
+              "rows": 4
+            },
+            "overlap": true
+          },
+          "in": {
+            "preset": "wipe",
+            "at": 0.15,
+            "duration": 0.25
           }
-        ]
-      },
-      "start": 0,
+        },
+        {
+          "id": "hook",
+          "component": "title",
+          "props": {
+            "text": "MADE BY AN AGENT.",
+            "fit": "fill",
+            "align": "center",
+            "color": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 5,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center",
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.4,
+            "at": 0.3,
+            "duration": 0.35
+          }
+        }
+      ],
       "transitionOut": {
         "type": "whip-pan"
-      }
+      },
+      "start": 0
     },
     {
-      "id": "swap",
-      "duration": 4.6867,
-      "template": "word-swap",
-      "params": {
-        "lead": "One sentence in.",
-        "words": ["launches", "explainers", "shorts", "stings"],
-        "tail": "Finished films out."
-      },
-      "start": 3.9783,
-      "transitionOut": {
-        "type": "glitch"
-      },
-      "camera": {
-        "moves": [
-          {
-            "at": 0,
-            "duration": 1,
-            "to": {
-              "zoom": 1
+      "id": "slam",
+      "duration": 2.15,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "l1",
+          "component": "title",
+          "props": {
+            "text": "ALL OF THIS.",
+            "fit": "fill",
+            "align": "center",
+            "color": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 5
             },
-            "ease": "drift"
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.5,
+            "at": 0.05,
+            "duration": 0.5
+          },
+          "during": [
+            {
+              "preset": "push-in",
+              "scale": 1.05,
+              "at": 0.6,
+              "duration": 2.2
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "component": "title",
+          "props": {
+            "text": "FROM ONE SENTENCE.",
+            "fit": "fill",
+            "align": "center"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 6,
+              "rows": 6
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "at": 0.5,
+            "duration": 0.5,
+            "stagger": 0.12
           }
-        ]
-      }
+        }
+      ],
+      "transitionOut": {
+        "type": "zoom-through"
+      },
+      "start": 2.2417
     },
     {
-      "id": "run",
-      "duration": 3.66,
+      "id": "prompt",
+      "duration": 2.1,
       "template": "terminal-run",
       "params": {
         "title": "agent",
-        "headline": "Ask. It **makes** it.",
+        "headline": "Just **ask**.",
         "commands": [
           {
             "cmd": "make a 20 second launch film for Tessera",
-            "output": ["Writing scenes", "Voice, music, captions", "Done: launch.mp4"]
+            "output": [
+              "Writing scenes",
+              "Voice, music, captions",
+              "Done: launch.mp4"
+            ]
           }
         ]
       },
-      "start": 8.165,
       "transitionOut": {
-        "type": "zoom-through"
-      }
+        "type": "whip-pan"
+      },
+      "start": 3.8917
     },
     {
-      "id": "free",
-      "duration": 2.61,
-      "template": "icon-grid",
-      "params": {
-        "title": "Free. **Local.** Yours.",
-        "items": [
+      "id": "wall",
+      "duration": 3.82,
+      "camera": {
+        "moves": [
           {
-            "icon": "zap",
-            "label": "No API keys",
-            "caption": "Nothing to pay"
-          },
-          {
-            "icon": "cpu",
-            "label": "Offline",
-            "caption": "Runs on your laptop"
-          },
-          {
-            "icon": "camera",
-            "label": "12 styles",
-            "caption": "11 genres"
+            "at": 0.2,
+            "duration": 5,
+            "to": {
+              "zoom": 1.14
+            },
+            "ease": "inOut"
           }
         ]
       },
-      "start": 11.325,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "t0",
+          "component": "image",
+          "props": {
+            "src": "assets/f/demo1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 3,
+              "row": 1,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.1,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t1",
+          "component": "image",
+          "props": {
+            "src": "assets/f/expl1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 3,
+              "row": 1,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.26,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t2",
+          "component": "image",
+          "props": {
+            "src": "assets/f/data1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 3,
+              "row": 1,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.42,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t3",
+          "component": "image",
+          "props": {
+            "src": "assets/f/code1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 3,
+              "row": 1,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.58,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t4",
+          "component": "image",
+          "props": {
+            "src": "assets/f/launch1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 3,
+              "row": 4,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.74,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t5",
+          "component": "image",
+          "props": {
+            "src": "assets/f/expl2.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 3,
+              "row": 4,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.9,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t6",
+          "component": "image",
+          "props": {
+            "src": "assets/f/data2.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 3,
+              "row": 4,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.06,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t7",
+          "component": "image",
+          "props": {
+            "src": "assets/f/demo3.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 3,
+              "row": 4,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.22,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t8",
+          "component": "image",
+          "props": {
+            "src": "assets/f/kin1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 3,
+              "row": 7,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.38,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t9",
+          "component": "image",
+          "props": {
+            "src": "assets/f/logo1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 3,
+              "row": 7,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.54,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t10",
+          "component": "image",
+          "props": {
+            "src": "assets/f/expl3.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 3,
+              "row": 7,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.7,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t11",
+          "component": "image",
+          "props": {
+            "src": "assets/f/data3.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 3,
+              "row": 7,
+              "rows": 3
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.86,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "cap",
+          "component": "title",
+          "props": {
+            "text": "Launch films. Explainers. Data stories.",
+            "fit": "fill",
+            "align": "center"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 10,
+              "rows": 3
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "at": 1,
+            "duration": 0.5,
+            "stagger": 0.1
+          }
+        }
+      ],
+      "transitionOut": {
+        "type": "glitch"
+      },
+      "start": 5.4917
+    },
+    {
+      "id": "stats",
+      "duration": 4.6166,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "s1",
+          "component": "title",
+          "props": {
+            "text": "12 STYLES",
+            "fit": "fill",
+            "align": "center"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 1,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.4,
+            "at": 0.1,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "s2",
+          "component": "title",
+          "props": {
+            "text": "11 GENRES",
+            "fit": "fill",
+            "align": "center"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 5,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.4,
+            "at": 0.9,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "s3",
+          "component": "title",
+          "props": {
+            "text": "FREE.",
+            "fit": "fill",
+            "align": "center",
+            "color": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 9,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.4,
+            "at": 1.7,
+            "duration": 0.4
+          }
+        }
+      ],
       "transitionOut": {
         "type": "iris"
-      }
+      },
+      "start": 8.8117
     },
     {
-      "id": "stack",
-      "duration": 3.1283,
-      "template": "kinetic-stack",
-      "params": {
-        "lines": [
+      "id": "phones",
+      "duration": 2.9617,
+      "camera": {
+        "moves": [
           {
-            "text": "Hook."
-          },
-          {
-            "text": "Beat.",
-            "accent": true
-          },
-          {
-            "text": "Drop."
+            "at": 0.1,
+            "duration": 3.6,
+            "to": {
+              "zoom": 1.1
+            },
+            "ease": "inOut"
           }
         ]
       },
-      "start": 13.435,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "p0",
+          "component": "device",
+          "props": {
+            "kind": "phone",
+            "src": "assets/v/cartoon.jpg"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 4,
+              "row": 3,
+              "rows": 10
+            }
+          },
+          "depth": -0.4,
+          "in": {
+            "preset": "slide",
+            "distance": 0.5,
+            "at": 0.15,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "p1",
+          "component": "device",
+          "props": {
+            "kind": "phone",
+            "src": "assets/v/demo.jpg"
+          },
+          "layout": {
+            "box": {
+              "col": 5,
+              "span": 4,
+              "row": 3,
+              "rows": 10
+            }
+          },
+          "depth": 0,
+          "in": {
+            "preset": "slide",
+            "distance": 0.5,
+            "at": 0.33,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "p2",
+          "component": "device",
+          "props": {
+            "kind": "phone",
+            "src": "assets/v/teaser.jpg"
+          },
+          "layout": {
+            "box": {
+              "col": 9,
+              "span": 4,
+              "row": 3,
+              "rows": 10
+            }
+          },
+          "depth": 0.4,
+          "in": {
+            "preset": "slide",
+            "distance": 0.5,
+            "at": 0.51,
+            "duration": 0.6
+          }
+        },
+        {
+          "id": "t",
+          "component": "title",
+          "props": {
+            "text": "Any screen.",
+            "fit": "fill",
+            "align": "center"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 1,
+              "rows": 2
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "at": 0.05,
+            "duration": 0.5
+          }
+        }
+      ],
       "transitionOut": {
         "type": "light-sweep"
-      }
+      },
+      "start": 12.9283
     },
     {
       "id": "cta",
-      "duration": 4.9817,
-      "template": "cta-end-card",
-      "params": {
-        "headline": "Say what you **want to see.**",
-        "action": "Get the skill",
-        "url": "github.com/avivgerz-hue/marketingagent",
-        "tone": "accent"
+      "duration": 4.375,
+      "choreography": {
+        "breath": false
       },
-      "start": 16.0633
+      "camera": {
+        "handheld": false
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {
+            "kind": "solid",
+            "color": "accent"
+          }
+        },
+        {
+          "id": "h",
+          "component": "title",
+          "props": {
+            "text": "SAY WHAT YOU WANT TO SEE.",
+            "fit": "fill",
+            "align": "center",
+            "color": "ground"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 2,
+              "rows": 5
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "at": 0.1,
+            "duration": 0.5,
+            "stagger": 0.1
+          }
+        },
+        {
+          "id": "btn",
+          "component": "shape",
+          "props": {
+            "kind": "rect",
+            "fill": "ground",
+            "radius": 0.3
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 6,
+              "row": 8,
+              "rows": 2
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.7,
+            "at": 0.8,
+            "duration": 0.45
+          }
+        },
+        {
+          "id": "btxt",
+          "component": "text",
+          "props": {
+            "text": "Get the skill",
+            "role": "subhead",
+            "color": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 6,
+              "row": 8,
+              "rows": 2
+            },
+            "align": "center",
+            "valign": "center",
+            "overlap": true
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "at": 1,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "url",
+          "component": "text",
+          "props": {
+            "text": "github.com/avivgerz-hue/marketingagent",
+            "role": "label",
+            "color": "ground"
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 12,
+              "row": 10,
+              "rows": 2
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "rise",
+            "unit": "words",
+            "at": 1.2,
+            "duration": 0.4
+          }
+        }
+      ],
+      "start": 15.39
     }
   ],
   "audio": {
@@ -159,37 +1131,59 @@
       "leadIn": 0.1,
       "lines": [
         {
-          "id": "hook",
-          "text": "Agents write code. Now, films."
+          "id": "montage",
+          "text": "This was made by an agent."
         },
         {
-          "id": "swap",
-          "text": "One sentence in. A finished film out.",
-          "pauseAfter": 0.3
+          "id": "slam",
+          "text": "From one sentence."
         },
         {
-          "id": "run",
-          "text": "Ask. It makes it.",
-          "pauseAfter": 0.8
+          "id": "prompt",
+          "text": "Just ask.",
+          "pauseAfter": 0.5
         },
         {
-          "id": "free",
-          "text": "Free, local, yours."
+          "id": "wall",
+          "text": "Launch films. Explainers. Data stories."
         },
         {
-          "id": "stack",
-          "text": "Hook. Beat. Drop."
+          "id": "stats",
+          "text": "Twelve styles. Eleven genres. Free."
+        },
+        {
+          "id": "phones",
+          "text": "Any screen.",
+          "pauseAfter": 1.3
         },
         {
           "id": "cta",
-          "text": "Say what you want to see."
+          "text": "Say what you want to see.",
+          "pauseAfter": 1.2
         }
       ]
     },
     "music": {
-      "mood": "synthwave",
-      "seed": 7,
-      "energy": [[0, 0.7], [4, 0.8], [10, 0.9], [16, 0.95], [20, 0.6]],
+      "mood": "cinematic-hybrid",
+      "seed": 3,
+      "energy": [
+        [
+          0,
+          0.8
+        ],
+        [
+          3,
+          0.9
+        ],
+        [
+          12,
+          0.95
+        ],
+        [
+          18,
+          0.6
+        ]
+      ],
       "level": -4
     },
     "sfx": {
@@ -199,148 +1193,153 @@
   "markers": {
     "words": [
       {
-        "text": "Agents",
+        "text": "This",
         "start": 0.175,
-        "end": 0.625
+        "end": 0.375
       },
       {
-        "text": "write",
-        "start": 0.7,
-        "end": 0.95
+        "text": "was",
+        "start": 0.425,
+        "end": 0.575
       },
       {
-        "text": "code.",
-        "start": 1.025,
-        "end": 1.85
+        "text": "made",
+        "start": 0.625,
+        "end": 0.9
       },
       {
-        "text": "Now,",
-        "start": 2.395,
-        "end": 2.67
+        "text": "by",
+        "start": 0.95,
+        "end": 1.125
+      },
+      {
+        "text": "an",
+        "start": 1.175,
+        "end": 1.275
+      },
+      {
+        "text": "agent.",
+        "start": 1.35,
+        "end": 2.175
+      },
+      {
+        "text": "From",
+        "start": 2.575,
+        "end": 2.75
+      },
+      {
+        "text": "one",
+        "start": 2.825,
+        "end": 3.1
+      },
+      {
+        "text": "sentence.",
+        "start": 3.175,
+        "end": 3.925
+      },
+      {
+        "text": "Just",
+        "start": 4.225,
+        "end": 4.475
+      },
+      {
+        "text": "ask.",
+        "start": 4.55,
+        "end": 4.925
+      },
+      {
+        "text": "Launch",
+        "start": 5.59,
+        "end": 5.965
       },
       {
         "text": "films.",
-        "start": 2.795,
-        "end": 3.72
+        "start": 6.04,
+        "end": 6.565
       },
       {
-        "text": "One",
-        "start": 4.14,
-        "end": 4.415
+        "text": "Explainers.",
+        "start": 6.955,
+        "end": 7.805
       },
       {
-        "text": "sentence",
-        "start": 4.49,
-        "end": 4.965
+        "text": "Data",
+        "start": 8.195,
+        "end": 8.52
       },
       {
-        "text": "in.",
-        "start": 5.065,
-        "end": 5.665
+        "text": "stories.",
+        "start": 8.595,
+        "end": 9.195
       },
       {
-        "text": "A",
-        "start": 6.24,
-        "end": 6.415
+        "text": "Twelve",
+        "start": 9.445,
+        "end": 9.845
       },
       {
-        "text": "finished",
-        "start": 6.49,
-        "end": 6.865
+        "text": "styles.",
+        "start": 9.895,
+        "end": 10.47
       },
       {
-        "text": "film",
-        "start": 6.94,
-        "end": 7.24
+        "text": "Eleven",
+        "start": 10.84,
+        "end": 11.315
       },
       {
-        "text": "out.",
-        "start": 7.29,
-        "end": 7.965
+        "text": "genres.",
+        "start": 11.39,
+        "end": 12.09
       },
       {
-        "text": "Ask.",
-        "start": 8.585,
-        "end": 9.085
+        "text": "Free.",
+        "start": 12.495,
+        "end": 12.82
       },
       {
-        "text": "It",
-        "start": 9.575,
-        "end": 9.7
+        "text": "Any",
+        "start": 13.09,
+        "end": 13.34
       },
       {
-        "text": "makes",
-        "start": 9.75,
-        "end": 10.075
-      },
-      {
-        "text": "it.",
-        "start": 10.15,
-        "end": 10.625
-      },
-      {
-        "text": "Free,",
-        "start": 11.71,
-        "end": 12.01
-      },
-      {
-        "text": "local,",
-        "start": 12.11,
-        "end": 12.51
-      },
-      {
-        "text": "yours.",
-        "start": 12.585,
-        "end": 13.435
-      },
-      {
-        "text": "Hook.",
-        "start": 13.84,
-        "end": 14.265
-      },
-      {
-        "text": "Beat.",
-        "start": 14.755,
-        "end": 15.255
-      },
-      {
-        "text": "Drop.",
-        "start": 15.755,
-        "end": 16.255
+        "text": "screen.",
+        "start": 13.415,
+        "end": 13.94
       },
       {
         "text": "Say",
-        "start": 16.645,
-        "end": 16.87
+        "start": 15.415,
+        "end": 15.615
       },
       {
         "text": "what",
-        "start": 16.92,
-        "end": 17.02
+        "start": 15.665,
+        "end": 15.765
       },
       {
         "text": "you",
-        "start": 17.07,
-        "end": 17.145
+        "start": 15.815,
+        "end": 15.89
       },
       {
         "text": "want",
-        "start": 17.195,
-        "end": 17.345
+        "start": 15.94,
+        "end": 16.09
       },
       {
         "text": "to",
-        "start": 17.37,
-        "end": 17.445
+        "start": 16.115,
+        "end": 16.165
       },
       {
         "text": "see.",
-        "start": 17.52,
-        "end": 18.22
+        "start": 16.24,
+        "end": 16.865
       }
     ],
     "tempo": {
-      "bpm": 114.1046,
+      "bpm": 72.8499,
       "offset": 0,
       "beatsPerBar": 4
     }
