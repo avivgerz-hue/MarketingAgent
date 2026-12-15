@@ -1,11 +1,11 @@
 # Publishing the v1.0.0-rc1 pre-release
 
 The README links to files under `releases/download/v1.0.0-rc1/`. The build sessions could not create a release
-(GitHub refuses release writes to them), so the owner runs this once, with the files from the chat:
+(GitHub refuses release writes to them), so the owner runs this once, with the files from the chat (`hero.mp4` and `hero.gif` are the README hero, rendered from `examples/hero-film`):
 
 ```bash
 gh release create v1.0.0-rc1 --prerelease --title "v1.0.0-rc1" --notes "Release candidate. See CHANGELOG.md." \
-  showreel.gif showreel.mp4 twelve-styles.gif twelve-styles.mp4 three-versions.gif three-versions.mp4 \
+  hero.gif hero.mp4 showreel.gif showreel.mp4 twelve-styles.gif twelve-styles.mp4 three-versions.gif three-versions.mp4 \
   teaser-15s-9x16.mp4 repo-to-video-demo.mp4
 ```
 
@@ -23,3 +23,5 @@ with `marketingagent render --master`, and the teaser with `examples/launch-teas
 4. Open the README on GitHub and check every image and link.
 5. Tag `v1.0.0` when CI is green: add a `## [1.0.0]` section to `CHANGELOG.md` first (`scripts/release-notes.mjs` reads it).
 6. Post from `docs/launch/hn.md`, `reddit.md` and `x.md`. They already carry the current numbers and the honest limits.
+
+To make the hero again: `cd examples/hero-film`, then `marketingagent voice`, `retime`, `music`, `snap --tolerance 0.25`, `sfx`, `mix`, and `render --master --aspect 16:9`. The GIF is 640 px wide at 12 fps with a 64 color palette (7 MB).

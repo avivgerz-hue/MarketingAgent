@@ -2,9 +2,11 @@
 
 **Your AI coding agent can now make real animated videos. One line in, a film out. Free, offline, no API keys.**
 
-[![Showreel](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/showreel.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/showreel.mp4)
+[![Agents write code. Now, films.](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/hero.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/hero.mp4)
 
-*The showreel (60 seconds, click for the full video). Every film in it was made by an agent using this skill.*
+*Twenty one seconds, click for the full video with sound. Voice, music, sound effects and every transition were made by an agent using this skill, from the spec in [`examples/hero-film`](examples/hero-film).*
+
+[Watch the 60 second showreel](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/showreel.mp4)
 
 MarketingAgent is an Agent Skill: a `SKILL.md` and a command line that teach Claude Code, Codex, Cursor,
 Gemini CLI or OpenCode to work like a motion designer. The agent plans a concept, writes the scenes,

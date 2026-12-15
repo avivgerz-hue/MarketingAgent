@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "hero-film",
+    "title": "MarketingAgent: say what you want to see",
+    "fps": 30,
+    "aspects": ["16:9", "9:16"],
+    "seed": 2026,
+    "genre": "kinetic-type"
+  },
+  "style": {
+    "pack": "retro-synthwave"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "duration": 4.4783,
+      "template": "scale-punch",
+      "params": {
+        "words": [
+          {
+            "text": "AGENTS"
+          },
+          {
+            "text": "WRITE"
+          },
+          {
+            "text": "CODE."
+          },
+          {
+            "text": "NOW:",
+            "accent": true
+          },
+          {
+            "text": "FILMS.",
+            "accent": true
+          }
+        ]
+      },
+      "start": 0,
+      "transitionOut": {
+        "type": "whip-pan"
+      }
+    },
+    {
+      "id": "swap",
+      "duration": 4.6867,
+      "template": "word-swap",
+      "params": {
+        "lead": "One sentence in.",
+        "words": ["launches", "explainers", "shorts", "stings"],
+        "tail": "Finished films out."
+      },
+      "start": 3.9783,
+      "transitionOut": {
+        "type": "glitch"
+      },
+      "camera": {
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1,
+            "to": {
+              "zoom": 1
+            },
+            "ease": "drift"
+          }
+        ]
+      }
+    },
+    {
+      "id": "run",
+      "duration": 3.66,
+      "template": "terminal-run",
+      "params": {
+        "title": "agent",
+        "headline": "Ask. It **makes** it.",
+        "commands": [
+          {
+            "cmd": "make a 20 second launch film for Tessera",
+            "output": ["Writing scenes", "Voice, music, captions", "Done: launch.mp4"]
+          }
+        ]
+      },
+      "start": 8.165,
+      "transitionOut": {
+        "type": "zoom-through"
+      }
+    },
+    {
+      "id": "free",
+      "duration": 2.61,
+      "template": "icon-grid",
+      "params": {
+        "title": "Free. **Local.** Yours.",
+        "items": [
+          {
+            "icon": "zap",
+            "label": "No API keys",
+            "caption": "Nothing to pay"
+          },
+          {
+            "icon": "cpu",
+            "label": "Offline",
+            "caption": "Runs on your laptop"
+          },
+          {
+            "icon": "camera",
+            "label": "12 styles",
+            "caption": "11 genres"
+          }
+        ]
+      },
+      "start": 11.325,
+      "transitionOut": {
+        "type": "iris"
+      }
+    },
+    {
+      "id": "stack",
+      "duration": 3.1283,
+      "template": "kinetic-stack",
+      "params": {
+        "lines": [
+          {
+            "text": "Hook."
+          },
+          {
+            "text": "Beat.",
+            "accent": true
+          },
+          {
+            "text": "Drop."
+          }
+        ]
+      },
+      "start": 13.435,
+      "transitionOut": {
+        "type": "light-sweep"
+      }
+    },
+    {
+      "id": "cta",
+      "duration": 4.9817,
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Say what you **want to see.**",
+        "action": "Get the skill",
+        "url": "github.com/avivgerz-hue/marketingagent",
+        "tone": "accent"
+      },
+      "start": 16.0633
+    }
+  ],
+  "audio": {
+    "voice": {
+      "speed": 1.08,
+      "gap": 0.1,
+      "leadIn": 0.1,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "Agents write code. Now, films."
+        },
+        {
+          "id": "swap",
+          "text": "One sentence in. A finished film out.",
+          "pauseAfter": 0.3
+        },
+        {
+          "id": "run",
+          "text": "Ask. It makes it.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "free",
+          "text": "Free, local, yours."
+        },
+        {
+          "id": "stack",
+          "text": "Hook. Beat. Drop."
+        },
+        {
+          "id": "cta",
+          "text": "Say what you want to see."
+        }
+      ]
+    },
+    "music": {
+      "mood": "synthwave",
+      "seed": 7,
+      "energy": [[0, 0.7], [4, 0.8], [10, 0.9], [16, 0.95], [20, 0.6]],
+      "level": -4
+    },
+    "sfx": {
+      "density": "rich"
+    }
+  },
+  "markers": {
+    "words": [
+      {
+        "text": "Agents",
+        "start": 0.175,
+        "end": 0.625
+      },
+      {
+        "text": "write",
+        "start": 0.7,
+        "end": 0.95
+      },
+      {
+        "text": "code.",
+        "start": 1.025,
+        "end": 1.85
+      },
+      {
+        "text": "Now,",
+        "start": 2.395,
+        "end": 2.67
+      },
+      {
+        "text": "films.",
+        "start": 2.795,
+        "end": 3.72
+      },
+      {
+        "text": "One",
+        "start": 4.14,
+        "end": 4.415
+      },
+      {
+        "text": "sentence",
+        "start": 4.49,
+        "end": 4.965
+      },
+      {
+        "text": "in.",
+        "start": 5.065,
+        "end": 5.665
+      },
+      {
+        "text": "A",
+        "start": 6.24,
+        "end": 6.415
+      },
+      {
+        "text": "finished",
+        "start": 6.49,
+        "end": 6.865
+      },
+      {
+        "text": "film",
+        "start": 6.94,
+        "end": 7.24
+      },
+      {
+        "text": "out.",
+        "start": 7.29,
+        "end": 7.965
+      },
+      {
+        "text": "Ask.",
+        "start": 8.585,
+        "end": 9.085
+      },
+      {
+        "text": "It",
+        "start": 9.575,
+        "end": 9.7
+      },
+      {
+        "text": "makes",
+        "start": 9.75,
+        "end": 10.075
+      },
+      {
+        "text": "it.",
+        "start": 10.15,
+        "end": 10.625
+      },
+      {
+        "text": "Free,",
+        "start": 11.71,
+        "end": 12.01
+      },
+      {
+        "text": "local,",
+        "start": 12.11,
+        "end": 12.51
+      },
+      {
+        "text": "yours.",
+        "start": 12.585,
+        "end": 13.435
+      },
+      {
+        "text": "Hook.",
+        "start": 13.84,
+        "end": 14.265
+      },
+      {
+        "text": "Beat.",
+        "start": 14.755,
+        "end": 15.255
+      },
+      {
+        "text": "Drop.",
+        "start": 15.755,
+        "end": 16.255
+      },
+      {
+        "text": "Say",
+        "start": 16.645,
+        "end": 16.87
+      },
+      {
+        "text": "what",
+        "start": 16.92,
+        "end": 17.02
+      },
+      {
+        "text": "you",
+        "start": 17.07,
+        "end": 17.145
+      },
+      {
+        "text": "want",
+        "start": 17.195,
+        "end": 17.345
+      },
+      {
+        "text": "to",
+        "start": 17.37,
+        "end": 17.445
+      },
+      {
+        "text": "see.",
+        "start": 17.52,
+        "end": 18.22
+      }
+    ],
+    "tempo": {
+      "bpm": 114.1046,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  }
+}
