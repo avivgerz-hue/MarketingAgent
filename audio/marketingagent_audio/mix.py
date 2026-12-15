@@ -360,22 +360,28 @@ def _balance(
     for name in ("voice", "music"):
         inputs, graph = build_graph(req, voice_gain, music_gain, sfx_gain, duration, only=name)
         tmp = req.out.with_suffix(f".{name}.stem.wav")
-        run_ffmpeg(
-            [
-                *inputs,
-                "-filter_complex",
-                graph,
-                "-map",
-                "[stem]",
-                "-ar",
-                "48000",
-                "-c:a",
-                "pcm_f32le",
-                str(tmp),
-            ]
-        )
-        stems[name] = load_audio(tmp, SAMPLE_RATE, channels=1)[:, 0]
-        tmp.unlink(missing_ok=True)
+        # FFmpeg occasionally ends a stem early when it throws away the unused branches of the
+        # graph (it depends on how the filter threads are scheduled), so a short stem is rendered
+        # again instead of being measured.
+        for _attempt in range(4):
+            run_ffmpeg(
+                [
+                    *inputs,
+                    "-filter_complex",
+                    graph,
+                    "-map",
+                    "[stem]",
+                    "-ar",
+                    "48000",
+                    "-c:a",
+                    "pcm_f32le",
+                    str(tmp),
+                ]
+            )
+            stems[name] = load_audio(tmp, SAMPLE_RATE, channels=1)[:, 0]
+            tmp.unlink(missing_ok=True)
+            if len(stems[name]) / SAMPLE_RATE >= duration - 0.25:
+                break
     n = min(len(stems["voice"]), len(stems["music"]))
     speaking = np.zeros(n, dtype=bool)
     near = np.zeros(n, dtype=bool)
