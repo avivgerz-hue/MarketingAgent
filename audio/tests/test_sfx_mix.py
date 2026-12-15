@@ -255,3 +255,26 @@ def test_every_transition_and_entrance_has_a_sound_that_exists():
         assert sound in place.BASE_DB
     with pytest.raises(AudioError):
         place.plan_placements([], 5, [], "rich", 1, "loud")
+
+
+def test_duck_calibration_keeps_the_closest_try(tmp_path, monkeypatch):
+    """When the search overshoots on a machine, the mix keeps the ratio that landed nearest."""
+    depths = iter([14.0, 3.0, 9.6, 14.5, 2.0, 15.0])
+    tried = []
+
+    def fake_balance(req, duration, voice_gain, music_gain, sfx_gain):
+        tried.append(req.duck_ratio)
+        return {"musicDuckDb": next(depths)}
+
+    monkeypatch.setattr(mix_mod, "_balance", fake_balance)
+    req = mix_mod.MixRequest(
+        out=tmp_path / "m.wav",
+        voice=tmp_path / "v.wav",
+        music=tmp_path / "m.wav",
+        duration=5.0,
+        voice_words=[{"start": 0.0, "end": 1.0}],
+    )
+    info = mix_mod._calibrate_duck(req, 5.0, 0.0, 0.0, 0.0)
+    assert info["measuredDb"] == 9.6
+    assert req.duck_ratio == tried[2]
+    assert len(tried) == 3

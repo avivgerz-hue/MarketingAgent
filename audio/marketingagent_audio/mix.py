@@ -327,16 +327,26 @@ def _calibrate_duck(
         return {}
     ratio = 4.0 + req.duck_db / 2
     depth = None
-    for _ in range(3):
+    best: tuple[float, float, float] | None = None  # (distance from target, ratio, depth)
+    for _ in range(6):
         req.duck_ratio = ratio
         depth = _balance(req, duration, voice_gain, music_gain, sfx_gain).get("musicDuckDb")
-        if depth is None or abs(depth - req.duck_db) <= 1.0:
+        if depth is None:
+            break
+        distance = abs(depth - req.duck_db)
+        if best is None or distance < best[0]:
+            best = (distance, ratio, depth)
+        if distance <= 1.0:
             break
         if depth < 0.5:
             ratio = min(20.0, ratio * 1.8)
             continue
         over = depth / (1.0 - 1.0 / ratio)
         ratio = float(np.clip(1.0 / (1.0 - min(req.duck_db / over, 0.97)), 1.5, 20.0))
+    if best is not None:
+        # keep the closest try, not the last one: the search can overshoot on some machines
+        _, ratio, depth = best
+        req.duck_ratio = ratio
     return {"ratio": round(ratio, 2), "measuredDb": depth}
 
 
