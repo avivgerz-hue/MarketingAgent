@@ -12,6 +12,7 @@ Release notes for a tag are this file's section for that version (`node scripts/
 - `install-skill` for Claude Code, Codex, Cursor, Gemini CLI and OpenCode, one-line installers for macOS, Linux and Windows, and `doctor --fix`.
 - `styles add <git url or folder>` with a license check and `styles validate` before a community pack is accepted.
 - A clip cache size limit with least recently used trimming, and `cache` to look at or empty it.
+- A `recorded` voice provider: use your own recording of each line (`audio/recorded/<line id>.mp3`), force aligned so captions, retime and sound effects work as with a synthesized voice.
 - Contributor guides, issue and pull request templates, code of conduct, security policy and privacy statement.
 
 ### Changed

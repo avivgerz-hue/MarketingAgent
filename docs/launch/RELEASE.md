@@ -18,10 +18,10 @@ with `marketingagent render --master`, and the teaser with `examples/launch-teas
 ## Launch checklist (owner)
 
 1. Fix the GitHub billing problem so CI can run, then check that the Linux, macOS and Windows jobs pass.
-2. Run the `gh release create` command above, so the README's GIFs and videos load.
+2. Run the `gh release create` command above, so the README's videos load (the hero filmstrip itself is committed and always shows).
 3. Turn on GitHub Pages for the `site/` build, so the documentation and evals links in the README work.
 4. Open the README on GitHub and check every image and link.
 5. Tag `v1.0.0` when CI is green: add a `## [1.0.0]` section to `CHANGELOG.md` first (`scripts/release-notes.mjs` reads it).
 6. Post from `docs/launch/hn.md`, `reddit.md` and `x.md`. They already carry the current numbers and the honest limits.
 
-To make the hero again: `cd examples/hero-film`, then `marketingagent voice`, `retime`, `music`, `snap --tolerance 0.25`, `sfx`, `mix`, and `render --master --aspect 16:9`. The GIF is 640 px wide at 12 fps with a 64 color palette (7 MB).
+To make the hero again: `cd examples/hero-film`, then `marketingagent voice`, `retime`, `music`, `snap --tolerance 0.45`, `sfx`, `mix`, and `render --master --aspect 16:9`. The GIF is 560 px wide at 10 fps with a 48 color palette (7 MB). The film uses `voice.provider: recorded`, so put your own `audio/recorded/<line id>.mp3` files in first (they are not committed).

@@ -2,9 +2,9 @@
 
 **Your AI coding agent can now make real animated videos. One line in, a film out. Free, offline, no API keys.**
 
-[![Agents write code. Now, films.](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/hero.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/hero.mp4)
+[![Agents write code. Now, films. Click to watch the 20 second film with sound.](docs/assets/hero-filmstrip.jpg)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/hero.mp4)
 
-*Twenty one seconds, click for the full video with sound. Voice, music, sound effects and every transition were made by an agent using this skill, from the spec in [`examples/hero-film`](examples/hero-film).*
+*Twenty seconds, click for the full film with sound. The footage is from other films made with this skill. The voice is a recording, and the music, sound effects, timing and transitions were made by an agent from the spec in [`examples/hero-film`](examples/hero-film).*
 
 [Watch the 60 second showreel](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/showreel.mp4)
 
