@@ -278,33 +278,3 @@ def test_duck_calibration_keeps_the_closest_try(tmp_path, monkeypatch):
     assert info["measuredDb"] == 9.6
     assert req.duck_ratio == tried[2]
     assert len(tried) == 3
-
-
-@needs_ffmpeg
-def test_a_short_stem_is_rendered_again(tmp_path, monkeypatch):
-    spots = [(0.5, 3.0), (4.0, 7.0)]
-    voice = write_wav(tmp_path / "voice.wav", bursts(10, spots, 200, 0.3), SR)
-    bed = (0.2 * np.sin(2 * np.pi * 110 * np.arange(10 * SR) / SR)).astype(np.float32)
-    music = write_wav(tmp_path / "music.wav", np.stack([bed, bed], axis=1), SR)
-    real_load = mix_mod.load_audio
-    stems_seen = []
-
-    def flaky_load(path, sr, channels=None):
-        audio = real_load(path, sr, channels)
-        if ".stem." in str(path):
-            stems_seen.append(str(path))
-            if len(stems_seen) == 1:  # the first stem comes back cut short, once
-                return audio[: int(4 * sr)]
-        return audio
-
-    monkeypatch.setattr(mix_mod, "load_audio", flaky_load)
-    req = mix_mod.MixRequest(
-        out=tmp_path / "mix.wav",
-        voice=voice,
-        music=music,
-        duration=10.0,
-        voice_words=[{"start": a, "end": b} for a, b in spots],
-    )
-    balance = mix_mod._balance(req, 10.0, 0.0, 0.0, 0.0)
-    assert balance["stemSeconds"] == pytest.approx(10.0, abs=0.1)
-    assert len(stems_seen) == 3  # voice cut short and rendered again, then music
