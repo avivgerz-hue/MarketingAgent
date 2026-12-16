@@ -129,6 +129,11 @@ def build_graph(
         add(p, f"extra{i}")
     fmt = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
     pad = f"apad=whole_dur={duration:.4f},atrim=0:{duration:.4f}"
+    # Both inputs of a sidechain filter get frames of the same size. With unequal frames FFmpeg 8
+    # ends the output early (the music stops seconds before the end), so every signal that meets
+    # a sidechain is cut into 1024 sample frames, and the result is trimmed back to the length.
+    frames = "asetnsamples=n=1024:p=1"
+    keep_length = f"atrim=0:{duration:.4f}"
     mix_inputs: list[str] = []
 
     def want(name: str) -> bool:
@@ -140,7 +145,7 @@ def build_graph(
         outs = ["[voice_mix]"] if want("voice") else []
         outs += ["[voice_sc_music]"] if req.music and want("music") else []
         outs += ["[voice_sc_sfx]"] if req.sfx and want("sfx") else []
-        head = f"{labels['voice']}{fmt},{_voice_chain()},volume={voice_gain:.3f}dB,{pad}"
+        head = f"{labels['voice']}{fmt},{_voice_chain()},volume={voice_gain:.3f}dB,{pad},{frames}"
         if len(outs) == 1:
             chains.append(f"{head}{outs[0]}")
         elif outs:
@@ -153,13 +158,13 @@ def build_graph(
             f"equalizer=f=2800:t=q:w=0.9:g=-1.5,{pad}"
         )
         if req.voice:
-            chains.append(f"{music}[music_raw]")
+            chains.append(f"{music},{frames}[music_raw]")
             # the voice envelope controls the music: ~duck_db of reduction while someone speaks
             threshold = 0.02
             ratio = req.duck_ratio or 4.0 + req.duck_db / 2
             chains.append(
                 f"[music_raw][voice_sc_music]sidechaincompress=threshold={threshold}:ratio={ratio:.2f}:attack=150:release=400:"
-                f"makeup=1:level_sc=1:mix=1[music_mix]"
+                f"makeup=1:level_sc=1:mix=1,{keep_length}[music_mix]"
             )
         else:
             chains.append(f"{music}[music_mix]")
@@ -167,9 +172,10 @@ def build_graph(
     if req.sfx and want("sfx"):
         sfx = f"{labels['sfx']}{fmt},volume={sfx_gain:.3f}dB,highpass=f=60,{pad}"
         if req.voice:
-            chains.append(f"{sfx}[sfx_raw]")
+            chains.append(f"{sfx},{frames}[sfx_raw]")
             chains.append(
-                "[sfx_raw][voice_sc_sfx]sidechaincompress=threshold=0.04:ratio=3:attack=40:release=250:makeup=1[sfx_mix]"
+                "[sfx_raw][voice_sc_sfx]sidechaincompress=threshold=0.04:ratio=3:attack=40:release=250:"
+                f"makeup=1,{keep_length}[sfx_mix]"
             )
             mix_inputs.append("[sfx_mix]")
         else:
@@ -182,11 +188,11 @@ def build_graph(
         raise AudioError("Nothing to mix: give a voice, music or sfx file.", "empty-mix")
     if only:
         # a single stem as the mix would hear it (ducked, EQed), for measuring the balance
-        chains.append(f"[{only}_mix]anull[stem]")
+        chains.append(f"[{only}_mix]{keep_length}[stem]")
         return inputs, ";".join(chains)
     chains.append(
         f"{''.join(mix_inputs)}amix=inputs={len(mix_inputs)}:normalize=0:dropout_transition=0,"
-        "alimiter=limit=0.95:attack=5:release=60:level=disabled[premaster]"
+        f"alimiter=limit=0.95:attack=5:release=60:level=disabled,{keep_length}[premaster]"
     )
     return inputs, ";".join(chains)
 
