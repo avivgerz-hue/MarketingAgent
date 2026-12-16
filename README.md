@@ -52,7 +52,7 @@ Every change to `video.json` is a version. `marketingagent versions`, `restore <
 vocabulary of requests the tool understands, "punchier", "calmer", "new CTA", "shorter by 5 seconds"
 and 58 more (63 in all), is in [the edits reference](skills/marketingagent/references/edits.md).
 
-[![Three versions](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.mp4)
+[![Three versions](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.1.gif)](https://github.com/avivgerz-hue/marketingagent/releases/download/v1.0.0-rc1/three-versions.1.mp4)
 
 *One film, then "make it punchier", then "switch to Retro Synthwave and make it vertical".*
 
