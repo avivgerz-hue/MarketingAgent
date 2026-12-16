@@ -130,16 +130,24 @@ def build_graph(
     fmt = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
     pad = f"apad=whole_dur={duration:.4f},atrim=0:{duration:.4f}"
     mix_inputs: list[str] = []
+
+    def want(name: str) -> bool:
+        # a single stem is built from only the branches it needs: the unused ones are never
+        # created, because FFmpeg 8 can end a shared branch early when they are thrown away
+        return only is None or only == name
+
     if req.voice:
-        outs = ["[voice_mix]"]
-        outs += ["[voice_sc_music]"] if req.music else []
-        outs += ["[voice_sc_sfx]"] if req.sfx else []
-        chains.append(
-            f"{labels['voice']}{fmt},{_voice_chain()},volume={voice_gain:.3f}dB,{pad},"
-            f"asplit={len(outs)}{''.join(outs)}"
-        )
-        mix_inputs.append("[voice_mix]")
-    if req.music:
+        outs = ["[voice_mix]"] if want("voice") else []
+        outs += ["[voice_sc_music]"] if req.music and want("music") else []
+        outs += ["[voice_sc_sfx]"] if req.sfx and want("sfx") else []
+        head = f"{labels['voice']}{fmt},{_voice_chain()},volume={voice_gain:.3f}dB,{pad}"
+        if len(outs) == 1:
+            chains.append(f"{head}{outs[0]}")
+        elif outs:
+            chains.append(f"{head},asplit={len(outs)}{''.join(outs)}")
+        if want("voice"):
+            mix_inputs.append("[voice_mix]")
+    if req.music and want("music"):
         music = (
             f"{labels['music']}{fmt},volume={music_gain:.3f}dB,"
             f"equalizer=f=2800:t=q:w=0.9:g=-1.5,{pad}"
@@ -156,7 +164,7 @@ def build_graph(
         else:
             chains.append(f"{music}[music_mix]")
         mix_inputs.append("[music_mix]")
-    if req.sfx:
+    if req.sfx and want("sfx"):
         sfx = f"{labels['sfx']}{fmt},volume={sfx_gain:.3f}dB,highpass=f=60,{pad}"
         if req.voice:
             chains.append(f"{sfx}[sfx_raw]")
@@ -167,18 +175,14 @@ def build_graph(
         else:
             chains.append(f"{sfx}[sfx_mix]")
             mix_inputs.append("[sfx_mix]")
-    for i, (_, db) in enumerate(req.extra):
+    for i, (_, db) in enumerate(req.extra if only is None else []):
         chains.append(f"{labels[f'extra{i}']}{fmt},volume={db:.3f}dB,{pad}[extra_mix{i}]")
         mix_inputs.append(f"[extra_mix{i}]")
     if not mix_inputs:
         raise AudioError("Nothing to mix: give a voice, music or sfx file.", "empty-mix")
     if only:
         # a single stem as the mix would hear it (ducked, EQed), for measuring the balance
-        keep = f"[{only}_mix]"
-        for label in mix_inputs:
-            if label != keep:
-                chains.append(f"{label}anullsink")
-        chains.append(f"{keep}anull[stem]")
+        chains.append(f"[{only}_mix]anull[stem]")
         return inputs, ";".join(chains)
     chains.append(
         f"{''.join(mix_inputs)}amix=inputs={len(mix_inputs)}:normalize=0:dropout_transition=0,"
@@ -360,12 +364,8 @@ def _balance(
     for name in ("voice", "music"):
         inputs, graph = build_graph(req, voice_gain, music_gain, sfx_gain, duration, only=name)
         tmp = req.out.with_suffix(f".{name}.stem.wav")
-        # one filter thread: with several, FFmpeg can end a stem early on some machines when it
-        # throws away the unused branches of the graph
         run_ffmpeg(
             [
-                "-filter_complex_threads",
-                "1",
                 *inputs,
                 "-filter_complex",
                 graph,
