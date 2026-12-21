@@ -30,6 +30,30 @@ one question at a time over five turns.
 30 s launch film for Streakly, 16:9 and 9:16, soft-gradient-saas, voice af_heart, corporate uplifting
 music; I picked the problem-first concept") and go.
 
+## 1b. The product marketing context: ask once, not every film
+
+A product needs its facts said once. `marketingagent context init "<product>"` writes
+`marketing-context.json` (it is found from the film's folder or any folder above it, so one file can serve
+many films). Fill it from the user and the README, never from guesses:
+
+| Field | What goes in it |
+| --- | --- |
+| `product` | name, category (habit tracker app), one plain sentence of what it does |
+| `audience` | `who`, `pain` (what is hard today), `desire` |
+| `promise` | one sentence the viewer could repeat, 3 to 20 words |
+| `proof` | true facts only: a number, a customer, a result |
+| `tone` | playful, premium, serious, bold or calm |
+| `platforms` | tiktok, reels, shorts, youtube, linkedin, twitter, landing page |
+| `cta` | the one action after watching, 6 words or fewer |
+| `avoid` | words and claims the product never uses |
+| `learnings` | what worked and what did not (`context learn "<note>"`) |
+
+`context check` lists what is missing; `context show` prints it as short markdown. With the file present,
+`intake` does not ask what it already answers (audience, platform, tone), the product name wins over a
+guess, and the brief still wins over the file. `concepts` prints the promise, call to action and avoid
+list to write toward, and `concepts --check` fails a concept that says an avoided word (`context-avoid`).
+After a film is posted, add what happened with `context learn`; read the learnings before the next film.
+
 ## 2. Concepts: three genuinely different films
 
 `concepts` writes `concepts.json` with the structure already filled from the genre playbook: the

@@ -511,3 +511,12 @@ light-leak finishing stage turns the near-black ground purple (about 78, 0, 96 i
 `the-eye` and `logo-sting-flagship` are not affected, and the cause is not found yet. The hero film
 turns leaks off. Next session: reproduce with `still --master`, fix `packages/project/src/finish.ts`,
 then drop the override.
+
+## Ecosystem plan, step 2: product marketing context (done)
+
+`marketingagent context init|show|check|learn` manages `marketing-context.json` (product, audience, promise,
+proof, tone, platforms, cta, avoid, learnings), found from the film folder or any folder above it.
+`intake` and `concepts` read it: what it answers is not asked again, the brief still wins, `concepts`
+prints the promise and call to action to write toward, and `concepts --check` fails a concept that says an
+avoided word (`context-avoid`). Code: `packages/project/src/marketing-context.ts`. No text was adapted from
+other projects, so `THIRD_PARTY_NOTICES.md` has no new row. Next: step 3, the marketing playbooks.

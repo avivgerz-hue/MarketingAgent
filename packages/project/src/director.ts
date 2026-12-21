@@ -28,6 +28,7 @@ import {
   resolveStyle,
 } from "@marketingagent/scenes";
 import type { VideoJson } from "@marketingagent/schema";
+import { avoidedWords, type MarketingContext } from "./marketing-context.js";
 import { ProjectError } from "./project.js";
 
 function template(id: string) {
@@ -52,6 +53,8 @@ export interface BriefAnalysis {
   audience: string;
   /** Which of these the brief said itself, and which were decided here. */
   stated: string[];
+  /** From marketing-context.json, when there is one: what the copy must serve and never say. */
+  context?: { promise: string; cta: string; proof: string[]; avoid: string[] };
 }
 
 export interface IntakeQuestion {
@@ -209,9 +212,56 @@ export function analyzeBrief(brief: string): BriefAnalysis {
   };
 }
 
+/**
+ * What the product context already answers is not asked again: the audience, the platform and the
+ * tone move from "decided here" to "stated", and the name wins over a guess from the brief.
+ */
+export function applyContext(a: BriefAnalysis, ctx: MarketingContext): BriefAnalysis {
+  const out: BriefAnalysis = { ...a, stated: [...a.stated] };
+  const say = (k: string) => {
+    if (!out.stated.includes(k)) out.stated.push(k);
+  };
+  if (ctx.product.name && !a.stated.includes("name")) {
+    out.subject = { name: ctx.product.name, category: ctx.product.category || a.subject.category };
+    say("name");
+  } else if (ctx.product.category && a.subject.category === "product") {
+    out.subject = { ...a.subject, category: ctx.product.category };
+  }
+  if (ctx.audience.who && !a.stated.includes("audience")) {
+    out.audience = ctx.audience.who;
+    say("audience");
+  }
+  if (!a.stated.includes("platform")) {
+    for (const p of ctx.platforms) {
+      const hit = PLATFORM_WORDS.find(([, re]) => re.test(p));
+      if (hit) {
+        out.platform = hit[0];
+        out.aspects = hit[2];
+        say("platform");
+        break;
+      }
+    }
+  }
+  if (ctx.tone && !a.stated.includes("tone")) {
+    const packs = TONE_PACKS[ctx.tone] ?? [];
+    const recommended = loadGenre(a.genre).styles.recommended.filter((p) =>
+      listStylePacks().includes(p),
+    );
+    const pack = packs.find((p) => recommended.includes(p)) ?? recommended[0] ?? a.pack;
+    const audio = resolveStyle(pack).audio;
+    out.tone = ctx.tone;
+    out.pack = pack;
+    out.voice = TONE_VOICE[ctx.tone] ?? audio.voice;
+    out.mood = audio.mood;
+    say("tone");
+  }
+  out.context = { promise: ctx.promise, cta: ctx.cta, proof: ctx.proof, avoid: ctx.avoid };
+  return out;
+}
+
 /** Three questions at most, only about what the brief did not say, each with the answer used if the user says nothing. */
-export function intake(brief: string): Intake {
-  const a = analyzeBrief(brief);
+export function intake(brief: string, ctx?: MarketingContext): Intake {
+  const a = ctx ? applyContext(analyzeBrief(brief), ctx) : analyzeBrief(brief);
   const questions: IntakeQuestion[] = [];
   if (!a.stated.includes("audience")) {
     questions.push({
@@ -416,11 +466,11 @@ function energyCurve(angle: Angle, scenes: ConceptScene[]): [number, number][] {
   return points.filter((p, i) => i === 0 || p[0] > (points[i - 1] as [number, number])[0]);
 }
 
-export function scaffoldConcepts(brief: string, n = 3): ConceptsDoc {
+export function scaffoldConcepts(brief: string, n = 3, ctx?: MarketingContext): ConceptsDoc {
   if (!Number.isInteger(n) || n < 2 || n > ANGLES.length) {
     throw new ProjectError("usage", `--n must be a whole number from 2 to ${ANGLES.length}.`);
   }
-  const analysis = analyzeBrief(brief);
+  const analysis = ctx ? applyContext(analyzeBrief(brief), ctx) : analyzeBrief(brief);
   const playbook = loadGenre(analysis.genre);
   const plan = planGenre(analysis.genre, analysis.duration);
   const recommended = playbook.styles.recommended.filter((p) => listStylePacks().includes(p));
@@ -665,6 +715,25 @@ export function checkConcepts(doc: ConceptsDoc): ConceptProblem[] {
       hookWindow: playbook.hookWindowSeconds,
     })) {
       if (f.severity === "error") add(c.id, "error", f.rule, f.message, f.fix);
+    }
+    const never = doc.analysis.context?.avoid ?? [];
+    if (never.length > 0) {
+      const said = [
+        c.hook.text,
+        c.logline,
+        ...c.scenes.flatMap((s) => {
+          const w = copyOfParams(s.params);
+          return [s.line, ...w.headline, ...w.support, ...w.cta];
+        }),
+      ].join(" . ");
+      for (const w of avoidedWords({ avoid: never }, plain(said)))
+        add(
+          c.id,
+          "error",
+          "context-avoid",
+          `The film says "${w}", which marketing-context.json says never to say.`,
+          "Say it another way, or take the word off the avoid list on purpose.",
+        );
     }
   }
   for (let i = 0; i < doc.concepts.length; i += 1) {

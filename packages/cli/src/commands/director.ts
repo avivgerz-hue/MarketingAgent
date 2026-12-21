@@ -15,12 +15,18 @@ import {
 } from "../types.js";
 import {
   type Aspect,
+  addLearning,
   applyVariant,
+  CONTEXT_FILE,
   type Concept,
   checkConcepts,
   checkConceptsCompile,
+  checkContext,
   conceptToVideo,
+  contextMarkdown,
+  emptyContext,
   findConcept,
+  findContextFile,
   initProject,
   intake,
   lintFilmWords,
@@ -28,12 +34,14 @@ import {
   makeVariants,
   ProjectError,
   readConcepts,
+  readContext,
   renderBoard,
   renderVariants,
   retimeToVoice,
   type Services,
   scaffoldConcepts,
   writeConcepts,
+  writeContext,
 } from "./project-api.js";
 import { progressSink } from "./video.js";
 
@@ -50,8 +58,10 @@ export const intakeCommand: Command = {
   usage: `${PRODUCT.cli} intake "<brief>" [--json]`,
   positionals: [1, 1],
   options: { json: JSON_OPTION },
-  async run(args): Promise<CommandResult> {
-    const result = intake(args.positionals[0] as string);
+  async run(args, io): Promise<CommandResult> {
+    const file = findContextFile(io.cwd);
+    const ctx = file ? await readContext(file) : undefined;
+    const result = intake(args.positionals[0] as string, ctx);
     const a = result.analysis;
     const lines = [
       `${a.subject.name} (${a.subject.category}): ${a.genre}, ${a.duration} s, ${a.aspects.join(" and ")}, ${a.pack}`,
@@ -63,6 +73,9 @@ export const intakeCommand: Command = {
           ]
         : ["nothing to ask: the brief answers it"]),
       `just make it: ${result.justMakeIt}`,
+      ...(file
+        ? [`read ${file}`]
+        : [`no marketing-context.json found (run \`${PRODUCT.cli} context init\`)`]),
     ];
     return { ok: true, data: result, text: lines.join("\n") };
   },
@@ -165,13 +178,23 @@ export const conceptsCommand: Command = {
       throw new UsageError(
         `concepts needs a brief: ${PRODUCT.cli} concepts "a 30 second launch video for Acme".`,
       );
-    const doc = scaffoldConcepts(brief, numberOption(args, "n") ?? 3);
+    const file = findContextFile(io.cwd);
+    const doc = scaffoldConcepts(
+      brief,
+      numberOption(args, "n") ?? 3,
+      file ? await readContext(file) : undefined,
+    );
     const out = resolve(io.cwd, stringOption(args, "out") ?? "concepts.json");
     await writeConcepts(out, doc);
     const lines = [
       out,
       `${doc.analysis.subject.name}: ${doc.analysis.genre}, ${doc.analysis.duration} s`,
       ...doc.concepts.map((c) => `  ${c.id.padEnd(15)} ${c.pack.padEnd(18)} ${c.structure}`),
+      ...(doc.analysis.context
+        ? [
+            `serve this promise: ${doc.analysis.context.promise || "(none set)"}; end on: ${doc.analysis.context.cta || "(none set)"}${doc.analysis.context.avoid.length ? `; never say: ${doc.analysis.context.avoid.join(", ")}` : ""}`,
+          ]
+        : []),
       "Fill in title, logline, hook.text, metaphor, each scene's line and params copy, then run `concepts --check`.",
     ];
     return { ok: true, data: { file: out, doc }, text: lines.join("\n") };
@@ -449,5 +472,84 @@ export const iconsCommand: Command = {
         ? { error: { code: "no-icons", message: `No icon matches "${word}".` } }
         : {}),
     };
+  },
+};
+
+export const contextCommand: Command = {
+  name: "context",
+  summary:
+    "The product marketing context (marketing-context.json): who it is for, the promise, proof, tone, call to action, words to avoid, and what you learned. Read first by intake and concepts.",
+  usage: `${PRODUCT.cli} context init ["<product name>"] [--force] | context show | context check | context learn "<note>" [--dir <folder>] [--json]`,
+  positionals: [1, 2],
+  options: {
+    json: JSON_OPTION,
+    dir: {
+      type: "string",
+      value: "<folder>",
+      description: "Where the file lives (init) or where to start looking (others). Default: here.",
+    },
+    force: { type: "boolean", description: "With init: replace an existing file." },
+  },
+  async run(args, io): Promise<CommandResult> {
+    const sub = args.positionals[0];
+    const dir = resolve(io.cwd, stringOption(args, "dir") ?? ".");
+    if (sub === "init") {
+      const file = join(dir, CONTEXT_FILE);
+      if (existsSync(file) && !boolOption(args, "force"))
+        throw new UsageError(`${file} already exists. Edit it, or pass --force to start over.`);
+      const ctx = emptyContext(args.positionals[1] ?? "");
+      await writeContext(file, ctx);
+      const issues = checkContext(ctx);
+      return {
+        ok: true,
+        data: { file, context: ctx, missing: issues },
+        text: [
+          `wrote ${file}`,
+          "Fill every field with what is true about the product (ask the user, or read the README), then run `context check`.",
+          ...issues.map((i) => `  ${i.field}: ${i.fix}`),
+        ].join("\n"),
+      };
+    }
+    const file = findContextFile(dir);
+    if (!file)
+      throw new UsageError(
+        `No ${CONTEXT_FILE} found. Run \`${PRODUCT.cli} context init "<product>"\`.`,
+      );
+    const ctx = await readContext(file);
+    if (sub === "show")
+      return {
+        ok: true,
+        data: { file, context: ctx },
+        text: `${contextMarkdown(ctx)}\n\n(${file})`,
+      };
+    if (sub === "check") {
+      const issues = checkContext(ctx);
+      const errors = issues.filter((i) => i.severity === "error");
+      return {
+        ok: errors.length === 0,
+        data: { file, issues },
+        text: issues.length
+          ? issues
+              .map((i) => `${i.severity} ${i.field}: ${i.message}\n    fix: ${i.fix}`)
+              .join("\n")
+          : `${file}: complete.`,
+        ...(errors.length
+          ? {
+              error: { code: "context-incomplete", message: `${errors.length} fields to fill in.` },
+            }
+          : {}),
+      };
+    }
+    if (sub === "learn") {
+      const note = args.positionals[1];
+      if (!note)
+        throw new UsageError(
+          `context learn needs the note: ${PRODUCT.cli} context learn "hook with a number got most replies".`,
+        );
+      const next = addLearning(ctx, note, new Date().toISOString().slice(0, 10));
+      await writeContext(file, next);
+      return { ok: true, data: { file, learnings: next.learnings }, text: `added to ${file}` };
+    }
+    throw new UsageError(`Unknown context command "${sub}". Use init, show, check or learn.`);
   },
 };

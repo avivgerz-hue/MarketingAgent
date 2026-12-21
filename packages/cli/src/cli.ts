@@ -13,6 +13,7 @@ import { demoCommand } from "./commands/demo.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
 import {
   conceptsCommand,
+  contextCommand,
   copyCommand,
   iconsCommand,
   intakeCommand,
@@ -66,6 +67,7 @@ export const COMMANDS: readonly Command[] = [
   animatorsCommand,
   componentsCommand,
   genresCommand,
+  contextCommand,
   intakeCommand,
   conceptsCommand,
   storyboardCommand,
