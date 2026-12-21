@@ -208,3 +208,12 @@ touches a paid API.** The video quality does not depend on any of it: it is the 
 3. A `growth` reference for the agent: how to pick a bet, how to read results, the weekly loop.
 4. A real run on this repo's own goal (the next 1,000 stars), end to end, ending in a film and a launch kit.
 
+### Owner decision (after this research)
+
+Agent Reach is not used, bundled or required: the owner does not trust it and wants nothing to do with Chinese
+platforms. Instead the repository will get its own small reader for the platforms the owner does use, built
+only on public, documented interfaces (for example the Hacker News and GitHub APIs, Reddit's public pages),
+authoring time, opt in, read only. A platform that needs a login (X, LinkedIn, Instagram) is **not** read by
+logging in as the owner: the owner pastes what they see, or exports their own data. This is built after the
+goal commands, which are done (`goal init|show|next|check|set|bet`, see `references/goal.md`).
+

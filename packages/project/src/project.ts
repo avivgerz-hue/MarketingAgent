@@ -26,6 +26,8 @@ export class ProjectError extends Error {
       | "no-concepts"
       | "no-launch"
       | "invalid-launch"
+      | "no-goal"
+      | "invalid-goal"
       | "invalid-concepts"
       | "bad-repo"
       | "clone-failed"

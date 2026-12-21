@@ -16,6 +16,7 @@ export * from "./export.js";
 export * from "./ffmpeg.js";
 export * from "./film-lint.js";
 export * from "./finish.js";
+export * from "./goal.js";
 export * from "./launch.js";
 export * from "./logo.js";
 export * from "./marketing-context.js";

@@ -15,38 +15,51 @@ import {
 } from "../types.js";
 import {
   type Aspect,
+  addBet,
   addLearning,
   applyVariant,
+  BET_RESULTS,
   CHANNELS,
   CONTEXT_FILE,
   type Concept,
   checkConcepts,
   checkConceptsCompile,
   checkContext,
+  checkGoal,
   checkLaunch,
   conceptToVideo,
   contextMarkdown,
   emptyContext,
+  endBet,
   exportLaunch,
   findConcept,
   findContextFile,
+  findGoalFile,
+  GOAL_FILE,
   initProject,
   intake,
   lintFilmWords,
   loadProject,
   makeVariants,
+  newGoal,
+  nextActions,
   ProjectError,
+  progress,
   readConcepts,
   readContext,
+  readGoal,
   readLaunch,
+  recordCount,
   renderBoard,
   renderVariants,
   retimeToVoice,
   type Services,
   scaffoldConcepts,
   scaffoldLaunch,
+  startBet,
   writeConcepts,
   writeContext,
+  writeGoal,
   writeLaunch,
 } from "./project-api.js";
 import { progressSink } from "./video.js";
@@ -672,5 +685,181 @@ export const launchCommand: Command = {
         "Write three hooks and every slot's text (each slot has a hint), then run `launch --check`, then `launch --export`.",
       ].join("\n"),
     };
+  },
+};
+
+function todayOf(args: Parameters<Command["run"]>[0]): string {
+  const given = stringOption(args, "today");
+  if (given) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(given)) throw new UsageError("--today looks like 2026-12-31.");
+    return given;
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
+export const goalCommand: Command = {
+  name: "goal",
+  summary:
+    "One number the business wants by a date, the bets made to reach it, and what to do this week. A goal is goal.json next to marketing-context.json. It records and advises; it never posts.",
+  usage: `${PRODUCT.cli} goal init "<what it counts>" --target <n> --by <date> [--now <n>] [--force] | goal show | goal set <count> | goal next | goal bet add "<what>" --why "<reason>" --metric "<number>" | goal bet start <id> | goal bet end <id> --result worked|partly|failed|dropped --note "<numbers>" | goal check [--dir <folder>] [--json]`,
+  positionals: [1, 4],
+  options: {
+    json: JSON_OPTION,
+    dir: {
+      type: "string",
+      value: "<folder>",
+      description: "Where the file lives (init) or where to start looking. Default: here.",
+    },
+    target: { type: "string", value: "<n>", description: "init: the number you want." },
+    by: { type: "string", value: "<date>", description: "init: the deadline, 2026-12-31." },
+    now: { type: "string", value: "<n>", description: "init: where you are today. Default 0." },
+    force: { type: "boolean", description: "init: replace an existing goal." },
+    why: { type: "string", value: "<reason>", description: "bet add: why it should work." },
+    metric: {
+      type: "string",
+      value: "<number>",
+      description: "bet add: the number that will judge it.",
+    },
+    result: {
+      type: "string",
+      value: "<result>",
+      description: "bet end: worked, partly, failed or dropped.",
+    },
+    note: { type: "string", value: "<text>", description: "bet end: what happened, with numbers." },
+    today: {
+      type: "string",
+      value: "<date>",
+      description: "Pretend it is this day (tests, planning).",
+    },
+  },
+  async run(args, io): Promise<CommandResult> {
+    const sub = args.positionals[0];
+    const today = todayOf(args);
+    const dir = resolve(io.cwd, stringOption(args, "dir") ?? ".");
+    if (sub === "init") {
+      const file = join(dir, GOAL_FILE);
+      if (existsSync(file) && !boolOption(args, "force"))
+        throw new UsageError(`${file} already exists. Pass --force to start a new goal.`);
+      const what = args.positionals[1];
+      const target = numberOption(args, "target");
+      const by = stringOption(args, "by");
+      if (!what || target === undefined || !by)
+        throw new UsageError(
+          `goal init needs what it counts, --target and --by: ${PRODUCT.cli} goal init "customers" --target 100 --by 2027-03-31`,
+        );
+      const goal = newGoal(what, target, by, today, numberOption(args, "now") ?? 0);
+      await writeGoal(file, goal);
+      const p = progress(goal, today);
+      return {
+        ok: true,
+        data: { file, goal, progress: p },
+        text: `${file}\n${goal.metric}: ${goal.start.value} to ${goal.target.value} by ${by}. Needs ${p.neededPace} per day.\nNext: \`${PRODUCT.cli} goal next\``,
+      };
+    }
+    const file = findGoalFile(dir);
+    if (!file)
+      throw new UsageError(
+        `No ${GOAL_FILE} found. Run \`${PRODUCT.cli} goal init "<what>" --target <n> --by <date>\`.`,
+      );
+    let goal = await readGoal(file);
+    const ctxFile = findContextFile(dir);
+    const ctx = ctxFile ? await readContext(ctxFile) : undefined;
+    if (sub === "show") {
+      const p = progress(goal, today);
+      return {
+        ok: true,
+        data: { file, goal, progress: p },
+        text: [
+          `${goal.metric}: ${p.now} of ${goal.target.value} (${p.percent}%), ${p.daysLeft} days left, ${p.state}`,
+          `pace ${p.pace}/day, needs ${p.neededPace}/day, projected ${p.projected} on the deadline`,
+          ...goal.bets.map(
+            (b) => `  ${b.id} [${b.status}${b.result ? `: ${b.result}` : ""}] ${b.title}`,
+          ),
+        ].join("\n"),
+      };
+    }
+    if (sub === "check") {
+      const problems = checkGoal(goal);
+      return {
+        ok: problems.length === 0,
+        data: { file, problems },
+        text: problems.length
+          ? problems.map((x) => `${x.field}: ${x.message}\n    fix: ${x.fix}`).join("\n")
+          : `${file}: ok.`,
+        ...(problems.length
+          ? { error: { code: "goal-incomplete", message: `${problems.length} problems.` } }
+          : {}),
+      };
+    }
+    if (sub === "next") {
+      const actions = nextActions(goal, today, ctx);
+      return {
+        ok: true,
+        data: { file, progress: progress(goal, today), actions },
+        text: actions
+          .map(
+            (a, i) =>
+              `${i + 1}. ${a.do}\n   because: ${a.because}${a.command ? `\n   run: ${a.command}` : ""}`,
+          )
+          .join("\n"),
+      };
+    }
+    if (sub === "set") {
+      const n = Number(args.positionals[1]);
+      if (args.positionals[1] === undefined || Number.isNaN(n))
+        throw new UsageError(`goal set needs the count: ${PRODUCT.cli} goal set 37`);
+      goal = recordCount(goal, n, today);
+      await writeGoal(file, goal);
+      const p = progress(goal, today);
+      return {
+        ok: true,
+        data: { file, progress: p },
+        text: `${goal.metric}: ${p.now} (${p.percent}%), ${p.state}`,
+      };
+    }
+    if (sub === "bet") {
+      const verb = args.positionals[1];
+      if (verb === "add") {
+        const title = args.positionals[2];
+        const why = stringOption(args, "why");
+        const metric = stringOption(args, "metric");
+        if (!title || !why || !metric)
+          throw new UsageError('goal bet add needs "<what>", --why and --metric.');
+        const r = addBet(goal, { title, why, metric });
+        await writeGoal(file, r.goal);
+        return { ok: true, data: { file, bet: r.bet }, text: `added ${r.bet.id}: ${r.bet.title}` };
+      }
+      const id = args.positionals[2];
+      if (!id) throw new UsageError("goal bet start|end needs the bet id, for example b1.");
+      if (verb === "start") {
+        goal = startBet(goal, id, today);
+        await writeGoal(file, goal);
+        return { ok: true, data: { file }, text: `${id} is running since ${today}` };
+      }
+      if (verb === "end") {
+        const result = stringOption(args, "result");
+        const note = stringOption(args, "note");
+        if (!result || !note || ![...BET_RESULTS, "dropped"].includes(result))
+          throw new UsageError(
+            "goal bet end needs --result worked|partly|failed|dropped and --note.",
+          );
+        goal = endBet(goal, id, today, result as (typeof BET_RESULTS)[number] | "dropped", note);
+        await writeGoal(file, goal);
+        if (ctxFile && ctx) {
+          const bet = goal.bets.find((b) => b.id === id);
+          await writeContext(
+            ctxFile,
+            addLearning(ctx, `${bet?.title} -> ${result}: ${note}`, today),
+          );
+        }
+        return {
+          ok: true,
+          data: { file },
+          text: `${id} ${result}${ctxFile ? "; the lesson is in the context learnings" : ""}`,
+        };
+      }
+      throw new UsageError("goal bet takes add, start or end.");
+    }
+    throw new UsageError(`Unknown goal command "${sub}". Use init, show, set, next, bet or check.`);
   },
 };

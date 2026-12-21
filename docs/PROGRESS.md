@@ -549,3 +549,12 @@ background export and lower thirds for an editor. Next: step 6, a second researc
 Read five video and motion repos (licenses checked). Findings and four proposed next steps (copy-chrome rule,
 article reader, milestone film, measured loop) are in `docs/research/ECOSYSTEM.md`, "Second pass". The owner
 picks what is built next.
+
+## Goal agent, step 1: goal commands (done)
+
+`marketingagent goal` (init, show, set, next, check, bet add|start|end). A goal is `goal.json`; bets need a
+reason and a metric; a finished bet writes its lesson into the context learnings; `goal next` says what to do
+this week (count, close old bets, plan, start at most two, or wait). Pure logic in
+`packages/project/src/goal.ts`, tests in `packages/project/test/goal.test.ts`. Agent Reach is dropped by
+the owner's decision. Next: our own public-source reader (`research`), then a real run on this repo's own goal.
+

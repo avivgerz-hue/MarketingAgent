@@ -74,6 +74,11 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
    last frame. `sfx` places a sound on every beat of motion and proves each peak lands on its picture.
 7. You cannot listen. `marketingagent inspect audio/mix.wav --out review/mix.png` and open the picture.
 
+**Goals** (when the owner wants a result, not just a film: "get 100 customers"; `references/goal.md`)
+`marketingagent goal init "<what it counts>" --target <n> --by <date>`, then every week `goal next` and do what it says:
+record the count, judge old bets, plan at most three (each with a reason and a metric), run at most two. The owner
+posts; you prepare drafts. Results go back into the context learnings.
+
 **Launch** (after the film is rendered; `references/marketing/launch.md`, `social.md`)
 1. `marketingagent launch "<product>" --for x,hackernews,"any place" --link <url>` writes `launch.json`: for each
    place the slots (post, title, comment, subject), their character limits, link rules and a thumbnail
@@ -186,6 +191,7 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | When | Read |
 | --- | --- |
 | Deciding the idea, writing the words, choosing by looking | `references/director.md` |
+| A goal (100 customers, 1,000 users), bets, the weekly loop | `references/goal.md` |
 | Marketing: positioning, hooks, launch, social, ad creative, copy editing (short playbooks, load only the one you need) | `references/marketing/<name>.md` |
 | Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough, trailer, comedy, invitation) |
 | Building scenes (3D `scene3d`, `character`, `hand`, `party` are in components) | `references/templates.md`, `video-json.md`, `components.md`, `layout.md`, `animation.md` |
