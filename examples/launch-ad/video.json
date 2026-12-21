@@ -4,10 +4,7 @@
     "id": "launch-ad",
     "title": "MarketingAgent: this ad was made by its own product",
     "fps": 30,
-    "aspects": [
-      "16:9",
-      "9:16"
-    ],
+    "aspects": ["16:9", "9:16"],
     "seed": 7,
     "genre": "kinetic-type"
   },
@@ -465,10 +462,7 @@
         "commands": [
           {
             "cmd": "marketingagent critique launch-ad",
-            "output": [
-              "errors 0",
-              "MA Score 80.6"
-            ]
+            "output": ["errors 0", "MA Score 80.6"]
           }
         ]
       },
@@ -501,24 +495,7 @@
     "music": {
       "mood": "cinematic-hybrid",
       "seed": 5,
-      "energy": [
-        [
-          0,
-          0.8
-        ],
-        [
-          3,
-          0.9
-        ],
-        [
-          14,
-          0.9
-        ],
-        [
-          22,
-          0.5
-        ]
-      ],
+      "energy": [[0, 0.8], [3, 0.9], [14, 0.9], [22, 0.5]],
       "level": -4
     },
     "sfx": {
