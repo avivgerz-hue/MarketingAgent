@@ -527,3 +527,11 @@ Six short playbooks in `skills/marketingagent/references/marketing/` (positionin
 ad-creative, copy-editing), listed in SKILL.md and director.md. Original text, each crediting what it was
 informed by; nothing copied, so no new notices row. Every command and limit they cite exists today.
 Next: step 4, the `launch` command that writes the posts, thumbnail and caption kit.
+
+## Ecosystem plan, step 4: the launch kit (done)
+
+`marketingagent launch` scaffolds the words around a film for any place (14 places with real shapes, any
+other name gets a generic one), checks them (limits, links, hype, asks, emoji, tags, avoid list, duplicate
+text, numbers not in proof or facts) and exports copy-ready text. Code: `packages/project/src/launch.ts`.
+Real example: `examples/launch-kit`. Platform limits change; the check says so when one fails. It does not
+post anything. Next: step 5, motion craft references.

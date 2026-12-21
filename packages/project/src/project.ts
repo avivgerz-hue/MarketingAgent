@@ -24,6 +24,8 @@ export class ProjectError extends Error {
       | "bad-asset"
       | "gif-too-large"
       | "no-concepts"
+      | "no-launch"
+      | "invalid-launch"
       | "invalid-concepts"
       | "bad-repo"
       | "clone-failed"

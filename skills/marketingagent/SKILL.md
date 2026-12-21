@@ -74,6 +74,19 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
    last frame. `sfx` places a sound on every beat of motion and proves each peak lands on its picture.
 7. You cannot listen. `marketingagent inspect audio/mix.wav --out review/mix.png` and open the picture.
 
+**Launch** (after the film is rendered; `references/marketing/launch.md`, `social.md`)
+1. `marketingagent launch "<product>" --for x,hackernews,"any place" --link <url>` writes `launch.json`: for each
+   place the slots (post, title, comment, subject), their character limits, link rules and a thumbnail
+   command. Known places have real shapes (`launch --list`: X, Threads, Hacker News, Reddit, LinkedIn,
+   Product Hunt, TikTok, Instagram, YouTube, Bluesky, Mastodon, Facebook, email, Discord or Slack). **Any other
+   name works** and gets a generic place; its limit is a guess, so check the place yourself.
+2. **You write** three hooks and every slot, different words per place, from `marketing-context.json`.
+   Facts only: put every number you state in `--fact` or the context's `proof`.
+3. `marketingagent launch --check` refuses limits, a missing or forbidden link, hype words, asks for votes,
+   emoji on plain places, too many hashtags, an avoided word, identical text in two places; it warns on a number
+   that is not a known fact. Then `launch --export` writes `launch.md` to copy from, and the `thumbnail` command
+   of each place makes its still. It writes drafts: **never post for the user**.
+
 **Check, look, fix** (`references/critique.md`)
 8. `marketingagent check --aspect all`: fit, overlap, reading time, caption collisions, copy craft and pacing.
    Fix every error. A `hold-too-short` warning means too many words for the time: cut words, do not stretch

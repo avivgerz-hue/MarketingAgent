@@ -17,14 +17,17 @@ import {
   type Aspect,
   addLearning,
   applyVariant,
+  CHANNELS,
   CONTEXT_FILE,
   type Concept,
   checkConcepts,
   checkConceptsCompile,
   checkContext,
+  checkLaunch,
   conceptToVideo,
   contextMarkdown,
   emptyContext,
+  exportLaunch,
   findConcept,
   findContextFile,
   initProject,
@@ -35,13 +38,16 @@ import {
   ProjectError,
   readConcepts,
   readContext,
+  readLaunch,
   renderBoard,
   renderVariants,
   retimeToVoice,
   type Services,
   scaffoldConcepts,
+  scaffoldLaunch,
   writeConcepts,
   writeContext,
+  writeLaunch,
 } from "./project-api.js";
 import { progressSink } from "./video.js";
 
@@ -551,5 +557,120 @@ export const contextCommand: Command = {
       return { ok: true, data: { file, learnings: next.learnings }, text: `added to ${file}` };
     }
     throw new UsageError(`Unknown context command "${sub}". Use init, show, check or learn.`);
+  },
+};
+
+export const launchCommand: Command = {
+  name: "launch",
+  summary:
+    "The words around a film for any place it will be posted: a kit to fill in (posts, titles, hooks, thumbnails), a check for limits, links, hype and unproven numbers, and a copy-ready export.",
+  usage: `${PRODUCT.cli} launch "<product>" [--for x,hackernews,"my newsletter"] [--link <url>] [--fact "<true fact>"] [--out launch.json] | launch --check [launch.json] | launch --export [launch.json] [--out launch.md] | launch --list [--json]`,
+  positionals: [0, 2],
+  options: {
+    json: JSON_OPTION,
+    for: {
+      type: "string",
+      value: "<places>",
+      description:
+        "Comma separated places. Known ones have real limits (see --list); any other name gets a generic place. Default: x, threads, hackernews, reddit, linkedin.",
+    },
+    link: { type: "string", value: "<url>", description: "The one link every post points to." },
+    fact: {
+      type: "string",
+      value: "<fact>",
+      multiple: true,
+      description: "A true fact the posts may state, with its numbers. Repeatable.",
+    },
+    out: {
+      type: "string",
+      value: "<file>",
+      description: "Where to write. Default launch.json (launch.md with --export).",
+    },
+    check: { type: "boolean", description: "Check a filled in kit." },
+    export: { type: "boolean", description: "Write the checked kit as copy-ready text." },
+    list: { type: "boolean", description: "List the places with known shapes." },
+  },
+  async run(args, io): Promise<CommandResult> {
+    if (boolOption(args, "list")) {
+      return {
+        ok: true,
+        data: { places: CHANNELS },
+        text: [
+          ...CHANNELS.map(
+            (c) =>
+              `${c.id.padEnd(12)} ${c.name.padEnd(16)} ${c.slots.map((x) => `${x.id} ${x.max}`).join(", ")}  (also: ${c.aliases.join(", ") || "-"})`,
+          ),
+          "Any other name works too: it gets a generic place with a 600 character post.",
+        ].join("\n"),
+      };
+    }
+    if (boolOption(args, "check") || boolOption(args, "export")) {
+      const file = resolve(io.cwd, args.positionals[0] ?? "launch.json");
+      const kit = await readLaunch(file);
+      const problems = checkLaunch(kit);
+      const errors = problems.filter((p) => p.severity === "error");
+      if (boolOption(args, "export")) {
+        if (errors.length > 0)
+          throw new UsageError(
+            `The kit still has ${errors.length} errors, so it is not exported. Run \`${PRODUCT.cli} launch --check\`.`,
+          );
+        const out = resolve(io.cwd, stringOption(args, "out") ?? "launch.md");
+        await writeFile(out, exportLaunch(kit));
+        return { ok: true, data: { out, warnings: problems.length }, text: `${out}` };
+      }
+      return {
+        ok: errors.length === 0,
+        data: { problems },
+        text: problems.length
+          ? problems
+              .map(
+                (p) =>
+                  `${p.severity} ${p.rule} [${p.channel}/${p.slot}]: ${p.message}\n    fix: ${p.fix}`,
+              )
+              .join("\n")
+          : `${kit.channels.length} places, no problems.`,
+        ...(errors.length
+          ? { error: { code: "launch-incomplete", message: `${errors.length} problems to fix.` } }
+          : {}),
+      };
+    }
+    const product = args.positionals[0];
+    const ctxFile = findContextFile(io.cwd);
+    const ctx = ctxFile ? await readContext(ctxFile) : undefined;
+    const name = product ?? ctx?.product.name;
+    if (!name)
+      throw new UsageError(
+        `launch needs the product: ${PRODUCT.cli} launch "Acme" --for x,hackernews`,
+      );
+    const facts = args.values.fact;
+    const kit = scaffoldLaunch(
+      name,
+      (stringOption(args, "for") ?? "")
+        .split(",")
+        .map((x) => x.trim())
+        .filter(Boolean),
+      {
+        ...(stringOption(args, "link") ? { link: stringOption(args, "link") as string } : {}),
+        ...(ctx ? { ctx } : {}),
+        facts: Array.isArray(facts) ? facts.filter((f): f is string => typeof f === "string") : [],
+      },
+    );
+    const out = resolve(io.cwd, stringOption(args, "out") ?? "launch.json");
+    await writeLaunch(out, kit);
+    return {
+      ok: true,
+      data: { out, kit },
+      text: [
+        out,
+        ...kit.channels.map(
+          (c) =>
+            `  ${c.name}${c.custom ? " (generic)" : ""}: ${c.slots.map((s) => `${s.label} <= ${s.max}`).join(", ")}`,
+        ),
+        kit.context.promise
+          ? `serve this promise: ${kit.context.promise}; action: ${kit.context.cta}`
+          : `no marketing-context.json: run \`${PRODUCT.cli} context init\` for the promise and action`,
+        "Write three hooks and every slot's text (each slot has a hint), then run `launch --check`, then `launch --export`.",
+      ].join("\n"),
+    };
   },
 };

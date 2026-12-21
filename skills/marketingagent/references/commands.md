@@ -3,7 +3,13 @@
 The short list is in `SKILL.md`. This is all of them, with the options that matter. `marketingagent <command> --help` lists every option.
 
 ```bash
+marketingagent context init ["<product>"] [--force]   # marketing-context.json
+marketingagent context show | check | learn "<note>"
 marketingagent intake "<brief>"
+marketingagent launch "<product>" [--for x,hackernews,"any place"] [--link <url>] [--fact "<true fact>"] [--out launch.json]
+marketingagent launch --check [launch.json]
+marketingagent launch --export [launch.json] [--out launch.md]
+marketingagent launch --list
 marketingagent concepts "<brief>" [--n 3] [--out concepts.json]
 marketingagent concepts --check [concepts.json]
 marketingagent concepts --pick <id> [concepts.json] --dir my-film [--force]

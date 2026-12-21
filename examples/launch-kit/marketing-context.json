@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "product": {
+    "name": "MarketingAgent",
+    "category": "open source agent skill for video",
+    "oneLiner": "Lets your AI coding agent make animated videos from one prompt, on your own machine."
+  },
+  "audience": {
+    "who": "developers and founders who use an AI coding agent",
+    "pain": "making a launch video means learning an editor or paying for a tool",
+    "desire": "a good video without leaving the terminal"
+  },
+  "promise": "One prompt, one finished video, free and local.",
+  "proof": ["12 style packs", "no API keys", "MIT licensed"],
+  "tone": "bold",
+  "platforms": ["x", "hacker news", "linkedin"],
+  "cta": "Try it on GitHub",
+  "avoid": ["revolutionary", "game changing", "ai-powered"],
+  "learnings": []
+}
