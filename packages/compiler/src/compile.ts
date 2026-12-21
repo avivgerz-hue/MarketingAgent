@@ -65,7 +65,7 @@ import type {
 } from "./types.js";
 
 /** Bump when a change to the compiler changes the pixels a scene produces. */
-export const COMPILER_VERSION = 23;
+export const COMPILER_VERSION = 24;
 
 /** Components built of many pieces: their animations may move the pieces one by one. */
 const COMPOSITES: ReadonlySet<string> = new Set([
@@ -333,6 +333,16 @@ function compileScene(
           duration: timing.duration,
           ease: "drift",
           unit: "block",
+        });
+      }
+      // Footage plays from the clock: without this the frames stack and only the last one shows.
+      if (layer.component === "clip") {
+        during.push({
+          preset: "track",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "items",
         });
       }
       // Party particles are placed from the clock for the whole scene.

@@ -32,7 +32,7 @@ export function buildClip(layer: ClipLayer, ctx: BuildContext): Built {
       track.push([round(off - 0.001, 3), 0, 0, 1, 1, 0], [off, 0, 0, 1, 0, 0]);
     }
     frames +=
-      `<div ${kfAttr(track, true)} style="position:absolute;left:0;top:0;width:${px(rect.w)};height:${px(rect.h)};` +
+      `<div ${kfAttr(track, true)} style="opacity:${n === 0 ? 1 : 0};position:absolute;left:0;top:0;width:${px(rect.w)};height:${px(rect.h)};` +
       `background-image:url('${escapeHtml(src)}');background-size:${props.fit ?? "cover"};` +
       `background-position:${escapeHtml(props.position ?? "center")};background-repeat:no-repeat"></div>`;
   }
@@ -44,7 +44,8 @@ export function buildClip(layer: ClipLayer, ctx: BuildContext): Built {
     box: rect,
     ink: rect,
     size: { width: rect.w, height: rect.h },
-    units: {},
+    units: { items: `#${id} [data-kf]` },
+    counts: { items: props.count },
     fonts: [],
     readWords: 0,
     diagnostics: [],
