@@ -358,6 +358,21 @@ describe("stitched project", () => {
     expect(Number(/"offset":([\d.]+)/.exec(incoming)?.[1])).toBeCloseTo(3 / 15, 4);
   });
 
+  it("a blurred segment captures only the sub-frames the shutter is open for", () => {
+    const result = compile(film());
+    const project = buildStitchedProject(result, [
+      { kind: "body", scene: 0, fromFrame: 0, frames: 10, filmStart: 0, subframes: 4, window: 2 },
+    ]);
+    const index = String(project.files.get("index.html"));
+    expect(project.totalFrames).toBe(20);
+    expect(index).toContain(`data-fps="30"`);
+    expect(index).toContain("window.__maShutter = { fps: 15, ratio: 0.5 };");
+    const sharp = buildStitchedProject(result, [
+      { kind: "body", scene: 0, fromFrame: 0, frames: 10, filmStart: 0 },
+    ]);
+    expect(String(sharp.files.get("index.html"))).not.toContain("__maShutter");
+  });
+
   it("is deterministic: the same inputs give byte identical files", () => {
     const build = () => {
       const result = compile(film());

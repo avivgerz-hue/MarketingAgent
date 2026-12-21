@@ -141,6 +141,24 @@ function toCss(property: string, value: Value): string {
 }
 
 /**
+ * The open shutter of a motion blur pass. The capture runs at `fps` times a few frames per output
+ * frame, and only the ones taken while the shutter is open are wanted: `ratio` squeezes them into
+ * that part of each frame, so nothing is rendered just to be thrown away.
+ */
+export interface Shutter {
+  fps: number;
+  /** Share of each output frame the shutter is open, over 0 and at most 1. */
+  ratio: number;
+}
+
+/** The film time for a time on the capture clock. */
+export function shutterTime(time: number, { fps, ratio }: Shutter): number {
+  // The capture clock is rounded to microseconds: a frame's first instant must not fall short.
+  const start = Math.floor(time * fps + 1e-3) / fps;
+  return start + Math.max(0, time - start) * ratio;
+}
+
+/**
  * A deterministic, seekable timeline. Every value is computed from absolute time, with
  * no memory of earlier frames, so seeking backwards or jumping to any frame is exact.
  *
@@ -471,7 +489,8 @@ export class Timeline {
   time(value?: number): number | this {
     if (value === undefined) return this.current;
     this.current = Math.min(this.total, Math.max(0, value));
-    this.apply(this.current + this.offsetSec);
+    const shutter = (globalThis as { __maShutter?: Shutter }).__maShutter;
+    this.apply((shutter ? shutterTime(this.current, shutter) : this.current) + this.offsetSec);
     return this;
   }
 

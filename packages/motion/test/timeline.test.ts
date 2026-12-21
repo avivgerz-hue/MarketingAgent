@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRandom, Timeline } from "../src/index.js";
+import { createRandom, shutterTime, Timeline } from "../src/index.js";
 
 /** A stand in for a DOM element that records the CSS it is given. */
 function fakeElement() {
@@ -222,5 +222,25 @@ describe("Timeline adapter surface used by the HyperFrames runtime", () => {
     expect(tl.getChildren()).toEqual([]);
     expect(tl.isActive()).toBe(false);
     expect(tl.timeScale()).toBe(1);
+  });
+});
+
+describe("the open shutter", () => {
+  it("squeezes the captured sub-frames into the open part of each output frame", () => {
+    // 30 fps with 2 captures per frame, 180 degrees: the second one is taken an eighth of a frame in.
+    const shutter = { fps: 30, ratio: 0.5 };
+    const times = [0, 1, 2, 3].map((i) => shutterTime(Number((i / 60).toFixed(6)), shutter));
+    expect(times[0]).toBeCloseTo(0, 5);
+    expect(times[1]).toBeCloseTo(1 / 120, 5);
+    expect(times[2]).toBeCloseTo(1 / 30, 5);
+    expect(times[3]).toBeCloseTo(1 / 30 + 1 / 120, 5);
+  });
+
+  it("never steps back a frame when the capture clock is rounded", () => {
+    const shutter = { fps: 30, ratio: 0.5 };
+    for (let frame = 0; frame < 900; frame += 1) {
+      const time = Number((frame / 30).toFixed(6));
+      expect(shutterTime(time, shutter)).toBeCloseTo(frame / 30, 4);
+    }
   });
 });

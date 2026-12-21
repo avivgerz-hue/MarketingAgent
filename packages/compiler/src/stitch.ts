@@ -24,10 +24,12 @@ export function buildStitchedProject(
   specs: readonly SegmentSpec[],
 ): StitchedProject {
   const { canvas } = film;
-  // Every spec in one project shares a sub-frame count, so the whole project has one frame rate.
-  const sub = specs[0]?.subframes ?? 1;
-  if (specs.some((spec) => (spec.subframes ?? 1) !== sub)) {
-    throw new Error("A stitched project renders segments with the same sub-frame count only.");
+  // Every spec in one project shares its blur, so the whole project has one frame rate and shutter.
+  // Only the sub-frames the shutter is open for are captured: `sub` per output frame, out of `of`.
+  const sub = specs[0]?.window ?? 1;
+  const of = specs[0]?.subframes ?? 1;
+  if (specs.some((spec) => (spec.window ?? 1) !== sub || (spec.subframes ?? 1) !== of)) {
+    throw new Error("A stitched project renders segments with the same motion blur only.");
   }
   const fps = film.fps;
   const rate = fps * sub;
@@ -162,7 +164,11 @@ export function buildStitchedProject(
     <div id="stage" data-composition-id="main" data-start="0" data-duration="${duration}" data-fps="${rate}" data-width="${canvas.width}" data-height="${canvas.height}">
       ${hosts.join("\n      ")}
     </div>
-    <script src="assets/ma-motion.js"></script>
+    <script src="assets/ma-motion.js"></script>${
+      sub < of
+        ? `\n    <script>window.__maShutter = { fps: ${fps}, ratio: ${sub / of} };</script>`
+        : ""
+    }
     ${files.has("assets/ma-three.js") ? '<script src="assets/ma-three.js"></script>' : ""}
     <script>
       (function () {

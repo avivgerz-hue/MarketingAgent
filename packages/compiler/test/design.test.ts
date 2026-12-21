@@ -193,21 +193,23 @@ describe("the finishing pass in the compiler", () => {
     );
   });
 
-  it("stitches segments with the same sub-frame count at that many times the frame rate", () => {
+  it("stitches blurred segments at the frame rate of the sub-frames the shutter is open for", () => {
     const film = compile("cinematic-dark", true, 30, 1080);
     const moving = planSegments(film, { finish: true }).filter((s) => s.spec.subframes === 4);
     const stitched = buildStitchedProject(
       film,
       moving.map((s) => s.spec),
     );
-    expect(stitched.totalFrames).toBe(moving.reduce((n, s) => n + s.frames * 4, 0));
-    expect(String(stitched.files.get("index.html"))).toContain('data-fps="120"');
+    // A 180 degree shutter over 4 sub-frames uses 2 of them, so only those are captured.
+    expect(moving.every((s) => s.spec.window === 2)).toBe(true);
+    expect(stitched.totalFrames).toBe(moving.reduce((n, s) => n + s.frames * 2, 0));
+    expect(String(stitched.files.get("index.html"))).toContain('data-fps="60"');
     expect(() =>
       buildStitchedProject(
         film,
         planSegments(film, { finish: true }).map((s) => s.spec),
       ),
-    ).toThrow(/same sub-frame count/);
+    ).toThrow(/same motion blur/);
     expect(transitionRefs(film).length).toBe(3);
   });
 });

@@ -286,9 +286,9 @@ export async function renderFilm(
     let encoded = 0;
     for (const [id, group] of groups) {
       const first = group[0]?.segment.spec;
-      const subframes = first?.subframes ?? 1;
+      // Frames captured per output frame: only those the shutter is open for, all of them averaged.
       const window = first?.window ?? 1;
-      const rate = settings.fps * subframes;
+      const rate = settings.fps * window;
       const stitched = buildStitchedProject(
         film,
         group.map((d) => d.segment.spec),
@@ -339,7 +339,7 @@ export async function renderFilm(
           settings.fps,
           clip,
           runner,
-          { subframes, window },
+          { subframes: window, window },
         );
         // A clip that does not have exactly the frames the plan expects must never be cached.
         const made = await probeMedia(clip, runner);
@@ -450,7 +450,7 @@ export async function renderFilm(
     ...(mix ? { audio: mix } : {}),
     finish: graph?.stages ?? [],
     extraFrames: segments.reduce(
-      (sum, segment) => sum + segment.frames * ((segment.spec.subframes ?? 1) - 1),
+      (sum, segment) => sum + segment.frames * ((segment.spec.window ?? 1) - 1),
       0,
     ),
     timings: { compileMs, renderMs, encodeMs, assembleMs, totalMs: Date.now() - started },
