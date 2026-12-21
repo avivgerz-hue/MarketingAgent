@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 import { PRODUCT } from "@marketingagent/engine";
 import { iconNames } from "@marketingagent/scenes";
 import {
@@ -932,6 +932,7 @@ export const researchCommand: Command = {
     }
     const doc = buildResearch(topic ?? "pasted posts", date, items, reports);
     const out = resolve(io.cwd, stringOption(args, "out") ?? "research.json");
+    await mkdir(dirname(out), { recursive: true });
     await writeFile(out, `${JSON.stringify(doc, null, 2)}\n`);
     const failed = reports.filter((r) => !r.ok).length;
     return {
