@@ -237,8 +237,8 @@ export function nextActions(
         p.state === "behind"
           ? `At ${p.pace} per day the goal lands at ${p.projected}; it needs ${p.neededPace} per day.`
           : "No bets are planned.",
-      do: `Research what works for this audience now (the three best things competitors or the niche are doing, and what people complain about). Then add up to three bets, each with a reason from that research${ctx?.learnings.length ? " and from the context learnings" : ""}, and one metric each.`,
-      command: 'marketingagent goal bet add "<what>" --why "<reason>" --metric "<number to watch>"',
+      do: `Research what works for this audience now (the three best things competitors or the niche are doing, and what people complain about). Then plan the week, or add up to three bets of your own, each with a reason from that research${ctx?.learnings.length ? " and from the context learnings" : ""}, and one metric each.`,
+      command: "marketingagent goal week --add",
     });
   if (planned.length > 0 && running.length < 2)
     out.push({

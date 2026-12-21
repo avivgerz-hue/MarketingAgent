@@ -48,6 +48,7 @@ import {
   nextActions,
   ProjectError,
   parsePasted,
+  planWeek,
   progress,
   readConcepts,
   readContext,
@@ -55,6 +56,7 @@ import {
   readLaunch,
   readSources,
   recordCount,
+  recordResults,
   renderBoard,
   renderVariants,
   researchSummary,
@@ -66,6 +68,9 @@ import {
   searchLibrary,
   showLibrarySkill,
   startBet,
+  WEEK_CHANNELS,
+  WEEK_FORMATS,
+  weekMarkdown,
   writeConcepts,
   writeContext,
   writeGoal,
@@ -710,7 +715,7 @@ export const goalCommand: Command = {
   name: "goal",
   summary:
     "One number the business wants by a date, the bets made to reach it, and what to do this week. A goal is goal.json next to marketing-context.json. It records and advises; it never posts.",
-  usage: `${PRODUCT.cli} goal init "<what it counts>" --target <n> --by <date> [--now <n>] [--force] | goal show | goal set <count> | goal next | goal bet add "<what>" --why "<reason>" --metric "<number>" | goal bet start <id> | goal bet end <id> --result worked|partly|failed|dropped --note "<numbers>" | goal check [--dir <folder>] [--json]`,
+  usage: `${PRODUCT.cli} goal init "<what it counts>" --target <n> --by <date> [--now <n>] [--force] | goal show | goal set <count> | goal next | goal week [--channels x,linkedin] [--add] | goal bet add "<what>" --why "<reason>" --metric "<number>" [--channel <name>] [--format <name>] | goal bet results <id> [--views <n>] [--clicks <n>] [--signups <n>] | goal bet start <id> | goal bet end <id> --result worked|partly|failed|dropped --note "<numbers>" | goal check [--dir <folder>] [--json]`,
   positionals: [1, 4],
   options: {
     json: JSON_OPTION,
@@ -734,6 +739,21 @@ export const goalCommand: Command = {
       value: "<result>",
       description: "bet end: worked, partly, failed or dropped.",
     },
+    channel: { type: "string", value: "<name>", description: "bet add: where it is posted." },
+    format: {
+      type: "string",
+      value: "<name>",
+      description: `bet add: the kind of film (${Object.keys(WEEK_FORMATS).join(", ")}).`,
+    },
+    channels: {
+      type: "string",
+      value: "<a,b>",
+      description: `week: where the owner can post (${WEEK_CHANNELS.join(", ")}).`,
+    },
+    add: { type: "boolean", description: "week: record the planned bets in goal.json." },
+    views: { type: "string", value: "<n>", description: "bet results: views of the post." },
+    clicks: { type: "string", value: "<n>", description: "bet results: link clicks." },
+    signups: { type: "string", value: "<n>", description: "bet results: signups or sales." },
     note: { type: "string", value: "<text>", description: "bet end: what happened, with numbers." },
     today: {
       type: "string",
@@ -813,6 +833,48 @@ export const goalCommand: Command = {
           .join("\n"),
       };
     }
+    if (sub === "week") {
+      const channels = (stringOption(args, "channels") ?? "")
+        .split(",")
+        .map((c) => c.trim().toLowerCase())
+        .filter(Boolean);
+      const unknown = channels.filter((c) => !(WEEK_CHANNELS as readonly string[]).includes(c));
+      if (unknown.length)
+        throw new UsageError(
+          `Unknown channel ${unknown.join(", ")}. Channels: ${WEEK_CHANNELS.join(", ")}.`,
+        );
+      const product = ctx?.product.name;
+      const plan = planWeek(goal, today, { channels, ...(product ? { product } : {}) });
+      const added: string[] = [];
+      if (boolOption(args, "add")) {
+        for (const b of plan.bets) {
+          const r = addBet(goal, {
+            title: b.title,
+            why: b.why,
+            metric: b.metric,
+            channel: b.channel,
+            format: b.format,
+          });
+          goal = r.goal;
+          added.push(r.bet.id);
+        }
+        await writeGoal(file, goal);
+      }
+      const page = join(dirname(file), "week.md");
+      const markdown = weekMarkdown(goal, plan);
+      await writeFile(page, markdown);
+      return {
+        ok: true,
+        data: { file, page, plan, added },
+        text: [
+          markdown.trimEnd(),
+          "",
+          added.length
+            ? `Recorded ${added.join(", ")} as planned bets. The page is ${page}.`
+            : `The page is ${page}. Nothing was added to the goal: pass --add to record the bets.`,
+        ].join("\n"),
+      };
+    }
     if (sub === "set") {
       const n = Number(args.positionals[1]);
       if (args.positionals[1] === undefined || Number.isNaN(n))
@@ -834,12 +896,33 @@ export const goalCommand: Command = {
         const metric = stringOption(args, "metric");
         if (!title || !why || !metric)
           throw new UsageError('goal bet add needs "<what>", --why and --metric.');
-        const r = addBet(goal, { title, why, metric });
+        const channel = stringOption(args, "channel")?.toLowerCase();
+        const format = stringOption(args, "format")?.toLowerCase();
+        const r = addBet(goal, {
+          title,
+          why,
+          metric,
+          ...(channel ? { channel } : {}),
+          ...(format ? { format } : {}),
+        });
         await writeGoal(file, r.goal);
         return { ok: true, data: { file, bet: r.bet }, text: `added ${r.bet.id}: ${r.bet.title}` };
       }
       const id = args.positionals[2];
-      if (!id) throw new UsageError("goal bet start|end needs the bet id, for example b1.");
+      if (!id) throw new UsageError("goal bet start|end|results needs the bet id, for example b1.");
+      if (verb === "results") {
+        const views = numberOption(args, "views");
+        const clicks = numberOption(args, "clicks");
+        const signups = numberOption(args, "signups");
+        goal = recordResults(goal, id, {
+          ...(views !== undefined ? { views } : {}),
+          ...(clicks !== undefined ? { clicks } : {}),
+          ...(signups !== undefined ? { signups } : {}),
+        });
+        await writeGoal(file, goal);
+        const bet = goal.bets.find((b) => b.id === id);
+        return { ok: true, data: { file, bet }, text: `${id}: ${JSON.stringify(bet?.results)}` };
+      }
       if (verb === "start") {
         goal = startBet(goal, id, today);
         await writeGoal(file, goal);
@@ -867,9 +950,11 @@ export const goalCommand: Command = {
           text: `${id} ${result}${ctxFile ? "; the lesson is in the context learnings" : ""}`,
         };
       }
-      throw new UsageError("goal bet takes add, start or end.");
+      throw new UsageError("goal bet takes add, start, results or end.");
     }
-    throw new UsageError(`Unknown goal command "${sub}". Use init, show, set, next, bet or check.`);
+    throw new UsageError(
+      `Unknown goal command "${sub}". Use init, show, set, next, week, bet or check.`,
+    );
   },
 };
 

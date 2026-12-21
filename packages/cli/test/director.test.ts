@@ -140,3 +140,52 @@ describe("concepts", () => {
     expect(JSON.parse(await readFile(file, "utf8")).chosen).toBe("problem-first");
   });
 });
+
+describe("goal week", () => {
+  const at = (day: string) => ["--today", day];
+
+  it("plans, records results and repeats what worked", async () => {
+    await run([
+      "goal",
+      "init",
+      "signups",
+      "--target",
+      "100",
+      "--by",
+      "2027-03-31",
+      ...at("2026-12-21"),
+    ]);
+    const first = await run(["goal", "week", "--add", ...at("2026-12-21")]);
+    expect(first.code).toBe(0);
+    expect(first.doc.data.added).toEqual(["b1", "b2"]);
+    await run(["goal", "bet", "start", "b1", ...at("2026-12-22")]);
+    await run(["goal", "bet", "results", "b1", "--views", "1200", "--signups", "6"]);
+    await run([
+      "goal",
+      "bet",
+      "end",
+      "b1",
+      "--result",
+      "worked",
+      "--note",
+      "6 signups",
+      ...at("2026-12-29"),
+    ]);
+    const next = await run(["goal", "week", ...at("2026-12-29")]);
+    expect(next.doc.data.plan.bets[0]).toMatchObject({
+      role: "repeat",
+      format: "chat-story",
+      channel: "x",
+    });
+    expect(next.doc.data.added).toEqual([]);
+    const page = await readFile(join(work, "week.md"), "utf8");
+    expect(page).toContain("5 signups per 1000 views");
+  });
+
+  it("refuses a channel it does not know", async () => {
+    await run(["goal", "init", "signups", "--target", "100", "--by", "2027-03-31"]);
+    const bad = await run(["goal", "week", "--channels", "myspace"]);
+    expect(bad.code).toBe(2);
+    expect(bad.doc.error?.message).toContain("myspace");
+  });
+});

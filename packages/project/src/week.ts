@@ -18,6 +18,9 @@ export const WEEK_FORMATS = {
 } as const;
 export type WeekFormat = keyof typeof WEEK_FORMATS;
 
+/** Formats that are one template at the front of a short: the plan names it. */
+const OPENING_TEMPLATES = new Set<WeekFormat>(["chat-story", "search-hook", "comment-reply"]);
+
 export const WEEK_CHANNELS = [
   "x",
   "linkedin",
@@ -131,7 +134,9 @@ export function planWeek(
   const command = (format: WeekFormat) =>
     format === "screen-demo"
       ? "marketingagent clip <recording.mp4> --out assets/clips/demo --auto-zoom --trim-idle"
-      : `marketingagent concepts "<a ${format} about ${product}>"`;
+      : format === "launch-film"
+        ? `marketingagent concepts "<a launch film about ${product}>"`
+        : `marketingagent concepts "<a vertical short about ${product}>"`;
   const bet = (
     format: WeekFormat,
     channel: string,
@@ -177,16 +182,37 @@ export function planWeek(
   const add = (day: number, task: string, cmd?: string) =>
     days.push({ day, date: addDays(today, day - 1), task, ...(cmd ? { command: cmd } : {}) });
   add(1, `Record today's ${goal.metric}.`, "marketingagent goal set <number>");
-  if (bets.length > 0) {
+  // Bets already planned and not yet made come first: they are work that is owed.
+  const todo = [
+    ...open
+      .filter((b) => b.status === "planned")
+      .map((b) => ({
+        title: b.title,
+        channel: b.channel ?? "<channel>",
+        format: (b.format && b.format in WEEK_FORMATS ? b.format : "launch-film") as WeekFormat,
+        command: command(
+          b.format && b.format in WEEK_FORMATS ? (b.format as WeekFormat) : "launch-film",
+        ),
+      })),
+    ...bets,
+  ];
+  if (todo.length > 0) {
     add(
       1,
       "Read what people say now about the problem, so the hooks use their words.",
       `marketingagent research "<the problem ${product} solves>"`,
     );
   }
-  bets.forEach((b, i) => {
+  todo.forEach((b, i) => {
     const start = 2 + i * 2;
-    add(start, `Make the film: ${b.title}. Look at its frames before anything else.`, b.command);
+    const opening = OPENING_TEMPLATES.has(b.format)
+      ? ` Open it with the ${b.format} template.`
+      : "";
+    add(
+      start,
+      `Make the film: ${b.title}.${opening} Look at its frames before anything else.`,
+      b.command,
+    );
     add(
       start + 1,
       `Write the ${b.channel} post, check it, and hand film and text to the owner to post.`,
@@ -230,5 +256,5 @@ export function weekMarkdown(goal: Goal, plan: WeekPlan): string {
     learned
       ? `## What has worked\n\n${learned}\n\n`
       : "## What has worked\n\nNothing finished yet.\n\n"
-  }## This week's bets\n\n${bets || "Two bets are already open. Finish them first."}\n\n## Day by day\n\n${days}\n\nThe owner posts. Nothing here logs in or publishes.\n`;
+  }## This week's bets\n\n${bets || "Two bets are already open. Finish them before adding more."}\n\n## Day by day\n\n${days}\n\nThe owner posts. Nothing here logs in or publishes.\n`;
 }

@@ -63,4 +63,23 @@ describe("the week plan", () => {
     expect(plan.days.filter((d) => d.command?.includes("bet results"))).toHaveLength(2);
     expect(weekMarkdown(goal([]), plan)).toContain("Two bets are already open");
   });
+
+  it("schedules a bet that is planned and not made before anything new", () => {
+    const planned: Bet = {
+      id: "b1",
+      title: "a search short about Orbit",
+      why: "research said so",
+      metric: "clicks",
+      status: "planned",
+      format: "screen-demo",
+      channel: "reddit",
+    };
+    const plan = planWeek(goal([planned]), TODAY, { product: "Orbit" });
+    expect(plan.bets).toHaveLength(1);
+    const films = plan.days.filter((d) => d.task.startsWith("Make the film"));
+    expect(films[0]?.task).toContain(planned.title);
+    expect(films[0]?.command).toContain("clip <recording.mp4>");
+    expect(films).toHaveLength(2);
+    expect(plan.days.some((d) => d.command?.endsWith("--for reddit"))).toBe(true);
+  });
 });
