@@ -157,6 +157,7 @@ add("nothing-new", {
   title: "A feed short that stops giving",
   why: "Everything arrives in the first second, then a slow push holds it: it moves, but there is nothing new to see.",
   stage: "plan",
+  aspect: "9:16",
   genre: "vertical-short",
   expect: [{ rule: "nothing-new", severity: "warning", scene: "stall" }],
   video: film(
