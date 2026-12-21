@@ -32,3 +32,6 @@ examples/**/render-master.log
 examples/**/sheet-*.png
 examples/**/critique/
 evals/results/
+
+# Private working folder for an owner goal: never published
+/growth/
