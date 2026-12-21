@@ -31,6 +31,17 @@ export interface Bet {
   result?: BetResult;
   /** What actually happened, with the numbers. */
   note?: string;
+  /** Where it is posted and what kind of film it is, so the week plan can learn which pairs work. */
+  channel?: string;
+  format?: string;
+  /** The numbers the owner read off the platform. */
+  results?: BetNumbers;
+}
+
+export interface BetNumbers {
+  views?: number;
+  clicks?: number;
+  signups?: number;
 }
 
 export interface Goal {
@@ -247,7 +258,7 @@ export function nextActions(
 
 export function addBet(
   g: Goal,
-  input: { title: string; why: string; metric: string },
+  input: { title: string; why: string; metric: string; channel?: string; format?: string },
 ): { goal: Goal; bet: Bet } {
   const n = g.bets.reduce((m, b) => Math.max(m, Number(b.id.replace(/^b/, "")) || 0), 0) + 1;
   const bet: Bet = { id: `b${n}`, status: "planned", ...input };
@@ -291,6 +302,18 @@ export function endBet(
       ? { ...b, status: "dropped", endedOn: today, note: note.trim() }
       : { ...b, status: "done", endedOn: today, result, note: note.trim() };
   return { ...g, bets: g.bets.map((x) => (x.id === id ? next : x)) };
+}
+
+/** Records what a bet's post got. Later numbers replace earlier ones. */
+export function recordResults(g: Goal, id: string, numbers: BetNumbers): Goal {
+  const b = findBet(g, id);
+  const entries = Object.entries(numbers).filter(([, v]) => v !== undefined);
+  if (entries.length === 0)
+    throw new ProjectError("usage", "Give at least one of views, clicks or signups.");
+  if (entries.some(([, v]) => !Number.isFinite(v) || (v as number) < 0))
+    throw new ProjectError("usage", "Views, clicks and signups must be numbers, zero or more.");
+  const results = { ...b.results, ...Object.fromEntries(entries) };
+  return { ...g, bets: g.bets.map((x) => (x.id === id ? { ...x, results } : x)) };
 }
 
 /** Records a count. One per date: a second one on the same day replaces the first. */
