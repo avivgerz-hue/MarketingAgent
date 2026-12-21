@@ -328,7 +328,7 @@ function nothingNew(ctx: Ctx, pace: PaceStandard): Finding[] {
         scene: scene?.id,
         frame: ctx.frame(cursor),
         timeSec: round(cursor),
-        message: `Nothing new arrives from ${fmt(cursor)} to ${fmt(a)} (${(a - cursor).toFixed(1)} s). A feed viewer swipes after ${limit.toFixed(1)} s.`,
+        message: `Nothing new arrives from ${fmt(cursor)} to ${fmt(a)} (${(a - cursor).toFixed(1)} s, scene "${scene?.id}"). A feed viewer swipes after ${limit.toFixed(1)} s.`,
         fix: "Bring in the next piece earlier, cut to another shot, or shorten the scene.",
         details: { from: round(cursor), to: round(a), allowed: limit },
       });
