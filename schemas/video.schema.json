@@ -16141,6 +16141,63 @@
                         "position": {
                           "description": "CSS object-position, for example 'center 30%'.",
                           "type": "string"
+                        },
+                        "aspect": {
+                          "description": "Width divided by height of the footage. When given, the footage is fitted inside the box exactly, so zooms and the window hug it.",
+                          "type": "number",
+                          "minimum": 0.2,
+                          "maximum": 5
+                        },
+                        "window": {
+                          "description": "Draw a plain app window around the footage: a title bar, rounded corners, a shadow.",
+                          "type": "boolean"
+                        },
+                        "zooms": {
+                          "description": "Camera moves inside the footage: zoom into a region (shares of the frame).",
+                          "maxItems": 40,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "t": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "When the move starts, seconds into the footage."
+                              },
+                              "x": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "y": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "w": {
+                                "type": "number",
+                                "minimum": 0.05,
+                                "maximum": 1
+                              },
+                              "h": {
+                                "type": "number",
+                                "minimum": 0.05,
+                                "maximum": 1
+                              },
+                              "duration": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              }
+                            },
+                            "required": [
+                              "t",
+                              "x",
+                              "y",
+                              "w",
+                              "h"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [

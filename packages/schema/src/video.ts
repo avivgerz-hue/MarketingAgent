@@ -662,6 +662,36 @@ const ClipProps = z
     fit: z.enum(["cover", "contain"]).optional(),
     radius: z.number().min(0).max(1).optional(),
     position: z.string().optional().describe("CSS object-position, for example 'center 30%'."),
+    aspect: z
+      .number()
+      .min(0.2)
+      .max(5)
+      .optional()
+      .describe(
+        "Width divided by height of the footage. When given, the footage is fitted inside the box exactly, so zooms and the window hug it.",
+      ),
+    window: z
+      .boolean()
+      .optional()
+      .describe(
+        "Draw a plain app window around the footage: a title bar, rounded corners, a shadow.",
+      ),
+    zooms: z
+      .array(
+        z
+          .object({
+            t: z.number().min(0).describe("When the move starts, seconds into the footage."),
+            x: z.number().min(0).max(1),
+            y: z.number().min(0).max(1),
+            w: z.number().min(0.05).max(1),
+            h: z.number().min(0.05).max(1),
+            duration: z.number().positive().optional(),
+          })
+          .strict(),
+      )
+      .max(40)
+      .optional()
+      .describe("Camera moves inside the footage: zoom into a region (shares of the frame)."),
   })
   .strict();
 const SocialProps = z

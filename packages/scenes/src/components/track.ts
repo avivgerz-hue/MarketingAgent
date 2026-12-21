@@ -111,27 +111,44 @@ export interface Region {
   duration?: number | undefined;
 }
 
-/** Camera keyframes inside a screen: zoom so a region fills it, hold, then the next move. */
-export function zoomTrack(zooms: Region[], sw: number, sh: number): Keyframe[] {
-  const out: Keyframe[] = [[0, 0, 0, 1, 1, 0]];
-  let prev: [number, number, number] = [0, 0, 1];
-  for (const z of [...zooms].sort((a, b) => a.t - b.t)) {
-    const full = z.w >= 0.99 && z.h >= 0.99;
-    const scale = full ? 1 : Math.min(3.4, Math.min(1 / z.w, 1 / z.h) * 0.94);
-    const cx = (z.x + z.w / 2) * sw;
-    const cy = (z.y + z.h / 2) * sh;
-    const tx = full ? 0 : Math.min(0, Math.max(sw - sw * scale, sw / 2 - scale * cx));
-    const ty = full ? 0 : Math.min(0, Math.max(sh - sh * scale, sh / 2 - scale * cy));
-    out.push([round(z.t, 3), prev[0], prev[1], prev[2], 1, 0]);
-    out.push([
-      round(z.t + (z.duration ?? 0.9), 3),
-      round(tx, 2),
-      round(ty, 2),
+/**
+ * A camera over a picture of size `sw` by `sh`, moving into one region after another. When the
+ * picture is shown in a `view` of another shape (a wide recording in a tall frame), the full view
+ * shows all of it, centred, and a region fills as much of the view as it can.
+ */
+export function zoomTrack(
+  zooms: Region[],
+  sw: number,
+  sh: number,
+  view: { w: number; h: number } = { w: sw, h: sh },
+): Keyframe[] {
+  const base = Math.min(view.w / sw, view.h / sh);
+  // Centre the picture on an axis it does not fill, otherwise aim at the point and stay inside it.
+  const axis = (frame: number, size: number, scale: number, centre: number) => {
+    const scaled = size * scale;
+    if (scaled <= frame + 0.01) return (frame - scaled) / 2;
+    return Math.min(0, Math.max(frame - scaled, frame / 2 - scale * centre));
+  };
+  const pose = (z?: Region): [number, number, number] => {
+    const full = !z || (z.w >= 0.99 && z.h >= 0.99);
+    const scale = full
+      ? base
+      : Math.min(3.4, Math.max(base, Math.min(view.w / (z.w * sw), view.h / (z.h * sh)) * 0.94));
+    const cx = full ? sw / 2 : (z.x + z.w / 2) * sw;
+    const cy = full ? sh / 2 : (z.y + z.h / 2) * sh;
+    return [
+      round(axis(view.w, sw, scale, cx), 2),
+      round(axis(view.h, sh, scale, cy), 2),
       round(scale, 4),
-      1,
-      0,
-    ]);
-    prev = [round(tx, 2), round(ty, 2), round(scale, 4)];
+    ];
+  };
+  let prev = pose();
+  const out: Keyframe[] = [[0, prev[0], prev[1], prev[2], 1, 0]];
+  for (const z of [...zooms].sort((a, b) => a.t - b.t)) {
+    const next = pose(z);
+    out.push([round(z.t, 3), prev[0], prev[1], prev[2], 1, 0]);
+    out.push([round(z.t + (z.duration ?? 0.9), 3), next[0], next[1], next[2], 1, 0]);
+    prev = next;
   }
   return out;
 }
