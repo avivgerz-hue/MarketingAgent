@@ -106,3 +106,49 @@ contradictory. Instead:
 6. A second research pass on the repositories marked "listing only", reading before borrowing anything.
 
 Every step ends the way every session ends: a real film or launch kit, looked at, and sent to the owner.
+
+## Second pass (step 6): the video and motion repos, read
+
+Cloned shallow and read: Tejashmakwana/motionmaxxing (Apache 2.0), nexu-io/html-video (Apache 2.0),
+charlie947/motion-graphics-skills (MIT), Melvynx/video-agent-skills (MIT), artemnovitckii/claude-animation-skills
+(MIT). Licenses were checked in each LICENSE file. Nothing was copied. The marketing and SEO repos
+(alirezarezvani/claude-skills, wondelai/skills, AgriciDaniel/claude-blog, kostja94/marketing-skills) stay
+"listing only": they are about SEO, blogs and general business frameworks, not video, so they do not change
+this product.
+
+| Repo | What it really is | Verdict |
+| --- | --- | --- |
+| motionmaxxing | A review system for AI films: a "never ship" list, twelve default reaches, six gates, "what good is" judgments from ranked human films | Best source of taste rules. Ideas adopted below |
+| html-video | HTML to video with 14 agent backends; its best idea is turning a link (article, repo) into a content graph, then into frames | We already have `repo`, `capture` and `brand --from`. An article reader is the gap |
+| motion-graphics-skills | 15 skills, each for one deliverable (milestone reveal, looping cover, newsletter promo, model showdown), plus a brand intake that writes `brand.md` and `MOTION.md` | The deliverables are the idea. Our context file and `brand` already do the intake |
+| video-agent-skills | Editing footage a person recorded: cut shorts, b-roll, publish, translate | A different product (it edits footage; we generate films). Not pursued |
+| claude-animation-skills | Looks borrowed from named channels and games (stick figure, low poly, Sims) | We have 12 style packs; copying a named creator's look is not a direction we want |
+
+### What the read taught us (ranked by what it would change)
+
+1. **Chrome is a tell.** Corner counters ("02 / 05"), step numbers, timecodes, film names in a corner, and
+   scene labels are the most common mark of a machine made film. We say this in `motion-direction.md` but
+   nothing enforces it. A copy lint rule `copy-chrome` would (small, pure, testable).
+2. **States instead of events.** Plans that describe end states ("a phone showing the toggle") make slideshows;
+   plans that say what happens make films. A line in the `concepts` scaffold hint and `director.md` would do
+   it; a check is hard to make honest, so this stays advice.
+3. **Invented proof.** Already handled for posts (`launch-number`). The same check on a film's on-screen numbers
+   against `marketing-context.json` proof is a small extension.
+4. **The article gap.** Turning a link into a film is what people ask for first. `repo` covers repositories;
+   a `marketingagent article <url>` (authoring time, opt in, like `capture`) would read a page into the brief.
+5. **Deliverables people post.** A milestone film ("1,000 stars": points that gather into the number), a
+   measured seamless loop for GIFs and covers, and a newsletter promo. The milestone is the best fit for
+   launch marketing.
+
+### Not adopted, on purpose
+
+- Anything that edits recorded footage (a different product).
+- A named creator's look.
+- Their hosted or paid parts. Their backends need agents we do not depend on.
+
+### Proposed next steps (the owner picks)
+
+A. `copy-chrome` rule with a museum film, tests and a row in `critique.md` (about one session of care).
+B. `marketingagent article <url>` to read a page into a brief.
+C. A `milestone` template and genre, for "we hit N" films.
+D. A measured loop for GIF and cover exports.

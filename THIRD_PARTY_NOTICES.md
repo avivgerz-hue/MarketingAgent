@@ -22,3 +22,7 @@ These were read to learn how others structure the work. No text or code from the
 - latent-spaces/brag (MIT, Copyright 2026 Shunit Haviv Hakimi)
 - coreyhaines31/marketingskills (MIT, Copyright 2025 Corey Haines)
 - iart-ai/motion-skills (MIT, Copyright 2026 iart.ai): the ideas behind `references/motion-direction.md` (a motion language chosen once, hero and support, restraint). The text is our own.
+- Tejashmakwana/motionmaxxing (Apache 2.0): the review ideas behind the second research pass. No text or code copied.
+- nexu-io/html-video (Apache 2.0), charlie947/motion-graphics-skills (MIT, Copyright 2026 Charlie Hills),
+  Melvynx/video-agent-skills (MIT, Copyright 2026 Melvyn Malherbe), artemnovitckii/claude-animation-skills (MIT,
+  Copyright 2026 Artem Novitckii): read in the second pass. No text or code copied.

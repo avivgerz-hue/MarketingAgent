@@ -543,3 +543,9 @@ Studying iart-ai/motion-skills showed animation principles, data films and chart
 motion language per film, hero and support, restraint, avoiding the generated look, an audit), every rule it
 names mapped to a check that exists. Two honest gaps are now in "Not built yet" and status.md: transparent
 background export and lower thirds for an editor. Next: step 6, a second research pass.
+
+## Ecosystem plan, step 6: second research pass (done)
+
+Read five video and motion repos (licenses checked). Findings and four proposed next steps (copy-chrome rule,
+article reader, milestone film, measured loop) are in `docs/research/ECOSYSTEM.md`, "Second pass". The owner
+picks what is built next.
