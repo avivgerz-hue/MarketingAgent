@@ -583,6 +583,9 @@ anonymous reads; the command reports that and does not try to get around it.
 
 Known gaps, said plainly:
 
+- Fast entrances show two faint copies instead of a smooth blur: a 150 to 180 degree shutter averages only
+  two or three samples per frame. It did so before the speed change too. More samples would smooth it and
+  give back most of the time saved.
 - Auto zoom was tried on recordings of the sample app only. Blinking cursors, video or toasts can mislead it.
 - The week's ranking is arithmetic on numbers the owner types in. It has not run on a real campaign, and
   nothing posts or collects numbers.
