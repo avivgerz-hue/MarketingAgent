@@ -104,7 +104,7 @@ const DRAWABLE: ReadonlySet<string> = new Set([
 export const MOTIVATED: ReadonlySet<string> = new Set(["magic-move", "zoom-into", "carry"]);
 
 /** Held objects that drift when the pack allows secondary motion. Text never does: it must stay sharp. */
-const IDLES: ReadonlySet<string> = new Set(["shape", "icon", "image", "device", "logo"]);
+const IDLES: ReadonlySet<string> = new Set(["shape", "icon", "image", "clip", "device", "logo"]);
 
 const TEXT_UNITS: ReadonlySet<Unit> = new Set(["lines", "words", "chars"]);
 

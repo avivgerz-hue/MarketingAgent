@@ -53,6 +53,7 @@ marketingagent screens <image...> [--device phone|tablet|browser|laptop|bleed] [
 marketingagent demo plan [scene]
 marketingagent brand --from <url|folder> [--name n] [--id pack] [--base pack]
 marketingagent logo <logo.svg|png|jpg|webp> [--text n] [--tagline t] [--url u] [--style auto|stroke|assemble|mask|morph|sweep] [--sting 5] [--outro 2] [--colors file|ink]
+marketingagent clip <video> --out assets/clips/<name> [--from s] [--to s] [--fps 24] [--width 960]   # cut real footage into frames for the clip component
 marketingagent repo <folder|github-url> [--dir p] [--length 30] [--short-length 15] [--no-made-with] [--no-voice] [--pack id] [--help-cmd "cmd"] [--no-capture]
 marketingagent init-action [--dir repo] [--ref tag] [--length 30] [--no-made-with] [--force]
 marketingagent badge [--out file.svg] | badge --end-card | badge --remove-end-card

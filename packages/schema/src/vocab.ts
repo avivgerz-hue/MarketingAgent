@@ -31,6 +31,7 @@ export const COMPONENTS = [
   "shape",
   "icon",
   "image",
+  "clip",
   "background",
   "device",
   "demo",

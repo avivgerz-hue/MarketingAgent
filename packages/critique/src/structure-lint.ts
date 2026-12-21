@@ -470,7 +470,7 @@ export function lintStructure(
   // where the picture happens to be calm, unless something protects it: a plate between them, or
   // the pack's text protection glow.
   // A 3D world is the setting the type is composed for, not a picture it competes with.
-  const MEDIA = new Set(["image", "device", "demo", "illustration"]);
+  const MEDIA = new Set(["image", "clip", "device", "demo", "illustration"]);
   const PLATES = new Set(["shape", "card", "callout"]);
   const protection = film.style.motion.techniques.protection;
   if (protection <= 0) {

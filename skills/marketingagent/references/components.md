@@ -83,6 +83,15 @@ blurred by the pack's `finish.depthOfField`. Put decoration at -0.5 or 0.5 and k
 The file lives inside the project folder. Paths that leave it are refused. A missing file is a
 `missing-asset` error.
 
+## clip
+
+`{ "dir": "assets/clips/hook", "count": 64, "fps": 24, "fit": "cover" | "contain", "radius": 0.1, "position": "center" }`.
+Real footage: a folder of numbered JPEG frames (`0001.jpg`, `0002.jpg`, ...) that plays by time, so it is
+deterministic and works in drafts and masters. Make the folder with `marketingagent clip <video> --out assets/clips/name --from 0.5 --to 4.5`;
+it prints the layer to paste. Playback is stop motion at `fps` (20 to 24 looks fine, sound is not carried: use the voice and music
+chain). The last frame holds. Keep clips under about 100 frames and 960 to 1280 px wide: each frame is a file. Layers of footage
+may overlap (full bleed behind a scrim) with `"layout": { "overlap": true, "frame": "full" }`. The motion critic counts a clip as moving for as long as it is on screen.
+
 ## background
 
 `{ "kind": "pack" | "solid" | "duotone", "color": token, "to": token, "grain": 0 to 0.3, "vignette": 0 to 1 }`.

@@ -649,6 +649,21 @@ const ImageProps = z
     position: z.string().optional().describe("CSS object-position, for example 'center 30%'."),
   })
   .strict();
+const ClipProps = z
+  .object({
+    dir: z
+      .string()
+      .min(1)
+      .describe(
+        "Folder inside the project with numbered frames: 0001.jpg, 0002.jpg, ... (see `clip`).",
+      ),
+    count: z.number().int().min(2).max(600).describe("How many frames the folder holds."),
+    fps: z.number().min(1).max(60).describe("Frames per second the folder was sampled at."),
+    fit: z.enum(["cover", "contain"]).optional(),
+    radius: z.number().min(0).max(1).optional(),
+    position: z.string().optional().describe("CSS object-position, for example 'center 30%'."),
+  })
+  .strict();
 const BackgroundProps = z
   .object({
     kind: z
@@ -1511,6 +1526,7 @@ export const LayerSchema = z.discriminatedUnion("component", [
   z.object({ ...layerBase, component: z.literal("shape"), props: ShapeProps }).strict(),
   z.object({ ...layerBase, component: z.literal("icon"), props: IconProps }).strict(),
   z.object({ ...layerBase, component: z.literal("image"), props: ImageProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("clip"), props: ClipProps }).strict(),
   z
     .object({
       ...layerBase,

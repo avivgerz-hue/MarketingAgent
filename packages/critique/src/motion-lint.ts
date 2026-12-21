@@ -260,6 +260,8 @@ export function activityIntervals(m: MotionFilm): [number, number][] {
     list.push([scene.start, scene.start + 0.3]);
     for (const layer of scene.layers) {
       if (!real(layer)) continue;
+      // A clip is footage that plays by itself the whole time it is on screen.
+      if (layer.component === "clip") list.push([scene.start + layer.from, scene.start + layer.to]);
       for (const anim of layer.animations) {
         if (anim.ambient) continue;
         for (const start of anim.starts) {
@@ -591,9 +593,17 @@ function isHero(layer: MotionLayer, canvas: { width: number; height: number }): 
     return headline && layer.text.sizePx >= 0.06 * Math.min(canvas.width, canvas.height);
   }
   const share = (layer.ink.w * layer.ink.h) / (canvas.width * canvas.height);
-  const media = ["device", "demo", "image", "chart", "diagram", "code", "logo", "math"].includes(
-    layer.component,
-  );
+  const media = [
+    "device",
+    "demo",
+    "image",
+    "clip",
+    "chart",
+    "diagram",
+    "code",
+    "logo",
+    "math",
+  ].includes(layer.component);
   return media && share >= MOTION_LIMITS.heroAreaShare;
 }
 

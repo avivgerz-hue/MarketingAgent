@@ -188,7 +188,7 @@ Render output is `renders/<aspect>/<id>-<mode>.mp4`; it carries `audio/mix.wav` 
 
 Edits as versions ("punchier"), Lottie, transparent background video (alpha WebM or ProRes) and lower thirds or other overlays for an editor, a library of more than six characters or side-view animation of
 them (they face the camera), languages other than English, singing or cloned voices, Rough.js
-sketching, short video clips inside devices (screenshot sequences only), tracing a bitmap logo into vectors,
+sketching, video clips with sound or at full frame rate (the `clip` component plays JPEG frames at up to 60 fps, silent), tracing a bitmap logo into vectors,
 logging in to an app to capture it (a capture starts from a fresh, logged out profile), GPU voice and music (written, **not tested on real hardware**). The full table of what works is `references/status.md`.
 
 ## References (read only what the step needs)

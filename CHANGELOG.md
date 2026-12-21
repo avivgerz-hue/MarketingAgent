@@ -5,6 +5,10 @@ Release notes for a tag are this file's section for that version (`node scripts/
 
 ## [Unreleased]
 
+### Added
+
+- `clip` component and `clip` command: real footage in a film, cut into frames and played by time (deterministic, silent). The motion critic counts a playing clip as movement.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

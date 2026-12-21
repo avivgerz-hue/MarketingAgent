@@ -7,6 +7,7 @@ import { AUDIO_COMMANDS } from "./commands/audio.js";
 import { badgeCommand } from "./commands/badge.js";
 import { cacheCommand } from "./commands/cache.js";
 import { captureCommand } from "./commands/capture.js";
+import { clipCommand } from "./commands/clip.js";
 import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
 import { demoCommand } from "./commands/demo.js";
@@ -106,6 +107,7 @@ export const COMMANDS: readonly Command[] = [
   renderHtmlCommand,
   snapshotCommand,
   framesCommand,
+  clipCommand,
   titleCardCommand,
 ];
 

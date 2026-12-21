@@ -7,6 +7,7 @@ import { buildCallout } from "./callout.js";
 import { buildCard } from "./card.js";
 import { buildCharacter } from "./character.js";
 import { buildChart } from "./chart.js";
+import { buildClip } from "./clip.js";
 import { buildCode } from "./code.js";
 import { buildDemo } from "./demo.js";
 import { buildDevice } from "./device.js";
@@ -66,6 +67,8 @@ function buildOne(layer: Layer, ctx: BuildContext): Built {
       return buildIcon(layer, ctx);
     case "image":
       return buildImage(layer, ctx);
+    case "clip":
+      return buildClip(layer, ctx);
     case "background":
       return buildBackground(layer, ctx);
     case "device":

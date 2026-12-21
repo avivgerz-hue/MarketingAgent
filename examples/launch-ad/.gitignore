@@ -4,3 +4,4 @@ exports/
 audio/*.wav
 audio/.cache/
 audio/recorded/
+assets/clips/
