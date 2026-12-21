@@ -23,22 +23,26 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 2. **What is the product?** If there is no `marketing-context.json` here or above, run `marketingagent context init "<product>"`,
    fill it from the user and the README, and `context check` it (`references/director.md`, section 1b).
    One file serves every film for the product.
-3. **What did the user ask for?** Run `marketingagent intake "<their brief>"`. It says what the brief
+3. **Is there a skill for this already?** `marketingagent library search "<what you need>"` searches 100 skills by other
+   authors that ship with this one (copywriting, CRO, SEO, ads, pricing, email, launch, PR, brag-style launch films, motion
+   direction, shorts and reels), each under its own license. Read the best match with `library show <source>/<skill>`
+   before writing anything the user will see. Use the thinking, do the work with our commands (`references/library.md`).
+4. **What did the user ask for?** Run `marketingagent intake "<their brief>"`. It says what the brief
    already answers (a length, a platform, a tone, a name are taken as asked) and lists at most three
    questions, each with the default it will use.
    - The user said "just make it", or is not there to answer: do not ask. Say the `justMakeIt` line in one
      sentence ("Making a 30 s launch film for X, 16:9 and 9:16, soft-gradient-saas, voice af_heart.") and go on.
    - Otherwise ask only the questions it lists, all at once, defaults shown, and go on with the defaults
      if the answer is "whatever".
-4. **Does the user have real material?** A web app or URL, screenshots, a website to take the brand from,
+5. **Does the user have real material?** A web app or URL, screenshots, a website to take the brand from,
    a logo, a repository: use it instead of a stand in. `references/real-material.md` has the command for
    each (`capture`, `screens`, `brand --from`, `logo`, `repo`). They are authoring time and opt in: say
    what you are about to open or fetch, and tell the user what a capture blurred.
-5. **Is it something this tool does?** Check the list under "Not built yet" below. If not, say so in
+6. **Is it something this tool does?** Check the list under "Not built yet" below. If not, say so in
    one line and offer the nearest thing that works. Never fake it with hand written HTML.
-6. **Which genre?** `intake` names one. Read `references/genres/<genre>.md` and run
+7. **Which genre?** `intake` names one. Read `references/genres/<genre>.md` and run
    `marketingagent genres plan <genre> --duration <s>` for the beat list with times.
-7. **Is the idea decided?** If you cannot say the hook, the metaphor and why this angle, it is not.
+8. **Is the idea decided?** If you cannot say the hook, the metaphor and why this angle, it is not.
    Go to "Decide" before touching `video.json`. A film with no idea is a slideshow with a voice.
 
 ## The workflow
@@ -192,6 +196,7 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | When | Read |
 | --- | --- |
 | Deciding the idea, writing the words, choosing by looking | `references/director.md` |
+| Any marketing or motion task a specialist would know (copy, CRO, SEO, ads, pricing, email, PR, launch films, reels) | `marketingagent library search "<words>"`, then `library show` (`references/library.md`) |
 | A goal (100 customers, 1,000 users), bets, the weekly loop | `references/goal.md` |
 | Marketing: positioning, hooks, launch, social, ad creative, copy editing (short playbooks, load only the one you need) | `references/marketing/<name>.md` |
 | Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough, trailer, comedy, invitation) |

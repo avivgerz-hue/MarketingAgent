@@ -24,7 +24,12 @@ for (const file of tracked) {
 // Built from a code point so this file does not contain the character it forbids.
 const EM_DASH = String.fromCodePoint(0x2014);
 const TEXT = /\.(md|ts|mjs|js|json|html|yml|yaml|toml|py|txt)$/i;
-const SKIP_DASH = [/^pnpm-lock\.yaml$/, /^styles\/fonts\/.*OFL\.txt$/];
+// The library is other people's text, copied unchanged under their licenses.
+const SKIP_DASH = [
+  /^pnpm-lock\.yaml$/,
+  /^styles\/fonts\/.*OFL\.txt$/,
+  /^skills\/marketingagent\/library\//,
+];
 const MARKERS = new RegExp(["TO" + "DO", "FIX" + "ME", "X" + "XX", "HA" + "CK:"].join("|"));
 const CODE = /^(packages\/[^/]+\/(src|bin|scripts)\/|scripts\/[^/]+\.mjs$|scripts\/lib\/)/;
 

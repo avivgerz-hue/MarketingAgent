@@ -15,6 +15,9 @@ marketingagent launch "<product>" [--for x,hackernews,"any place"] [--link <url>
 marketingagent launch --check [launch.json]
 marketingagent launch --export [launch.json] [--out launch.md]
 marketingagent launch --list
+marketingagent library [sources|list]
+marketingagent library search "<words>" [--limit 8]
+marketingagent library show <source>/<skill> [--file <path>]
 marketingagent concepts "<brief>" [--n 3] [--out concepts.json]
 marketingagent concepts --check [concepts.json]
 marketingagent concepts --pick <id> [concepts.json] --dir my-film [--force]

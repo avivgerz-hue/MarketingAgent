@@ -18,6 +18,7 @@ export * from "./film-lint.js";
 export * from "./finish.js";
 export * from "./goal.js";
 export * from "./launch.js";
+export * from "./library.js";
 export * from "./logo.js";
 export * from "./marketing-context.js";
 export * from "./modes.js";

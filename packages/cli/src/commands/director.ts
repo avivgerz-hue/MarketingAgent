@@ -13,6 +13,7 @@ import {
   stringOption,
   UsageError,
 } from "../types.js";
+import { skillSource } from "./install-skill.js";
 import {
   type Aspect,
   addBet,
@@ -40,6 +41,7 @@ import {
   initProject,
   intake,
   lintFilmWords,
+  loadLibrary,
   loadProject,
   makeVariants,
   newGoal,
@@ -61,6 +63,8 @@ import {
   SOURCES,
   scaffoldConcepts,
   scaffoldLaunch,
+  searchLibrary,
+  showLibrarySkill,
   startBet,
   writeConcepts,
   writeContext,
@@ -948,5 +952,90 @@ export const researchCommand: Command = {
           }
         : {}),
     };
+  },
+};
+
+export const libraryCommand: Command = {
+  name: "library",
+  summary:
+    "Skills by other people, kept under their own licenses: marketing, copy, ads, SEO, launch, motion and short video. Search them, then read the one that fits.",
+  usage: `${PRODUCT.cli} library [--list] | library search "<words>" [--limit 8] | library show <source>/<skill> [--file <path>] | library sources [--json]`,
+  positionals: [0, 2],
+  options: {
+    json: JSON_OPTION,
+    list: { type: "boolean", description: "List every skill in the library." },
+    limit: { type: "string", value: "<n>", description: "search: how many to show. Default 8." },
+    file: {
+      type: "string",
+      value: "<path>",
+      description: "show: another file of the skill, as the file list prints it.",
+    },
+  },
+  async run(args): Promise<CommandResult> {
+    const dir = skillSource();
+    const index = await loadLibrary(dir);
+    const verb = args.positionals[0] ?? (boolOption(args, "list") ? "list" : "sources");
+    if (verb === "sources") {
+      return {
+        ok: true,
+        data: { sources: index.sources, skills: index.skills.length },
+        text: [
+          `${index.skills.length} skills from ${index.sources.length} sources, each under its own license:`,
+          ...index.sources.map(
+            (s) =>
+              `${s.id.padEnd(24)} ${s.license.padEnd(11)} ${s.holder}  https://github.com/${s.repo}`,
+          ),
+          'Next: library search "<what you need>"',
+        ].join("\n"),
+      };
+    }
+    if (verb === "list") {
+      return {
+        ok: true,
+        data: { skills: index.skills },
+        text: index.skills
+          .map((s) => `${`${s.source}/${s.slug}`.padEnd(46)} ${s.description.slice(0, 80)}`)
+          .join("\n"),
+      };
+    }
+    if (verb === "search") {
+      const query = args.positionals[1];
+      if (!query) throw new UsageError(`Usage: ${PRODUCT.cli} library search "<words>"`);
+      const limit = Number(stringOption(args, "limit") ?? 8);
+      const hits = searchLibrary(index, query, Number.isFinite(limit) ? limit : 8);
+      return {
+        ok: true,
+        data: { query, hits },
+        text:
+          hits.length === 0
+            ? `Nothing matches "${query}". Try fewer or plainer words, or run \`library list\`.`
+            : [
+                ...hits.map((h) => `${h.id.padEnd(46)} ${h.description.slice(0, 90)}`),
+                `Read one: ${PRODUCT.cli} library show ${hits[0]?.id}`,
+              ].join("\n"),
+      };
+    }
+    if (verb === "show") {
+      const id = args.positionals[1];
+      if (!id) throw new UsageError(`Usage: ${PRODUCT.cli} library show <source>/<skill>`);
+      try {
+        const doc = await showLibrarySkill(dir, id, stringOption(args, "file"));
+        const others = doc.files.filter((f) => f !== (stringOption(args, "file") ?? "SKILL.md"));
+        const source = index.sources.find((x) => x.id === id.split("/")[0]);
+        const banner = `[Library skill by ${source?.holder ?? "another author"}, ${source?.license ?? "open"} license, from https://github.com/${source?.repo ?? ""}. It was written for other tools: take the thinking, do the work with ${PRODUCT.cli} commands. Never run the hyperframes command line, and never use Remotion or GSAP.]`;
+        return {
+          ok: true,
+          data: { ...doc, notice: banner },
+          text: `${banner}\n\n${doc.text}${
+            others.length > 0
+              ? `\n\n---\nMore files in this skill (read with --file): ${others.join(", ")}`
+              : ""
+          }`,
+        };
+      } catch (error) {
+        throw new UsageError(error instanceof Error ? error.message : String(error));
+      }
+    }
+    throw new UsageError(`Unknown library command "${verb}". Use search, show, list or sources.`);
   },
 };

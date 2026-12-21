@@ -10,6 +10,7 @@ Release notes for a tag are this file's section for that version (`node scripts/
 ### Added
 
 - Marketing for any product: `context` (one `marketing-context.json` that intake and concepts read), `launch` (a post for any place, with checks, for 14 known places and any other you name), `goal` (any measurable goal, with bets, lessons and a next step command) and `research` (what is working, from Hacker News, GitHub and Reddit, plus posts you paste from X, LinkedIn or Instagram). Nothing posts for you and nothing logs in to a platform.
+- `library`: 100 skills by other authors (copywriting, CRO, SEO, ads, pricing, email, launch, PR, short video, motion direction, brag launch films) copied unchanged under their own MIT or Apache 2.0 licenses, with `library search`, `show` and `sources`. Sources: marketingskills, motion-skills, motion-graphics-skills, claude-animation-skills, video-agent-skills, brag, html-video, motionmaxxing.
 - Six marketing playbooks (positioning, hooks, launch, social, ad creative, copy editing), a motion direction guide and `THIRD_PARTY_NOTICES.md`.
 - `marketingagent edit "<request>"`: plain requests ("make it punchier", "switch to retro synthwave and make it vertical", "shorter by 5 seconds", "new CTA") that change only what was asked, with a change guard that proves unchanged scenes keep their pictures.
 - Versions of `video.json`: `versions`, `diff` (fields, scenes and a side by side sheet), `restore`.
