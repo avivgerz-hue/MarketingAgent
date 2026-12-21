@@ -569,3 +569,22 @@ allowed, and the request to allow them was refused), so those two parsers are te
 shaped like the documented ones; the first real run on a normal machine is the check. Reddit may refuse
 anonymous reads; the command reports that and does not try to get around it.
 
+
+## Four upgrades: stories, real footage, faster masters, a weekly plan (done 2026-12-21, limits below)
+
+- [x] **Stories.** Six templates people stop for (`chat-story`, `notification-pile`, `search-hook`,
+  `comment-reply`, `strike-swap`, `reaction-shot`), a "scroll stopper" concept, and the `nothing-new` and
+  `opens-on-words` critic rules. Films: `examples/launch-ad`, `examples/story-short`.
+- [x] **Real footage.** `clip` cuts still stretches, plans camera moves where the picture changes, draws an
+  app window, and on 9:16 turns the window square and follows the action. Code: `footage.ts`, `clip.ts`.
+- [x] **Faster and truer masters.** Motion blur captures only the open shutter (render 244 s to 140 s on the
+  test film). The finishing pass no longer tints bloom, flare and leak styles (PERFORMANCE.md).
+- [x] **Weekly plan.** `goal week` and `goal bet results` (`week.ts`).
+
+Known gaps, said plainly:
+
+- Auto zoom was tried on recordings of the sample app only. Blinking cursors, video or toasts can mislead it.
+- The week's ranking is arithmetic on numbers the owner types in. It has not run on a real campaign, and
+  nothing posts or collects numbers.
+- The README's hosted videos were rendered before the color fix and have not been remade.
+- The retention rules encode editing practice. No film made with them has been measured with an audience.
