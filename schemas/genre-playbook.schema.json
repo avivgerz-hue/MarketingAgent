@@ -101,6 +101,11 @@
           "exclusiveMinimum": 0,
           "description": "The longest stretch in which nothing moves and nothing new appears, before it reads as dead air."
         },
+        "freshSeconds": {
+          "description": "Feed genres: the longest stretch with no new element, word or cut before viewers swipe.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
         "transitions": {
           "type": "array",
           "items": {
