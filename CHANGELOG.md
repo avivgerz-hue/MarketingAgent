@@ -8,13 +8,16 @@ Release notes for a tag are this file's section for that version (`node scripts/
 ### Added
 
 - Story templates built on formats people stop for: `chat-story`, `notification-pile`, `search-hook`, `comment-reply`, `strike-swap` and `reaction-shot`, and the `social` component behind them. Films with no captions use a larger 9:16 stage.
+- `goal week`: ranks the formats and channels of finished bets by signups or clicks per 1000 views, proposes repeating the best and trying one new pairing, and writes a day by day `week.md`. `goal bet results` records what a post got; `goal bet add` takes `--channel` and `--format`. It plans and drafts; the owner posts.
 - A "scroll stopper" concept angle for `vertical-short` and `product-launch`, offered second by `concepts`.
 - Critic rules `nothing-new` (a stretch with nothing new on screen, per genre) and `opens-on-words` (information only).
 - `clip` component and `clip` command: real footage in a film, cut into frames and played by time (deterministic, silent). The motion critic counts a playing clip as movement.
+- Screen recordings: `clip --trim-idle` cuts the stretches where nothing happens, `clip --auto-zoom` plans camera moves to where the picture changes, and the `clip` component takes `aspect`, `window` (a plain app window) and `zooms`. On 9:16 a zoomed wide recording gets a square window and a camera that follows the action.
 
 ### Fixed
 
 - The 9:16 closing card's button touched a two line headline. The shimmer rule measured an accent word's color and pop as a slow drift.
+- The emphasis beat skipped a marked word with punctuation against it (`**week**,`). A line that stands longer than 3 s now takes its accent in the middle of the wait (compiler version 25).
 - `clip` footage was a frozen still (only the last frame showed) because nothing played its keyframes. The compiler now drives every clip for the whole scene (compiler version 24).
 
 ## [1.0.0] - 2026-12-21

@@ -81,8 +81,8 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 
 **Goals** (when the owner wants a result, not just a film: "get 100 customers"; `references/goal.md`)
 `marketingagent goal init "<what it counts>" --target <n> --by <date>`, then every week `goal next` and do what it says:
-record the count, judge old bets, plan at most three (each with a reason and a metric), run at most two. The owner
-posts; you prepare drafts. Before planning bets run `marketingagent research "<topic>"` (public sources, no keys; posts from X or
+record the count and what each post got (`goal bet results`), judge old bets, then `goal week --add` ranks what
+worked and writes a day by day `week.md` with at most two bets open at once. The owner posts; you prepare drafts. Before planning bets run `marketingagent research "<topic>"` (public sources, no keys; posts from X or
 LinkedIn come in only if the owner pastes them with `--paste`; the search words are sent to those sites, so tell the owner). Results go back into the context learnings.
 
 **Launch** (after the film is rendered; `references/marketing/launch.md`, `social.md`)
@@ -141,6 +141,7 @@ marketingagent storyboard                             # the concept board; then 
 marketingagent genres plan product-launch --duration 30
 marketingagent capture ./site --flow flow.yaml        # a web app, driven and photographed; then demo plan
 marketingagent screens ./shots/*.png                  # a demo from screenshots; write the hotspots
+marketingagent clip recording.mp4 --out assets/clips/demo --trim-idle --auto-zoom  # a screen recording
 marketingagent brand --from https://example.com       # palette, fonts, logo, tone, a style pack
 marketingagent logo logo.svg                          # the reveal that fits the file, a sting and an outro
 marketingagent repo ./project                         # a 30 s film and a 15 s short from a repository
@@ -189,7 +190,7 @@ Render output is `renders/<aspect>/<id>-<mode>.mp4`; it carries `audio/mix.wav` 
 
 Edits as versions ("punchier"), Lottie, transparent background video (alpha WebM or ProRes) and lower thirds or other overlays for an editor, a library of more than six characters or side-view animation of
 them (they face the camera), languages other than English, singing or cloned voices, Rough.js
-sketching, video clips with sound or at full frame rate (the `clip` component plays JPEG frames at up to 60 fps, silent), tracing a bitmap logo into vectors,
+sketching, video clips with their sound (the `clip` component plays up to 600 JPEG frames, silent), tracing a bitmap logo into vectors,
 logging in to an app to capture it (a capture starts from a fresh, logged out profile), GPU voice and music (written, **not tested on real hardware**). The full table of what works is `references/status.md`.
 
 ## References (read only what the step needs)
@@ -202,7 +203,7 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | Marketing: positioning, hooks, launch, social, ad creative, copy editing (short playbooks, load only the one you need) | `references/marketing/<name>.md` |
 | Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough, trailer, comedy, invitation) |
 | Building scenes (3D `scene3d`, `character`, `hand`, `party` are in components) | `references/templates.md`, `video-json.md`, `components.md`, `layout.md`, `animation.md` |
-| Real app screenshots, a capture, a repository, a brand, a logo | `references/app-demo.md`, `references/real-material.md` |
+| Real app screenshots, a capture, a screen recording, a repository, a brand, a logo | `references/app-demo.md`, `references/real-material.md` |
 | Choosing or mixing a look | `references/styles.md`, `taste-rules.md`, `design-principles.md` |
 | How the film should move: the motion language, hero and support, restraint, the audit | `references/motion-direction.md` (then `animation.md` for the controls) |
 | Voice, several speakers and lip sync, punchlines, music, sound effects, mix | `references/audio.md` |

@@ -8,15 +8,22 @@ bets that move it, make the films and posts for them, and learn from what happen
 
 1. `marketingagent goal next` says what to do and why. Read it before anything else.
 2. **Count.** Ask the owner for today's number (or read it from a place they name) and `goal set <n>`.
-3. **Close old bets.** A bet that has run 7 days gets judged: `goal bet end <id> --result worked|partly|failed
+3. **Collect numbers.** For each post that is out, ask the owner what it got and record it:
+   `goal bet results <id> --views 1200 --clicks 40 --signups 6`.
+4. **Close old bets.** A bet that has run 7 days gets judged: `goal bet end <id> --result worked|partly|failed
    --note "<numbers>"`. The lesson is copied into the context learnings.
-4. **Plan bets** when `next` says so: at most three. Each has one sentence of what will be done and where
-   (`"A 15 s film with the 40,000 users number, on X and LinkedIn"`), a reason that comes from research or a
-   past learning (never "it feels right"), and one number that will judge it.
-   `goal bet add "<what>" --why "<reason>" --metric "<number>"`.
-5. **Start at most two at once** (more cannot be read cleanly): make the film (`references/director.md`), the
-   posts (`marketingagent launch`), hand the drafts to the owner, then `goal bet start <id>`.
-6. Say in one short paragraph what you did, what you need from the owner, and when to look again.
+5. **Plan the week.** `goal week` ranks formats and channels by what finished bets got (signups per 1000
+   views, else clicks, else the share that worked), proposes repeating the best and trying one thing never
+   tried, and writes `week.md` with a day by day plan. `--channels x,reddit` limits it to where the owner
+   can post. `--add` records the proposed bets. It keeps at most two bets open at once (more cannot be
+   read cleanly). A bet of your own: `goal bet add "<what>" --why "<reason>" --metric "<number>"
+   [--channel x] [--format screen-demo]`; name the channel and format so it can be ranked later.
+6. **Work the plan.** Make the film (`references/director.md`, or `clip --auto-zoom` for the real
+   product), the post (`marketingagent launch`), hand both to the owner, then `goal bet start <id>`.
+7. Say in one short paragraph what you did, what you need from the owner, and when to look again.
+
+Small numbers mislead: one post with 6 signups is not a proven channel. Say how many bets and views a
+ranking rests on.
 
 ## Rules
 
@@ -37,7 +44,9 @@ marketingagent goal init "customers" --target 100 --by 2027-03-31 [--now 0]
 marketingagent research "<topic>" [--sources hackernews,github,reddit] [--paste file.txt]
 marketingagent goal show | next | check
 marketingagent goal set <count>
-marketingagent goal bet add "<what>" --why "<reason>" --metric "<number>"
+marketingagent goal week [--channels x,linkedin] [--add]
+marketingagent goal bet add "<what>" --why "<reason>" --metric "<number>" [--channel <name>] [--format <name>]
+marketingagent goal bet results <id> [--views <n>] [--clicks <n>] [--signups <n>]
 marketingagent goal bet start <id>
 marketingagent goal bet end <id> --result worked|partly|failed|dropped --note "<numbers>"
 ```

@@ -10,7 +10,8 @@ marketingagent research "<topic>" [--sources hackernews,github,reddit] [--limit 
 marketingagent research --list
 marketingagent goal init "<what it counts>" --target <n> --by <date>   # one number, a date, and the bets
 marketingagent goal show | next | check | set <count>
-marketingagent goal bet add|start|end ...
+marketingagent goal week [--channels a,b] [--add]           # rank what worked, plan seven days, write week.md
+marketingagent goal bet add|start|results|end ...          # results takes --views --clicks --signups and add takes --channel --format
 marketingagent launch "<product>" [--for x,hackernews,"any place"] [--link <url>] [--fact "<true fact>"] [--out launch.json]
 marketingagent launch --check [launch.json]
 marketingagent launch --export [launch.json] [--out launch.md]
@@ -53,7 +54,7 @@ marketingagent screens <image...> [--device phone|tablet|browser|laptop|bleed] [
 marketingagent demo plan [scene]
 marketingagent brand --from <url|folder> [--name n] [--id pack] [--base pack]
 marketingagent logo <logo.svg|png|jpg|webp> [--text n] [--tagline t] [--url u] [--style auto|stroke|assemble|mask|morph|sweep] [--sting 5] [--outro 2] [--colors file|ink]
-marketingagent clip <video> --out assets/clips/<name> [--from s] [--to s] [--fps 24] [--width 960]   # cut real footage into frames for the clip component
+marketingagent clip <video> --out assets/clips/<name> [--from s] [--to s] [--fps 30] [--width px] [--trim-idle] [--auto-zoom]   # real footage into frames for the clip component
 marketingagent repo <folder|github-url> [--dir p] [--length 30] [--short-length 15] [--no-made-with] [--no-voice] [--pack id] [--help-cmd "cmd"] [--no-capture]
 marketingagent init-action [--dir repo] [--ref tag] [--length 30] [--no-made-with] [--force]
 marketingagent badge [--out file.svg] | badge --end-card | badge --remove-end-card

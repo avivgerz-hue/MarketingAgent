@@ -33,7 +33,7 @@ user about anything marked **not built**, and offer the closest thing that works
 | Eleven genre playbooks (product launch, app demo, explainer, kinetic type, vertical short, data story, logo sting, code walkthrough, trailer, comedy, invitation): beats, pacing, hooks, voice, music, styles, mistakes: `genres list|show|plan|validate` | works |
 | 53 scene templates that build a whole scene from a few parameters, laid out for every aspect: `templates list|show|example` | works |
 | Devices drawn in code (laptop, phone, tablet, browser) with your screenshots, a gliding cursor, click ripples, zooms and highlight rings | works |
-| Real app screenshots captured from a URL, a dev server or a static folder by a list of steps: `capture` | works (needs Chrome). Short clips: `clip` command and component play real footage as frames (stop motion, no sound), **tested on draft and master renders** |
+| Real app screenshots captured from a URL, a dev server or a static folder by a list of steps: `capture` | works (needs Chrome). Real footage: `clip` command and component play a video as frames (no sound, at most 600 frames), with idle trimming, auto zoom, an app window and a follow camera on 9:16. **Tested on draft and master renders; auto zoom tried on recordings of the sample app only** |
 | Flow capture (goto, click, type, hover, scroll, wait, select, press) with element boxes, typing frames, full page scrolls, redaction and automatic blur of emails, phones and keys, in a fresh profile: `capture --flow` | works (needs Chrome). No login: it starts logged out |
 | The `demo` scene: a cursor on curved paths with Fitts timing, click pulses, spring auto zoom, seeded typing, smooth scrolls, callouts, in a device frame; `demo plan`; sound spotted from the plan; demo lint | works |
 | App demo from screenshots with hotspots: `screens`, the `screens-demo` scene | works. You write the hotspots by looking |
@@ -65,6 +65,7 @@ user about anything marked **not built**, and offer the closest thing that works
 | Lottie import, Rough.js sketching (the Whiteboard pack uses our own seeded wobble) | **not built** |
 | Transparent background video (alpha WebM or ProRes) and lower third overlays for an editor | **not built** (exports are mp4, webm, gif, png, poster, all on a background) |
 
+| A goal with bets, post results and a weekly plan from them: `goal`, `goal week`, `research` | works. The ranking is arithmetic on the numbers you give it; it has not run on a real campaign, and nothing posts or collects numbers for you |
 | Intake that asks at most three questions with defaults, and a "just make it" line: `intake` | works |
 | Three creative directions for a brief, checked and picked into `video.json`: `concepts` | works. The tool gives structure and validation; **you write the words** (`references/director.md`) |
 | A concept board of 6 to 9 captioned keyframes per concept, real scenes and pack: `storyboard` | works |

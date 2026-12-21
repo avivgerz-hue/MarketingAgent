@@ -7,11 +7,30 @@ network at all. Say so when you use one on a URL.
 | The user has | Run | You get |
 | --- | --- | --- |
 | A web app (URL, localhost, a built folder) | `capture <url|folder> --flow flow.yaml` | Hi-res shots, element boxes, typing frames, scroll pages and a manifest; then a `demo` scene |
+| A screen recording or any video | `clip <video> --out assets/clips/x --trim-idle --auto-zoom` | Numbered frames and a `clip` layer with camera moves on the action |
 | Screenshots | `screens ./shots/*.png` | A `screens-demo` scene; you write the hotspots |
 | A website or brand folder | `brand --from <url|folder>` | `brand.json` and a custom style pack |
 | A logo (SVG, PNG, JPG, WebP) | `logo <file>` | A 5 s sting with the sonic logo and a 2 s outro |
 | A repository (folder or public GitHub address) | `repo <path|url>` | A 30 s film and a 15 s 9:16 short to edit |
 | A release process | `init-action` | A GitHub Actions workflow that attaches a film to each release |
+
+## A screen recording
+
+The user records themself using the product with any screen recorder, at 1600x900 or larger, then:
+
+```bash
+marketingagent clip recording.mp4 --out assets/clips/demo --trim-idle --auto-zoom
+```
+
+- `--trim-idle` cuts stretches where nothing changes (loading, reading, thinking) down to 0.4 s.
+- `--auto-zoom` looks at where the picture changes and writes camera moves: in on typing and menus, out
+  for a new page or action all over the screen.
+- Paste the printed layer into a scene, add `"window": true`, and give the scene `count / fps` seconds or
+  more. One short title above the window is enough.
+- **Look at the frames** (`sheet`, or the draft): a zoom can miss when a blinking cursor, a video or a
+  toast changes at the same time. Fix the region or delete the move in `zooms`.
+- A recording is not blurred for you, unlike `capture`. Look for emails, names, keys and other people's
+  data before it goes in a film, and tell the user what you saw.
 
 ## capture and demo
 

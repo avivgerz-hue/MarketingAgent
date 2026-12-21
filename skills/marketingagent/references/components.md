@@ -85,12 +85,25 @@ The file lives inside the project folder. Paths that leave it are refused. A mis
 
 ## clip
 
-`{ "dir": "assets/clips/hook", "count": 64, "fps": 24, "fit": "cover" | "contain", "radius": 0.1, "position": "center" }`.
+`{ "dir": "assets/clips/hook", "count": 64, "fps": 30, "aspect": 1.7778, "window": true, "zooms": [...], "fit": "cover" | "contain", "radius": 0.1, "position": "center" }`.
 Real footage: a folder of numbered JPEG frames (`0001.jpg`, `0002.jpg`, ...) that plays by time, so it is
-deterministic and works in drafts and masters. Make the folder with `marketingagent clip <video> --out assets/clips/name --from 0.5 --to 4.5`;
-it prints the layer to paste. Playback is stop motion at `fps` (20 to 24 looks fine, sound is not carried: use the voice and music
-chain). The last frame holds. Keep clips under about 100 frames and 960 to 1280 px wide: each frame is a file. Layers of footage
-may overlap (full bleed behind a scrim) with `"layout": { "overlap": true, "frame": "full" }`. The motion critic counts a clip as moving for as long as it is on screen.
+deterministic and works in drafts and masters. Make the folder with `marketingagent clip <video> --out assets/clips/name`;
+it prints the layer to paste. Playback is stop motion at `fps` (30 is smooth), sound is not carried (use the
+voice and music chain), and the last frame holds, so give the scene at least `count / fps` seconds.
+
+| Prop | What it does |
+| --- | --- |
+| `aspect` | Width over height of the footage. The footage is fitted inside the box exactly. `clip` fills it in |
+| `window` | A plain app window around the footage: title bar, rounded corners, shadow |
+| `zooms` | Camera moves into the footage: `{ "t", "x", "y", "w", "h", "duration" }`, the region in shares of the frame, `t` in seconds. `clip --auto-zoom` writes them; edit or add your own |
+
+On a 9:16 film, a wide recording with `aspect` and `zooms` turns its window square and the camera follows
+the action across the picture, so the text in it stays readable. Give it a box about as tall as it is wide
+(`"at": { "9:16": { "box": { "col": 2, "span": 10, "row": 5, "rows": 7 } } }`).
+
+A clip holds at most 600 frames (20 s at 30 fps). Layers of footage may overlap (full bleed behind a
+scrim) with `"layout": { "overlap": true, "frame": "full" }`. The motion critic counts a clip as moving for
+as long as it is on screen.
 
 ## social
 
