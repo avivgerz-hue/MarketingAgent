@@ -28,16 +28,33 @@ example (30 seconds, 30 fps, voiced, scored, captioned). Memory is peak system R
 - **Half resolution drafts.** Drafts are 540p at 15 fps, animatics 480p at 12 fps.
 - **`--no-blur`.** Skips motion blur in a master. Everything else in the finish still runs.
 
-## The gap: master with motion blur
+## Motion blur captures only what the shutter sees (2026-12-21)
 
-The master with blur takes 509 s against a 300 s target. The cost is capture count, not encoding:
-the film needs 900 frames plus 2550 extra sub-frames, 3450 captures at 1080p. The plan has 60
-sharp frames and 840 blurred ones. For a blur window of 2 within 4 sub-frames, about half the
-captures are averaged away by `tmix` and `select`. Removing that waste needs non-uniform capture
-times, so the engine would have to seek the timeline to arbitrary times per frame. That is not built.
+A blurred segment used to be captured at 4 sub-frames per output frame (6 in a moving transition) and
+then only the ones inside the shutter were averaged, 2 of 4 at 180 degrees. The rest were rendered and
+thrown away. The runtime now squeezes the captures into the open part of each frame
+(`shutterTime` in `packages/motion`), so only those are rendered, at the same instants as before.
 
-Workarounds today: `render --no-blur` (182 s), or render the draft and master only on the final
-pass. A 60 s master with blur is expected to take about 17 minutes on this machine.
+Measured on a 4 core machine, a 15 s 1080p film with screen footage (`soft-gradient-saas`, 150 degree
+shutter), 16:9:
+
+| | Before | After |
+| --- | --- | --- |
+| Extra frames captured for blur | 852 | 284 |
+| Render stage | 244 s | 140 s |
+| Whole master | 312 s | 192 s |
+
+Are the pictures the same? The instants are. Single worker renders of one 24 frame scene, old against
+new, gave 38 of 48 captured frames identical to the pixel. The other 10 differ at glyph edges only
+(44 dB PSNR or better), and they include the first sub-frame, which both versions capture at exactly
+the same time: Chrome's rasterized text depends on what was painted before it.
+
+The 30 s `launch-30s` numbers above were measured before this change and have not been re-measured.
+
+## Still slow
+
+A master with blur still costs more than one without, because every moving frame is captured two or
+three times. `render --no-blur` skips it.
 
 ## Not built, and why
 

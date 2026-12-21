@@ -192,6 +192,9 @@ Learned by reading its docs and source and by experiment. Keep this list current
 - Motion blur and the finishing pass are master-only. Never ask FFmpeg to trust image sequence
   timestamps for sub-frames (D46); `renderFilm` verifies every clip's frame count.
 - `vignette=angle=` in FFmpeg: a LARGER angle is a stronger vignette.
+- A `screen` or `addition` blend must run on RGB frames (`format=gbrp`). FFmpeg picks the pixel format
+  by negotiation, and on YUV it blends the color planes too, which tints the whole picture. Compare a
+  master against its draft by color, not only by sharpness.
 - Background jobs started from a tool call die with it. Use `setsid nohup ... & disown`.
 - Look at sheets of all twelve packs after any change to scenes, text layout or the compiler.
 
