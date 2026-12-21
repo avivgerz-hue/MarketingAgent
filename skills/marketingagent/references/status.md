@@ -63,6 +63,7 @@ user about anything marked **not built**, and offer the closest thing that works
 | Callouts, an illustration kit (96 objects, 12 poses, isometric blocks), marketing cards, shader backgrounds (CPU, three quality levels): `components`, `components --sheet --pack <id>` | works |
 | Device toasts, scroll, modals, a desktop app window and a terminal window; stacked bars, a progress ring, chart readability checks; icon morph | works |
 | Lottie import, Rough.js sketching (the Whiteboard pack uses our own seeded wobble) | **not built** |
+| Transparent background video (alpha WebM or ProRes) and lower third overlays for an editor | **not built** (exports are mp4, webm, gif, png, poster, all on a background) |
 
 | Intake that asks at most three questions with defaults, and a "just make it" line: `intake` | works |
 | Three creative directions for a brief, checked and picked into `video.json`: `concepts` | works. The tool gives structure and validation; **you write the words** (`references/director.md`) |

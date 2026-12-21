@@ -176,7 +176,7 @@ Render output is `renders/<aspect>/<id>-<mode>.mp4`; it carries `audio/mix.wav` 
 
 ## Not built yet (say so plainly, offer the nearest thing)
 
-Edits as versions ("punchier"), Lottie, a library of more than six characters or side-view animation of
+Edits as versions ("punchier"), Lottie, transparent background video (alpha WebM or ProRes) and lower thirds or other overlays for an editor, a library of more than six characters or side-view animation of
 them (they face the camera), languages other than English, singing or cloned voices, Rough.js
 sketching, short video clips inside devices (screenshot sequences only), tracing a bitmap logo into vectors,
 logging in to an app to capture it (a capture starts from a fresh, logged out profile), GPU voice and music (written, **not tested on real hardware**). The full table of what works is `references/status.md`.
@@ -191,6 +191,7 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | Building scenes (3D `scene3d`, `character`, `hand`, `party` are in components) | `references/templates.md`, `video-json.md`, `components.md`, `layout.md`, `animation.md` |
 | Real app screenshots, a capture, a repository, a brand, a logo | `references/app-demo.md`, `references/real-material.md` |
 | Choosing or mixing a look | `references/styles.md`, `taste-rules.md`, `design-principles.md` |
+| How the film should move: the motion language, hero and support, restraint, the audit | `references/motion-direction.md` (then `animation.md` for the controls) |
 | Voice, several speakers and lip sync, punchlines, music, sound effects, mix | `references/audio.md` |
 | Judging and fixing a film | `references/critique.md` |
 | Changing a finished film, versions, undo | `references/edits.md` |

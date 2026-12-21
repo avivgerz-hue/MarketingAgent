@@ -21,4 +21,4 @@ These were read to learn how others structure the work. No text or code from the
 
 - latent-spaces/brag (MIT, Copyright 2026 Shunit Haviv Hakimi)
 - coreyhaines31/marketingskills (MIT, Copyright 2025 Corey Haines)
-- iart-ai/motion-skills (MIT, Copyright 2026 iart.ai)
+- iart-ai/motion-skills (MIT, Copyright 2026 iart.ai): the ideas behind `references/motion-direction.md` (a motion language chosen once, hero and support, restraint). The text is our own.

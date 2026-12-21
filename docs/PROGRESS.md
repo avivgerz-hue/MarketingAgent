@@ -535,3 +535,11 @@ other name gets a generic one), checks them (limits, links, hype, asks, emoji, t
 text, numbers not in proof or facts) and exports copy-ready text. Code: `packages/project/src/launch.ts`.
 Real example: `examples/launch-kit`. Platform limits change; the check says so when one fails. It does not
 post anything. Next: step 5, motion craft references.
+
+## Ecosystem plan, step 5: motion craft (done)
+
+Studying iart-ai/motion-skills showed animation principles, data films and charts were already covered
+(animation.md, the data-story genre, `chart` and `big-number`). New: `references/motion-direction.md` (one
+motion language per film, hero and support, restraint, avoiding the generated look, an audit), every rule it
+names mapped to a check that exists. Two honest gaps are now in "Not built yet" and status.md: transparent
+background export and lower thirds for an editor. Next: step 6, a second research pass.
