@@ -87,6 +87,31 @@ describe("motion lint", () => {
     expect(lintMotion(motionOf(held)).map((f) => f.rule)).not.toContain("dead-air");
   });
 
+  it("nothing-new: a feed film that stops giving is reported, a steady stream is not", () => {
+    const pace = { ...DEFAULT_PACE, freshSeconds: 3.5 };
+    const stalled = video([
+      { id: "stall", duration: 7, layers: [bg, title("head", "Wait for it", { at: 0.1 })] },
+    ]);
+    const found = lintMotion(motionOf(stalled), { pace }).find((f) => f.rule === "nothing-new");
+    expect(found?.scene).toBe("stall");
+    expect(found?.severity).toBe("warning");
+    const fed = video([
+      {
+        id: "fed",
+        duration: 7,
+        layers: [
+          bg,
+          title("a", "First", { at: 0.1 }),
+          title("b", "Then", { row: 6, rows: 2, at: 2.6 }),
+          title("c", "Last", { row: 9, rows: 2, at: 4.8 }),
+        ],
+      },
+    ]);
+    expect(lintMotion(motionOf(fed), { pace }).map((f) => f.rule)).not.toContain("nothing-new");
+    // Without a freshness limit (a genre that is not watched in a feed) the rule stays quiet.
+    expect(rules(stalled)).not.toContain("nothing-new");
+  });
+
   it("too-busy: counts things, not pieces: a group of tiles is one", () => {
     const tiles = video([
       {

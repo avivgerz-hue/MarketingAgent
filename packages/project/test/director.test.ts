@@ -75,8 +75,8 @@ describe("concepts", () => {
   it("scaffolds three different directions with real structure from the playbook", () => {
     expect(doc.concepts.map((c) => c.id)).toEqual([
       "problem-first",
+      "scroll-stopper",
       "transformation",
-      "bold-claim",
     ]);
     expect(new Set(doc.concepts.map((c) => c.pack)).size).toBe(3);
     for (const c of doc.concepts) {
@@ -86,9 +86,16 @@ describe("concepts", () => {
       expect(c.energy.length).toBeGreaterThan(4);
       expect(c.hookOptions.length).toBeGreaterThan(0);
     }
-    // the bold claim drops the problem beat; the transformation turns it into a comparison
-    expect(doc.concepts[2]?.scenes.some((s) => s.beat === "problem")).toBe(false);
-    expect(doc.concepts[1]?.scenes.find((s) => s.beat === "problem")?.template).toBe("comparison");
+    // a feed genre gets the scroll stopper: story formats for the hook and the problem
+    const stopper = doc.concepts[1];
+    expect(stopper?.id).toBe("scroll-stopper");
+    expect(stopper?.scenes.find((s) => s.beat === "hook")?.template).toBe("chat-story");
+    expect(stopper?.scenes.find((s) => s.beat === "problem")?.template).toBe("notification-pile");
+    // the transformation turns the problem into a comparison; the bold claim drops it
+    expect(doc.concepts[2]?.scenes.find((s) => s.beat === "problem")?.template).toBe("comparison");
+    const four = scaffoldConcepts(BRIEF, 4);
+    expect(four.concepts[3]?.id).toBe("bold-claim");
+    expect(four.concepts[3]?.scenes.some((s) => s.beat === "problem")).toBe(false);
   });
 
   it("refuses to call an empty scaffold finished", () => {

@@ -47934,6 +47934,2064 @@
                     "props"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "key": {
+                      "description": "Names this layer for a magic move: a layer with the same key in the next scene, across a `magic-move` transition, is the same object. It morphs position, size, color and corner radius.",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "parent": {
+                      "description": "The layer this one belongs to. The choreographer enters children after their parent and leaves them before it.",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "layout": {
+                      "type": "object",
+                      "properties": {
+                        "frame": {
+                          "description": "Safe area the grid lives in. Default: title (80%).",
+                          "type": "string",
+                          "enum": [
+                            "full",
+                            "action",
+                            "title",
+                            "social"
+                          ]
+                        },
+                        "box": {
+                          "description": "Grid cells to occupy, on a 12 by 12 grid inside the frame. Default: the whole frame.",
+                          "type": "object",
+                          "properties": {
+                            "col": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12,
+                              "description": "First column, 1 to 12."
+                            },
+                            "span": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12,
+                              "description": "Number of columns."
+                            },
+                            "row": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12,
+                              "description": "First row, 1 to 12."
+                            },
+                            "rows": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12,
+                              "description": "Number of rows."
+                            }
+                          },
+                          "required": [
+                            "col",
+                            "span",
+                            "row",
+                            "rows"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "align": {
+                          "description": "Horizontal anchor of the content inside the box.",
+                          "type": "string",
+                          "enum": [
+                            "start",
+                            "center",
+                            "end"
+                          ]
+                        },
+                        "valign": {
+                          "description": "Vertical anchor of the content inside the box.",
+                          "type": "string",
+                          "enum": [
+                            "start",
+                            "center",
+                            "end"
+                          ]
+                        },
+                        "at": {
+                          "description": "Per aspect overrides. This is how one layer reflows to 9:16 and 1:1.",
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "enum": [
+                              "16:9",
+                              "9:16",
+                              "1:1"
+                            ]
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "box": {
+                                "type": "object",
+                                "properties": {
+                                  "col": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 12,
+                                    "description": "First column, 1 to 12."
+                                  },
+                                  "span": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 12,
+                                    "description": "Number of columns."
+                                  },
+                                  "row": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 12,
+                                    "description": "First row, 1 to 12."
+                                  },
+                                  "rows": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 12,
+                                    "description": "Number of rows."
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              "align": {
+                                "type": "string",
+                                "enum": [
+                                  "start",
+                                  "center",
+                                  "end"
+                                ]
+                              },
+                              "valign": {
+                                "type": "string",
+                                "enum": [
+                                  "start",
+                                  "center",
+                                  "end"
+                                ]
+                              },
+                              "frame": {
+                                "type": "string",
+                                "enum": [
+                                  "full",
+                                  "action",
+                                  "title",
+                                  "social"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "overlap": {
+                          "description": "Allow this layer to overlap others. Off by default.",
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "in": {
+                      "description": "Entrance. Plays hidden to shown.",
+                      "type": "object",
+                      "properties": {
+                        "preset": {
+                          "type": "string",
+                          "enum": [
+                            "auto",
+                            "rise",
+                            "slide",
+                            "pop",
+                            "wipe",
+                            "drop",
+                            "grow",
+                            "draw",
+                            "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
+                            "assemble",
+                            "glitch",
+                            "turn",
+                            "race",
+                            "track",
+                            "animate",
+                            "shape-reveal",
+                            "pen",
+                            "drift",
+                            "push-in",
+                            "bump",
+                            "tween",
+                            "highlight",
+                            "axis",
+                            "fade",
+                            "idle",
+                            "morph",
+                            "reshape",
+                            "liquid"
+                          ]
+                        },
+                        "at": {
+                          "description": "When it starts, inside the scene. Default depends on the slot.",
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "word": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "edge": {
+                                      "type": "string",
+                                      "enum": [
+                                        "start",
+                                        "end"
+                                      ]
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "word"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "beat": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "beat"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "bar": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "bar"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "hit": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "hit"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "fromEnd": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "offset": {
+                                  "description": "Seconds to add after resolving the marker.",
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "fromEnd"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Seconds before the scene ends."
+                            }
+                          ]
+                        },
+                        "duration": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "ease": {
+                          "type": "string",
+                          "enum": [
+                            "standard",
+                            "out",
+                            "outSoft",
+                            "outExpo",
+                            "outQuart",
+                            "outCubic",
+                            "in",
+                            "inExpo",
+                            "inOut",
+                            "inOutQuart",
+                            "backOut",
+                            "spring",
+                            "springSoft",
+                            "springBouncy",
+                            "drift",
+                            "stepped"
+                          ]
+                        },
+                        "unit": {
+                          "description": "What moves: the whole block, its lines, words or characters, or list items.",
+                          "type": "string",
+                          "enum": [
+                            "block",
+                            "lines",
+                            "words",
+                            "chars",
+                            "items",
+                            "labels",
+                            "notes",
+                            "paths"
+                          ]
+                        },
+                        "stagger": {
+                          "description": "Seconds between units.",
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "from": {
+                          "description": "Where the stagger starts.",
+                          "type": "string",
+                          "enum": [
+                            "start",
+                            "end",
+                            "center"
+                          ]
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "up",
+                            "down"
+                          ]
+                        },
+                        "distance": {
+                          "description": "How far it travels, as a share of the layer's own size. Up to 2 for a nudge, more for a crawl across the frame.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 12
+                        },
+                        "mask": {
+                          "description": "Clip the movement to the layer so it travels through an invisible line.",
+                          "type": "boolean"
+                        },
+                        "overshoot": {
+                          "description": "Spring overshoot for pop and drop.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.6
+                        },
+                        "scale": {
+                          "description": "Size multiplier for pop and punch. For fade: the opacity it starts from.",
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "rotate": {
+                          "description": "Degrees.",
+                          "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "enter": {
+                          "description": "In a `during` list: play hidden to shown like an entrance, so one layer's parts can arrive at different times.",
+                          "type": "boolean"
+                        },
+                        "only": {
+                          "description": "Move only these units, by index (0 is the first). The rest stay as they are.",
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "to": {
+                          "description": "End state for the tween preset. x and y are shares of the layer's size.",
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "scale": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "rotate": {
+                              "type": "number"
+                            },
+                            "color": {
+                              "type": "string"
+                            },
+                            "opacity": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "animator": {
+                          "description": "For preset \"animate\": which kinetic typography animator. `marketingagent animators list` shows them all.",
+                          "type": "string",
+                          "enum": [
+                            "cascade",
+                            "typewriter",
+                            "scramble",
+                            "split-flap",
+                            "mask-rise",
+                            "blur-in",
+                            "tracking-expand",
+                            "tracking-contract",
+                            "weight-morph",
+                            "baseline-wave",
+                            "highlight-sweep",
+                            "underline-draw",
+                            "strike-through",
+                            "word-carousel",
+                            "counter-roll",
+                            "scale-punch",
+                            "outline-to-fill",
+                            "stacked-repeat",
+                            "letter-drop",
+                            "pop-in",
+                            "flip-in",
+                            "spin-in",
+                            "zoom-settle",
+                            "fade-up",
+                            "slide-in",
+                            "elastic",
+                            "wobble",
+                            "jitter",
+                            "rgb-split",
+                            "neon-flicker",
+                            "shimmer",
+                            "color-wave",
+                            "curtain",
+                            "rotate-3d",
+                            "unfold",
+                            "word-drop",
+                            "skew-slide",
+                            "gravity-fall",
+                            "dissolve-out",
+                            "random-fade",
+                            "wave-reveal",
+                            "ripple-scale",
+                            "orbit-in",
+                            "type-on-path"
+                          ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
+                        "path": {
+                          "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
+                          "type": "string"
+                        },
+                        "shape": {
+                          "description": "For shape-reveal: the shape the layer is revealed through.",
+                          "type": "string",
+                          "enum": [
+                            "circle",
+                            "diamond",
+                            "ellipse",
+                            "star"
+                          ]
+                        },
+                        "anticipate": {
+                          "description": "Pull back against the direction of travel first, as a share of the travel.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.6
+                        },
+                        "arc": {
+                          "description": "Swing sideways by this share of the move's length instead of a straight line.",
+                          "type": "number",
+                          "minimum": -0.5,
+                          "maximum": 0.5
+                        },
+                        "squash": {
+                          "description": "Stretch along the direction of travel.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.6
+                        },
+                        "drag": {
+                          "description": "Degrees to lean back against the speed.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 30
+                        },
+                        "amplitude": {
+                          "description": "For idle and wave animators: size of the motion in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 80
+                        },
+                        "morph": {
+                          "description": "Set by the compiler for a magic move. Do not write it by hand.",
+                          "type": "object",
+                          "properties": {
+                            "origin": {
+                              "type": "object",
+                              "properties": {
+                                "x": {
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "from": {
+                              "type": "object",
+                              "properties": {
+                                "cx": {
+                                  "type": "number"
+                                },
+                                "cy": {
+                                  "type": "number"
+                                },
+                                "sx": {
+                                  "type": "number"
+                                },
+                                "sy": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "cx",
+                                "cy",
+                                "sx",
+                                "sy"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "to": {
+                              "type": "object",
+                              "properties": {
+                                "cx": {
+                                  "type": "number"
+                                },
+                                "cy": {
+                                  "type": "number"
+                                },
+                                "sx": {
+                                  "type": "number"
+                                },
+                                "sy": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "cx",
+                                "cy",
+                                "sx",
+                                "sy"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "fill": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            },
+                            "color": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            },
+                            "radius": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          },
+                          "required": [
+                            "origin",
+                            "from",
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "count": {
+                          "description": "For the count preset.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "default": 0,
+                              "type": "number"
+                            },
+                            "to": {
+                              "type": "number"
+                            },
+                            "decimals": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4
+                            },
+                            "prefix": {
+                              "type": "string"
+                            },
+                            "suffix": {
+                              "type": "string"
+                            },
+                            "separator": {
+                              "description": "Group thousands with commas.",
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "preset"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "out": {
+                      "description": "Exit. Plays shown to hidden. Default: it stays to the end.",
+                      "type": "object",
+                      "properties": {
+                        "preset": {
+                          "type": "string",
+                          "enum": [
+                            "auto",
+                            "rise",
+                            "slide",
+                            "pop",
+                            "wipe",
+                            "drop",
+                            "grow",
+                            "draw",
+                            "count",
+                            "reveal",
+                            "punch",
+                            "blur",
+                            "type",
+                            "swap",
+                            "assemble",
+                            "glitch",
+                            "turn",
+                            "race",
+                            "track",
+                            "animate",
+                            "shape-reveal",
+                            "pen",
+                            "drift",
+                            "push-in",
+                            "bump",
+                            "tween",
+                            "highlight",
+                            "axis",
+                            "fade",
+                            "idle",
+                            "morph",
+                            "reshape",
+                            "liquid"
+                          ]
+                        },
+                        "at": {
+                          "description": "When it starts, inside the scene. Default depends on the slot.",
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "word": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "edge": {
+                                      "type": "string",
+                                      "enum": [
+                                        "start",
+                                        "end"
+                                      ]
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "word"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "beat": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "beat"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "bar": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "bar"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "hit": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "offset": {
+                                      "description": "Seconds to add after resolving the marker.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "hit"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "fromEnd": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "offset": {
+                                  "description": "Seconds to add after resolving the marker.",
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "fromEnd"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Seconds before the scene ends."
+                            }
+                          ]
+                        },
+                        "duration": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "ease": {
+                          "type": "string",
+                          "enum": [
+                            "standard",
+                            "out",
+                            "outSoft",
+                            "outExpo",
+                            "outQuart",
+                            "outCubic",
+                            "in",
+                            "inExpo",
+                            "inOut",
+                            "inOutQuart",
+                            "backOut",
+                            "spring",
+                            "springSoft",
+                            "springBouncy",
+                            "drift",
+                            "stepped"
+                          ]
+                        },
+                        "unit": {
+                          "description": "What moves: the whole block, its lines, words or characters, or list items.",
+                          "type": "string",
+                          "enum": [
+                            "block",
+                            "lines",
+                            "words",
+                            "chars",
+                            "items",
+                            "labels",
+                            "notes",
+                            "paths"
+                          ]
+                        },
+                        "stagger": {
+                          "description": "Seconds between units.",
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "from": {
+                          "description": "Where the stagger starts.",
+                          "type": "string",
+                          "enum": [
+                            "start",
+                            "end",
+                            "center"
+                          ]
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "up",
+                            "down"
+                          ]
+                        },
+                        "distance": {
+                          "description": "How far it travels, as a share of the layer's own size. Up to 2 for a nudge, more for a crawl across the frame.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 12
+                        },
+                        "mask": {
+                          "description": "Clip the movement to the layer so it travels through an invisible line.",
+                          "type": "boolean"
+                        },
+                        "overshoot": {
+                          "description": "Spring overshoot for pop and drop.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.6
+                        },
+                        "scale": {
+                          "description": "Size multiplier for pop and punch. For fade: the opacity it starts from.",
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "rotate": {
+                          "description": "Degrees.",
+                          "type": "number"
+                        },
+                        "times": {
+                          "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "enter": {
+                          "description": "In a `during` list: play hidden to shown like an entrance, so one layer's parts can arrive at different times.",
+                          "type": "boolean"
+                        },
+                        "only": {
+                          "description": "Move only these units, by index (0 is the first). The rest stay as they are.",
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "to": {
+                          "description": "End state for the tween preset. x and y are shares of the layer's size.",
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "scale": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "rotate": {
+                              "type": "number"
+                            },
+                            "color": {
+                              "type": "string"
+                            },
+                            "opacity": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "blur": {
+                          "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 200
+                        },
+                        "animator": {
+                          "description": "For preset \"animate\": which kinetic typography animator. `marketingagent animators list` shows them all.",
+                          "type": "string",
+                          "enum": [
+                            "cascade",
+                            "typewriter",
+                            "scramble",
+                            "split-flap",
+                            "mask-rise",
+                            "blur-in",
+                            "tracking-expand",
+                            "tracking-contract",
+                            "weight-morph",
+                            "baseline-wave",
+                            "highlight-sweep",
+                            "underline-draw",
+                            "strike-through",
+                            "word-carousel",
+                            "counter-roll",
+                            "scale-punch",
+                            "outline-to-fill",
+                            "stacked-repeat",
+                            "letter-drop",
+                            "pop-in",
+                            "flip-in",
+                            "spin-in",
+                            "zoom-settle",
+                            "fade-up",
+                            "slide-in",
+                            "elastic",
+                            "wobble",
+                            "jitter",
+                            "rgb-split",
+                            "neon-flicker",
+                            "shimmer",
+                            "color-wave",
+                            "curtain",
+                            "rotate-3d",
+                            "unfold",
+                            "word-drop",
+                            "skew-slide",
+                            "gravity-fall",
+                            "dissolve-out",
+                            "random-fade",
+                            "wave-reveal",
+                            "ripple-scale",
+                            "orbit-in",
+                            "type-on-path"
+                          ]
+                        },
+                        "icon": {
+                          "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                          "type": "string"
+                        },
+                        "path": {
+                          "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
+                          "type": "string"
+                        },
+                        "shape": {
+                          "description": "For shape-reveal: the shape the layer is revealed through.",
+                          "type": "string",
+                          "enum": [
+                            "circle",
+                            "diamond",
+                            "ellipse",
+                            "star"
+                          ]
+                        },
+                        "anticipate": {
+                          "description": "Pull back against the direction of travel first, as a share of the travel.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.6
+                        },
+                        "arc": {
+                          "description": "Swing sideways by this share of the move's length instead of a straight line.",
+                          "type": "number",
+                          "minimum": -0.5,
+                          "maximum": 0.5
+                        },
+                        "squash": {
+                          "description": "Stretch along the direction of travel.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.6
+                        },
+                        "drag": {
+                          "description": "Degrees to lean back against the speed.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 30
+                        },
+                        "amplitude": {
+                          "description": "For idle and wave animators: size of the motion in pixels at a 1080 pixel short side.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 80
+                        },
+                        "morph": {
+                          "description": "Set by the compiler for a magic move. Do not write it by hand.",
+                          "type": "object",
+                          "properties": {
+                            "origin": {
+                              "type": "object",
+                              "properties": {
+                                "x": {
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "from": {
+                              "type": "object",
+                              "properties": {
+                                "cx": {
+                                  "type": "number"
+                                },
+                                "cy": {
+                                  "type": "number"
+                                },
+                                "sx": {
+                                  "type": "number"
+                                },
+                                "sy": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "cx",
+                                "cy",
+                                "sx",
+                                "sy"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "to": {
+                              "type": "object",
+                              "properties": {
+                                "cx": {
+                                  "type": "number"
+                                },
+                                "cy": {
+                                  "type": "number"
+                                },
+                                "sx": {
+                                  "type": "number"
+                                },
+                                "sy": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "cx",
+                                "cy",
+                                "sx",
+                                "sy"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "fill": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            },
+                            "color": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            },
+                            "radius": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          },
+                          "required": [
+                            "origin",
+                            "from",
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "axes": {
+                          "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            },
+                            "to": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z]{4}$"
+                              },
+                              "additionalProperties": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "count": {
+                          "description": "For the count preset.",
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "default": 0,
+                              "type": "number"
+                            },
+                            "to": {
+                              "type": "number"
+                            },
+                            "decimals": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 4
+                            },
+                            "prefix": {
+                              "type": "string"
+                            },
+                            "suffix": {
+                              "type": "string"
+                            },
+                            "separator": {
+                              "description": "Group thousands with commas.",
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "preset"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "during": {
+                      "description": "Ambient and emphasis motion.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "preset": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "rise",
+                              "slide",
+                              "pop",
+                              "wipe",
+                              "drop",
+                              "grow",
+                              "draw",
+                              "count",
+                              "reveal",
+                              "punch",
+                              "blur",
+                              "type",
+                              "swap",
+                              "assemble",
+                              "glitch",
+                              "turn",
+                              "race",
+                              "track",
+                              "animate",
+                              "shape-reveal",
+                              "pen",
+                              "drift",
+                              "push-in",
+                              "bump",
+                              "tween",
+                              "highlight",
+                              "axis",
+                              "fade",
+                              "idle",
+                              "morph",
+                              "reshape",
+                              "liquid"
+                            ]
+                          },
+                          "at": {
+                            "description": "When it starts, inside the scene. Default depends on the slot.",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "word": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "edge": {
+                                        "type": "string",
+                                        "enum": [
+                                          "start",
+                                          "end"
+                                        ]
+                                      },
+                                      "offset": {
+                                        "description": "Seconds to add after resolving the marker.",
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "word"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "beat": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "offset": {
+                                        "description": "Seconds to add after resolving the marker.",
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "beat"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "bar": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "offset": {
+                                        "description": "Seconds to add after resolving the marker.",
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "bar"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "hit": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "offset": {
+                                        "description": "Seconds to add after resolving the marker.",
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "hit"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "fromEnd": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "offset": {
+                                    "description": "Seconds to add after resolving the marker.",
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "fromEnd"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Seconds before the scene ends."
+                              }
+                            ]
+                          },
+                          "duration": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "ease": {
+                            "type": "string",
+                            "enum": [
+                              "standard",
+                              "out",
+                              "outSoft",
+                              "outExpo",
+                              "outQuart",
+                              "outCubic",
+                              "in",
+                              "inExpo",
+                              "inOut",
+                              "inOutQuart",
+                              "backOut",
+                              "spring",
+                              "springSoft",
+                              "springBouncy",
+                              "drift",
+                              "stepped"
+                            ]
+                          },
+                          "unit": {
+                            "description": "What moves: the whole block, its lines, words or characters, or list items.",
+                            "type": "string",
+                            "enum": [
+                              "block",
+                              "lines",
+                              "words",
+                              "chars",
+                              "items",
+                              "labels",
+                              "notes",
+                              "paths"
+                            ]
+                          },
+                          "stagger": {
+                            "description": "Seconds between units.",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "from": {
+                            "description": "Where the stagger starts.",
+                            "type": "string",
+                            "enum": [
+                              "start",
+                              "end",
+                              "center"
+                            ]
+                          },
+                          "direction": {
+                            "type": "string",
+                            "enum": [
+                              "left",
+                              "right",
+                              "up",
+                              "down"
+                            ]
+                          },
+                          "distance": {
+                            "description": "How far it travels, as a share of the layer's own size. Up to 2 for a nudge, more for a crawl across the frame.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 12
+                          },
+                          "mask": {
+                            "description": "Clip the movement to the layer so it travels through an invisible line.",
+                            "type": "boolean"
+                          },
+                          "overshoot": {
+                            "description": "Spring overshoot for pop and drop.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.6
+                          },
+                          "scale": {
+                            "description": "Size multiplier for pop and punch. For fade: the opacity it starts from.",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "rotate": {
+                            "description": "Degrees.",
+                            "type": "number"
+                          },
+                          "times": {
+                            "description": "For highlight: when each unit lights up, in seconds inside the scene.",
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          },
+                          "enter": {
+                            "description": "In a `during` list: play hidden to shown like an entrance, so one layer's parts can arrive at different times.",
+                            "type": "boolean"
+                          },
+                          "only": {
+                            "description": "Move only these units, by index (0 is the first). The rest stay as they are.",
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "to": {
+                            "description": "End state for the tween preset. x and y are shares of the layer's size.",
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number"
+                              },
+                              "y": {
+                                "type": "number"
+                              },
+                              "scale": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              },
+                              "rotate": {
+                                "type": "number"
+                              },
+                              "color": {
+                                "type": "string"
+                              },
+                              "opacity": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "blur": {
+                            "description": "For blur: starting blur radius in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 200
+                          },
+                          "animator": {
+                            "description": "For preset \"animate\": which kinetic typography animator. `marketingagent animators list` shows them all.",
+                            "type": "string",
+                            "enum": [
+                              "cascade",
+                              "typewriter",
+                              "scramble",
+                              "split-flap",
+                              "mask-rise",
+                              "blur-in",
+                              "tracking-expand",
+                              "tracking-contract",
+                              "weight-morph",
+                              "baseline-wave",
+                              "highlight-sweep",
+                              "underline-draw",
+                              "strike-through",
+                              "word-carousel",
+                              "counter-roll",
+                              "scale-punch",
+                              "outline-to-fill",
+                              "stacked-repeat",
+                              "letter-drop",
+                              "pop-in",
+                              "flip-in",
+                              "spin-in",
+                              "zoom-settle",
+                              "fade-up",
+                              "slide-in",
+                              "elastic",
+                              "wobble",
+                              "jitter",
+                              "rgb-split",
+                              "neon-flicker",
+                              "shimmer",
+                              "color-wave",
+                              "curtain",
+                              "rotate-3d",
+                              "unfold",
+                              "word-drop",
+                              "skew-slide",
+                              "gravity-fall",
+                              "dissolve-out",
+                              "random-fade",
+                              "wave-reveal",
+                              "ripple-scale",
+                              "orbit-in",
+                              "type-on-path"
+                            ]
+                          },
+                          "icon": {
+                            "description": "For reshape on an icon with `morphable`: the name of the icon it turns into.",
+                            "type": "string"
+                          },
+                          "path": {
+                            "description": "For reshape: SVG path data in a 0 to 100 box that the shape's own path turns into.",
+                            "type": "string"
+                          },
+                          "shape": {
+                            "description": "For shape-reveal: the shape the layer is revealed through.",
+                            "type": "string",
+                            "enum": [
+                              "circle",
+                              "diamond",
+                              "ellipse",
+                              "star"
+                            ]
+                          },
+                          "anticipate": {
+                            "description": "Pull back against the direction of travel first, as a share of the travel.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.6
+                          },
+                          "arc": {
+                            "description": "Swing sideways by this share of the move's length instead of a straight line.",
+                            "type": "number",
+                            "minimum": -0.5,
+                            "maximum": 0.5
+                          },
+                          "squash": {
+                            "description": "Stretch along the direction of travel.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.6
+                          },
+                          "drag": {
+                            "description": "Degrees to lean back against the speed.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 30
+                          },
+                          "amplitude": {
+                            "description": "For idle and wave animators: size of the motion in pixels at a 1080 pixel short side.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 80
+                          },
+                          "morph": {
+                            "description": "Set by the compiler for a magic move. Do not write it by hand.",
+                            "type": "object",
+                            "properties": {
+                              "origin": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "x",
+                                  "y"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "from": {
+                                "type": "object",
+                                "properties": {
+                                  "cx": {
+                                    "type": "number"
+                                  },
+                                  "cy": {
+                                    "type": "number"
+                                  },
+                                  "sx": {
+                                    "type": "number"
+                                  },
+                                  "sy": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "cx",
+                                  "cy",
+                                  "sx",
+                                  "sy"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "to": {
+                                "type": "object",
+                                "properties": {
+                                  "cx": {
+                                    "type": "number"
+                                  },
+                                  "cy": {
+                                    "type": "number"
+                                  },
+                                  "sx": {
+                                    "type": "number"
+                                  },
+                                  "sy": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "cx",
+                                  "cy",
+                                  "sx",
+                                  "sy"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "fill": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "color": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "string"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "radius": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "origin",
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "axes": {
+                            "description": "For axis: variable font axis values to animate between, for example { from: { wght: 200 }, to: { wght: 800 } }. Layout is measured at the font's own settings, so start narrower than that.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              "to": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z]{4}$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "count": {
+                            "description": "For the count preset.",
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "default": 0,
+                                "type": "number"
+                              },
+                              "to": {
+                                "type": "number"
+                              },
+                              "decimals": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4
+                              },
+                              "prefix": {
+                                "type": "string"
+                              },
+                              "suffix": {
+                                "type": "string"
+                              },
+                              "separator": {
+                                "description": "Group thousands with commas.",
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "to"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "preset"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "camera": {
+                      "description": "Whether the scene camera moves this layer. Default: true except backgrounds.",
+                      "type": "boolean"
+                    },
+                    "depth": {
+                      "description": "Distance from the focus plane: negative is far, positive is near. Layers at different depths move at different speeds when the camera moves (parallax) and blur in master renders (depth of field). Default 0.",
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "focus": {
+                      "description": "Marks this layer as the scene's focal element, the one thing the eye should go to. Default: the biggest headline, or the largest layer.",
+                      "type": "boolean"
+                    },
+                    "component": {
+                      "type": "string",
+                      "const": "social"
+                    },
+                    "props": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "chat",
+                            "notifications",
+                            "search",
+                            "comment"
+                          ]
+                        },
+                        "contact": {
+                          "description": "chat: who you are talking to.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 30
+                        },
+                        "messages": {
+                          "description": "chat: the bubbles, oldest first. Plainly illustrative, or the user's own.",
+                          "minItems": 1,
+                          "maxItems": 8,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "from": {
+                                "type": "string",
+                                "enum": [
+                                  "them",
+                                  "me"
+                                ]
+                              },
+                              "text": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120
+                              }
+                            },
+                            "required": [
+                              "from",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "notifications": {
+                          "description": "notifications: the pile, top first. Never imitate a real app's name or logo.",
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "app": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 24
+                              },
+                              "title": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 60
+                              },
+                              "text": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 90
+                              },
+                              "icon": {
+                                "description": "An icon name from `icons`. Default bell.",
+                                "type": "string"
+                              },
+                              "time": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 10
+                              }
+                            },
+                            "required": [
+                              "app",
+                              "title"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "query": {
+                          "description": "search: what gets typed.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "suggestions": {
+                          "maxItems": 4,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 60
+                          }
+                        },
+                        "typeAt": {
+                          "description": "search: seconds before typing. 0.3.",
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 30
+                        },
+                        "typeSpeed": {
+                          "description": "search: characters a second. 18.",
+                          "type": "number",
+                          "minimum": 4,
+                          "maximum": 60
+                        },
+                        "author": {
+                          "description": "comment: a made up handle or 'a viewer'. Never a real person.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 30
+                        },
+                        "comment": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 140
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "component",
+                    "props"
+                  ],
+                  "additionalProperties": false
                 }
               ]
             }

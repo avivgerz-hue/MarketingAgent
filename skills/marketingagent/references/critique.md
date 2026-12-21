@@ -86,6 +86,8 @@ Motion (read from the plans, no render needed):
 | --- | --- | --- |
 | `simultaneous-starts` | more than 3 elements start on one frame with no stagger (7 or more is an error) | offset by 0.04 to 0.08 s: `stagger`, or later `in.at` for each |
 | `linear-easing` | a move uses constant speed (error from 3 in one scene); slow pushes of a few percent are allowed | drop `ease` (the pack's own applies) or use `out` to arrive and `in` to leave |
+| `nothing-new` | (vertical-short, comedy, product-launch) no new element, word or cut arrives for longer than a feed viewer waits (`freshSeconds` in the genre playbook); a slow push does not count | bring the next piece in earlier, cut to another shot, or shorten the scene |
+| `opens-on-words` (info) | (vertical-short, product-launch) the first scene is only type on a background | open on something happening: a story template, a character, a demo or footage |
 | `dead-air` | nothing moves and nothing new appears for longer than the genre allows (or the reading time of the words on screen) | add a supporting move, shorten the scene, or `"hold": true` on the scene if the stillness is the point |
 | `too-busy` | more things move at once than the pack carries (`motion.lint.maxConcurrent`); a group of like layers doing one move counts as one | spread the entrances, drop the least important motion |
 | `missing-exit` | text that was read long ago never leaves while more arrives, over 14 words on screen | an `out` animation that ends before the next arrives |

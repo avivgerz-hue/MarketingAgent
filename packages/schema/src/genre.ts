@@ -109,6 +109,11 @@ export const GenrePlaybookSchema = z
         deadAirSeconds: seconds.describe(
           "The longest stretch in which nothing moves and nothing new appears, before it reads as dead air.",
         ),
+        freshSeconds: seconds
+          .optional()
+          .describe(
+            "Feed genres: the longest stretch with no new element, word or cut before viewers swipe.",
+          ),
         transitions: z
           .array(z.string())
           .describe("Transitions that suit the genre, most common first."),

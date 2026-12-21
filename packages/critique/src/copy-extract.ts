@@ -13,6 +13,9 @@ const HEADLINE_KEYS = new Set([
   "tail",
   "line",
   "claim",
+  "answer",
+  "old",
+  "now",
 ]);
 const SUPPORT_KEYS = new Set([
   "subtitle",
@@ -37,6 +40,12 @@ const SUPPORT_KEYS = new Set([
   "words",
   "lines",
   "steps",
+  // Story layers: what is said in a chat, a pile or a search is support, not the big line.
+  "messages",
+  "notifications",
+  "query",
+  "suggestions",
+  "comment",
 ]);
 const CTA_KEYS = new Set(["action", "url", "handle"]);
 const SKIP_KEYS = new Set([
@@ -48,6 +57,14 @@ const SKIP_KEYS = new Set([
   "screen",
   "kind",
   "style",
+  "from",
+  "contact",
+  "app",
+  "time",
+  "author",
+  "character",
+  "expression",
+  "gesture",
 ]);
 
 export interface Walked {

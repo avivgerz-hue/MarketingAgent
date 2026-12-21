@@ -83,6 +83,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "character",
   "hand",
   "party",
+  "social",
 ]);
 
 /** Ambient presets that move their units one by one, so they keep the unit they were given. */
@@ -343,6 +344,16 @@ function compileScene(
           duration: timing.duration,
           ease: "drift",
           unit: "items",
+        });
+      }
+      // A search bar types itself from the clock: its letters and caret are keyframed.
+      if (layer.component === "social" && layer.props.kind === "search") {
+        during.push({
+          preset: "track",
+          at: 0,
+          duration: timing.duration,
+          ease: "drift",
+          unit: "notes",
         });
       }
       // Party particles are placed from the clock for the whole scene.

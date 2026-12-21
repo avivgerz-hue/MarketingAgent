@@ -1,6 +1,6 @@
 # The bad film museum
 
-35 deliberately broken films. Each one is wrong in one specific way, and `marketingagent critique` must say so with the scene, the element, the frame and the fix. A test (`evals/test/museum.test.ts`) enforces that.
+36 deliberately broken films. Each one is wrong in one specific way, and `marketingagent critique` must say so with the scene, the element, the frame and the fix. A test (`evals/test/museum.test.ts`) enforces that.
 
 ```bash
 node evals/bad/make.mjs                  # rewrite these folders from the source
@@ -16,6 +16,7 @@ A case folder holds `video.json`, `case.json` (what must be reported), and somet
 | `everything-linear` | `linear-easing` | plan | Three entrances use linear easing, so they glide like a conveyor belt. |
 | `everything-at-once` | `simultaneous-starts` | plan | Nine shapes pop in on frame 15 with no stagger. |
 | `dead-air` | `dead-air` | plan | A title lands and then nothing moves for six seconds. |
+| `nothing-new` | `nothing-new` | plan | Everything arrives in the first second, then a slow push holds it: it moves, but there is nothing new to see. |
 | `too-busy` | `too-busy` | plan | Nine different layers move together in a calm pack. |
 | `missing-exit` | `missing-exit` | plan | Three five-word lines pile up on screen and none of them exits. |
 | `overlapping-tweens` | `overlapping-tweens` | plan | A pop and a bump both scale the same circle at 0.5 s. The render would fail; check says so first. |

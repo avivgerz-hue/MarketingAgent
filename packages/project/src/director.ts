@@ -345,6 +345,53 @@ interface Angle {
   transform?: (scenes: ConceptScene[], genre: string) => ConceptScene[];
 }
 
+/** Genres watched in a feed, where the first second decides. They also get the scroll stopper. */
+const FEED_GENRES: ReadonlySet<string> = new Set(["vertical-short", "product-launch"]);
+
+/** Puts another template into a planned scene, with its example params to be rewritten. */
+function swapTemplate(scene: ConceptScene, id: string, drop: string[] = []): void {
+  const params = structuredClone(template(id).example) as Record<string, unknown>;
+  for (const key of drop) delete params[key];
+  scene.template = id;
+  scene.params = params;
+  const hint = writeHint(id);
+  scene.write = { ...hint, keys: hint.keys.filter((k) => !drop.includes(k)) };
+}
+
+const SCROLL_STOPPER: Angle = {
+  id: "scroll-stopper",
+  title: "Scroll stopper",
+  describe:
+    "Open on something already happening (a chat, a search, a pile of alerts), then turn it with the reveal.",
+  hookIds: ["sting", "question", "pov"],
+  hookTemplates: [],
+  energy: {
+    hook: 0.75,
+    problem: 0.55,
+    reveal: 0.95,
+    features: 0.7,
+    proof: 0.8,
+    cta: 0.65,
+    "*": 0.65,
+  },
+  packOffset: 0,
+  transform(scenes, genre) {
+    const hook = scenes.find((s) => s.beat === "hook");
+    if (hook) {
+      // A hook is short: the pieces alone, no turning line after them.
+      if (genre === "product-launch") swapTemplate(hook, "chat-story", ["headline"]);
+      else swapTemplate(hook, "search-hook", ["suggestions"]);
+    }
+    const problem = scenes.find((s) => s.beat === "problem");
+    if (problem) swapTemplate(problem, "notification-pile", ["headline"]);
+    // Halfway through a short, a doubt from the comments breaks the rhythm of the points.
+    const points = scenes.filter((s) => s.beat === "points");
+    const middle = points[Math.floor(points.length / 2)];
+    if (middle) swapTemplate(middle, "comment-reply", ["author"]);
+    return scenes;
+  },
+};
+
 const ANGLES: Angle[] = [
   {
     id: "problem-first",
@@ -467,10 +514,13 @@ function energyCurve(angle: Angle, scenes: ConceptScene[]): [number, number][] {
 }
 
 export function scaffoldConcepts(brief: string, n = 3, ctx?: MarketingContext): ConceptsDoc {
-  if (!Number.isInteger(n) || n < 2 || n > ANGLES.length) {
-    throw new ProjectError("usage", `--n must be a whole number from 2 to ${ANGLES.length}.`);
-  }
   const analysis = ctx ? applyContext(analyzeBrief(brief), ctx) : analyzeBrief(brief);
+  const angles = FEED_GENRES.has(analysis.genre)
+    ? [ANGLES[0] as Angle, SCROLL_STOPPER, ...ANGLES.slice(1)]
+    : ANGLES;
+  if (!Number.isInteger(n) || n < 2 || n > angles.length) {
+    throw new ProjectError("usage", `--n must be a whole number from 2 to ${angles.length}.`);
+  }
   const playbook = loadGenre(analysis.genre);
   const plan = planGenre(analysis.genre, analysis.duration);
   const recommended = playbook.styles.recommended.filter((p) => listStylePacks().includes(p));
@@ -482,7 +532,7 @@ export function scaffoldConcepts(brief: string, n = 3, ctx?: MarketingContext): 
     "playful",
     "minimal-tech",
   ];
-  const concepts: Concept[] = ANGLES.slice(0, n).map((angle, i) => {
+  const concepts: Concept[] = angles.slice(0, n).map((angle, i) => {
     const pack =
       recommended.length > 0
         ? i === 0

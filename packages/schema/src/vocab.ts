@@ -47,6 +47,7 @@ export const COMPONENTS = [
   "character",
   "hand",
   "party",
+  "social",
 ] as const;
 export type ComponentName = (typeof COMPONENTS)[number];
 

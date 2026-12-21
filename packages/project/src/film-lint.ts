@@ -57,11 +57,19 @@ export function lintFilmWords(
   let firstTextAt: number | null = null;
   if (first) {
     const textLayers = first.layers.filter(
-      (l) => !l.background && (l.component === "title" || l.component === "text") && l.text,
+      (l) =>
+        !l.background &&
+        (((l.component === "title" || l.component === "text") && l.text) ||
+          (l.component === "social" && l.readWords > 0)),
     );
     for (const layer of textLayers) {
-      const entrance = layer.animations.find((a) => a.slot === "in");
-      const at = first.start + (entrance ? Math.min(...entrance.starts, entrance.at) : 0);
+      // A story layer arrives piece by piece: its words start with its first piece.
+      const arrivals = layer.animations.filter((a) =>
+        layer.component === "social" ? a.slot !== "out" && a.preset !== "track" : a.slot === "in",
+      );
+      const at =
+        first.start +
+        (arrivals.length ? Math.min(...arrivals.flatMap((a) => [...a.starts, a.at])) : 0);
       if (firstTextAt === null || at < firstTextAt) firstTextAt = at;
     }
     // a template's first scene may carry its text in layers the component list names differently

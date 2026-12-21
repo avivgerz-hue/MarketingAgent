@@ -10,6 +10,7 @@ import { INVITATION_TEMPLATES } from "./invitation.js";
 import { KINETIC_TEMPLATES } from "./kinetic.js";
 import { LOGO_TEMPLATES } from "./logo.js";
 import { MARKETING_TEMPLATES } from "./marketing.js";
+import { SOCIAL_TEMPLATES } from "./social.js";
 import { TRAILER_TEMPLATES } from "./trailer.js";
 import { GENRES, type Genre, type Template } from "./types.js";
 import { VERTICAL_TEMPLATES } from "./vertical.js";
@@ -30,6 +31,7 @@ const ALL: Template[] = [
   ...COMEDY_TEMPLATES,
   ...WHITEBOARD_TEMPLATES,
   ...INVITATION_TEMPLATES,
+  ...SOCIAL_TEMPLATES,
 ];
 
 /** Registers more templates. Each genre file adds its own at import time. */
@@ -138,6 +140,7 @@ export function expandVideo(video: VideoJson, read?: (path: string) => Uint8Arra
       const out = template.expand(parsed.data, {
         id: scene.id,
         ...(typeof rest.duration === "number" ? { seconds: rest.duration } : {}),
+        captions: video.captions?.enabled ?? Boolean(video.audio?.voice),
         read:
           read ??
           (() => {

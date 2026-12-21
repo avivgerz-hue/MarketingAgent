@@ -7,10 +7,14 @@ Release notes for a tag are this file's section for that version (`node scripts/
 
 ### Added
 
+- Story templates built on formats people stop for: `chat-story`, `notification-pile`, `search-hook`, `comment-reply`, `strike-swap` and `reaction-shot`, and the `social` component behind them. Films with no captions use a larger 9:16 stage.
+- A "scroll stopper" concept angle for `vertical-short` and `product-launch`, offered second by `concepts`.
+- Critic rules `nothing-new` (a stretch with nothing new on screen, per genre) and `opens-on-words` (information only).
 - `clip` component and `clip` command: real footage in a film, cut into frames and played by time (deterministic, silent). The motion critic counts a playing clip as movement.
 
 ### Fixed
 
+- The 9:16 closing card's button touched a two line headline. The shimmer rule measured an accent word's color and pop as a slow drift.
 - `clip` footage was a frozen still (only the last frame showed) because nothing played its keyframes. The compiler now drives every clip for the whole scene (compiler version 24).
 
 ## [1.0.0] - 2026-12-21

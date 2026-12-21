@@ -231,6 +231,7 @@ export async function critiqueFilm(
       deadAirSeconds: playbook.pacing.deadAirSeconds,
       wordsPerSecond: playbook.pacing.wordsPerSecond,
       hookWindowSeconds: playbook.hookWindowSeconds,
+      freshSeconds: playbook.pacing.freshSeconds,
     };
     hookOptional = genreId === "logo-sting";
     minSceneSeconds = Math.min(...playbook.beats.map((b) => b.seconds[0]));
@@ -246,6 +247,7 @@ export async function critiqueFilm(
     ...film.diagnostics.map((d) => toFinding(d, motion)),
     ...lintMotion(motion, { pace, energyTarget, hasMusic }),
     ...lintStructure(film, motion, {
+      feedHook: genreId === "vertical-short" || genreId === "product-launch",
       hookWindowSeconds: pace?.hookWindowSeconds,
       needsCta: genreId ? NEEDS_CTA.has(genreId) : undefined,
       hookOptional,
@@ -579,6 +581,14 @@ export async function critiqueFilm(
             const leaving = motion.transitions.find((t) => t.from === scene.id);
             const limit = scene.duration - (leaving ? leaving.end - leaving.start : 0) - 0.1;
             return { l, w: [w[0], Math.min(w[1], limit)] as [number, number] };
+          })
+          // A word that lights up and lifts as the line lands is motion on purpose, not a drift:
+          // the measurement starts once it has finished.
+          .map(({ l, w }) => {
+            const lit = l.animations
+              .filter((a) => a.slot === "during" && !a.ambient && a.at < w[0] + 0.5)
+              .map((a) => a.finish);
+            return { l, w: [Math.max(w[0], ...lit), w[1]] as [number, number] };
           })
           .filter(({ w }) => w[1] - w[0] >= 2.0)
           .sort((a, b) => (b.l.text?.sizePx ?? 0) - (a.l.text?.sizePx ?? 0));

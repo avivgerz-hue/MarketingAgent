@@ -87,7 +87,7 @@ describe("concepts", () => {
       "concepts",
       file,
       "--pick",
-      "bold-claim",
+      "scroll-stopper",
       "--dir",
       join(work, "film"),
     ]);

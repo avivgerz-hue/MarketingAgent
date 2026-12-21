@@ -153,6 +153,23 @@ add("dead-air", {
   ),
 });
 
+add("nothing-new", {
+  title: "A feed short that stops giving",
+  why: "Everything arrives in the first second, then a slow push holds it: it moves, but there is nothing new to see.",
+  stage: "plan",
+  genre: "vertical-short",
+  expect: [{ rule: "nothing-new", severity: "warning", scene: "stall" }],
+  video: film(
+    "nothing-new",
+    [
+      scene("stall", 7, [title("h", "Wait for it", { at: 0.1 })], {
+        camera: { moves: [{ at: 0, duration: 7, to: { zoom: 1.05 }, ease: "drift" }] },
+      }),
+    ],
+    { genre: "vertical-short", aspects: ["9:16"] },
+  ),
+});
+
 add("too-busy", {
   title: "Too many things moving at once",
   why: "Nine different layers move together in a calm pack.",

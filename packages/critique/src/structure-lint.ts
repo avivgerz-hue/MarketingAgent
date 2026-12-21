@@ -21,6 +21,8 @@ export interface StructureOptions {
    * comedy beat of silence before the punchline is half a second by design.
    */
   minSceneSeconds?: number | undefined;
+  /** A genre watched in a feed, where the first picture decides whether anyone stays. */
+  feedHook?: boolean | undefined;
 }
 
 export const STRUCTURE_RULES = [
@@ -36,6 +38,7 @@ export const STRUCTURE_RULES = [
   "repeated-copy",
   "accent-overload",
   "text-over-media",
+  "opens-on-words",
 ] as const;
 
 export const STRUCTURE_LIMITS = {
@@ -100,6 +103,25 @@ export function lintStructure(
   const fps = motion.masterFps;
   const frame = (t: number) => Math.round(t * fps);
   const L = STRUCTURE_LIMITS;
+
+  // opens-on-words --------------------------------------------------------------------------
+  const opening = film.video.scenes[0];
+  const WORDS_ONLY = new Set(["background", "text", "title", "list", "shape"]);
+  if (
+    options.feedHook &&
+    opening?.layers?.length &&
+    opening.layers.every((l) => WORDS_ONLY.has(l.component))
+  ) {
+    out.push({
+      rule: "opens-on-words",
+      source: "structure",
+      severity: "info",
+      scene: opening.id,
+      timeSec: 0,
+      message: `The film opens on words alone. In a feed, a picture that is already happening stops more thumbs than a sentence.`,
+      fix: "Open on something in motion: a chat-story, notification-pile, search-hook, comment-reply or reaction-shot template, a character, a demo or footage.",
+    });
+  }
 
   // wall-of-text ----------------------------------------------------------------------------
   for (const scene of motion.scenes) {

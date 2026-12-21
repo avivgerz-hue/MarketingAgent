@@ -70,6 +70,21 @@ angles are different on purpose:
 | problem first | the pain the viewer feels today | the turn at the reveal | quiet, then a drop on the reveal |
 | transformation | a before and an after | the change, shown side by side | a steady build, proof lands high |
 | bold claim | one number or one big promise | the proof, fast | loud from the first second |
+| scroll stopper | something already happening: a chat, a search, a pile of alerts | the turn at the reveal | interrupts, then lands |
+
+The scroll stopper is offered second for `vertical-short` and `product-launch`, the genres watched in
+a feed. It uses the story templates (`search-hook` or `chat-story`, `notification-pile`,
+`comment-reply`; see [templates.md](templates.md)). Every chat, comment and notification in them is
+an illustration you write or words the user gave you: never a real person's or company's mouth, never
+a real app's name or look, and never an invented customer as proof. Other genres get the first three
+angles only.
+
+**What holds a viewer in a feed**, in the order it matters:
+
+1. The first frame is already in motion, with words the viewer would say about their own problem.
+2. Something new lands every 2 to 4 seconds (`nothing-new` warns when it does not).
+3. One interruption about halfway: the pile clears, a comment doubts, a line gets struck out.
+4. The last second points back to the first, or asks for one thing.
 
 You write, for each concept: `title`, `logline` (one sentence, 6 to 30 words: who, what changes, why
 it matters), `hook.text`, `metaphor`, and every scene's `params` copy and spoken `line`.

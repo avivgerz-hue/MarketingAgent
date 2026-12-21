@@ -14,6 +14,11 @@ export interface PaceStandard {
   deadAirSeconds: number;
   wordsPerSecond: number;
   hookWindowSeconds: number;
+  /**
+   * Longest stretch with nothing new to look at: no new piece, word or cut. Feed genres set it,
+   * because a viewer who has seen everything on screen swipes even while it still moves.
+   */
+  freshSeconds?: number | undefined;
 }
 
 export const DEFAULT_PACE: PaceStandard = {
@@ -103,6 +108,7 @@ const COMPOSITES: ReadonlySet<string> = new Set([
   "character",
   "hand",
   "party",
+  "social",
 ]);
 
 /** Entrances that reveal rather than move: they do not pull the eye like a slide or a pop. */
@@ -274,6 +280,62 @@ export function activityIntervals(m: MotionFilm): [number, number][] {
   // Burned in captions light up word by word: new text keeps arriving, so a captioned film is not still.
   for (const c of m.captions) list.push([c.start, c.end]);
   return mergeIntervals(list);
+}
+
+/** Presets that only move or hold what is already there: nothing new comes of them. */
+const KEEPS_STILL = new Set(["drift", "push-in", "idle", "breath", "rig", "track", "shader"]);
+
+/** Moments, and stretches, in which the viewer gets something they have not seen yet. */
+export function freshIntervals(m: MotionFilm): [number, number][] {
+  const list: [number, number][] = [];
+  for (const scene of m.scenes) {
+    list.push([scene.start, scene.start]);
+    for (const layer of scene.layers) {
+      if (!real(layer)) continue;
+      // Footage, a typed demo and a turning 3D world show new pictures the whole time.
+      if (["clip", "demo", "scene3d"].includes(layer.component)) {
+        list.push([scene.start + layer.from, scene.start + layer.to]);
+      }
+      for (const anim of layer.animations) {
+        if (anim.ambient || KEEPS_STILL.has(anim.preset)) continue;
+        for (const start of anim.starts) list.push([scene.start + start, scene.start + start]);
+      }
+    }
+  }
+  for (const t of m.transitions) list.push([t.start, t.end]);
+  for (const c of m.captions) list.push([c.start, c.end]);
+  return mergeIntervals(list);
+}
+
+function nothingNew(ctx: Ctx, pace: PaceStandard): Finding[] {
+  const limit = pace.freshSeconds;
+  if (limit === undefined) return [];
+  const { m } = ctx;
+  const holds = m.scenes.filter((s) => s.hold).map((s) => [s.start, s.end] as [number, number]);
+  const seen = mergeIntervals([...freshIntervals(m), ...holds]);
+  const out: Finding[] = [];
+  let cursor = 0;
+  // The last stretch is a call to action holding still on purpose: it gets two seconds more.
+  const ending: [number, number] = [m.duration, m.duration];
+  for (const [a, b] of [...seen, ending]) {
+    if (a - cursor > (a >= m.duration ? limit + 2 : limit)) {
+      const mid = (a + cursor) / 2;
+      const scene = m.scenes.find((s) => mid >= s.start && mid < s.end);
+      out.push({
+        rule: "nothing-new",
+        source: "motion",
+        severity: "warning",
+        scene: scene?.id,
+        frame: ctx.frame(cursor),
+        timeSec: round(cursor),
+        message: `Nothing new arrives from ${fmt(cursor)} to ${fmt(a)} (${(a - cursor).toFixed(1)} s). A feed viewer swipes after ${limit.toFixed(1)} s.`,
+        fix: "Bring in the next piece earlier, cut to another shot, or shorten the scene.",
+        details: { from: round(cursor), to: round(a), allowed: limit },
+      });
+    }
+    cursor = Math.max(cursor, b);
+  }
+  return out;
 }
 
 function deadAir(ctx: Ctx, pace: PaceStandard): Finding[] {
@@ -742,6 +804,7 @@ function energyMismatch(ctx: Ctx, target: EnergyTarget): Finding[] {
 // ---- entry point ---------------------------------------------------------------------------
 
 export const MOTION_RULES = [
+  "nothing-new",
   "simultaneous-starts",
   "linear-easing",
   "dead-air",
@@ -767,6 +830,7 @@ export function lintMotion(m: MotionFilm, options: MotionLintOptions = {}): Find
     ...simultaneousStarts(ctx),
     ...linearEasing(ctx),
     ...deadAir(ctx, pace),
+    ...nothingNew(ctx, pace),
     ...tooBusy(ctx),
     ...missingExit(ctx, pace),
     ...directions(ctx),

@@ -31,6 +31,11 @@ export interface TemplateScene {
    * the steps over it, so a long scene keeps unfolding instead of freezing (R1).
    */
   seconds?: number | undefined;
+  /**
+   * False when the film burns in no captions (no voice, or captions switched off), so a template may
+   * use the rows it would otherwise keep free for them. Unset means assume captions.
+   */
+  captions?: boolean | undefined;
   /** Reads a project file, or throws when it does not exist. For templates that size themselves to code or data. */
   read: (path: string) => Uint8Array;
 }

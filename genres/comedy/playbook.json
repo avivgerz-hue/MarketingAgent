@@ -15,6 +15,7 @@
     "wordsPerSecond": 3,
     "cutsOnBeat": false,
     "deadAirSeconds": 2.5,
+    "freshSeconds": 5,
     "transitions": ["dissolve", "dip"],
     "notes": "Comedy uses hard cuts (transitionIn type cut), on the line, not on a beat. Shot, reverse shot, reaction. The cut to the listener comes a few frames before the speaker finishes, and the punchline shot is the longest in the film."
   },

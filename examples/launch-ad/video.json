@@ -44,10 +44,20 @@
           },
           "layout": {
             "box": {
-              "col": 1,
-              "span": 12,
+              "col": 2,
+              "span": 10,
               "row": 1,
-              "rows": 12
+              "rows": 8
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 1,
+                  "rows": 12
+                }
+              }
             },
             "overlap": true,
             "frame": "full"
@@ -59,7 +69,7 @@
           "props": {
             "kind": "rect",
             "fill": "ground",
-            "opacity": 0.5
+            "opacity": 0.68
           },
           "layout": {
             "box": {
@@ -85,7 +95,7 @@
             "box": {
               "col": 2,
               "span": 10,
-              "row": 8,
+              "row": 9,
               "rows": 4
             },
             "align": "center",
@@ -180,8 +190,8 @@
                 "box": {
                   "col": 1,
                   "span": 6,
-                  "row": 3,
-                  "rows": 3
+                  "row": 4,
+                  "rows": 2
                 }
               }
             },
@@ -217,8 +227,8 @@
                 "box": {
                   "col": 7,
                   "span": 6,
-                  "row": 3,
-                  "rows": 3
+                  "row": 4,
+                  "rows": 2
                 }
               }
             },
@@ -255,7 +265,7 @@
                   "col": 1,
                   "span": 6,
                   "row": 6,
-                  "rows": 3
+                  "rows": 2
                 }
               }
             },
@@ -292,7 +302,7 @@
                   "col": 7,
                   "span": 6,
                   "row": 6,
-                  "rows": 3
+                  "rows": 2
                 }
               }
             },
@@ -328,8 +338,8 @@
                 "box": {
                   "col": 1,
                   "span": 6,
-                  "row": 9,
-                  "rows": 3
+                  "row": 8,
+                  "rows": 2
                 }
               }
             },
@@ -365,8 +375,8 @@
                 "box": {
                   "col": 7,
                   "span": 6,
-                  "row": 9,
-                  "rows": 3
+                  "row": 8,
+                  "rows": 2
                 }
               }
             },
@@ -398,46 +408,6 @@
           "id": "bg",
           "component": "background",
           "props": {}
-        },
-        {
-          "id": "footage",
-          "component": "clip",
-          "props": {
-            "dir": "assets/clips/logo",
-            "count": 64,
-            "fps": 24,
-            "fit": "contain",
-            "radius": 0
-          },
-          "layout": {
-            "box": {
-              "col": 1,
-              "span": 12,
-              "row": 1,
-              "rows": 12
-            },
-            "overlap": true,
-            "frame": "full"
-          }
-        },
-        {
-          "id": "scrim",
-          "component": "shape",
-          "props": {
-            "kind": "rect",
-            "fill": "ground",
-            "opacity": 0.82
-          },
-          "layout": {
-            "box": {
-              "col": 1,
-              "span": 12,
-              "row": 1,
-              "rows": 12
-            },
-            "overlap": true,
-            "frame": "full"
-          }
         },
         {
           "id": "s1",

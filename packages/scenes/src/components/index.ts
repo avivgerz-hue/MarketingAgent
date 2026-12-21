@@ -22,6 +22,7 @@ import { buildMath } from "./math.js";
 import { buildParty } from "./party.js";
 import { buildScene3d } from "./scene3d.js";
 import { buildShape } from "./shape.js";
+import { buildSocial } from "./social.js";
 import { buildText } from "./text.js";
 
 export { CHARACTER_ORDER, CHARACTERS, characterArt, speechVisemes } from "./character.js";
@@ -99,6 +100,8 @@ function buildOne(layer: Layer, ctx: BuildContext): Built {
       return buildHand(layer, ctx);
     case "party":
       return buildParty(layer, ctx);
+    case "social":
+      return buildSocial(layer, ctx);
   }
 }
 

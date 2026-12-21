@@ -664,6 +664,46 @@ const ClipProps = z
     position: z.string().optional().describe("CSS object-position, for example 'center 30%'."),
   })
   .strict();
+const SocialProps = z
+  .object({
+    kind: z.enum(["chat", "notifications", "search", "comment"]),
+    contact: z.string().min(1).max(30).optional().describe("chat: who you are talking to."),
+    messages: z
+      .array(z.object({ from: z.enum(["them", "me"]), text: z.string().min(1).max(120) }).strict())
+      .min(1)
+      .max(8)
+      .optional()
+      .describe("chat: the bubbles, oldest first. Plainly illustrative, or the user's own."),
+    notifications: z
+      .array(
+        z
+          .object({
+            app: z.string().min(1).max(24),
+            title: z.string().min(1).max(60),
+            text: z.string().min(1).max(90).optional(),
+            icon: z.string().optional().describe("An icon name from `icons`. Default bell."),
+            time: z.string().min(1).max(10).optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(6)
+      .optional()
+      .describe("notifications: the pile, top first. Never imitate a real app's name or logo."),
+    query: z.string().min(1).max(60).optional().describe("search: what gets typed."),
+    suggestions: z.array(z.string().min(1).max(60)).max(4).optional(),
+    typeAt: z.number().min(0).max(30).optional().describe("search: seconds before typing. 0.3."),
+    typeSpeed: z.number().min(4).max(60).optional().describe("search: characters a second. 18."),
+    author: z
+      .string()
+      .min(1)
+      .max(30)
+      .optional()
+      .describe("comment: a made up handle or 'a viewer'. Never a real person."),
+    comment: z.string().min(1).max(140).optional(),
+  })
+  .strict();
+
 const BackgroundProps = z
   .object({
     kind: z
@@ -1550,6 +1590,7 @@ export const LayerSchema = z.discriminatedUnion("component", [
   z.object({ ...layerBase, component: z.literal("character"), props: CharacterProps }).strict(),
   z.object({ ...layerBase, component: z.literal("hand"), props: HandProps }).strict(),
   z.object({ ...layerBase, component: z.literal("party"), props: PartyProps }).strict(),
+  z.object({ ...layerBase, component: z.literal("social"), props: SocialProps }).strict(),
 ]);
 export type Layer = z.infer<typeof LayerSchema>;
 

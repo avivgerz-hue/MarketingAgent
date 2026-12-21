@@ -104,3 +104,10 @@ user about anything marked **not built**, and offer the closest thing that works
 - Pack `craft`: breath, tidy exits, eased camera (see animation.md). Compiler 22.
 - `logo-outro` fits a short scene; logo stings use normal sound density; explainer chart scenes get 6 to 9 seconds.
 - `unsafe-zone` no longer counts a faint ground pattern as detail.
+
+## Story formats (works)
+
+| What | State |
+| --- | --- |
+| `social` component and the six story templates; scroll stopper concept angle; `nothing-new` and `opens-on-words` rules | works |
+| The story templates in a film with a voice keep to the smaller social frame above the captions, so vertical type is smaller there | known limit |

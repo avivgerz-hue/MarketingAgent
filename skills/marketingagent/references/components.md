@@ -92,6 +92,23 @@ it prints the layer to paste. Playback is stop motion at `fps` (20 to 24 looks f
 chain). The last frame holds. Keep clips under about 100 frames and 960 to 1280 px wide: each frame is a file. Layers of footage
 may overlap (full bleed behind a scrim) with `"layout": { "overlap": true, "frame": "full" }`. The motion critic counts a clip as moving for as long as it is on screen.
 
+## social
+
+The formats people already stop for, drawn in the pack's own type and color with no real app's look.
+`{ "kind": "chat" | "notifications" | "search" | "comment", ... }`:
+
+| kind | props |
+| --- | --- |
+| `chat` | `contact`, `messages`: up to 8 of `{ "from": "them" \| "me", "text" }` |
+| `notifications` | up to 6 of `{ "app", "title", "text", "icon", "time" }` |
+| `search` | `query` (typed letter by letter, `typeAt`, `typeSpeed`), up to 4 `suggestions` |
+| `comment` | `comment`, `author` |
+
+Each message, card and suggestion is an item: bring them in with `{ "preset": "pop", "unit": "items", "index": n }`.
+The stack shrinks to fit its box. What it says is an illustration you write or words the user gave you,
+never put in a real person's or company's mouth. The templates `chat-story`, `notification-pile`,
+`search-hook`, `comment-reply` and `reaction-shot` use it.
+
 ## background
 
 `{ "kind": "pack" | "solid" | "duotone", "color": token, "to": token, "grain": 0 to 0.3, "vignette": 0 to 1 }`.

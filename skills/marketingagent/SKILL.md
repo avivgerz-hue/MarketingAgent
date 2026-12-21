@@ -49,7 +49,8 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 
 **Decide** (read `references/director.md` first, it has good and bad examples)
 1. `marketingagent concepts "<brief>"` writes `concepts.json`: three directions (problem first,
-   transformation, bold claim) with real structure from the genre playbook. **You write** each one's title,
+   then a scroll stopper built from story formats for feed genres, then transformation; `--n 4` adds bold
+   claim) with real structure from the genre playbook. **You write** each one's title,
    logline, hook (at most 7 words, readable in 1.5 s), visual metaphor, and every scene's copy and spoken line.
    The scaffold starts every scene on another product's example copy: replace **every** param it lists under
    `write.keys` (`marketingagent templates show <id>` gives each param's limits; `marketingagent icons <word>` finds a valid icon name). Edit `concepts.json` directly.

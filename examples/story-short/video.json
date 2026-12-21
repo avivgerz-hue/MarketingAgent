@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "story-short",
+    "title": "Or just ask",
+    "fps": 30,
+    "aspects": ["9:16", "16:9"],
+    "seed": 11,
+    "genre": "vertical-short"
+  },
+  "style": {
+    "pack": "neo-brutalist"
+  },
+  "scenes": [
+    {
+      "id": "ask",
+      "template": "chat-story",
+      "params": {
+        "contact": "Video agency",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Can we get a launch video?"
+          },
+          {
+            "from": "them",
+            "text": "Sure. Three weeks."
+          },
+          {
+            "from": "me",
+            "text": "We launch Friday."
+          }
+        ],
+        "headline": "Or type **one line**"
+      },
+      "duration": 7.8667,
+      "choreography": {
+        "breath": false
+      },
+      "camera": {
+        "handheld": false
+      }
+    },
+    {
+      "id": "show-1",
+      "duration": 1.7667,
+      "camera": {
+        "handheld": false,
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1.8,
+            "to": {
+              "zoom": 1.05
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "choreography": {
+        "breath": false
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "footage",
+          "component": "clip",
+          "props": {
+            "dir": "assets/clips/launch",
+            "count": 40,
+            "fps": 20,
+            "fit": "contain",
+            "radius": 0
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 2,
+              "rows": 7
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 2,
+                  "span": 9,
+                  "row": 5,
+                  "rows": 4
+                }
+              }
+            },
+            "overlap": true,
+            "frame": "full"
+          }
+        },
+        {
+          "id": "label",
+          "component": "title",
+          "props": {
+            "text": "**Launch** films",
+            "fit": "fill",
+            "align": "center",
+            "color": "ink",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 9,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 2,
+                  "rows": 3
+                }
+              }
+            },
+            "frame": "full",
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.3,
+            "at": 0,
+            "duration": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-2",
+      "duration": 1.7333,
+      "camera": {
+        "handheld": false,
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1.8,
+            "to": {
+              "zoom": 1.05
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "choreography": {
+        "breath": false
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "footage",
+          "component": "clip",
+          "props": {
+            "dir": "assets/clips/demo",
+            "count": 40,
+            "fps": 20,
+            "fit": "contain",
+            "radius": 0
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 2,
+              "rows": 7
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 2,
+                  "span": 9,
+                  "row": 5,
+                  "rows": 4
+                }
+              }
+            },
+            "overlap": true,
+            "frame": "full"
+          }
+        },
+        {
+          "id": "label",
+          "component": "title",
+          "props": {
+            "text": "**App** demos",
+            "fit": "fill",
+            "align": "center",
+            "color": "ink",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 9,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 2,
+                  "rows": 3
+                }
+              }
+            },
+            "frame": "full",
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.3,
+            "at": 0,
+            "duration": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-3",
+      "duration": 1.7667,
+      "camera": {
+        "handheld": false,
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1.8,
+            "to": {
+              "zoom": 1.05
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "choreography": {
+        "breath": false
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "footage",
+          "component": "clip",
+          "props": {
+            "dir": "assets/clips/data",
+            "count": 40,
+            "fps": 20,
+            "fit": "contain",
+            "radius": 0
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 2,
+              "rows": 7
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 2,
+                  "span": 9,
+                  "row": 5,
+                  "rows": 4
+                }
+              }
+            },
+            "overlap": true,
+            "frame": "full"
+          }
+        },
+        {
+          "id": "label",
+          "component": "title",
+          "props": {
+            "text": "**Data** stories",
+            "fit": "fill",
+            "align": "center",
+            "color": "ink",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 9,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 2,
+                  "rows": 3
+                }
+              }
+            },
+            "frame": "full",
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.3,
+            "at": 0,
+            "duration": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-4",
+      "duration": 1.7667,
+      "camera": {
+        "handheld": false,
+        "moves": [
+          {
+            "at": 0,
+            "duration": 1.8,
+            "to": {
+              "zoom": 1.05
+            },
+            "ease": "drift"
+          }
+        ]
+      },
+      "choreography": {
+        "breath": false
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "footage",
+          "component": "clip",
+          "props": {
+            "dir": "assets/clips/kin",
+            "count": 40,
+            "fps": 20,
+            "fit": "contain",
+            "radius": 0
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 2,
+              "rows": 7
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 2,
+                  "span": 9,
+                  "row": 5,
+                  "rows": 4
+                }
+              }
+            },
+            "overlap": true,
+            "frame": "full"
+          }
+        },
+        {
+          "id": "label",
+          "component": "title",
+          "props": {
+            "text": "**Kinetic** type",
+            "fit": "fill",
+            "align": "center",
+            "color": "ink",
+            "emphasis": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 9,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center",
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 12,
+                  "row": 2,
+                  "rows": 3
+                }
+              }
+            },
+            "frame": "full",
+            "overlap": true
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.3,
+            "at": 0,
+            "duration": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "template": "strike-swap",
+      "params": {
+        "old": "Pay per render",
+        "now": "**Free** forever"
+      },
+      "duration": 3.0333
+    },
+    {
+      "id": "doubt",
+      "template": "comment-reply",
+      "params": {
+        "comment": "no way an AI agent made this",
+        "answer": "It made **this one**"
+      },
+      "duration": 4.8333,
+      "choreography": {
+        "breath": false
+      },
+      "camera": {
+        "handheld": false
+      }
+    },
+    {
+      "id": "end",
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Make **yours**",
+        "action": "Star it on GitHub",
+        "url": "avivgerz-hue/MarketingAgent",
+        "tone": "accent"
+      },
+      "duration": 3.5,
+      "choreography": {
+        "breath": false
+      },
+      "camera": {
+        "handheld": false
+      }
+    }
+  ],
+  "audio": {
+    "music": {
+      "mood": "playful",
+      "seed": 4,
+      "level": -4
+    },
+    "sfx": {
+      "density": "rich"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "markers": {
+    "tempo": {
+      "bpm": 137.0558,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  }
+}

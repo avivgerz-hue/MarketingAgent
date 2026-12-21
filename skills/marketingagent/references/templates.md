@@ -4,6 +4,18 @@ Every template builds one scene from a few params and lays it out for 16:9, 9:16
 
 Times inside params (`at`, `time`) take seconds, or a marker like `{ "word": 12 }` so a part lands on the word that names it. Mark the word to light with **double asterisks**. `tone` (ground, lift, accent, accent2, ink) sets the background color. Never put sizes or colors in params: the style pack decides.
 
+## Story templates (formats people stop for)
+
+`chat-story`, `notification-pile`, `search-hook`, `comment-reply`, `strike-swap` and `reaction-shot` open a
+film on something already happening and turn it with one big line. In a film with no captions they use a
+taller, wider stage on 9:16, so set the voice before judging the vertical layout. Rules:
+
+- Every message, comment, search and notification is an illustration you write, or words the user gave
+  you. Never a real person's or company's mouth, never a real app's name or look, never an invented
+  customer as proof.
+- Keep each bubble to a few words. Two to four pieces beat six.
+- Use one, at most two, per film: the second interruption is half as strong.
+
 ## app-demo
 
 ### `app-shot`
@@ -198,6 +210,14 @@ A fixed phrase and one word that swaps through a list, rising through a mask.
 
 Example params: `{"lead":"Software that feels","words":["fast","calm","yours"],"tail":"That is the whole idea."}`
 
+### `strike-swap`
+
+The old way appears, gets struck through, and the new way slams in under it.
+
+**Use:** A pattern interrupt for the turn: 'Three weeks' becomes 'Three minutes'. Keep both lines short and parallel so the swap reads at a glance.
+
+Example params: `{"old":"Three weeks","now":"**Three minutes**"}`
+
 ## logo-sting
 
 ### `logo-outro`
@@ -298,6 +318,14 @@ A big number that counts up, a label, and an optional source or customer quote.
 
 Example params: `{"value":3.2,"suffix":"x","decimals":1,"label":"faster scheduling for teams that switch","source":"Based on 1,200 teams, 2025","tone":"accent"}`
 
+### `notification-pile`
+
+Notifications pile up one by one, then one big line says what it feels like.
+
+**Use:** The problem beat, shown not told: the deadline, the bill, the failed export. Two to four notifications. Invent the apps ('Calendar', 'Mail'); never imitate a real product's name or logo.
+
+Example params: `{"notifications":[{"app":"Calendar","title":"Launch in 3 days","icon":"calendar","time":"now"},{"app":"Mail","title":"Video quote: $3,000","icon":"mail","time":"2m"},{"app":"Editor","title":"Export failed","icon":"film","time":"5m"}],"headline":"Every **single** launch"}`
+
 ## vertical-short
 
 ### `beat-card`
@@ -331,6 +359,30 @@ The last card: it sets the hook up again as a question or a half sentence, so th
 **Use:** End a short that should loop. Write the last line so it leads into the hook ('...and that is why' into 'Your videos are too slow'). Do not add a call to action; the replay is the call.
 
 Example params: `{"text":"And that is exactly why...","hook":"Your videos are **too slow**","tone":"accent"}`
+
+### `chat-story`
+
+A short chat that arrives bubble by bubble, with an optional big line after it.
+
+**Use:** A hook or a problem told as a conversation: the ask, the painful reply, the turn. Two to four messages, a few words each. Written by you as an illustration or taken from the user's own words, never put in a real person's or company's mouth.
+
+Example params: `{"contact":"Video agency","messages":[{"from":"me","text":"Can we get a launch video?"},{"from":"them","text":"Sure. Three weeks."},{"from":"me","text":"We launch Friday."}],"headline":"Or **just ask**"}`
+
+### `comment-reply`
+
+A doubtful comment pops in, then the answer lands in huge type.
+
+**Use:** Opens on an objection, so the viewer wants to see it answered. Write the comment as an illustration from 'a viewer' or a made up handle, or use a real one the user gave you with permission.
+
+Example params: `{"comment":"no way one prompt made this","answer":"**Watch** this"}`
+
+### `search-hook`
+
+A search bar types the viewer's own question, then suggestions drop in.
+
+**Use:** An opening that names what the viewer is looking for in their words. A query of 3 to 8 words and up to three suggestions, the last one the answer.
+
+Example params: `{"query":"how to make a video for free","suggestions":["without editing skills","without a camera","by asking your AI agent"]}`
 
 ## trailer
 
@@ -415,6 +467,14 @@ A title in big type, with one character beside it who reacts to it.
 **Use:** The first shot, or the last: the title, the tag line, the sign off.
 
 Example params: `{"title":"Please insert coffee","character":{"character":"bix","expression":"happy"}}`
+
+### `reaction-shot`
+
+A character takes in a pile of notifications and reacts.
+
+**Use:** The problem with a face on it. The character starts neutral and changes expression as the pile grows; one gesture at the end (facepalm, recoil) is the punchline.
+
+Example params: `{"character":"mo","notifications":[{"app":"Calendar","title":"Launch is tomorrow","icon":"calendar"},{"app":"Boss","title":"Where is the video?","icon":"message-circle"}]}`
 
 ## invitation
 

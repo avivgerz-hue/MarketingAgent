@@ -57,6 +57,26 @@ export function L(wide: Box, tall?: Box, square?: Box, o: PlaceOptions = {}): La
   return out;
 }
 
+/**
+ * Where a piece goes. In 9:16 it sits in the social frame above the caption rows. A film that burns
+ * in no captions gets the wider, taller stage that the platforms still leave clear (columns 2 to 10
+ * and rows 3 to 9 of the whole frame, x 90 to 900 and y 320 to 1440 at 1080 by 1920), so type is
+ * larger and sits nearer the middle of the phone.
+ */
+export function place(
+  scene: { captions?: boolean | undefined },
+  wide: Box,
+  tall: Box,
+  stage: [row: number, rows: number],
+  options: PlaceOptions & { square?: Box } = {},
+): Layout {
+  const { square, ...rest } = options;
+  const layout = L(wide, tall, square, { ...rest, social: true });
+  if (scene.captions !== false) return layout;
+  const [row, rows] = stage;
+  return { ...layout, at: { ...layout.at, "9:16": { box: box(2, 9, row, rows), frame: "full" } } };
+}
+
 /** An entrance with the pack's own signature move, from a time. */
 export const enter = (at: LocalTime, extra: Partial<Animation> = {}): Animation => ({
   preset: "auto",

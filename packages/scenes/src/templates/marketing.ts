@@ -12,6 +12,7 @@ import {
   type LocalTime,
   layer,
   localTime,
+  place,
   ToneParam,
   text,
   timeOf,
@@ -828,7 +829,7 @@ const ctaEndCard = defineTemplate({
     url: "orbit.app",
     tone: "accent",
   },
-  expand(p) {
+  expand(p, scene) {
     const ink = inkOn(p.tone);
     const solid = p.tone === "accent" || p.tone === "accent2" || p.tone === "ink";
     const layers = [
@@ -841,9 +842,9 @@ const ctaEndCard = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 3,
-        layout: L(box(2, 10, 2, 4), box(1, 12, 2, 3), box(1, 12, 3, 3), {
+        layout: place(scene, box(2, 10, 2, 4), box(1, 12, 2, 3), [3, 3], {
           valign: "end",
-          social: true,
+          square: box(1, 12, 3, 3),
         }),
         in: enter(0),
       }),
@@ -852,8 +853,8 @@ const ctaEndCard = defineTemplate({
         "shape",
         { kind: "rect", fill: solid ? "ground" : "accent", radius: 0.5 },
         {
-          layout: L(box(4, 6, 7, 2), box(2, 10, 5, 2), box(2, 10, 7, 2), {
-            social: true,
+          layout: place(scene, box(4, 6, 7, 2), box(2, 10, 6, 2), [7, 1], {
+            square: box(2, 10, 7, 2),
             align: "center",
             valign: "center",
           }),
@@ -874,8 +875,8 @@ const ctaEndCard = defineTemplate({
         align: "center",
         fit: "fill",
         maxLines: 1,
-        layout: L(box(4, 6, 7, 2), box(2, 10, 5, 2), box(2, 10, 7, 2), {
-          social: true,
+        layout: place(scene, box(4, 6, 7, 2), box(2, 10, 6, 2), [7, 1], {
+          square: box(2, 10, 7, 2),
           align: "center",
           valign: "center",
           overlap: true,
@@ -892,9 +893,9 @@ const ctaEndCard = defineTemplate({
           align: "center",
           fit: "fill",
           maxLines: 1,
-          layout: L(box(3, 8, 9, 2), box(1, 12, 7, 2), box(1, 12, 9, 2), {
+          layout: place(scene, box(3, 8, 9, 2), box(1, 12, 8, 2), [8, 1], {
+            square: box(1, 12, 9, 2),
             valign: "center",
-            social: true,
           }),
           in: enter(1.0),
         }),
@@ -907,9 +908,9 @@ const ctaEndCard = defineTemplate({
           color: ink.muted,
           align: "center",
           maxLines: 2,
-          layout: L(box(3, 8, 11, 1), box(1, 12, 9, 1), box(1, 12, 11, 1), {
+          layout: place(scene, box(3, 8, 11, 1), box(1, 12, 9, 1), [9, 1], {
+            square: box(1, 12, 11, 1),
             valign: "center",
-            social: true,
           }),
           in: enter(1.3),
         }),
