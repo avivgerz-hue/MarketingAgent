@@ -38,6 +38,16 @@ const input = (pack: StylePack, extra = {}) => ({
 });
 
 describe("finishing graph", () => {
+  it("screens light in RGB, never on YUV color planes", () => {
+    const g = buildFinishGraph(input(loadStylePack("cinematic-dark")))?.graph ?? "";
+    expect(g.indexOf("format=gbrp")).toBeGreaterThanOrEqual(0);
+    expect(g.indexOf("format=gbrp")).toBeLessThan(g.indexOf("blend=all_mode=screen"));
+    expect(g.lastIndexOf("blend=all_mode=screen")).toBeLessThan(g.indexOf("format=yuv444p"));
+    expect(g).not.toContain("format=rgb24");
+    const swiss = buildFinishGraph(input(loadStylePack("swiss-minimal")))?.graph ?? "";
+    expect(swiss).not.toContain("format=gbrp");
+  });
+
   it("turns on exactly what the pack asks for, in the right order", () => {
     const cinematic = buildFinishGraph(input(loadStylePack("cinematic-dark")));
     expect(cinematic?.stages.map((s) => s.split(" ")[0])).toEqual([

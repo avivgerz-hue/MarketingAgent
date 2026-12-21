@@ -68,6 +68,11 @@ export function buildFinishGraph(input: FinishInput): FinishGraph | undefined {
     label = out;
   };
 
+  // Bloom, flare and leaks screen light over the picture, which only means anything in RGB: on
+  // YUV frames the two color planes get screened too and every dark turns purple.
+  const screens = fin.bloom > 0 || fin.flare > 0 || fin.leaks > 0;
+  if (screens) step("format=gbrp");
+
   // 1. Color grade, mixed with the original by `grade`.
   const lut = gradePath(pack);
   if (lut && fin.grade > 0) {
@@ -175,7 +180,7 @@ export function buildFinishGraph(input: FinishInput): FinishGraph | undefined {
     );
     const level = `(${main}+${second})`;
     chain.push(
-      `color=c=black:s=${w}x${h}:r=${fps},format=rgb24,geq=r='${f(lr / 255)}*255*${level}':g='${f(lg / 255)}*210*${level}':b='${f(lb / 255)}*160*${level}',scale=${width}:${height}:flags=bicubic[${leak}]`,
+      `color=c=black:s=${w}x${h}:r=${fps},format=gbrp,geq=r='${f(lr / 255)}*255*${level}':g='${f(lg / 255)}*210*${level}':b='${f(lb / 255)}*160*${level}',scale=${width}:${height}:flags=bicubic[${leak}]`,
     );
     chain.push(
       `[${label}][${leak}]blend=all_mode=screen:all_opacity=${f(Math.min(0.6, fin.leaks * 0.55))}:shortest=1[${out}]`,
@@ -183,6 +188,9 @@ export function buildFinishGraph(input: FinishInput): FinishGraph | undefined {
     label = out;
     stages.push(`light leaks ${f(fin.leaks * 100, 0)}%`);
   }
+
+  // Back to luma and color planes: the grain below is luma only.
+  if (screens) step("format=yuv444p");
 
   // 4. Vignette. A larger lens angle darkens the corners more (FFmpeg's falloff is cos(angle)^4).
   if (fin.vignette > 0) {
