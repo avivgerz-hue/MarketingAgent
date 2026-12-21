@@ -61,6 +61,10 @@ const MEDIA: ReadonlySet<string> = new Set([
 /** Starts closer than this are "together" (the critic's focal-conflict window). */
 const TOGETHER = 0.1;
 const ACCENT_DURATION = 0.45;
+/** A line that stands longer than this after landing gets its accent in the middle of the wait. */
+const LONG_HOLD = 3;
+const LETTER = /[\p{L}\p{N}]/u;
+
 /** The most accent words a beat may lift: more than three and nothing stands out. */
 const ACCENT_MAX_WORDS = 3;
 /** Breath: seconds of stillness before the first swell, between swells, kept free at the end, and the length of one. */
@@ -92,7 +96,10 @@ export function accentWords(text: string): { only: number[]; total: number } {
   const words = tokenize(runs).flat();
   const only: number[] = [];
   words.forEach((word, i) => {
-    if (word.emphasis) only.push(i);
+    // Punctuation that touches a marked word ("**week**,") does not unmark it.
+    const chars = Array.from(word.text);
+    const unmarked = chars.some((ch, j) => LETTER.test(ch) && !word.flags[j]);
+    if (!unmarked && word.flags.some(Boolean)) only.push(i);
   });
   return { only, total: words.length };
 }
@@ -163,9 +170,14 @@ export function applyTechniques(input: TechniqueInput): Map<string, TechniqueHin
       const followed = out.get(layer.id)?.follow;
       const shift = followed ? followed.at - plan.in.at : 0;
       const landed = finish(layer.id, plan.in) + shift;
-      const at =
-        Math.round((landed + Math.min(0.25, input.style.motion.hold.beat * 0.5)) * 1000) / 1000;
       const until = plan.out ? plan.out.at : input.duration;
+      // A short hold takes the accent as soon as the line lands. A long one saves it, so it arrives
+      // as a second beat while the line would otherwise just sit there.
+      const wait =
+        until - landed > LONG_HOLD
+          ? (until - landed) * 0.4
+          : Math.min(0.25, input.style.motion.hold.beat * 0.5);
+      const at = Math.round((landed + wait) * 1000) / 1000;
       if (at + ACCENT_DURATION + 0.3 > until) continue;
       hint(layer.id).accent = { at, duration: ACCENT_DURATION, only, scale: t.accentBeat };
     }

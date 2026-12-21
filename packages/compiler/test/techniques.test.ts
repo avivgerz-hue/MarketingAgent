@@ -85,8 +85,27 @@ describe("R1 techniques", () => {
     ).toBe(false);
   });
 
+  it("a line that stands a long time gets its accent in the middle of the wait", () => {
+    const layers = [title("h", "Find the **slow** part", 0.2, 3)];
+    const accentAt = (duration: number) => {
+      const video = film(layers, "playful-cartoon");
+      (video.scenes[0] as { duration: number }).duration = duration;
+      return scene(video)
+        ?.layers.find((l) => l.id === "h")
+        ?.animations.find((a) => a.preset === "highlight")?.at as number;
+    };
+    const short = accentAt(3);
+    const long = accentAt(6);
+    expect(short).toBeLessThan(1.5);
+    expect(long).toBeGreaterThan(short + 1.5);
+    expect(long).toBeLessThan(4);
+  });
+
   it("finds the accent words the way the renderer counts them", () => {
     expect(accentWords("Find the **slow part** now")).toEqual({ only: [2, 3], total: 5 });
+    // Punctuation against a marked word does not unmark it; a half marked word stays unmarked.
+    expect(accentWords("Plan the **week**, not the **day**.")).toEqual({ only: [2, 5], total: 6 });
+    expect(accentWords("It is **un**true")).toEqual({ only: [], total: 3 });
     expect(accentWords("No accent")).toEqual({ only: [], total: 2 });
     expect(accentWords("Broken **marker")).toEqual({ only: [], total: 0 });
   });
