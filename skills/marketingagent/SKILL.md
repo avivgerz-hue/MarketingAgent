@@ -173,6 +173,7 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | When | Read |
 | --- | --- |
 | Deciding the idea, writing the words, choosing by looking | `references/director.md` |
+| Marketing: positioning, hooks, launch, social, ad creative, copy editing (short playbooks, load only the one you need) | `references/marketing/<name>.md` |
 | Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough, trailer, comedy, invitation) |
 | Building scenes (3D `scene3d`, `character`, `hand`, `party` are in components) | `references/templates.md`, `video-json.md`, `components.md`, `layout.md`, `animation.md` |
 | Real app screenshots, a capture, a repository, a brand, a logo | `references/app-demo.md`, `references/real-material.md` |

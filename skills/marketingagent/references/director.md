@@ -54,6 +54,11 @@ guess, and the brief still wins over the file. `concepts` prints the promise, ca
 list to write toward, and `concepts --check` fails a concept that says an avoided word (`context-avoid`).
 After a film is posted, add what happened with `context learn`; read the learnings before the next film.
 
+The marketing playbooks sit beside this file in `references/marketing/`: read `positioning.md` before writing
+concepts, `hooks.md` before the hook, `copy-editing.md` before `concepts --check`, and `launch.md`,
+`social.md` or `ad-creative.md` when the user asks where and how to post. They are advice; the linter and
+the context file are what is enforced.
+
 ## 2. Concepts: three genuinely different films
 
 `concepts` writes `concepts.json` with the structure already filled from the genre playbook: the

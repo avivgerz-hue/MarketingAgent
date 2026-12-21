@@ -520,3 +520,10 @@ proof, tone, platforms, cta, avoid, learnings), found from the film folder or an
 prints the promise and call to action to write toward, and `concepts --check` fails a concept that says an
 avoided word (`context-avoid`). Code: `packages/project/src/marketing-context.ts`. No text was adapted from
 other projects, so `THIRD_PARTY_NOTICES.md` has no new row. Next: step 3, the marketing playbooks.
+
+## Ecosystem plan, step 3: marketing playbooks (done)
+
+Six short playbooks in `skills/marketingagent/references/marketing/` (positioning, hooks, launch, social,
+ad-creative, copy-editing), listed in SKILL.md and director.md. Original text, each crediting what it was
+informed by; nothing copied, so no new notices row. Every command and limit they cite exists today.
+Next: step 4, the `launch` command that writes the posts, thumbnail and caption kit.
