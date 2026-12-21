@@ -6,6 +6,8 @@ The short list is in `SKILL.md`. This is all of them, with the options that matt
 marketingagent context init ["<product>"] [--force]   # marketing-context.json
 marketingagent context show | check | learn "<note>"
 marketingagent intake "<brief>"
+marketingagent research "<topic>" [--sources hackernews,github,reddit] [--limit 20] [--paste file.txt] [--out research.json]
+marketingagent research --list
 marketingagent goal init "<what it counts>" --target <n> --by <date>   # one number, a date, and the bets
 marketingagent goal show | next | check | set <count>
 marketingagent goal bet add|start|end ...

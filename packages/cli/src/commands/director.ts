@@ -19,6 +19,7 @@ import {
   addLearning,
   applyVariant,
   BET_RESULTS,
+  buildResearch,
   CHANNELS,
   CONTEXT_FILE,
   type Concept,
@@ -44,16 +45,20 @@ import {
   newGoal,
   nextActions,
   ProjectError,
+  parsePasted,
   progress,
   readConcepts,
   readContext,
   readGoal,
   readLaunch,
+  readSources,
   recordCount,
   renderBoard,
   renderVariants,
+  researchSummary,
   retimeToVoice,
   type Services,
+  SOURCES,
   scaffoldConcepts,
   scaffoldLaunch,
   startBet,
@@ -861,5 +866,86 @@ export const goalCommand: Command = {
       throw new UsageError("goal bet takes add, start or end.");
     }
     throw new UsageError(`Unknown goal command "${sub}". Use init, show, set, next, bet or check.`);
+  },
+};
+
+export const researchCommand: Command = {
+  name: "research",
+  summary:
+    "What people say and share about a topic, from public sources (Hacker News, GitHub, Reddit) and from posts you paste (X, LinkedIn, Instagram, anywhere). Read only, no keys, no logins. Opt in: it is the one command that sends your search words to other sites.",
+  usage: `${PRODUCT.cli} research "<topic>" [--sources hackernews,github,reddit] [--limit 20] [--paste <file>] [--out research.json] | research --list [--json]`,
+  positionals: [0, 1],
+  options: {
+    json: JSON_OPTION,
+    sources: {
+      type: "string",
+      value: "<ids>",
+      description: "Comma separated. Default: hackernews,github,reddit.",
+    },
+    limit: { type: "string", value: "<n>", description: "Items per source, 5 to 50. Default 20." },
+    paste: {
+      type: "string",
+      value: "<file>",
+      description:
+        "A text file of posts you copied: one per blank line separated block. Nothing is sent anywhere.",
+    },
+    out: { type: "string", value: "<file>", description: "Where to write. Default research.json." },
+    list: { type: "boolean", description: "List the sources and which site each one contacts." },
+    today: { type: "string", value: "<date>", description: "Stamp the file with this date." },
+  },
+  async run(args, io): Promise<CommandResult> {
+    if (boolOption(args, "list"))
+      return {
+        ok: true,
+        data: { sources: SOURCES },
+        text: [
+          ...SOURCES.map((x) => `${x.id.padEnd(11)} ${x.host.padEnd(18)} ${x.note}`),
+          "--paste <file>: posts you copied from anywhere (X, LinkedIn, Instagram); nothing is sent.",
+        ].join("\n"),
+      };
+    const topic = args.positionals[0];
+    const pasteFile = stringOption(args, "paste");
+    if (!topic && !pasteFile)
+      throw new UsageError(
+        `research needs a topic or --paste: ${PRODUCT.cli} research "habit tracker app"`,
+      );
+    const date = todayOf(args);
+    const limit = Math.max(5, Math.min(50, numberOption(args, "limit") ?? 20));
+    let items: ReturnType<typeof parsePasted> = [];
+    let reports: Awaited<ReturnType<typeof readSources>>["reports"] = [];
+    if (pasteFile) {
+      items = parsePasted(await readFile(resolve(io.cwd, pasteFile), "utf8"));
+      if (items.length === 0) throw new UsageError(`${pasteFile} has no posts in it.`);
+      reports.push({ source: "pasted", ok: true, count: items.length });
+    }
+    if (topic) {
+      const ids = (stringOption(args, "sources") ?? "hackernews,github,reddit")
+        .split(",")
+        .map((x) => x.trim())
+        .filter(Boolean);
+      const got = await readSources(topic, ids, limit, async (url, headers) => {
+        const res = await fetch(url, { headers, signal: AbortSignal.timeout(15_000) });
+        return { status: res.status, json: () => res.json() as Promise<unknown> };
+      });
+      items.push(...got.items);
+      reports = [...reports, ...got.reports];
+    }
+    const doc = buildResearch(topic ?? "pasted posts", date, items, reports);
+    const out = resolve(io.cwd, stringOption(args, "out") ?? "research.json");
+    await writeFile(out, `${JSON.stringify(doc, null, 2)}\n`);
+    const failed = reports.filter((r) => !r.ok).length;
+    return {
+      ok: items.length > 0,
+      data: { out, doc },
+      text: `${researchSummary(doc)}\n${out}`,
+      ...(items.length === 0
+        ? {
+            error: {
+              code: "research-empty",
+              message: failed ? "Every source failed; see the lines above." : "Nothing found.",
+            },
+          }
+        : {}),
+    };
   },
 };

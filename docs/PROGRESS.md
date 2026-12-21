@@ -558,3 +558,14 @@ this week (count, close old bets, plan, start at most two, or wait). Pure logic 
 `packages/project/src/goal.ts`, tests in `packages/project/test/goal.test.ts`. Agent Reach is dropped by
 the owner's decision. Next: our own public-source reader (`research`), then a real run on this repo's own goal.
 
+## Goal agent, step 2: the research reader (done, partly verified live)
+
+`marketingagent research "<topic>"` reads Hacker News (Algolia), GitHub and Reddit public search through an
+injected fetcher, and `--paste file.txt` brings in posts copied from X, LinkedIn or Instagram without any
+login. It writes `research.json` and says what did best, the words and openings that recur, and how small the
+sample is. Code: `packages/project/src/research.ts`, tests with fake responses. **Live check:** GitHub was run
+for real (15 repositories). Hacker News and Reddit could not be reached from the build sandbox (hosts not
+allowed, and the request to allow them was refused), so those two parsers are tested only against responses
+shaped like the documented ones; the first real run on a normal machine is the check. Reddit may refuse
+anonymous reads; the command reports that and does not try to get around it.
+

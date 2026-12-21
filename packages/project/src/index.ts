@@ -28,6 +28,7 @@ export * from "./render.js";
 export * from "./repo.js";
 export * from "./repo-film.js";
 export * from "./repo-scan.js";
+export * from "./research.js";
 export * from "./screens.js";
 export * from "./storyboard.js";
 export * from "./style-add.js";

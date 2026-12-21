@@ -23,14 +23,18 @@ bets that move it, make the films and posts for them, and learn from what happen
 - A bet without a reason or a metric is not a bet (`goal check` refuses it).
 - Never state a result you were not given. A note needs the real numbers.
 - "Behind" is only called after a week of data. Before that the answer is to wait, not to add bets.
-- If research is possible (a tool the owner has installed, or pages the owner pastes), use it to find what the
-  audience asks for and what competitors do. If not, say that the reasons are from the context file only.
+- Research before planning bets: `marketingagent research "<the audience's problem or the product category>"`
+  reads Hacker News, GitHub and Reddit (public, no keys). For X, LinkedIn or Instagram, ask the owner to copy a
+  few posts they see into a text file and run `research --paste file.txt`; never log in as the owner. Read
+  `research.json`: what did best, the words and openings that recur. It is a sample, not proof: say how many
+  items it rests on, and turn each pattern into a bet to test, not a fact. If a source failed, say so.
 - Posting, paying and logging in to anything are the owner's. Offer the draft; do not send it.
 
 ## Commands
 
 ```bash
 marketingagent goal init "customers" --target 100 --by 2027-03-31 [--now 0]
+marketingagent research "<topic>" [--sources hackernews,github,reddit] [--paste file.txt]
 marketingagent goal show | next | check
 marketingagent goal set <count>
 marketingagent goal bet add "<what>" --why "<reason>" --metric "<number>"

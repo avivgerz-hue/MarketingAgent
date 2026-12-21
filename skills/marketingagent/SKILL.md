@@ -77,7 +77,8 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 **Goals** (when the owner wants a result, not just a film: "get 100 customers"; `references/goal.md`)
 `marketingagent goal init "<what it counts>" --target <n> --by <date>`, then every week `goal next` and do what it says:
 record the count, judge old bets, plan at most three (each with a reason and a metric), run at most two. The owner
-posts; you prepare drafts. Results go back into the context learnings.
+posts; you prepare drafts. Before planning bets run `marketingagent research "<topic>"` (public sources, no keys; posts from X or
+LinkedIn come in only if the owner pastes them with `--paste`; the search words are sent to those sites, so tell the owner). Results go back into the context learnings.
 
 **Launch** (after the film is rendered; `references/marketing/launch.md`, `social.md`)
 1. `marketingagent launch "<product>" --for x,hackernews,"any place" --link <url>` writes `launch.json`: for each
