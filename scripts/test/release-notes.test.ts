@@ -18,7 +18,7 @@ describe("release notes", () => {
   });
   it("works as a command against the real changelog", () => {
     const root = fileURLToPath(new URL("../..", import.meta.url));
-    const out = spawnSync("node", ["scripts/release-notes.mjs", "v1.0.0-rc1"], {
+    const out = spawnSync("node", ["scripts/release-notes.mjs", "v1.0.0"], {
       cwd: root,
       encoding: "utf8",
     });

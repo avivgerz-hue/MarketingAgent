@@ -1,6 +1,8 @@
 # MarketingAgent
 
-**Your AI coding agent can now make real animated videos. One line in, a film out. Free, offline, no API keys.**
+**Turn one prompt into a finished film. Free. No API key. No GPU.**
+
+Your AI coding agent becomes a motion designer: it writes the scenes, the voice, the music and the sound, renders on your own machine and checks its own work.
 
 https://github.com/user-attachments/assets/4d32758c-3cb4-475a-ade1-ae60334f3f35
 
@@ -44,6 +46,20 @@ Playful Cartoon, Retro Synthwave, Soft Gradient SaaS, Terminal Code, Whiteboard 
 
 Sound (voice, music, sound effects, captions) needs one model download, about 350 MB:
 `marketingagent doctor --audio --install-models`. A silent film needs nothing extra.
+
+## More than films: it helps you get them seen
+
+The same skill knows your product and your goal. Tell it once, and it writes the posts, checks them and plans the next step.
+
+```bash
+marketingagent context init          # who it is for, the promise, the proof, the words to avoid
+marketingagent launch "My product" --for hackernews,x,reddit   # a post for each place, with checks
+marketingagent goal init "customers" --target 100 --by 2027-06-30   # any number you can count
+marketingagent goal next             # what to do this week, and what you learned last week
+marketingagent research "habit tracker"   # what is working right now, from public sources
+```
+
+It never posts for you and never logs in to a platform. You read it, you send it.
 
 ## Edits are patches
 

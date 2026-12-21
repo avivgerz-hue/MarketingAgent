@@ -5,8 +5,12 @@ Release notes for a tag are this file's section for that version (`node scripts/
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
 ### Added
 
+- Marketing for any product: `context` (one `marketing-context.json` that intake and concepts read), `launch` (a post for any place, with checks, for 14 known places and any other you name), `goal` (any measurable goal, with bets, lessons and a next step command) and `research` (what is working, from Hacker News, GitHub and Reddit, plus posts you paste from X, LinkedIn or Instagram). Nothing posts for you and nothing logs in to a platform.
+- Six marketing playbooks (positioning, hooks, launch, social, ad creative, copy editing), a motion direction guide and `THIRD_PARTY_NOTICES.md`.
 - `marketingagent edit "<request>"`: plain requests ("make it punchier", "switch to retro synthwave and make it vertical", "shorter by 5 seconds", "new CTA") that change only what was asked, with a change guard that proves unchanged scenes keep their pictures.
 - Versions of `video.json`: `versions`, `diff` (fields, scenes and a side by side sheet), `restore`.
 - `install-skill` for Claude Code, Codex, Cursor, Gemini CLI and OpenCode, one-line installers for macOS, Linux and Windows, and `doctor --fix`.
