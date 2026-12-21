@@ -26,3 +26,4 @@ These were read to learn how others structure the work. No text or code from the
 - nexu-io/html-video (Apache 2.0), charlie947/motion-graphics-skills (MIT, Copyright 2026 Charlie Hills),
   Melvynx/video-agent-skills (MIT, Copyright 2026 Melvyn Malherbe), artemnovitckii/claude-animation-skills (MIT,
   Copyright 2026 Artem Novitckii): read in the second pass. No text or code copied.
+- Panniantong/Agent-Reach (MIT, Copyright 2025 Agent Eyes): read for the goal agent plan. Not bundled; an optional tool the user installs.

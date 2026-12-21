@@ -152,3 +152,59 @@ A. `copy-chrome` rule with a museum film, tests and a row in `critique.md` (abou
 B. `marketingagent article <url>` to read a page into a brief.
 C. A `milestone` template and genre, for "we hit N" films.
 D. A measured loop for GIF and cover exports.
+
+## Agent Reach and the goal agent (research)
+
+### Agent Reach (Panniantong/Agent-Reach)
+
+Read from a shallow clone. MIT licensed (Copyright 2025 Agent Eyes), 122k stars, updated the day it was read.
+It is a command line tool (`agent-reach <channel> <action>`) that installs and tests the tools an agent needs to
+read platforms it cannot reach alone, then gives one interface to all of them.
+
+| Fact | Detail |
+| --- | --- |
+| Channels | github, youtube, web, v2ex, bilibili work with nothing; reddit, linkedin, xiaohongshu, xueqiu, boss, xiaoyuzhou are optional; twitter (X), facebook, instagram are **experimental** and "can break at any time" |
+| Read only | It searches and reads. It never posts, comments, likes or sends |
+| Logins | Some channels need you logged in. It copies that site's login from your own Chrome into its own browser profile (`~/.agent-reach`). It never asks for a password. Its own advice: use a secondary account, because platforms may restrict accounts used for automation |
+| Cost | Free. Speech to text for video needs your own Groq or OpenAI key, which is optional |
+| Built on | OpenCLI (jackwener/opencli), CloakBrowser (CloakHQ/CloakBrowser, a stealth browser), yt-dlp. I could not read the last two from this session, so **their licenses are unverified** |
+| Warning in its README | The PyPI package called `agent-reach` is not this project. Install from the GitHub URL |
+
+What this means for us:
+
+1. **Do not bundle or vendor it.** Its install pulls a stealth browser and tools whose licenses I have not
+   verified, and it reuses your browser logins. That conflicts with our rule that every dependency is permissive
+   and recorded. It stays a separate tool the user installs on purpose.
+2. **Integrate at the edge.** Our `research` step would call `agent-reach` if it is on the PATH and say plainly
+   when it is not. Authoring time only, opt in, read only: the same rule as `capture` and `repo`.
+3. **Two risks to say out loud.** X, Facebook and Instagram are experimental and may break. Reading with a logged
+   in account can get that account limited, so use a spare account. Neither is our code, so we warn and never hide it.
+4. **What it gives the goal agent:** what is trending on Reddit, YouTube, X and GitHub in the user's niche, what
+   competitors post and how people talk about the problem. That is the research half of "find what works".
+
+### Goal agents on GitHub
+
+I searched three ways (autonomous marketing, growth agents, "first customers"). Nothing mature and permissive
+came up. The one real hit is melgarafael/growthOS (MIT, 69 stars): nine agents and twenty skills behind one
+`/grow` command. It is small and I have not read it. Conclusion: build our own, and keep it small.
+
+### Proposed design for the goal agent (not built)
+
+A goal is a file, `goal.json`, next to `marketing-context.json`:
+
+- `target`: a number and what it counts ("100 customers", "1,000 users"), a deadline, today's count.
+- `loop`: research (Agent Reach if present), decide one bet, make the film and the launch kit, hand the drafts to
+  the owner, record the result in `learnings`, repeat.
+- `bets`: a ranked list with a reason, a metric to watch and a result once known.
+
+New commands, each with `--json` like the rest: `goal init`, `goal show`, `goal next` (what to do this week and why),
+`goal log` (record a result), and `research "<topic>"` (wraps Agent Reach when installed). **It never posts for the owner and never
+touches a paid API.** The video quality does not depend on any of it: it is the engine we already have.
+
+### Order of work (proposed)
+
+1. `goal.json` and the `goal` commands, with tests (no network, no Agent Reach needed).
+2. `research`, calling Agent Reach if present and degrading to a clear message if not.
+3. A `growth` reference for the agent: how to pick a bet, how to read results, the weekly loop.
+4. A real run on this repo's own goal (the next 1,000 stars), end to end, ending in a film and a launch kit.
+
