@@ -1,0 +1,390 @@
+{
+ "version": 2,
+ "words": [
+  {
+   "text": "The",
+   "start": 0.2,
+   "end": 0.45,
+   "line": "hook",
+   "index": 0
+  },
+  {
+   "text": "app",
+   "start": 0.45,
+   "end": 0.81,
+   "line": "hook",
+   "index": 1
+  },
+  {
+   "text": "made",
+   "start": 0.81,
+   "end": 1.11,
+   "line": "hook",
+   "index": 2
+  },
+  {
+   "text": "this",
+   "start": 1.11,
+   "end": 1.28,
+   "line": "hook",
+   "index": 3
+  },
+  {
+   "text": "ad.",
+   "start": 1.28,
+   "end": 1.82,
+   "line": "hook",
+   "index": 4
+  },
+  {
+   "text": "One",
+   "start": 2.1707,
+   "end": 2.4007,
+   "line": "prompt",
+   "index": 0
+  },
+  {
+   "text": "command.",
+   "start": 2.4007,
+   "end": 2.9207,
+   "line": "prompt",
+   "index": 1
+  },
+  {
+   "text": "Your",
+   "start": 3.2907,
+   "end": 3.4807,
+   "line": "prompt",
+   "index": 2
+  },
+  {
+   "text": "agent",
+   "start": 3.4807,
+   "end": 3.9207,
+   "line": "prompt",
+   "index": 3
+  },
+  {
+   "text": "reads",
+   "start": 3.9207,
+   "end": 4.1807,
+   "line": "prompt",
+   "index": 4
+  },
+  {
+   "text": "the",
+   "start": 4.1807,
+   "end": 4.2607,
+   "line": "prompt",
+   "index": 5
+  },
+  {
+   "text": "repo,",
+   "start": 4.2607,
+   "end": 4.8107,
+   "line": "prompt",
+   "index": 6
+  },
+  {
+   "text": "and",
+   "start": 4.8807,
+   "end": 5.0307,
+   "line": "prompt",
+   "index": 7
+  },
+  {
+   "text": "writes",
+   "start": 5.0307,
+   "end": 5.3307,
+   "line": "prompt",
+   "index": 8
+  },
+  {
+   "text": "the",
+   "start": 5.3307,
+   "end": 5.4307,
+   "line": "prompt",
+   "index": 9
+  },
+  {
+   "text": "film.",
+   "start": 5.4307,
+   "end": 5.9507,
+   "line": "prompt",
+   "index": 10
+  },
+  {
+   "text": "Twelve",
+   "start": 6.1507,
+   "end": 6.5807,
+   "line": "wall",
+   "index": 0
+  },
+  {
+   "text": "styles.",
+   "start": 6.5807,
+   "end": 7.1907,
+   "line": "wall",
+   "index": 1
+  },
+  {
+   "text": "Eleven",
+   "start": 7.4107,
+   "end": 7.8907,
+   "line": "wall",
+   "index": 2
+  },
+  {
+   "text": "genres.",
+   "start": 7.8907,
+   "end": 8.5007,
+   "line": "wall",
+   "index": 3
+  },
+  {
+   "text": "Real",
+   "start": 8.7807,
+   "end": 9.0807,
+   "line": "wall",
+   "index": 4
+  },
+  {
+   "text": "frames,",
+   "start": 9.0807,
+   "end": 9.6007,
+   "line": "wall",
+   "index": 5
+  },
+  {
+   "text": "not",
+   "start": 9.7307,
+   "end": 9.9807,
+   "line": "wall",
+   "index": 6
+  },
+  {
+   "text": "stock.",
+   "start": 9.9807,
+   "end": 10.6007,
+   "line": "wall",
+   "index": 7
+  },
+  {
+   "text": "Voice,",
+   "start": 10.9407,
+   "end": 11.4007,
+   "line": "stats",
+   "index": 0
+  },
+  {
+   "text": "music",
+   "start": 11.5107,
+   "end": 12.0107,
+   "line": "stats",
+   "index": 1
+  },
+  {
+   "text": "and",
+   "start": 12.0107,
+   "end": 12.3207,
+   "line": "stats",
+   "index": 2
+  },
+  {
+   "text": "sound",
+   "start": 12.3207,
+   "end": 12.6107,
+   "line": "stats",
+   "index": 3
+  },
+  {
+   "text": "effects.",
+   "start": 12.6107,
+   "end": 13.0707,
+   "line": "stats",
+   "index": 4
+  },
+  {
+   "text": "All",
+   "start": 13.2807,
+   "end": 13.5407,
+   "line": "stats",
+   "index": 5
+  },
+  {
+   "text": "free.",
+   "start": 13.5407,
+   "end": 14.1607,
+   "line": "stats",
+   "index": 6
+  },
+  {
+   "text": "Then",
+   "start": 14.4507,
+   "end": 14.9107,
+   "line": "score",
+   "index": 0
+  },
+  {
+   "text": "it",
+   "start": 14.9107,
+   "end": 15.0107,
+   "line": "score",
+   "index": 1
+  },
+  {
+   "text": "judges",
+   "start": 15.0107,
+   "end": 15.4407,
+   "line": "score",
+   "index": 2
+  },
+  {
+   "text": "its",
+   "start": 15.4407,
+   "end": 15.6107,
+   "line": "score",
+   "index": 3
+  },
+  {
+   "text": "own",
+   "start": 15.6107,
+   "end": 15.9107,
+   "line": "score",
+   "index": 4
+  },
+  {
+   "text": "work.",
+   "start": 15.9107,
+   "end": 16.3507,
+   "line": "score",
+   "index": 5
+  },
+  {
+   "text": "Zero",
+   "start": 16.6607,
+   "end": 17.1607,
+   "line": "score",
+   "index": 6
+  },
+  {
+   "text": "errors.",
+   "start": 17.1607,
+   "end": 17.6607,
+   "line": "score",
+   "index": 7
+  },
+  {
+   "text": "MarketingAgent.",
+   "start": 18.1307,
+   "end": 19.0107,
+   "line": "cta",
+   "index": 0
+  },
+  {
+   "text": "Ask",
+   "start": 19.3407,
+   "end": 19.6407,
+   "line": "cta",
+   "index": 1
+  },
+  {
+   "text": "your",
+   "start": 19.6407,
+   "end": 19.8707,
+   "line": "cta",
+   "index": 2
+  },
+  {
+   "text": "agent",
+   "start": 19.8707,
+   "end": 20.1807,
+   "line": "cta",
+   "index": 3
+  },
+  {
+   "text": "for",
+   "start": 20.1807,
+   "end": 20.3107,
+   "line": "cta",
+   "index": 4
+  },
+  {
+   "text": "the",
+   "start": 20.3107,
+   "end": 20.4207,
+   "line": "cta",
+   "index": 5
+  },
+  {
+   "text": "film.",
+   "start": 20.4207,
+   "end": 20.8807,
+   "line": "cta",
+   "index": 6
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The app made this ad.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "start": 0.2,
+   "end": 1.8207,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "prompt",
+   "text": "One command. Your agent reads the repo, and writes the film.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "start": 2.0207,
+   "end": 5.9507,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "wall",
+   "text": "Twelve styles. Eleven genres. Real frames, not stock.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "start": 6.1507,
+   "end": 10.6007,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "stats",
+   "text": "Voice, music and sound effects. All free.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "start": 10.8007,
+   "end": 14.1607,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "score",
+   "text": "Then it judges its own work. Zero errors.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "start": 14.3607,
+   "end": 17.8107,
+   "cached": false,
+   "unknownWords": []
+  },
+  {
+   "id": "cta",
+   "text": "MarketingAgent. Ask your agent for the film.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "start": 18.0107,
+   "end": 21.0597,
+   "cached": false,
+   "unknownWords": []
+  }
+ ],
+ "phonemes": []
+}

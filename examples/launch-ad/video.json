@@ -19,7 +19,7 @@
   "scenes": [
     {
       "id": "hook",
-      "duration": 4.1667,
+      "duration": 1.6877,
       "template": "scale-punch",
       "params": {
         "words": [
@@ -37,23 +37,20 @@
       },
       "choreography": {
         "breath": false
-      }
+      },
+      "start": 0
     },
     {
       "id": "prompt",
-      "duration": 5.8334,
+      "duration": 4.4633,
       "template": "terminal-run",
       "params": {
         "title": "your agent",
         "headline": "One command, a **film**",
         "commands": [
           {
-            "cmd": "marketingagent repo ./my-app",
-            "output": [
-              "Read: license MIT, 277 commits",
-              "Concept: bold-claim",
-              "Film: hook > does > proof > cta"
-            ]
+            "cmd": "marketingagent repo .",
+            "output": ["Read: license MIT, 277 commits", "Film: hook > does > proof > cta"]
           }
         ]
       },
@@ -62,23 +59,28 @@
       },
       "choreography": {
         "breath": false
+      },
+      "start": 1.6877,
+      "transitionOut": {
+        "type": "light-sweep",
+        "duration": 0.5
       }
     },
     {
       "id": "wall",
-      "duration": 3.3333,
+      "duration": 5.55,
       "camera": {
+        "handheld": false,
         "moves": [
           {
             "at": 0.2,
             "duration": 5,
             "to": {
-              "zoom": 1.12
+              "zoom": 1.18
             },
             "ease": "inOut"
           }
-        ],
-        "handheld": false
+        ]
       },
       "layers": [
         {
@@ -115,7 +117,7 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 0.1,
+            "at": 0.2,
             "duration": 0.4
           }
         },
@@ -148,7 +150,7 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 0.30000000000000004,
+            "at": 0.7,
             "duration": 0.4
           }
         },
@@ -181,7 +183,7 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 0.5,
+            "at": 1.2,
             "duration": 0.4
           }
         },
@@ -214,7 +216,7 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 0.7000000000000001,
+            "at": 1.7,
             "duration": 0.4
           }
         },
@@ -247,7 +249,7 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 0.9,
+            "at": 2.2,
             "duration": 0.4
           }
         },
@@ -280,7 +282,7 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 1.1,
+            "at": 2.7,
             "duration": 0.4
           }
         },
@@ -313,7 +315,7 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 1.3000000000000003,
+            "at": 3.2,
             "duration": 0.4
           }
         },
@@ -346,18 +348,23 @@
           "in": {
             "preset": "pop",
             "scale": 0.6,
-            "at": 1.5000000000000002,
+            "at": 3.7,
             "duration": 0.4
           }
         }
       ],
       "choreography": {
         "breath": false
+      },
+      "start": 5.651,
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
       }
     },
     {
       "id": "stats",
-      "duration": 3.5667,
+      "duration": 3.8933,
       "layers": [
         {
           "id": "bg",
@@ -368,7 +375,7 @@
           "id": "s1",
           "component": "title",
           "props": {
-            "text": "12 STYLES",
+            "text": "VOICE",
             "fit": "fill",
             "align": "center"
           },
@@ -393,7 +400,7 @@
           "id": "s2",
           "component": "title",
           "props": {
-            "text": "11 GENRES",
+            "text": "MUSIC + SFX",
             "fit": "fill",
             "align": "center"
           },
@@ -450,19 +457,20 @@
       },
       "choreography": {
         "breath": false
-      }
+      },
+      "start": 10.701
     },
     {
       "id": "score",
-      "duration": 4.4,
+      "duration": 3.8834,
       "template": "terminal-run",
       "params": {
         "title": "critique",
         "headline": "Then it **judges** itself",
         "commands": [
           {
-            "cmd": "marketingagent critique launch-ad",
-            "output": ["errors 0", "MA Score 80.6"]
+            "cmd": "marketingagent critique",
+            "output": ["errors 0", "MA Score 83.5"]
           }
         ]
       },
@@ -471,11 +479,16 @@
       },
       "choreography": {
         "breath": false
+      },
+      "start": 14.0943,
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
       }
     },
     {
       "id": "cta",
-      "duration": 5.8333,
+      "duration": 6.1823,
       "template": "cta-end-card",
       "params": {
         "headline": "Ask your agent for **the film**",
@@ -488,7 +501,8 @@
       },
       "choreography": {
         "breath": false
-      }
+      },
+      "start": 17.4777
     }
   ],
   "audio": {
@@ -503,13 +517,277 @@
     },
     "master": {
       "target": "social"
+    },
+    "voice": {
+      "provider": "recorded",
+      "speed": 1,
+      "gap": 0.2,
+      "leadIn": 0.2,
+      "lines": [
+        {
+          "id": "hook",
+          "text": "The app made this ad."
+        },
+        {
+          "id": "prompt",
+          "text": "One command. Your agent reads the repo, and writes the film."
+        },
+        {
+          "id": "wall",
+          "text": "Twelve styles. Eleven genres. Real frames, not stock."
+        },
+        {
+          "id": "stats",
+          "text": "Voice, music and sound effects. All free."
+        },
+        {
+          "id": "score",
+          "text": "Then it judges its own work. Zero errors."
+        },
+        {
+          "id": "cta",
+          "text": "MarketingAgent. Ask your agent for the film."
+        }
+      ]
     }
   },
   "markers": {
     "tempo": {
-      "bpm": 72.0901,
+      "bpm": 71.086,
       "offset": 0,
       "beatsPerBar": 4
-    }
+    },
+    "words": [
+      {
+        "text": "The",
+        "start": 0.2,
+        "end": 0.45
+      },
+      {
+        "text": "app",
+        "start": 0.45,
+        "end": 0.81
+      },
+      {
+        "text": "made",
+        "start": 0.81,
+        "end": 1.11
+      },
+      {
+        "text": "this",
+        "start": 1.11,
+        "end": 1.28
+      },
+      {
+        "text": "ad.",
+        "start": 1.28,
+        "end": 1.82
+      },
+      {
+        "text": "One",
+        "start": 2.1707,
+        "end": 2.4007
+      },
+      {
+        "text": "command.",
+        "start": 2.4007,
+        "end": 2.9207
+      },
+      {
+        "text": "Your",
+        "start": 3.2907,
+        "end": 3.4807
+      },
+      {
+        "text": "agent",
+        "start": 3.4807,
+        "end": 3.9207
+      },
+      {
+        "text": "reads",
+        "start": 3.9207,
+        "end": 4.1807
+      },
+      {
+        "text": "the",
+        "start": 4.1807,
+        "end": 4.2607
+      },
+      {
+        "text": "repo,",
+        "start": 4.2607,
+        "end": 4.8107
+      },
+      {
+        "text": "and",
+        "start": 4.8807,
+        "end": 5.0307
+      },
+      {
+        "text": "writes",
+        "start": 5.0307,
+        "end": 5.3307
+      },
+      {
+        "text": "the",
+        "start": 5.3307,
+        "end": 5.4307
+      },
+      {
+        "text": "film.",
+        "start": 5.4307,
+        "end": 5.9507
+      },
+      {
+        "text": "Twelve",
+        "start": 6.1507,
+        "end": 6.5807
+      },
+      {
+        "text": "styles.",
+        "start": 6.5807,
+        "end": 7.1907
+      },
+      {
+        "text": "Eleven",
+        "start": 7.4107,
+        "end": 7.8907
+      },
+      {
+        "text": "genres.",
+        "start": 7.8907,
+        "end": 8.5007
+      },
+      {
+        "text": "Real",
+        "start": 8.7807,
+        "end": 9.0807
+      },
+      {
+        "text": "frames,",
+        "start": 9.0807,
+        "end": 9.6007
+      },
+      {
+        "text": "not",
+        "start": 9.7307,
+        "end": 9.9807
+      },
+      {
+        "text": "stock.",
+        "start": 9.9807,
+        "end": 10.6007
+      },
+      {
+        "text": "Voice,",
+        "start": 10.9407,
+        "end": 11.4007
+      },
+      {
+        "text": "music",
+        "start": 11.5107,
+        "end": 12.0107
+      },
+      {
+        "text": "and",
+        "start": 12.0107,
+        "end": 12.3207
+      },
+      {
+        "text": "sound",
+        "start": 12.3207,
+        "end": 12.6107
+      },
+      {
+        "text": "effects.",
+        "start": 12.6107,
+        "end": 13.0707
+      },
+      {
+        "text": "All",
+        "start": 13.2807,
+        "end": 13.5407
+      },
+      {
+        "text": "free.",
+        "start": 13.5407,
+        "end": 14.1607
+      },
+      {
+        "text": "Then",
+        "start": 14.4507,
+        "end": 14.9107
+      },
+      {
+        "text": "it",
+        "start": 14.9107,
+        "end": 15.0107
+      },
+      {
+        "text": "judges",
+        "start": 15.0107,
+        "end": 15.4407
+      },
+      {
+        "text": "its",
+        "start": 15.4407,
+        "end": 15.6107
+      },
+      {
+        "text": "own",
+        "start": 15.6107,
+        "end": 15.9107
+      },
+      {
+        "text": "work.",
+        "start": 15.9107,
+        "end": 16.3507
+      },
+      {
+        "text": "Zero",
+        "start": 16.6607,
+        "end": 17.1607
+      },
+      {
+        "text": "errors.",
+        "start": 17.1607,
+        "end": 17.6607
+      },
+      {
+        "text": "MarketingAgent.",
+        "start": 18.1307,
+        "end": 19.0107
+      },
+      {
+        "text": "Ask",
+        "start": 19.3407,
+        "end": 19.6407
+      },
+      {
+        "text": "your",
+        "start": 19.6407,
+        "end": 19.8707
+      },
+      {
+        "text": "agent",
+        "start": 19.8707,
+        "end": 20.1807
+      },
+      {
+        "text": "for",
+        "start": 20.1807,
+        "end": 20.3107
+      },
+      {
+        "text": "the",
+        "start": 20.3107,
+        "end": 20.4207
+      },
+      {
+        "text": "film.",
+        "start": 20.4207,
+        "end": 20.8807
+      }
+    ]
   }
 }

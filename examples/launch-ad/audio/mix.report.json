@@ -1,33 +1,49 @@
 {
   "file": "/home/user/MarketingAgent/examples/launch-ad/audio/mix.wav",
-  "seconds": 26.633,
+  "seconds": 23.633,
   "target": {
     "name": "social",
     "lufs": -14,
     "truePeakDb": -1
   },
   "measured": {
-    "integratedLufs": -13.8,
-    "truePeakDb": -1.8,
-    "loudnessRange": 4.2,
-    "samplePeakDb": -1.84,
+    "integratedLufs": -14,
+    "truePeakDb": -1.4,
+    "loudnessRange": 1.2,
+    "samplePeakDb": -1.4,
     "clippedSamples": 0
   },
   "passes": [
     {
       "targetLufs": -14,
       "targetTp": -1.4,
-      "integratedLufs": -13.8,
-      "loudnessRange": 4.2,
-      "truePeakDb": -1.8
+      "integratedLufs": -14,
+      "loudnessRange": 1.2,
+      "truePeakDb": -1.4
     }
   ],
   "gains": {
-    "voiceDb": 0,
-    "musicDb": 2.02,
+    "voiceDb": 5.21,
+    "musicDb": 5.68,
     "sfxDb": 0
   },
   "pass": true,
-  "balance": {},
-  "ducking": {}
+  "balance": {
+    "stemSeconds": 23.63,
+    "quietSeconds": 2.15,
+    "voiceToMusicDb": 11.74,
+    "musicDuckDb": 6.1
+  },
+  "ducking": {},
+  "stemDucking": {
+    "roleDepthDb": {
+      "drums": 6,
+      "bass": 5,
+      "harmony": 11,
+      "lead": 15,
+      "fx": 10
+    },
+    "speechShare": 0.887,
+    "phrases": 6
+  }
 }
