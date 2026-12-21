@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "mood": "cinematic-hybrid",
+ "key": "A minor",
+ "bpm": 72.0901,
+ "requestedBpm": 72,
+ "bpmAdjusted": true,
+ "beatsPerBar": 4,
+ "duration": 26.633333333333333,
+ "offset": 0.0,
+ "beats": [
+  0.0,
+  0.8323,
+  1.6646,
+  2.4969,
+  3.3292,
+  4.1615,
+  4.9938,
+  5.826,
+  6.6583,
+  7.4906,
+  8.3229,
+  9.1552,
+  9.9875,
+  10.8198,
+  11.6521,
+  12.4844,
+  13.3167,
+  14.149,
+  14.9813,
+  15.8135,
+  16.6458,
+  17.4781,
+  18.3104,
+  19.1427,
+  19.975,
+  20.8073,
+  21.6396,
+  22.4719,
+  23.3042,
+  24.1365,
+  24.9688,
+  25.801
+ ],
+ "downbeats": [
+  0.0,
+  3.3292,
+  6.6583,
+  9.9875,
+  13.3167,
+  16.6458,
+  19.975,
+  23.3042
+ ],
+ "bars": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 3.3292,
+   "chord": "i",
+   "energy": 0.855
+  },
+  {
+   "index": 1,
+   "start": 3.3292,
+   "end": 6.6583,
+   "chord": "i",
+   "energy": 0.9
+  },
+  {
+   "index": 2,
+   "start": 6.6583,
+   "end": 9.9875,
+   "chord": "VI",
+   "energy": 0.9
+  },
+  {
+   "index": 3,
+   "start": 9.9875,
+   "end": 13.3167,
+   "chord": "VI",
+   "energy": 0.9
+  },
+  {
+   "index": 4,
+   "start": 13.3167,
+   "end": 16.6458,
+   "chord": "III",
+   "energy": 0.845
+  },
+  {
+   "index": 5,
+   "start": 16.6458,
+   "end": 19.975,
+   "chord": "VII",
+   "energy": 0.684
+  },
+  {
+   "index": 6,
+   "start": 19.975,
+   "end": 23.3042,
+   "chord": "iv",
+   "energy": 0.534
+  },
+  {
+   "index": 7,
+   "start": 23.3042,
+   "end": 26.6333,
+   "chord": "i",
+   "energy": 0.5
+  }
+ ],
+ "sections": [
+  {
+   "label": "payoff",
+   "startBar": 0,
+   "endBar": 5,
+   "start": 0.0,
+   "end": 19.975,
+   "energy": 0.848
+  },
+  {
+   "label": "outro",
+   "startBar": 6,
+   "endBar": 7,
+   "start": 19.975,
+   "end": 26.6333,
+   "energy": 0.517
+  }
+ ],
+ "hits": [],
+ "cues": [],
+ "lastChordAt": 23.3042,
+ "progression": [
+  "i",
+  "III",
+  "VII",
+  "iv"
+ ]
+}

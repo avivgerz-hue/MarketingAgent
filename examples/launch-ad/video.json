@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "meta": {
+    "id": "launch-ad",
+    "title": "MarketingAgent: this ad was made by its own product",
+    "fps": 30,
+    "aspects": [
+      "16:9",
+      "9:16"
+    ],
+    "seed": 7,
+    "genre": "kinetic-type"
+  },
+  "style": {
+    "pack": "cinematic-dark",
+    "overrides": {
+      "finish": {
+        "leaks": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "duration": 4.1667,
+      "template": "scale-punch",
+      "params": {
+        "words": [
+          {
+            "text": "THE APP MADE"
+          },
+          {
+            "text": "THIS AD",
+            "accent": true
+          }
+        ]
+      },
+      "camera": {
+        "handheld": false
+      },
+      "choreography": {
+        "breath": false
+      }
+    },
+    {
+      "id": "prompt",
+      "duration": 5.8334,
+      "template": "terminal-run",
+      "params": {
+        "title": "your agent",
+        "headline": "One command, a **film**",
+        "commands": [
+          {
+            "cmd": "marketingagent repo ./my-app",
+            "output": [
+              "Read: license MIT, 277 commits",
+              "Concept: bold-claim",
+              "Film: hook > does > proof > cta"
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "handheld": false
+      },
+      "choreography": {
+        "breath": false
+      }
+    },
+    {
+      "id": "wall",
+      "duration": 3.3333,
+      "camera": {
+        "moves": [
+          {
+            "at": 0.2,
+            "duration": 5,
+            "to": {
+              "zoom": 1.12
+            },
+            "ease": "inOut"
+          }
+        ],
+        "handheld": false
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "t0",
+          "component": "image",
+          "props": {
+            "src": "assets/f/demo1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 3,
+              "row": 2,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 6,
+                  "row": 1,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.1,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t1",
+          "component": "image",
+          "props": {
+            "src": "assets/f/expl1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 3,
+              "row": 2,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 7,
+                  "span": 6,
+                  "row": 1,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.30000000000000004,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t2",
+          "component": "image",
+          "props": {
+            "src": "assets/f/data1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 3,
+              "row": 2,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 6,
+                  "row": 4,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.5,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t3",
+          "component": "image",
+          "props": {
+            "src": "assets/f/code1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 3,
+              "row": 2,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 7,
+                  "span": 6,
+                  "row": 4,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.7000000000000001,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t4",
+          "component": "image",
+          "props": {
+            "src": "assets/f/launch1.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 1,
+              "span": 3,
+              "row": 7,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 6,
+                  "row": 7,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 0.9,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t5",
+          "component": "image",
+          "props": {
+            "src": "assets/f/expl2.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 4,
+              "span": 3,
+              "row": 7,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 7,
+                  "span": 6,
+                  "row": 7,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.1,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t6",
+          "component": "image",
+          "props": {
+            "src": "assets/f/data2.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 7,
+              "span": 3,
+              "row": 7,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 1,
+                  "span": 6,
+                  "row": 10,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.3000000000000003,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "t7",
+          "component": "image",
+          "props": {
+            "src": "assets/f/demo3.jpg",
+            "fit": "cover",
+            "radius": 0.04
+          },
+          "layout": {
+            "box": {
+              "col": 10,
+              "span": 3,
+              "row": 7,
+              "rows": 5
+            },
+            "at": {
+              "9:16": {
+                "box": {
+                  "col": 7,
+                  "span": 6,
+                  "row": 10,
+                  "rows": 3
+                }
+              }
+            }
+          },
+          "in": {
+            "preset": "pop",
+            "scale": 0.6,
+            "at": 1.5000000000000002,
+            "duration": 0.4
+          }
+        }
+      ],
+      "choreography": {
+        "breath": false
+      }
+    },
+    {
+      "id": "stats",
+      "duration": 3.5667,
+      "layers": [
+        {
+          "id": "bg",
+          "component": "background",
+          "props": {}
+        },
+        {
+          "id": "s1",
+          "component": "title",
+          "props": {
+            "text": "12 STYLES",
+            "fit": "fill",
+            "align": "center"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 1,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.4,
+            "at": 0.1,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "s2",
+          "component": "title",
+          "props": {
+            "text": "11 GENRES",
+            "fit": "fill",
+            "align": "center"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 5,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.4,
+            "at": 0.9,
+            "duration": 0.4
+          }
+        },
+        {
+          "id": "s3",
+          "component": "title",
+          "props": {
+            "text": "FREE.",
+            "fit": "fill",
+            "align": "center",
+            "color": "accent"
+          },
+          "layout": {
+            "box": {
+              "col": 2,
+              "span": 10,
+              "row": 9,
+              "rows": 4
+            },
+            "align": "center",
+            "valign": "center"
+          },
+          "in": {
+            "preset": "punch",
+            "scale": 1.4,
+            "at": 1.7,
+            "duration": 0.4
+          }
+        }
+      ],
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 0.5
+      },
+      "camera": {
+        "handheld": false
+      },
+      "choreography": {
+        "breath": false
+      }
+    },
+    {
+      "id": "score",
+      "duration": 4.4,
+      "template": "terminal-run",
+      "params": {
+        "title": "critique",
+        "headline": "Then it **judges** itself",
+        "commands": [
+          {
+            "cmd": "marketingagent critique launch-ad",
+            "output": [
+              "errors 0",
+              "MA Score 80.6"
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "handheld": false
+      },
+      "choreography": {
+        "breath": false
+      }
+    },
+    {
+      "id": "cta",
+      "duration": 5.8333,
+      "template": "cta-end-card",
+      "params": {
+        "headline": "Ask your agent for **the film**",
+        "action": "Star it on GitHub",
+        "url": "github.com/avivgerz-hue/MarketingAgent",
+        "tone": "accent"
+      },
+      "camera": {
+        "handheld": false
+      },
+      "choreography": {
+        "breath": false
+      }
+    }
+  ],
+  "audio": {
+    "music": {
+      "mood": "cinematic-hybrid",
+      "seed": 5,
+      "energy": [
+        [
+          0,
+          0.8
+        ],
+        [
+          3,
+          0.9
+        ],
+        [
+          14,
+          0.9
+        ],
+        [
+          22,
+          0.5
+        ]
+      ],
+      "level": -4
+    },
+    "sfx": {
+      "density": "rich"
+    },
+    "master": {
+      "target": "social"
+    }
+  },
+  "markers": {
+    "tempo": {
+      "bpm": 72.0901,
+      "offset": 0,
+      "beatsPerBar": 4
+    }
+  }
+}
