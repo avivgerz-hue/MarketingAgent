@@ -46,9 +46,9 @@ for free. Read this file first, then [docs/SPEC.md](docs/SPEC.md), then
 | `packages/project` | Project folders, `init`, render modes, the clip cache, rendering, stills, contact sheets, exports |
 | `packages/lint` | The video linter: parses HTML, JS and CSS and enforces the determinism and quality rules |
 | `packages/critique` | The eye: motion lint (from `motion.json`), structure lint, pixel lint, audio measurements, the charts (strips, graphs, attention, timeline), the rubric, the MA Score, perceptual hashes |
-| `packages/cli` | The `marketingagent` command (`init`, `intake`, `concepts`, `storyboard`, `variants`, `retime`, `copy`, `capture`, `screens`, `demo`, `logo`, `repo`, `init-action`, `badge`, `render`, `still`, `sheet`, `export`, `check`, `critique`, `styles`, `preview`, `brand`, `grid`, `voice`, `lexicon`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`) |
+| `packages/cli` | The `marketingagent` command (`init`, `intake`, `concepts`, `storyboard`, `variants`, `retime`, `copy`, `capture`, `screens`, `demo`, `logo`, `repo`, `init-action`, `badge`, `render`, `still`, `sheet`, `export`, `check`, `critique`, `styles`, `preview`, `brand`, `grid`, `voice`, `lexicon`, `captions`, `music`, `snap`, `sfx`, `mix`, `inspect`, `doctor`, `lint`, `render-html`, `snapshot`, `frames`, `title-card`, `library`, `tighten`, `transcribe`, `cut`) |
 | `schemas/` | Generated JSON Schemas. A test fails when they drift from the zod source |
-| `audio/` | Python 3.12 project (uv): voice (Kokoro, lexicon, G2P, alignment), captions, the music composer and beat tools, the SFX synthesizer and placement, the FFmpeg mix and measurements, and the CC0 sample pack. Called by the Node CLI as `python -m marketingagent_audio <command> --json` |
+| `audio/` | Python 3.12 project (uv): voice (Kokoro, lexicon, G2P, alignment), speech recognition for user recordings (Whisper), captions, the music composer and beat tools, the SFX synthesizer and placement, the FFmpeg mix and measurements, and the CC0 sample pack. Called by the Node CLI as `python -m marketingagent_audio <command> --json` |
 | `styles/` | One folder per style pack (`tokens.json`, `motion.json`, `audio.json`, `caption.json`, `grade.cube`, `README.md`), the reference film (`reference/`), bundled fonts (`fonts/`, with `fonts.json`), icon license (`icons/`) |
 | `genres/` | Genre playbooks (`playbook.json` per genre, with pacing: beats on cuts, dead air allowance) |
 | `examples/` | `hello`: a 10 second silent kinetic typography film. `launch-30s`: a 30 second voiced, scored, captioned launch teaser. Specs only, renders and generated audio are ignored by git |
@@ -158,7 +158,7 @@ Learned by reading its docs and source and by experiment. Keep this list current
   9 to 12 in the social frame) free in scenes. A segment's cache key includes only the cues near it.
 - The audio tools may only use permissive licenses. `kokoro-onnx`, `phonemizer`, `espeak-ng` and
   `num2words` are GPL or LGPL: do not add them. numpy and scipy are a recorded exception (D36).
-- Bump `COMPILER_VERSION` when scene pixels change (it is 26). Masks hide units by travelling
+- Bump `COMPILER_VERSION` when scene pixels change (it is 27). Masks hide units by travelling
   165 percent down or 135 percent up because the mask is padded.
 - Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
   excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0

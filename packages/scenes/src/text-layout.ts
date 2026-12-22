@@ -435,6 +435,14 @@ function hasOrphan(r: { lines: { words: unknown[]; width: number }[] }): boolean
   return widest > 0 && last.width / widest < 0.3;
 }
 
+/** A line, not the last, that ends on a small word: "It hides in / averages". The lint's bad break. */
+function hasWeakEnd(r: { lines: { words: { text: string }[] }[] }): boolean {
+  return r.lines.slice(0, -1).some((line) => {
+    const last = line.words[line.words.length - 1]?.text.toLowerCase().replace(/[^a-z]/g, "") ?? "";
+    return line.words.length > 1 && WEAK_LINE_END.has(last);
+  });
+}
+
 /** Lays out text in a box: breaks lines, balances them, and optionally shrinks to fit. */
 export function layoutText(input: TextLayoutInput): TextLayout {
   const font = MeasuredFont.of(input.font);
@@ -475,6 +483,16 @@ export function layoutText(input: TextLayoutInput): TextLayout {
     for (let trial = scale * 0.96; trial >= scale * 0.8 - 1e-9; trial *= 0.96) {
       const next = layoutOnce(input, input.sizePx * trial, tokens, font);
       if (!fitsNow(next) || hasOrphan(next)) continue;
+      scale = trial;
+      result = next;
+      break;
+    }
+  }
+  // Ending a line on "in" or "is" is worse than text a little smaller, by the same allowance.
+  if ((input.fit === "shrink" || input.fit === "fill") && hasWeakEnd(result)) {
+    for (let trial = scale * 0.96; trial >= scale * 0.8 - 1e-9; trial *= 0.96) {
+      const next = layoutOnce(input, input.sizePx * trial, tokens, font);
+      if (!fitsNow(next) || hasWeakEnd(next) || hasOrphan(next)) continue;
       scale = trial;
       result = next;
       break;

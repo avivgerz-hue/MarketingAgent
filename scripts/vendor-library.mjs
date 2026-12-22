@@ -17,7 +17,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { unsafeReasons, usesBannedEngine } from "./lib/library-safety.mjs";
+import { paidServices, unsafeReasons, usesBannedEngine } from "./lib/library-safety.mjs";
 import { SOURCES } from "./library-sources.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -124,6 +124,13 @@ function collect(src, base) {
   return found;
 }
 
+// Checked before anything is cleared: a missing clone must not leave the library half built.
+const missing = SOURCES.map((src) => join(from, src.repo)).filter((base) => !existsSync(base));
+if (missing.length > 0) {
+  console.error(`missing ${missing.join(", ")}`);
+  process.exit(1);
+}
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const index = [];
@@ -133,10 +140,6 @@ const seen = new Set();
 
 for (const src of SOURCES) {
   const base = join(from, src.repo);
-  if (!existsSync(base)) {
-    console.error(`missing ${base}`);
-    process.exit(1);
-  }
   const sha = execFileSync("git", ["-C", base, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const dest = join(out, src.id);
   mkdirSync(dest, { recursive: true });
@@ -201,6 +204,11 @@ for (const src of SOURCES) {
       if (dir !== base && existsSync(join(dir, f))) cpSync(join(dir, f), join(dest, slug, f));
     }
     skills++;
+    const copied = join(dest, slug, "SKILL.md");
+    const paid = paidServices(
+      meta.description,
+      existsSync(copied) ? readFileSync(copied, "utf8") : "",
+    );
     index.push({
       source: src.id,
       slug,
@@ -208,6 +216,7 @@ for (const src of SOURCES) {
       dept: src.dept,
       description: meta.description.slice(0, 240),
       ...(scripts > 0 ? { scripts } : {}),
+      ...(paid.length > 0 ? { paid } : {}),
     });
   }
   // A repository with no license at its root licenses each skill folder; keep one copy at the top too.

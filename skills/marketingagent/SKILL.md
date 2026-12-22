@@ -1,6 +1,6 @@
 ---
 name: marketingagent
-description: The all in one creative studio for marketing, video, animation, motion graphics, 3D, voice, sound and editing, locally and for free. Makes finished animated films (product launches, app demos, explainers, kinetic type, vertical shorts, data stories, logo stings, code walkthroughs) with a local voice, designed sound, music and captions; cuts the pauses out of real talking footage; writes launch posts and weekly plans; and carries a searchable library of over 500 permissively licensed skills for strategy, copy, social, story, motion, 3D, design, editing and sound. Use for any marketing, video, animation, 3D, voiceover, sound or editing task. It does not generate live action or photoreal footage. It checks and looks at its own work before delivering.
+description: The all in one creative studio for marketing, video, animation, motion graphics, 3D, voice, sound and editing, locally and for free. Makes finished animated films (product launches, app demos, explainers, kinetic type, vertical shorts, data stories, logo stings, code walkthroughs) with a local voice, designed sound, music and captions; edits real recordings by their words (transcribe, cut, caption, crop to vertical); writes launch posts and weekly plans; and carries a searchable library of over 500 permissively licensed skills for strategy, copy, social, story, motion, 3D, design, editing and sound. Use for any marketing, video, animation, 3D, voiceover, sound or editing task. It does not generate live action or photoreal footage. It checks and looks at its own work before delivering.
 ---
 
 # MarketingAgent
@@ -15,7 +15,7 @@ recordings the user gives it. It never generates live-action or photoreal footag
 | --- | --- |
 | A film or animation | "The first five minutes" below |
 | A change to a film that exists | step 12 below, `edit` |
-| Their own recording edited | `tighten` (pauses), `clip` (screen recordings); more in `references/studio.md`, Editing |
+| Their own recording edited | `transcribe`, then `cut` (`references/editing.md`); `clip` for screen recordings |
 | Words, strategy, a launch, posts, a goal | `references/studio.md`, Strategy and Marketing |
 | 3D, design, sound or anything else | `references/studio.md`: the pick to read and the command to run |
 
@@ -153,7 +153,9 @@ marketingagent genres plan product-launch --duration 30
 marketingagent capture ./site --flow flow.yaml        # a web app, driven and photographed; then demo plan
 marketingagent screens ./shots/*.png                  # a demo from screenshots; write the hotspots
 marketingagent clip recording.mp4 --out assets/clips/demo --trim-idle --auto-zoom  # a screen recording
-marketingagent tighten talk.mp4 --out talk-tight.mp4 --vertical   # cut the pauses from someone talking
+marketingagent transcribe talk.mp4 --out talk.json    # the words and their times, then edit by them
+marketingagent cut talk.mp4 --transcript talk.json --out short.mp4 --fillers --aspect 9:16 --captions neo-brutalist
+marketingagent tighten talk.mp4 --out talk-tight.mp4  # pauses only, no speech model
 marketingagent brand --from https://example.com       # palette, fonts, logo, tone, a style pack
 marketingagent logo logo.svg                          # the reveal that fits the file, a sting and an outro
 marketingagent repo ./project                         # a 30 s film and a 15 s short from a repository

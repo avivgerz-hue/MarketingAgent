@@ -57,3 +57,26 @@ export function usesBannedEngine(text) {
 }
 
 export const SAFETY_RULES = RULES.map(({ id, why }) => ({ id, why }));
+
+// Services that need an account and charge for use. A skill built around one does not fit a project
+// that is free and local, so search says so and ranks it lower.
+const PAID =
+  /\b(elevenlabs|heygen|synthesia|suno|udio|runway(?:ml)?|midjourney|descript|opusclip|d-id|play\.ht|replicate|fal\.ai|sora|veo|kling|higgsfield|seedance|dall-?e|gpt-image|openai api|gemini api|stability ai|leonardo\.ai)\b/gi;
+/** Named this often in one skill, a service is what the skill is about and not an aside. */
+const PAID_MENTIONS = 8;
+
+/** The paid services a skill leans on: named in its description, or again and again in its text. */
+export function paidServices(description, text) {
+  const counts = new Map();
+  for (const found of text.match(PAID) ?? []) {
+    const name = found.toLowerCase();
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  const named = new Set((description.match(PAID) ?? []).map((n) => n.toLowerCase()));
+  const total = [...counts.values()].reduce((a, b) => a + b, 0);
+  if (named.size === 0 && total < PAID_MENTIONS) return [];
+  const ranked = [...counts]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([n]) => n);
+  return [...new Set([...named, ...ranked])].slice(0, 4);
+}

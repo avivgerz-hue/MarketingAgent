@@ -10,8 +10,13 @@ Release notes for a tag are this file's section for that version (`node scripts/
 - A studio library of 516 skills from 33 MIT and Apache 2.0 repositories, with a safety gate, a route for every
   kind of job (`references/studio.md`) and better `library search` (`--dept`).
 - `tighten`: cut the pauses out of a talking recording, level the voice, crop to 9:16.
+- `transcribe`: a local English transcript with word times (Whisper base.en on onnxruntime, `doctor --install-models --speech`).
+- `cut`: edit a recording by its transcript: drop or reorder lines, remove fillers and pauses, crop to 9:16, burn captions in a style pack's type, add a name plate and ducked music.
+- `library search` marks skills that name paid services often and ranks them a little lower.
 
 ### Fixed
+
+- The forced aligner crashed when it could not match audio to words; those words now get estimated times.
 
 - Master renders could fail with a clip one frame short, or blend the wrong sub-frames into motion blur.
 - Code on screen could lose its colors part way through a line on a slow machine.

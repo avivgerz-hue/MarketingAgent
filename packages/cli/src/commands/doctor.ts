@@ -9,7 +9,7 @@ import {
   planFixes,
   runDoctor,
 } from "@marketingagent/engine";
-import { boolOption, type Command, type CommandResult } from "../types.js";
+import { boolOption, type Command, type CommandResult, UsageError } from "../types.js";
 import { callAudio } from "./project-api.js";
 import { runSmokeTest, SMOKE_OPTIONS } from "./smoke.js";
 
@@ -35,7 +35,7 @@ export const doctorCommand: Command = {
   name: "doctor",
   summary:
     "Check this machine can render, with fix steps. Add --smoke-test to render a real video.",
-  usage: `${PRODUCT.cli} doctor [--audio] [--install-models] [--smoke-test] [--fix] [--out <file.mp4>] [--quality draft|standard|high] [--keep] [--json]`,
+  usage: `${PRODUCT.cli} doctor [--audio] [--install-models] [--speech] [--smoke-test] [--fix] [--out <file.mp4>] [--quality draft|standard|high] [--keep] [--json]`,
   positionals: [0, 0],
   options: {
     json: { type: "boolean", description: "Print one JSON document." },
@@ -47,6 +47,11 @@ export const doctorCommand: Command = {
       type: "boolean",
       description:
         "Download the voice model once (about 350 MB). Nothing is downloaded at render time.",
+    },
+    speech: {
+      type: "boolean",
+      description:
+        "With --install-models, also the speech recognizer that transcribe needs (210 MB download, 160 MB kept).",
     },
     fix: {
       type: "boolean",
@@ -92,6 +97,8 @@ export const doctorCommand: Command = {
     }
     let audioText = "";
     let audio: unknown;
+    if (boolOption(args, "speech") && !boolOption(args, "install-models"))
+      throw new UsageError("--speech goes with --install-models.");
     if (boolOption(args, "audio") || boolOption(args, "install-models")) {
       const install = boolOption(args, "install-models");
       const sink = (event: unknown) => {
@@ -100,6 +107,7 @@ export const doctorCommand: Command = {
       const data = await callAudio<{
         models: { name: string; installed: boolean; bytes: number; purpose: string }[];
         installed: { name: string; action: string }[] | null;
+        speechModels?: { installed: boolean }[];
         capabilities: Record<string, boolean>;
         gpu: string | null;
         aceStep: { available: boolean; reason: string };
@@ -108,7 +116,7 @@ export const doctorCommand: Command = {
       }>(
         { paths: { work: resolve(io.cwd, ".marketingagent/work") } },
         "doctor",
-        { installModels: install },
+        { installModels: install, speech: boolOption(args, "speech") },
         { engine: deps.engine, runner: deps.runner, onProgress: sink },
       );
       audio = data;
@@ -120,6 +128,7 @@ export const doctorCommand: Command = {
             `${m.installed ? MARK.ok : MARK.warn} ${m.name}: ${m.installed ? "installed" : `missing (${(m.bytes / 1e6).toFixed(0)} MB). Run \`${PRODUCT.cli} doctor --install-models\``} (${m.purpose})`,
         ),
         `${MARK.info} voice ${data.capabilities.voice ? "ready" : "needs the model"}, captions ${data.capabilities.captions ? "ready" : "unavailable"}, procedural music ${data.capabilities.musicProcedural ? "ready" : "unavailable"} (${data.samples.instruments} instruments), sound effects ready, aligner ${data.capabilities.aligner ? "ready" : "missing"}`,
+        `${data.capabilities.transcribe ? MARK.ok : MARK.info} speech recognition (transcribe, cut): ${data.capabilities.transcribe ? "ready" : `not installed. Run \`${PRODUCT.cli} doctor --install-models --speech\``}`,
         `${MARK.info} GPU music (ACE-Step): ${data.aceStep.available ? "available" : `not available: ${data.aceStep.reason}`}`,
         ...(data.installed ? data.installed.map((i) => `${MARK.ok} ${i.name}: ${i.action}`) : []),
       ].join("\n");

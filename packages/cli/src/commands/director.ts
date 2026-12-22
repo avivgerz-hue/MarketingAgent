@@ -1106,7 +1106,10 @@ export const libraryCommand: Command = {
           hits.length === 0
             ? `Nothing matches "${query}". Try fewer or plainer words, or run \`library list\`.`
             : [
-                ...hits.map((h) => `${h.id.padEnd(46)} ${h.description.slice(0, 90)}`),
+                ...hits.map(
+                  (h) =>
+                    `${h.id.padEnd(46)} ${h.paid ? `[names paid: ${h.paid.join(", ")}] ` : ""}${h.description.slice(0, 90)}`,
+                ),
                 `Read one: ${PRODUCT.cli} library show ${hits[0]?.id}`,
               ].join("\n"),
       };

@@ -126,7 +126,7 @@ Pinned in `audio/pyproject.toml`, locked in `audio/uv.lock`. Installed on the us
 | numpy        | 2.5.5               | BSD-3-Clause (see note)    | Audio arrays, FFT                                     |
 | scipy        | 1.18.1              | BSD-3-Clause (see note)    | Filters, resampling, convolution reverb               |
 | onnxruntime  | 1.32.0              | MIT                        | Runs the Kokoro voice model on CPU                    |
-| pocketsphinx | 5.1.1               | BSD-2-Clause style (CMU)   | Forced alignment of known script words (no transcription) |
+| pocketsphinx | 5.1.1               | BSD-2-Clause style (CMU)   | Forced alignment: when each known word is said       |
 | ruff         | 0.17.6              | MIT                        | Python lint and format (dev only)                     |
 | pytest       | 9.2.0               | MIT                        | Python tests (dev only)                               |
 | protobuf     | see `audio/uv.lock` | BSD-3-Clause               | onnxruntime dependency (transitive)                   |
@@ -159,12 +159,15 @@ pinned by SHA-256 in `audio/marketingagent_audio/models.py`.
 | Model | License | Used for | Status |
 | --- | --- | --- | --- |
 | Kokoro-82M v1.0 (ONNX export by thewh1teagle, voice packs) | Apache-2.0 | Default local voice, runs on CPU | in use, downloaded from the kokoro-onnx GitHub release |
+| Whisper base.en by OpenAI (ONNX int8 export by k2-fsa/sherpa-onnx) | MIT (export tooling Apache-2.0) | Speech recognition for `transcribe`, CPU | in use, installed with `doctor --install-models --speech` from the sherpa-onnx GitHub release |
 | Chatterbox | MIT | Optional expressive voice with an intensity control, GPU only | provider written, imported lazily, not installed by default |
 | ACE-Step 1.5 | Apache-2.0 (verify the release you install) | Optional music on a GPU | provider written, imported lazily, not installed by default |
 | PocketSphinx en-us acoustic model | BSD-style (CMU) | Forced alignment | ships inside the pocketsphinx wheel |
 
-faster-whisper and Whisper weights are not used: the script is the ground truth, so nothing is
-transcribed, and the model files are hosted where offline mirrors are hard to pin.
+For films we write, the script is the ground truth and nothing is transcribed. Whisper is used only
+for recordings the user brings. faster-whisper was not used because its `av` wheels bundle FFmpeg
+builds with GPL parts, and the sherpa-onnx package because its wheels link espeak-ng (GPL); the
+model files run on the onnxruntime already pinned here.
 
 ## Audio assets we ship
 

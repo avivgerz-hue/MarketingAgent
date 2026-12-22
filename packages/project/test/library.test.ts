@@ -80,3 +80,24 @@ describe("library", () => {
     expect(usesBannedEngine("Some teams use GSAP for this.")).toBe(false);
   });
 });
+
+describe("paid services", () => {
+  it("flags a skill that is built around one, and not one that mentions it once", async () => {
+    const index = await loadLibrary(SKILL);
+    const paid = (id: string) => index.skills.find((s) => `${s.source}/${s.slug}` === id)?.paid;
+    expect(paid("social/ai-voiceover")).toContain("elevenlabs");
+    expect(paid("soundexpert/soundexpert")).toBeUndefined();
+  });
+  it("ranks a free skill above a paid one that fits the same", () => {
+    const skill = (slug: string, paid?: string[]) => ({
+      source: "x",
+      slug,
+      name: slug,
+      dept: "sound",
+      description: "narration for a video",
+      ...(paid ? { paid } : {}),
+    });
+    const index = { sources: [], skills: [skill("a-paid", ["elevenlabs"]), skill("b-free")] };
+    expect(searchLibrary(index, "narration").map((h) => h.slug)).toEqual(["b-free", "a-paid"]);
+  });
+});
