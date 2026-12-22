@@ -14,6 +14,7 @@ Release notes for a tag are this file's section for that version (`node scripts/
 ### Fixed
 
 - Master renders could fail with a clip one frame short, or blend the wrong sub-frames into motion blur.
+- Code on screen could lose its colors part way through a line on a slow machine.
 - Story templates built on formats people stop for: `chat-story`, `notification-pile`, `search-hook`, `comment-reply`, `strike-swap` and `reaction-shot`, and the `social` component behind them. Films with no captions use a larger 9:16 stage.
 - Faster masters: motion blur renders only the sub-frames the shutter is open for (a 15 s 1080p test film went from 312 s to 192 s).
 - `goal week`: ranks the formats and channels of finished bets by signups or clicks per 1000 views, proposes repeating the best and trying one new pairing, and writes a day by day `week.md`. `goal bet results` records what a post got; `goal bet add` takes `--channel` and `--format`. It plans and drafts; the owner posts.
