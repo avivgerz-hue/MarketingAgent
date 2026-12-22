@@ -290,7 +290,9 @@ Not done (the next session starts here):
 
 - [ ] Part B 15: Lottie import. Rough.js for the Whiteboard pack (our own seeded wobble instead)
 - [ ] Shader cost measurements per quality level (`scripts/bench-shaders.mjs` does not exist yet)
-- [ ] A master render of a `zoom-through` transition sometimes comes out one frame short ("The clip for transition:... has 23 frames but 24 were expected"). It happened on two transitions in the Nest films (frame counts of sub-frame blending, see D46). The films use other transitions. Root cause not found; the ffmpeg filter itself is right on synthetic frames, so a frame is probably missing on disk.
+- [x] A master render of a `zoom-through` transition sometimes came out one frame short. Cause, found
+  2026-12-22: captures mix RGB and RGBA PNGs, FFmpeg rebuilt the filter graph at each switch and the
+  frame counter restarted. `encodeClip` now gives them one format first. Compiler version 26.
 - [ ] `check:offline` was not run this session
 - [ ] Critique on every older example, the new motion rules on their shipped films
 - [ ] Voice and music for the Nest films (they are silent)

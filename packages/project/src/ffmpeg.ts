@@ -1,4 +1,4 @@
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, open, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { type Runner, run, tail } from "@marketingagent/engine";
 
@@ -20,6 +20,32 @@ async function ffmpeg(
     throw new FfmpegError(`ffmpeg failed while ${what}: ${tail(result.stderr)}`);
 }
 
+/** A PNG's bit depth and color type, from its header. Undefined when it cannot be read. */
+async function pngFormat(path: string): Promise<string | undefined> {
+  try {
+    const file = await open(path, "r");
+    try {
+      const head = Buffer.alloc(26);
+      const { bytesRead } = await file.read(head, 0, head.length, 0);
+      return bytesRead === head.length ? `${head[24]}/${head[25]}` : undefined;
+    } finally {
+      await file.close();
+    }
+  } catch {
+    return undefined;
+  }
+}
+
+/** True when the captures are not all stored alike: Chrome leaves alpha out of some of them. */
+async function mixedFormats(dir: string, first: number, count: number): Promise<boolean> {
+  const formats = await Promise.all(
+    Array.from({ length: count }, (_, i) =>
+      pngFormat(join(dir, `frame_${String(first + i).padStart(6, "0")}.png`)),
+    ),
+  );
+  return new Set(formats.filter((format) => format !== undefined)).size > 1;
+}
+
 /**
  * Encodes numbered PNG frames into a clip. Clips are intermediates that get re-encoded once at
  * the end, so they are made near lossless and cut on every second so any of them can be joined.
@@ -38,7 +64,38 @@ export async function encodeClip(
   let source = join(frameDir, "frame_%06d.png");
   let start = firstFrame;
   let blended: string | undefined;
+  let evened: string | undefined;
   if (subframes > 1) {
+    // FFmpeg rebuilds its filters whenever the pixel format changes, which restarts the frame
+    // counter and the averaging below. Give every capture one format before blending.
+    if (await mixedFormats(frameDir, firstFrame, frames * subframes)) {
+      evened = `${output}.even`;
+      await rm(evened, { recursive: true, force: true });
+      await mkdir(evened, { recursive: true });
+      await ffmpeg(
+        runner,
+        [
+          "-framerate",
+          String(fps * subframes),
+          "-start_number",
+          String(firstFrame),
+          "-i",
+          source,
+          "-frames:v",
+          String(frames * subframes),
+          "-pix_fmt",
+          "rgb24",
+          "-fps_mode",
+          "passthrough",
+          "-start_number",
+          "1",
+          join(evened, "frame_%06d.png"),
+        ],
+        "giving the sub-frames one pixel format",
+      );
+      source = join(evened, "frame_%06d.png");
+      start = 1;
+    }
     // Motion blur: the frames on disk are `subframes` per output frame. Average `window` in a
     // row and keep one result per output frame, the one whose window starts at the frame's own
     // time. The blended frames are written out as numbered images first, so the encode below
@@ -52,7 +109,7 @@ export async function encodeClip(
         "-framerate",
         String(fps * subframes),
         "-start_number",
-        String(firstFrame),
+        String(start),
         "-i",
         source,
         "-vf",
@@ -97,6 +154,7 @@ export async function encodeClip(
     );
   } finally {
     if (blended) await rm(blended, { recursive: true, force: true });
+    if (evened) await rm(evened, { recursive: true, force: true });
   }
 }
 
