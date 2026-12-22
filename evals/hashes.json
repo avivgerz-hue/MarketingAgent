@@ -8,8 +8,8 @@
     {
      "label": "hook",
      "frame": 22,
-     "dhash": "00002b5756420000",
-     "color": "111111111111222555555111311411511111111111111111"
+     "dhash": "0000441c63620000",
+     "color": "111111111111222554222111222311411111111111111111"
     },
     {
      "label": "plan",
@@ -32,8 +32,8 @@
     {
      "label": "hook>plan",
      "frame": 60,
-     "dhash": "0015819a9c890b00",
-     "color": "111bbbeddeed222bbbecdedd211bbbdabdcd111bbbfeeeef"
+     "dhash": "0015011a9c890b00",
+     "color": "111bbbeddeed111bbbecdedd211bbbdabdcd111bbbfeeeef"
     },
     {
      "label": "plan>share",
