@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { crc32 } from "node:zlib";
 import { type Layer, LayerSchema, type VideoJson } from "@marketingagent/schema";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   describeTemplate,
   expandVideo,
@@ -191,6 +191,21 @@ describe("data helpers", () => {
     expect(p(4.5)).toBe("4.5%");
     const n = makeFormatter({ kind: "bar" }, [1234567]);
     expect(n(1234567)).toBe("1,234,567");
+  });
+
+  it("colors a whole line however slow the machine is", () => {
+    // The highlighter has a time limit by default. Make every look at the clock cost a second.
+    let now = 0;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => {
+      now += 1000;
+      return now;
+    });
+    try {
+      const line = tokenizeCode("const a = 1; // hi", "ts").lines[0] ?? [];
+      expect(line.map((t) => t.category)).toContain("comment");
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it("highlights code into categories, and falls back to plain text", () => {

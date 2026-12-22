@@ -24,7 +24,8 @@
       "!examples/code-walkthrough-flagship/src",
       "!audio/marketingagent_audio/data",
       "!audio/marketingagent_audio/samples",
-      "!**/*.md"
+      "!**/*.md",
+      "!skills/marketingagent/library"
     ]
   },
   "formatter": {

@@ -6,14 +6,20 @@ export interface LibrarySkill {
   source: string;
   slug: string;
   name: string;
+  /** The kind of work: marketing, strategy, social, story, motion, 3d, design, edit or sound. */
+  dept: string;
   description: string;
+  /** How many Python scripts came with it. */
+  scripts?: number;
 }
 export interface LibrarySource {
   id: string;
   repo: string;
   license: string;
   holder: string;
+  about: string;
   sha: string;
+  skills: number;
   kept: number;
   dropped: number;
 }
@@ -31,25 +37,69 @@ export async function loadLibrary(skillDir: string): Promise<LibraryIndex> {
   return JSON.parse(raw) as LibraryIndex;
 }
 
-const words = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+/** Words that say nothing about which skill is wanted. */
+const FILLER = new Set(
+  "a an and are as at be by for from how i in into is it make me my of on or our should that the this to use we what when which with you your".split(
+    " ",
+  ),
+);
+/** Plurals and -ing forms count as the word itself. */
+const stem = (w: string): string =>
+  w.length > 5 && w.endsWith("ing")
+    ? w.slice(0, -3)
+    : w.length > 3 && w.endsWith("s") && !w.endsWith("ss")
+      ? w.slice(0, -1)
+      : w;
+const words = (text: string): string[] => (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(stem);
+/** A word in a skill's name says more than the same word somewhere in its description. */
+const NAME_WEIGHT = 3;
 
-/** Ranks skills by how well their name and description match the words. Pure. */
-export function searchLibrary(index: LibraryIndex, query: string, limit = 8): LibraryHit[] {
-  const wanted = [...new Set(words(query).filter((w) => w.length > 2))];
+/**
+ * Ranks skills by how well their name and description match the words. A word that few skills use
+ * counts for more than one that many use, so "lipsync" outweighs "video". Pure.
+ */
+export function searchLibrary(
+  index: LibraryIndex,
+  query: string,
+  limit = 8,
+  dept?: string,
+): LibraryHit[] {
+  const wanted = [...new Set(words(query).filter((w) => w.length > 1 && !FILLER.has(w)))];
   if (wanted.length === 0) return [];
+  const docs = index.skills.map((skill) => ({
+    skill,
+    name: new Set(words(`${skill.slug} ${skill.name}`)),
+    source: new Set(words(skill.source)),
+    body: new Set(words(skill.description)),
+  }));
+  const near = (set: Set<string>, w: string) =>
+    w.length > 3 && [...set].some((n) => n.length > 3 && (n.startsWith(w) || w.startsWith(n)));
+  const weight = new Map(
+    wanted.map((w) => {
+      const uses = docs.filter((d) => d.name.has(w) || d.source.has(w) || d.body.has(w)).length;
+      return [w, Math.log(1 + docs.length / (1 + uses))];
+    }),
+  );
   const hits: LibraryHit[] = [];
-  for (const skill of index.skills) {
-    const name = new Set(words(`${skill.source} ${skill.slug} ${skill.name}`));
-    const body = new Set(words(skill.description));
+  for (const { skill, name, source, body } of docs) {
+    if (dept && skill.dept !== dept) continue;
     let score = 0;
+    let matched = 0;
     for (const w of wanted) {
-      if (name.has(w)) score += 3;
-      else if ([...name].some((n) => n.startsWith(w) || w.startsWith(n))) score += 1.5;
-      if (body.has(w)) score += 1;
-      else if ([...body].some((n) => n.length > 3 && (n.startsWith(w) || w.startsWith(n))))
-        score += 0.5;
+      const inName = name.has(w) ? NAME_WEIGHT : near(name, w) ? NAME_WEIGHT / 2 : 0;
+      const inText = body.has(w) ? 1 : near(body, w) ? 0.4 : 0;
+      const value = inName + inText + (source.has(w) ? 1 : 0);
+      if (value > 0) matched += 1;
+      score += value * (weight.get(w) as number);
     }
-    if (score > 0) hits.push({ ...skill, id: `${skill.source}/${skill.slug}`, score });
+    // A skill that covers the whole request beats one that repeats a single word of it.
+    if (score > 0) {
+      hits.push({
+        ...skill,
+        id: `${skill.source}/${skill.slug}`,
+        score: Number((score * (0.5 + matched / wanted.length / 2)).toFixed(4)),
+      });
+    }
   }
   return hits.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, limit);
 }

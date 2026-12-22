@@ -41,6 +41,7 @@ import { screensCommand } from "./commands/screens.js";
 import { snapshotCommand } from "./commands/snapshot.js";
 import { stylesCommand } from "./commands/styles.js";
 import { templatesCommand } from "./commands/templates.js";
+import { tightenCommand } from "./commands/tighten.js";
 import { titleCardCommand } from "./commands/title-card.js";
 import {
   checkCommand,
@@ -77,6 +78,7 @@ export const COMMANDS: readonly Command[] = [
   goalCommand,
   launchCommand,
   libraryCommand,
+  tightenCommand,
   intakeCommand,
   conceptsCommand,
   storyboardCommand,

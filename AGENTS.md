@@ -158,7 +158,7 @@ Learned by reading its docs and source and by experiment. Keep this list current
   9 to 12 in the social frame) free in scenes. A segment's cache key includes only the cues near it.
 - The audio tools may only use permissive licenses. `kokoro-onnx`, `phonemizer`, `espeak-ng` and
   `num2words` are GPL or LGPL: do not add them. numpy and scipy are a recorded exception (D36).
-- Bump `COMPILER_VERSION` when scene pixels change (it is 25). Masks hide units by travelling
+- Bump `COMPILER_VERSION` when scene pixels change (it is 26). Masks hide units by travelling
   165 percent down or 135 percent up because the mask is padded.
 - Dependency traps already removed: `sharp` (LGPL libvips, optional dependency of HyperFrames) is
   excluded in `pnpm-workspace.yaml`, and Vite is pinned to 7 because Vite 8 needs MPL-2.0
@@ -191,6 +191,9 @@ Learned by reading its docs and source and by experiment. Keep this list current
   `LICENSES.md` for any family.
 - Motion blur and the finishing pass are master-only. Never ask FFmpeg to trust image sequence
   timestamps for sub-frames (D46); `renderFilm` verifies every clip's frame count.
+- Chrome leaves the alpha channel out of some captured PNGs. FFmpeg rebuilds its filter graph at
+  each pixel format change, which restarts `n` and `tmix`. Give frames one format before any filter
+  that keeps state (`encodeClip`).
 - `vignette=angle=` in FFmpeg: a LARGER angle is a stronger vignette.
 - A `screen` or `addition` blend must run on RGB frames (`format=gbrp`). FFmpeg picks the pixel format
   by negotiation, and on YUV it blends the color planes too, which tints the whole picture. Compare a

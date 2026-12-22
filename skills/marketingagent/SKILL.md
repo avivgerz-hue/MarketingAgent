@@ -1,13 +1,24 @@
 ---
 name: marketingagent
-description: Make professional animated videos (product launches, app demos, explainers, kinetic typography, vertical shorts, data stories, logo stings, code walkthroughs) with a local voice, designed sound, music that follows the picture and burned in captions, locally and for free, by deciding a concept, writing a video.json from scene templates and rendering it with the marketingagent command line tool. Use when the user asks for an animated or motion graphics video, with or without sound. Never for live-action footage. It checks and critiques its own work before delivering.
+description: The all in one creative studio for marketing, video, animation, motion graphics, 3D, voice, sound and editing, locally and for free. Makes finished animated films (product launches, app demos, explainers, kinetic type, vertical shorts, data stories, logo stings, code walkthroughs) with a local voice, designed sound, music and captions; cuts the pauses out of real talking footage; writes launch posts and weekly plans; and carries a searchable library of over 500 permissively licensed skills for strategy, copy, social, story, motion, 3D, design, editing and sound. Use for any marketing, video, animation, 3D, voiceover, sound or editing task. It does not generate live action or photoreal footage. It checks and looks at its own work before delivering.
 ---
 
 # MarketingAgent
 
-Free, local, deterministic animated video. You (the coding agent) decide the idea, write a
-`video.json`, check it, render it, look at it, and fix it. No API keys, no accounts, no network at
-render time. Animated and designed video only: never live-action or photoreal footage.
+A creative studio on your own machine: marketing, motion, 3D, voice, sound and editing. Free, with no API
+keys, no accounts and no network at render time. It makes animated and designed video, and it edits real
+recordings the user gives it. It never generates live-action or photoreal footage.
+
+**Start here by the kind of job:**
+
+| The user wants | Go to |
+| --- | --- |
+| A film or animation | "The first five minutes" below |
+| A change to a film that exists | step 12 below, `edit` |
+| Their own recording edited | `tighten` (pauses), `clip` (screen recordings); more in `references/studio.md`, Editing |
+| Words, strategy, a launch, posts, a goal | `references/studio.md`, Strategy and Marketing |
+| 3D, design, sound or anything else | `references/studio.md`: the pick to read and the command to run |
+
 **Running it:** if `marketingagent` is not on your PATH, use `node <repository>/packages/cli/bin/marketingagent.mjs`
 wherever this file says `marketingagent`. Every command takes `--json`, never asks a question, and exits 0 (ok),
 1 (problem reported) or 2 (bad use). Project commands run inside the project folder (or take it as an argument).
@@ -23,9 +34,9 @@ wherever this file says `marketingagent`. Every command takes `--json`, never as
 2. **What is the product?** If there is no `marketing-context.json` here or above, run `marketingagent context init "<product>"`,
    fill it from the user and the README, and `context check` it (`references/director.md`, section 1b).
    One file serves every film for the product.
-3. **Is there a skill for this already?** `marketingagent library search "<what you need>"` searches 100 skills by other
-   authors that ship with this one (copywriting, CRO, SEO, ads, pricing, email, launch, PR, brag-style launch films, motion
-   direction, shorts and reels), each under its own license. Read the best match with `library show <source>/<skill>`
+3. **Is there a skill for this already?** `marketingagent library search "<what you need>"` searches over 500 skills by other
+   authors that ship with this one (marketing, social, story, motion, 3D, design, editing, sound), each under its own
+   license; `references/studio.md` names the best one for each job. Read the best match with `library show <source>/<skill>`
    before writing anything the user will see. Use the thinking, do the work with our commands (`references/library.md`).
 4. **What did the user ask for?** Run `marketingagent intake "<their brief>"`. It says what the brief
    already answers (a length, a platform, a tone, a name are taken as asked) and lists at most three
@@ -142,6 +153,7 @@ marketingagent genres plan product-launch --duration 30
 marketingagent capture ./site --flow flow.yaml        # a web app, driven and photographed; then demo plan
 marketingagent screens ./shots/*.png                  # a demo from screenshots; write the hotspots
 marketingagent clip recording.mp4 --out assets/clips/demo --trim-idle --auto-zoom  # a screen recording
+marketingagent tighten talk.mp4 --out talk-tight.mp4 --vertical   # cut the pauses from someone talking
 marketingagent brand --from https://example.com       # palette, fonts, logo, tone, a style pack
 marketingagent logo logo.svg                          # the reveal that fits the file, a sting and an outro
 marketingagent repo ./project                         # a 30 s film and a 15 s short from a repository
@@ -198,7 +210,8 @@ logging in to an app to capture it (a capture starts from a fresh, logged out pr
 | When | Read |
 | --- | --- |
 | Deciding the idea, writing the words, choosing by looking | `references/director.md` |
-| Any marketing or motion task a specialist would know (copy, CRO, SEO, ads, pricing, email, PR, launch films, reels) | `marketingagent library search "<words>"`, then `library show` (`references/library.md`) |
+| Which skill and command for any job: strategy, marketing, story, motion, 3D, voice, sound, editing, design | `references/studio.md` |
+| A specialist task not in the studio table | `marketingagent library search "<words>"`, then `library show` (`references/library.md`) |
 | A goal (100 customers, 1,000 users), bets, the weekly loop | `references/goal.md` |
 | Marketing: positioning, hooks, launch, social, ad creative, copy editing (short playbooks, load only the one you need) | `references/marketing/<name>.md` |
 | Starting a genre | `references/genres/<genre>.md` (product-launch, app-demo, explainer, kinetic-type, vertical-short, data-story, logo-sting, code-walkthrough, trailer, comedy, invitation) |

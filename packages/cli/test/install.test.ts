@@ -54,7 +54,8 @@ describe("install", () => {
     expect(readFileSync(join(project, ".cursor/rules/marketingagent.mdc"), "utf8")).toContain(
       "alwaysApply: false",
     );
-  });
+    // Ten copies of the whole skill, library included: slow disks on CI need the room.
+  }, 180_000);
 
   it("uses the home folder for the user scope and writes nothing in the project", () => {
     const home = temp();

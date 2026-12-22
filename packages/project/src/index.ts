@@ -34,5 +34,6 @@ export * from "./research.js";
 export * from "./screens.js";
 export * from "./storyboard.js";
 export * from "./style-add.js";
+export * from "./tighten.js";
 export * from "./variants.js";
 export * from "./week.js";

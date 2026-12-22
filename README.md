@@ -59,6 +59,21 @@ marketingagent goal next             # what to do this week, and what you learne
 marketingagent research "habit tracker"   # what is working right now, from public sources
 ```
 
+## The studio
+
+One skill for marketing, video, motion, 3D, voice, sound and editing. It ships 516 skills from 33 MIT and
+Apache 2.0 repositories ([sources and licenses](THIRD_PARTY_NOTICES.md)), a route that says which to read for
+each job ([studio.md](skills/marketingagent/references/studio.md)), and the tested engine that does the work.
+Scripts that came with those skills have not been run by this project.
+
+```bash
+marketingagent library search "3d product lighting"
+```
+
+```bash
+marketingagent tighten talk.mp4 --out talk-tight.mp4 --vertical
+```
+
 It never posts for you and never logs in to a platform. You read it, you send it.
 
 ## Edits are patches

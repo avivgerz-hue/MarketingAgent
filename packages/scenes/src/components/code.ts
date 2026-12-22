@@ -198,7 +198,13 @@ export function tokenize(
   const byColor = new Map<string, Category>(
     Object.entries(CATEGORY).map(([k, v]) => [v, k as Category]),
   );
-  const tokens = shiki().codeToTokensBase(raw.join("\n"), { lang: name, theme: "ma-categories" });
+  // No time limit: the default stops part way through a line on a slow machine, and the same film
+  // must always be colored the same way.
+  const tokens = shiki().codeToTokensBase(raw.join("\n"), {
+    lang: name,
+    theme: "ma-categories",
+    tokenizeTimeLimit: 0,
+  });
   return {
     lines: tokens.map((line) =>
       line.map((t) => ({
