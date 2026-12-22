@@ -92,6 +92,7 @@ export async function callAudio<T>(
   request: Record<string, unknown>,
   services: Services,
   extra: string[] = [],
+  timeoutMs = 30 * 60 * 1000,
 ): Promise<T> {
   const runner = services.runner ?? run;
   const dir = join(project.paths.work, "audio");
@@ -102,7 +103,7 @@ export async function callAudio<T>(
   const result: RunResult = await runner(inv.command, inv.args, {
     cwd: inv.cwd,
     env: cleanEnv(inv.env),
-    timeoutMs: 30 * 60 * 1000,
+    timeoutMs,
     onLine: (line, stream) => {
       if (stream !== "stderr" || !line.startsWith("{")) return;
       try {

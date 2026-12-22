@@ -10,6 +10,7 @@ import { captureCommand } from "./commands/capture.js";
 import { clipCommand } from "./commands/clip.js";
 import { componentsCommand } from "./commands/components.js";
 import { critiqueCommand } from "./commands/critique.js";
+import { cutCommand } from "./commands/cut.js";
 import { demoCommand } from "./commands/demo.js";
 import { brandCommand, gridCommand, previewCommand } from "./commands/design.js";
 import {
@@ -43,6 +44,7 @@ import { stylesCommand } from "./commands/styles.js";
 import { templatesCommand } from "./commands/templates.js";
 import { tightenCommand } from "./commands/tighten.js";
 import { titleCardCommand } from "./commands/title-card.js";
+import { transcribeCommand } from "./commands/transcribe.js";
 import {
   checkCommand,
   exportCommand,
@@ -79,6 +81,8 @@ export const COMMANDS: readonly Command[] = [
   launchCommand,
   libraryCommand,
   tightenCommand,
+  transcribeCommand,
+  cutCommand,
   intakeCommand,
   conceptsCommand,
   storyboardCommand,
