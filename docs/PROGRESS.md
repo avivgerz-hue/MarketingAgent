@@ -591,3 +591,29 @@ Known gaps, said plainly:
   nothing posts or collects numbers.
 - The README's hosted videos were rendered before the color fix and have not been remade.
 - The retention rules encode editing practice. No film made with them has been measured with an audience.
+
+## The studio library (2026-12-22)
+
+The owner asked for one skill that combines the best outside skills for marketing, video, animation, 3D,
+voice and editing.
+
+- [x] Library: 105 skills from 8 sources to 516 from 33, all MIT or Apache 2.0. `scripts/library-sources.mjs`
+  says what is taken from each; `library/refused.json` says what was left out and why.
+- [x] Safety gate (`scripts/lib/library-safety.mjs`, tested): invisible characters, downloads piped into a
+  shell, data drop addresses, usage reporting, Remotion or GSAP code. Pattern matching, not proof.
+- [x] Policy change: a passing mention of Remotion or GSAP is now allowed; code or install steps are not.
+- [x] `references/studio.md`: the pick to read and the command to run for each job, with a test that every
+  skill and command named exists. `library search` ranks rare words higher and takes `--dept`.
+- [x] `tighten`: cuts pauses from a talking recording (tested on generated footage only).
+
+Not done or not verified:
+
+- [ ] No Python script that came with a library skill has been run. Running them was blocked in this session.
+  Next: with the owner's yes, run the FFmpeg toolkit on a real recording, then decide whether to give it a command.
+- [ ] Blender is not installed here; the Blender skills and scripts are unverified.
+- [ ] The studio picks were chosen from descriptions, not by trying each one.
+- [ ] `check` missed captions sitting on top of `kinetic-stack` lines in both aspects. Found by eye.
+- [ ] `templates` scenes cannot override a layer's layout or a text preset, so shimmer on a settling
+  entrance cannot be fixed from video.json.
+- [ ] Library skills are not checked against our rules one by one.
+

@@ -106,6 +106,14 @@ user about anything marked **not built**, and offer the closest thing that works
 - `logo-outro` fits a short scene; logo stings use normal sound density; explainer chart scenes get 6 to 9 seconds.
 - `unsafe-zone` no longer counts a faint ground pattern as detail.
 
+## Editing a recording and the studio library
+
+| What | State |
+| --- | --- |
+| `tighten`: cut pauses from a talking recording, level it, center crop to 9:16 | works (tested on generated footage and on a synthetic voice; **not tested on a camera recording**). It finds pauses by level only: no filler words, no retakes, no face tracking for the crop |
+| The library of outside skills, `references/studio.md` | text is in place and searchable. The picks were chosen from descriptions, not from trying each one |
+| Python scripts that came with library skills (FFmpeg toolkit, Blender, previs, soundexpert) | **not run by this project**. Blender skills also need Blender installed by the user |
+
 ## Story formats (works)
 
 | What | State |
