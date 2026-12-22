@@ -618,4 +618,7 @@ Not done or not verified:
 - [ ] `templates` scenes cannot override a layer's layout or a text preset, so shimmer on a settling
   entrance cannot be fixed from video.json.
 - [ ] Library skills are not checked against our rules one by one.
+- [ ] In full quality, `zoom-through` can leave a bright sliver a few pixels wide at the left edge for two
+  frames while the outgoing scene scales past the frame. It is in the captured frames, and the 15 fps draft
+  does not show it. This session's film uses `dissolve` and `light-sweep` instead. Cause not found.
 
