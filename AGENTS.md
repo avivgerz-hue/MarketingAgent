@@ -218,7 +218,8 @@ Learned by reading its docs and source and by experiment. Keep this list current
   `node scripts/sync-rubric.mjs`.
 - `evals/baseline.json` only moves up (`pnpm eval:accept` refuses over a regression). The examples'
   perceptual hashes (`evals/hashes.json`) move with `node scripts/hash-examples.mjs --update` after a
-  change that is meant.
+  change that is meant. The hash check sees only what a checkout holds: footage that git ignores is replaced by a
+  stand-in picture, so an example that needs any other ignored file fails here as it would on CI.
 - Compiler version is 6: `will-change: transform` on worlds and text blocks (shimmer).
 - The museum has no shimmer film: `will-change: transform` (compiler 6) made slow drifts and pushes smooth in
   the draft. The shimmer rule is covered by unit tests on synthetic frames and still fires on the odd

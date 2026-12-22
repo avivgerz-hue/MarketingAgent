@@ -7,6 +7,7 @@ const root = fileURLToPath(new URL("../..", import.meta.url));
 
 // Chrome and FFmpeg draw slightly differently on every operating system, so the hashes are a
 // Linux baseline (the CI that renders). Set MARKETINGAGENT_SKIP_HASHES=1 to skip them anywhere.
+// Footage that git ignores is replaced by a stand-in picture, so a fresh checkout can run this.
 const skip = process.platform !== "linux" || process.env.MARKETINGAGENT_SKIP_HASHES === "1";
 
 describe("perceptual hashes of the example films", () => {
