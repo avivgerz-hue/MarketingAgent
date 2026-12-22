@@ -70,8 +70,18 @@ Scripts that came with those skills have not been run by this project.
 marketingagent library search "3d product lighting"
 ```
 
+It also edits your own recordings by their words, with a speech model that runs on your machine:
+
 ```bash
-marketingagent tighten talk.mp4 --out talk-tight.mp4 --vertical
+marketingagent doctor --install-models --speech
+```
+
+```bash
+marketingagent transcribe talk.mp4 --out talk.json
+```
+
+```bash
+marketingagent cut talk.mp4 --transcript talk.json --out short.mp4 --fillers --aspect 9:16 --captions neo-brutalist
 ```
 
 It never posts for you and never logs in to a platform. You read it, you send it.

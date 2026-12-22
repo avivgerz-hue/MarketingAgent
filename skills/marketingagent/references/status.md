@@ -108,8 +108,12 @@ user about anything marked **not built**, and offer the closest thing that works
 
 ## Editing a recording and the studio library
 
+`transcribe` and `cut` are described in `editing.md`.
+
 | What | State |
 | --- | --- |
+| `transcribe`: an English transcript with a time for every word (Whisper base.en on the CPU) | works. On LibriSpeech samples of real readers it differed from the reference in 3 of 77 words, all spelling. **Not tried on a noisy room, an accent, or several speakers.** Hesitations are often dropped or written as a small word |
+| `cut`: edit by the transcript (drop, keep, reorder, fillers, pauses, 9:16 crop, punch-ins, captions in a pack's type, name plate, ducked music, -14 LUFS) | works (tested on generated footage and a synthetic voice; **not tested on a camera recording**). You choose the crop position; no face tracking, speaker labels, color or noise work |
 | `tighten`: cut pauses from a talking recording, level it, center crop to 9:16 | works (tested on generated footage and on a synthetic voice; **not tested on a camera recording**). It finds pauses by level only: no filler words, no retakes, no face tracking for the crop |
 | The library of outside skills, `references/studio.md` | text is in place and searchable. The picks were chosen from descriptions, not from trying each one |
 | Python scripts that came with library skills (FFmpeg toolkit, Blender, previs, soundexpert) | **not run by this project**. Blender skills also need Blender installed by the user |

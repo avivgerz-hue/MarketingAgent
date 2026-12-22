@@ -78,11 +78,11 @@ of the engine: the Blender skills apply only where the user has installed Blende
 
 | Job | Read | Then run |
 | --- | --- | --- |
-| Someone talking: cut the pauses | `talking-head/video-editing-skill` | `tighten talk.mp4 --dry-run`, then `--out` |
+| Someone talking: cut, caption, make vertical | `references/editing.md`, then `talking-head/video-editing-skill` | `transcribe`, then `cut --dry-run`, then `--out` |
 | A screen recording | `references/real-material.md` | `clip --trim-idle --auto-zoom` |
 | Any other FFmpeg job (reframe, speed, join, deliver) | `ffmpeg/ffmpeg` | ask first, then its scripts |
 | Learn from a video you admire | `reav/reav` | `frames`, `inspect` |
-| Cut shorts from a long video | `video-agent-skills/short-editing` | `tighten`, `clip` |
+| Cut shorts from a long video | `references/editing.md`, then `video-agent-skills/short-editing` | `transcribe`, then one `cut --keep` per short |
 
 ## Design
 

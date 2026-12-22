@@ -622,3 +622,17 @@ Not done or not verified:
   frames while the outgoing scene scales past the frame. It is in the captured frames, and the 15 fps draft
   does not show it. This session's film uses `dissolve` and `light-sweep` instead. Cause not found.
 
+
+## Editing recordings by their words (2026-12-22)
+
+- [x] `transcribe`: Whisper base.en on onnxruntime, word times from the PocketSphinx aligner, fillers and wordless sounds
+- [x] `cut`: drop, keep and reorder lines, fillers, pauses, 9:16 crop with a chosen focus, punch-ins, captions drawn in the
+  pack's type, name plate, ducked music, -14 LUFS, `.srt`
+- [x] Fixed: forced alignment crashed on audio it could not match; type now shrinks to avoid ending a line on "in" or "is"
+- [x] `library search` marks skills that name paid services and ranks them lower
+- [x] Before and after grade: `docs/research/GRADE-2026-12-22.md`
+- [ ] Not tried on a camera recording, a noisy room, an accent or two speakers. No face tracking
+- [ ] Vertical shorts hold text for about 65 percent of its reading time (eval briefs)
+- [ ] Five regressions against `evals/baseline.json`, present before this work too
+
+Next session: run the editor on a real recording from the owner before adding anything to it.

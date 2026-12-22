@@ -1106,3 +1106,17 @@ The `light-sweep` transition lifted the outgoing scene to 140 percent brightness
 peaks at 120 percent now (compiler 23). A solid accent ground in a pack whose pattern is `horizon` also draws the floor, so
 hook and loop cards keep the pack's identity instead of reading as flat hot pink. Neo brutalist: `beat-card` content sits
 lower and centered in the frame (rows 2 to 7), because vertical cards used only the top third.
+
+### D128. Speech recognition for recordings: Whisper on onnxruntime, times from the aligner
+
+Editing a user's recording needs a transcript. Whisper base.en (MIT) runs as two ONNX files on the onnxruntime already
+pinned for the voice, so there is no new dependency. `faster-whisper` brings PyAV wheels that bundle GPL FFmpeg parts,
+and `sherpa-onnx` wheels link espeak-ng, so only the model files are taken from the sherpa-onnx release, pinned by
+SHA-256. Word times come from the PocketSphinx aligner used for our own voice lines: no timestamp decoding to
+implement, and one way of timing words in the project.
+
+### D129. Captions on footage are drawn outlines, not fonts
+
+`cut` burns captions with FFmpeg's libass. The pack fonts are WOFF2 and libass would fall back to whatever the machine
+has, so every letter is written as a drawing from the pack's own font (fontkit). The type is the pack's on every
+machine and the same input gives the same file.

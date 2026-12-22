@@ -55,6 +55,8 @@ marketingagent demo plan [scene]
 marketingagent brand --from <url|folder> [--name n] [--id pack] [--base pack]
 marketingagent logo <logo.svg|png|jpg|webp> [--text n] [--tagline t] [--url u] [--style auto|stroke|assemble|mask|morph|sweep] [--sting 5] [--outro 2] [--colors file|ink]
 marketingagent clip <video> --out assets/clips/<name> [--from s] [--to s] [--fps 30] [--width px] [--trim-idle] [--auto-zoom]   # real footage into frames for the clip component
+marketingagent transcribe <video|audio> --out <t.json> [--lexicon file]   # the words of an English recording, with times
+marketingagent cut <video|audio> --transcript <t.json> --out <file> [--keep L3,L7-L9] [--drop w12,L4,s1] [--fillers] [--max-pause 0.5] [--pad 0.12] [--aspect 9:16|1:1|16:9] [--focus 0.5,L3=0.2] [--punch 1.12] [--captions pack] [--title "Name|Role"] [--music file|--music-mood mood] [--loudness -14] [--dry-run]   # edit a recording by its words (references/editing.md)
 marketingagent tighten <video|audio> --out <file> [--threshold -35] [--min-silence 0.6] [--pad 0.12] [--vertical] [--loudness -14] [--dry-run]   # cut the pauses from someone talking
 marketingagent repo <folder|github-url> [--dir p] [--length 30] [--short-length 15] [--no-made-with] [--no-voice] [--pack id] [--help-cmd "cmd"] [--no-capture]
 marketingagent init-action [--dir repo] [--ref tag] [--length 30] [--no-made-with] [--force]
@@ -67,7 +69,7 @@ marketingagent snap [--tolerance 0.15] [--dry-run]
 marketingagent captions [--aspect 16:9|9:16|all]
 marketingagent mix [--target social|streaming|broadcast|podcast] [--no-verify]
 marketingagent inspect audio/mix.wav --out review/mix.png
-marketingagent doctor --audio [--install-models]
+marketingagent doctor --audio [--install-models [--speech]]
 marketingagent styles list [--fonts]
 marketingagent styles add <git-url|folder> [--force] [--dry-run]
 marketingagent styles validate [pack]
