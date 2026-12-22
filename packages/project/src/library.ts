@@ -11,6 +11,8 @@ export interface LibrarySkill {
   description: string;
   /** How many Python scripts came with it. */
   scripts?: number;
+  /** Paid services it names often. Such a skill ranks below a free one that fits about as well. */
+  paid?: string[];
 }
 export interface LibrarySource {
   id: string;
@@ -53,6 +55,8 @@ const stem = (w: string): string =>
 const words = (text: string): string[] => (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(stem);
 /** A word in a skill's name says more than the same word somewhere in its description. */
 const NAME_WEIGHT = 3;
+/** What is left of the score of a skill that names paid services heavily. A nudge, not a ban. */
+const PAID_WEIGHT = 0.75;
 
 /**
  * Ranks skills by how well their name and description match the words. A word that few skills use
@@ -94,10 +98,11 @@ export function searchLibrary(
     }
     // A skill that covers the whole request beats one that repeats a single word of it.
     if (score > 0) {
+      const free = skill.paid ? PAID_WEIGHT : 1;
       hits.push({
         ...skill,
         id: `${skill.source}/${skill.slug}`,
-        score: Number((score * (0.5 + matched / wanted.length / 2)).toFixed(4)),
+        score: Number((score * (0.5 + matched / wanted.length / 2) * free).toFixed(4)),
       });
     }
   }

@@ -699,7 +699,10 @@
       "slug": "bang-motion",
       "name": "bang-motion",
       "dept": "motion",
-      "description": "Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 16:9 atau 9:16) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak sepert"
+      "description": "Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 16:9 atau 9:16) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak sepert",
+      "paid": [
+        "higgsfield"
+      ]
     },
     {
       "source": "blender-craft",
@@ -1721,7 +1724,11 @@
       "slug": "explainer-video",
       "name": "explainer-video",
       "dept": "3d",
-      "description": "Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas "
+      "description": "Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas ",
+      "paid": [
+        "replicate",
+        "elevenlabs"
+      ]
     },
     {
       "source": "ffmpeg",
@@ -2226,7 +2233,13 @@
       "slug": "image",
       "name": "image",
       "dept": "marketing",
-      "description": "When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): blog heroes, social graphics, product mockups, banners, OG images. For ad images, see ad-creative"
+      "description": "When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): blog heroes, social graphics, product mockups, banners, OG images. For ad images, see ad-creative",
+      "paid": [
+        "gpt-image",
+        "midjourney",
+        "replicate",
+        "dall-e"
+      ]
     },
     {
       "source": "marketingskills",
@@ -3158,7 +3171,12 @@
       "slug": "ai-music-and-sound",
       "name": "ai-music-and-sound",
       "dept": "social",
-      "description": "The AI music + sound-design skill for social -- original/licensed audio beds and sound design for Reels/TikToks/Shorts/videos. Use when someone needs background music, a track, or sound effects for a social video, asks which AI music tool i"
+      "description": "The AI music + sound-design skill for social -- original/licensed audio beds and sound design for Reels/TikToks/Shorts/videos. Use when someone needs background music, a track, or sound effects for a social video, asks which AI music tool i",
+      "paid": [
+        "elevenlabs",
+        "suno",
+        "udio"
+      ]
     },
     {
       "source": "social",
@@ -3172,14 +3190,25 @@
       "slug": "ai-video",
       "name": "ai-video",
       "dept": "social",
-      "description": "The model-agnostic AI-video router and brief — the counterpart to image-prompt. Use when someone asks \"which AI video tool should I use,\" \"make an AI video,\" \"generate B-roll / a talking-head / a voiceover,\" \"turn this long video into Short"
+      "description": "The model-agnostic AI-video router and brief — the counterpart to image-prompt. Use when someone asks \"which AI video tool should I use,\" \"make an AI video,\" \"generate B-roll / a talking-head / a voiceover,\" \"turn this long video into Short",
+      "paid": [
+        "veo",
+        "kling",
+        "runway",
+        "heygen"
+      ]
     },
     {
       "source": "social",
       "slug": "ai-voiceover",
       "name": "ai-voiceover",
       "dept": "social",
-      "description": "The AI narration / voiceover mini-skill (ElevenLabs-led). Use when someone wants an \"AI voiceover,\" \"narration,\" \"text-to-speech for a video,\" \"voice for my Reel/Short/explainer,\" \"clone my voice,\" or to \"dub a video into other languages.\" "
+      "description": "The AI narration / voiceover mini-skill (ElevenLabs-led). Use when someone wants an \"AI voiceover,\" \"narration,\" \"text-to-speech for a video,\" \"voice for my Reel/Short/explainer,\" \"clone my voice,\" or to \"dub a video into other languages.\" ",
+      "paid": [
+        "elevenlabs",
+        "heygen",
+        "veo"
+      ]
     },
     {
       "source": "social",
@@ -3242,7 +3271,13 @@
       "slug": "captions-and-clipping",
       "name": "captions-and-clipping",
       "dept": "social",
-      "description": "The long-form-to-Shorts + sound-off captions mini-skill (Opus Clip / CapCut / Submagic). Use when someone wants to \"clip my podcast/webinar/long video into Shorts,\" \"make TikToks/Reels from a YouTube video,\" \"add captions/subtitles to a vid"
+      "description": "The long-form-to-Shorts + sound-off captions mini-skill (Opus Clip / CapCut / Submagic). Use when someone wants to \"clip my podcast/webinar/long video into Shorts,\" \"make TikToks/Reels from a YouTube video,\" \"add captions/subtitles to a vid",
+      "paid": [
+        "descript",
+        "heygen",
+        "veo",
+        "opusclip"
+      ]
     },
     {
       "source": "social",
@@ -3578,7 +3613,10 @@
       "slug": "reels-script",
       "name": "reels-script",
       "dept": "social",
-      "description": "Use to write an Instagram Reels script — a native, sound-off-first short-video script optimized for Instagram's discovery engine, built around a 3-second hook, watch-through, and sends (DM shares). Run when the user says \"Reels script,\" \"In"
+      "description": "Use to write an Instagram Reels script — a native, sound-off-first short-video script optimized for Instagram's discovery engine, built around a 3-second hook, watch-through, and sends (DM shares). Run when the user says \"Reels script,\" \"In",
+      "paid": [
+        "veo"
+      ]
     },
     {
       "source": "social",
@@ -3613,7 +3651,13 @@
       "slug": "short-form-video-script",
       "name": "short-form-video-script",
       "dept": "social",
-      "description": "The master craft of scripting short-form vertical video (Reels, TikTok, Shorts) for watch-through. Use when someone wants a short-form video script, a Reel/TikTok/Short script, help with hooks, retention, pacing, the ending/loop, sound-off "
+      "description": "The master craft of scripting short-form vertical video (Reels, TikTok, Shorts) for watch-through. Use when someone wants a short-form video script, a Reel/TikTok/Short script, help with hooks, retention, pacing, the ending/loop, sound-off ",
+      "paid": [
+        "heygen",
+        "opusclip",
+        "veo",
+        "kling"
+      ]
     },
     {
       "source": "social",
@@ -3662,7 +3706,12 @@
       "slug": "talking-head-and-piece-to-camera",
       "name": "talking-head-and-piece-to-camera",
       "dept": "social",
-      "description": "The on-camera delivery craft — helping a real human film themselves talking to a lens and look like themselves doing it. Use when someone wants a \"talking head video\" or \"piece to camera,\" says \"film myself\" or \"I look stiff on camera,\" ask"
+      "description": "The on-camera delivery craft — helping a real human film themselves talking to a lens and look like themselves doing it. Use when someone wants a \"talking head video\" or \"piece to camera,\" says \"film myself\" or \"I look stiff on camera,\" ask",
+      "paid": [
+        "synthesia",
+        "heygen",
+        "descript"
+      ]
     },
     {
       "source": "social",
@@ -3718,7 +3767,10 @@
       "slug": "tiktok-script",
       "name": "tiktok-script",
       "dept": "social",
-      "description": "Use to write a TikTok script — a native, sound-aware short-video script optimized for TikTok's discovery engine (the FYP), built around a brutal 1-second hook, watch-time, and rewatches. Run when the user says \"TikTok script,\" \"TikTok video"
+      "description": "Use to write a TikTok script — a native, sound-aware short-video script optimized for TikTok's discovery engine (the FYP), built around a brutal 1-second hook, watch-time, and rewatches. Run when the user says \"TikTok script,\" \"TikTok video",
+      "paid": [
+        "veo"
+      ]
     },
     {
       "source": "social",
