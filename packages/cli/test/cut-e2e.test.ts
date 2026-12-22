@@ -9,13 +9,14 @@ const BIN = fileURLToPath(new URL("../bin/marketingagent.mjs", import.meta.url))
 
 const haveFfmpeg = (() => {
   try {
-    return execFileSync("ffmpeg", ["-hide_banner", "-filters"]).toString().includes(" ass ");
+    execFileSync("ffmpeg", ["-version"]);
+    return true;
   } catch {
     return false;
   }
 })();
 if (!haveFfmpeg && process.env.MARKETINGAGENT_REQUIRE_TOOLS === "1")
-  throw new Error("FFmpeg with libass is required for the cut tests.");
+  throw new Error("FFmpeg is required for the cut tests.");
 
 const dir = mkdtempSync(join(tmpdir(), "ma-cut-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));

@@ -28,6 +28,7 @@ export * from "./overlay.js";
 export * from "./preview.js";
 export * from "./probe.js";
 export * from "./project.js";
+export * from "./raster.js";
 export * from "./render.js";
 export * from "./repo.js";
 export * from "./repo-film.js";

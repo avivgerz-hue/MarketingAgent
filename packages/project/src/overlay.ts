@@ -1,12 +1,13 @@
 /**
- * Captions and name plates for edited footage, as an ASS subtitle file in which every letter is a
- * drawn outline taken from the style pack's own font. Nothing is looked up on the machine, so the
- * type is the pack's type everywhere and the same input gives the same file.
+ * Captions and name plates for edited footage, as filled shapes in which every letter is an outline
+ * taken from the style pack's own font. Nothing is looked up on the machine, so the type is the
+ * pack's type everywhere and the same input gives the same pixels.
  */
 
 import { contrastRatio, MeasuredFont, roleType } from "@marketingagent/scenes";
 import type { StylePack } from "@marketingagent/schema";
 import type { Cue } from "./cutlist.js";
+import { contours, fillPath, type Pixels, transparent } from "./raster.js";
 
 export interface OverlayCanvas {
   width: number;
@@ -20,54 +21,23 @@ export interface NamePlate {
 
 const round = (n: number) => Math.round(n * 10) / 10;
 
-/** SVG path data from the font (y up) as an ASS drawing (y down), moved by (dx, dy). */
-export function assPath(d: string, dx: number, dy: number): string {
-  const out: string[] = [];
-  let x = 0;
-  let y = 0;
-  const px = (v: number) => round(v + dx);
-  const py = (v: number) => round(dy - v);
-  for (const [, command, rest] of d.matchAll(/([MLQCZ])([^MLQCZ]*)/g)) {
-    const a = (rest ?? "").trim().split(/\s+/).filter(Boolean).map(Number);
-    if (command === "M" || command === "L") {
-      [x, y] = a as [number, number];
-      out.push(`${command === "M" ? "m" : "l"} ${px(x)} ${py(y)}`);
-    } else if (command === "Q") {
-      const [qx, qy, ex, ey] = a as [number, number, number, number];
-      // The format has only cubic curves; a quadratic is one with its handles two thirds out.
-      out.push(
-        `b ${px(x + (2 / 3) * (qx - x))} ${py(y + (2 / 3) * (qy - y))} ${px(ex + (2 / 3) * (qx - ex))} ${py(ey + (2 / 3) * (qy - ey))} ${px(ex)} ${py(ey)}`,
-      );
-      x = ex;
-      y = ey;
-    } else if (command === "C") {
-      const [ax, ay, bx, by, ex, ey] = a as [number, number, number, number, number, number];
-      out.push(`b ${px(ax)} ${py(ay)} ${px(bx)} ${py(by)} ${px(ex)} ${py(ey)}`);
-      x = ex;
-      y = ey;
-    }
-  }
-  return out.join(" ");
+/** SVG path data from the font (y up) as a path on the frame (y down), moved by (dx, dy). */
+export function framePath(d: string, dx: number, dy: number): string {
+  return d.replace(/([MLQC])([^MLQCZ]*)/g, (_, command: string, rest: string) => {
+    const a = rest.trim().split(/\s+/).map(Number);
+    return `${command}${a.map((v, i) => round(i % 2 === 0 ? v + dx : dy - v)).join(" ")}`;
+  });
 }
 
 function roundedRect(x: number, y: number, w: number, h: number, r: number): string {
   const k = r * 0.448;
   const [l, t, rt, b] = [round(x), round(y), round(x + w), round(y + h)];
   return (
-    `m ${round(x + r)} ${t} l ${round(x + w - r)} ${t} b ${round(x + w - k)} ${t} ${rt} ${round(y + k)} ${rt} ${round(y + r)} ` +
-    `l ${rt} ${round(y + h - r)} b ${rt} ${round(y + h - k)} ${round(x + w - k)} ${b} ${round(x + w - r)} ${b} ` +
-    `l ${round(x + r)} ${b} b ${round(x + k)} ${b} ${l} ${round(y + h - k)} ${l} ${round(y + h - r)} ` +
-    `l ${l} ${round(y + r)} b ${l} ${round(y + k)} ${round(x + k)} ${t} ${round(x + r)} ${t}`
+    `M${round(x + r)} ${t}L${round(x + w - r)} ${t}C${round(x + w - k)} ${t} ${rt} ${round(y + k)} ${rt} ${round(y + r)}` +
+    `L${rt} ${round(y + h - r)}C${rt} ${round(y + h - k)} ${round(x + w - k)} ${b} ${round(x + w - r)} ${b}` +
+    `L${round(x + r)} ${b}C${round(x + k)} ${b} ${l} ${round(y + h - k)} ${l} ${round(y + h - r)}` +
+    `L${l} ${round(y + r)}C${l} ${round(y + k)} ${round(x + k)} ${t} ${round(x + r)} ${t}Z`
   );
-}
-
-/** "#rrggbb" as ASS writes a color: blue first. */
-function assColor(hex: string): string {
-  const full =
-    hex.length === 4
-      ? [...hex.slice(1)].map((c) => c + c).join("")
-      : hex.slice(1, 7).padEnd(6, "0");
-  return `&H${full.slice(4, 6)}${full.slice(2, 4)}${full.slice(0, 2)}&`.toUpperCase();
 }
 
 function mix(a: string, b: string, t: number): string {
@@ -101,23 +71,25 @@ export function overlayColors(style: StylePack): {
   return { plate, text, highlight };
 }
 
-function assTime(seconds: number): string {
-  const cs = Math.max(0, Math.round(seconds * 100));
-  const two = (n: number) => String(n).padStart(2, "0");
-  return `${Math.floor(cs / 360_000)}:${two(Math.floor(cs / 6000) % 60)}:${two(Math.floor(cs / 100) % 60)}.${two(cs % 100)}`;
+/** One filled path, on screen from `start` until `end` (seconds). Higher layers are on top. */
+export interface Shape {
+  layer: number;
+  start: number;
+  end: number;
+  color: string;
+  opacity: number;
+  path: string;
 }
 
-function drawing(
+function shape(
   layer: number,
   start: number,
   end: number,
   color: string,
   path: string,
-  alpha = 0,
-): string {
-  const a = alpha.toString(16).padStart(2, "0").toUpperCase();
-  // "m 0 0" pins the drawing's box to the frame's corner, so every coordinate is a frame coordinate.
-  return `Dialogue: ${layer},${assTime(start)},${assTime(end)},D,,0,0,0,,{\\an7\\pos(0,0)\\bord0\\shad0\\1c${assColor(color)}\\1a&H${a}&\\p1}m 0 0 ${path}{\\p0}`;
+  opacity = 1,
+): Shape {
+  return { layer, start, end, color, opacity, path };
 }
 
 interface Face {
@@ -136,8 +108,8 @@ function drawLine(f: Face, text: string) {
   return f.font.pathData(clean, f.size);
 }
 
-/** Events for one caption: a plate, the words, and each word lit while it is spoken. */
-function captionEvents(cue: Cue, style: StylePack, canvas: OverlayCanvas): string[] {
+/** One caption: a plate, the words, and each word lit while it is spoken. */
+function captionShapes(cue: Cue, style: StylePack, canvas: OverlayCanvas): Shape[] {
   const tall = canvas.height > canvas.width;
   const colors = overlayColors(style);
   let size = Math.round(Math.min(canvas.width, canvas.height) * (tall ? 0.068 : 0.052));
@@ -163,8 +135,8 @@ function captionEvents(cue: Cue, style: StylePack, canvas: OverlayCanvas): strin
   const padX = size * 0.45;
   const padY = size * 0.25;
   const plateWidth = Math.max(...rows.map((r) => r.width)) + padX * 2;
-  const events = [
-    drawing(
+  const shapes = [
+    shape(
       0,
       cue.start,
       cue.end,
@@ -176,7 +148,7 @@ function captionEvents(cue: Cue, style: StylePack, canvas: OverlayCanvas): strin
         block + padY * 2,
         size * 0.3,
       ),
-      0x30,
+      0.81,
     ),
   ];
   const all = rows.flatMap((r) => r.words);
@@ -185,24 +157,24 @@ function captionEvents(cue: Cue, style: StylePack, canvas: OverlayCanvas): strin
     const capHeight = row.words[0]?.path.capHeight ?? size * 0.7;
     const baseline = top + rowHeight * (n + 0.5) + capHeight * 0.5;
     for (const { w, path } of row.words) {
-      const shape = assPath(path.d, x, baseline);
+      const letters = framePath(path.d, x, baseline);
       x += path.width + space;
-      if (!shape) continue;
-      events.push(drawing(1, cue.start, cue.end, colors.text, shape));
+      if (!letters) continue;
+      shapes.push(shape(1, cue.start, cue.end, colors.text, letters));
       const i = all.findIndex((a) => a.w === w);
       const from = Math.max(cue.start, w.start);
       const to = Math.min(cue.end, all[i + 1]?.w.start ?? cue.end);
-      if (to > from) events.push(drawing(2, from, to, colors.highlight, shape));
+      if (to > from) shapes.push(shape(2, from, to, colors.highlight, letters));
     }
   });
-  return events;
+  return shapes;
 }
 
 /**
  * A name plate in the lower third, above where the captions sit, for the first seconds. A face is
  * usually in the upper half of the picture, so the plate stays out of it.
  */
-function plateEvents(plate: NamePlate, style: StylePack, canvas: OverlayCanvas, end: number) {
+function plateShapes(plate: NamePlate, style: StylePack, canvas: OverlayCanvas, end: number) {
   const colors = overlayColors(style);
   const short = Math.min(canvas.width, canvas.height);
   const title = face(style, "headline", Math.round(short * 0.05), 700);
@@ -217,54 +189,80 @@ function plateEvents(plate: NamePlate, style: StylePack, canvas: OverlayCanvas, 
   const start = 0.4;
   const until = Math.min(end, 4.4);
   if (until <= start) return [];
-  const events = [
-    drawing(3, start, until, colors.plate, roundedRect(x, y, width, height, pad * 0.6), 0x20),
-    drawing(4, start, until, colors.highlight, roundedRect(x, y, pad * 0.45, height, pad * 0.2)),
-    drawing(
-      4,
-      start,
-      until,
-      colors.text,
-      assPath(head.d, x + pad * 1.6, y + pad * 0.7 + head.capHeight),
-    ),
+  const left = x + pad * 1.6;
+  const shapes = [
+    shape(3, start, until, colors.plate, roundedRect(x, y, width, height, pad * 0.6), 0.87),
+    shape(4, start, until, colors.highlight, roundedRect(x, y, pad * 0.45, height, pad * 0.2)),
+    shape(4, start, until, colors.text, framePath(head.d, left, y + pad * 0.7 + head.capHeight)),
   ];
-  if (under)
-    events.push(
-      drawing(
-        4,
-        start,
-        until,
-        colors.text,
-        assPath(under.d, x + pad * 1.6, y + pad * 0.7 + title.size * 1.15 + under.capHeight),
-      ),
+  if (under) {
+    const top = y + pad * 0.7 + title.size * 1.15;
+    shapes.push(
+      shape(4, start, until, colors.text, framePath(under.d, left, top + under.capHeight)),
     );
-  return events;
+  }
+  return shapes;
 }
 
-export function overlayAss(options: {
+export function overlayShapes(options: {
   style: StylePack;
   canvas: OverlayCanvas;
   cues: Cue[];
   namePlate?: NamePlate | undefined;
   seconds: number;
-}): string {
+}): Shape[] {
   const { style, canvas, cues, namePlate, seconds } = options;
-  const events = cues.flatMap((cue) => captionEvents(cue, style, canvas));
-  if (namePlate) events.push(...plateEvents(namePlate, style, canvas, seconds));
-  return [
-    "[Script Info]",
-    "ScriptType: v4.00+",
-    `PlayResX: ${canvas.width}`,
-    `PlayResY: ${canvas.height}`,
-    "ScaledBorderAndShadow: yes",
-    "",
-    "[V4+ Styles]",
-    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-    "Style: D,Sans,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1",
-    "",
-    "[Events]",
-    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-    ...events,
-    "",
-  ].join("\n");
+  const shapes = cues.flatMap((cue) => captionShapes(cue, style, canvas));
+  if (namePlate) shapes.push(...plateShapes(namePlate, style, canvas, seconds));
+  return shapes.sort((a, b) => a.layer - b.layer);
+}
+
+export interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** The part of the frame the shapes ever touch, on even pixels as 4:2:0 video needs. */
+export function overlayBox(shapes: Shape[], canvas: OverlayCanvas): Box {
+  let [left, top, right, bottom] = [canvas.width, canvas.height, 0, 0];
+  for (const s of shapes)
+    for (const contour of contours(s.path))
+      for (const [x, y] of contour) {
+        left = Math.min(left, x);
+        top = Math.min(top, y);
+        right = Math.max(right, x);
+        bottom = Math.max(bottom, y);
+      }
+  const x = Math.max(0, Math.floor(left / 2) * 2);
+  const y = Math.max(0, Math.floor(top / 2) * 2);
+  return {
+    x,
+    y,
+    width: Math.max(2, Math.min(canvas.width, Math.ceil(right / 2) * 2) - x),
+    height: Math.max(2, Math.min(canvas.height, Math.ceil(bottom / 2) * 2) - y),
+  };
+}
+
+/** For each frame of the film, which shapes are on screen, as a key shared by identical frames. */
+export function overlayFrames(shapes: Shape[], fps: number, seconds: number): Shape[][] {
+  const states = new Map<string, Shape[]>();
+  return Array.from({ length: Math.ceil(seconds * fps) }, (_, n) => {
+    const t = n / fps;
+    const on = shapes.flatMap((s, i) => (t >= s.start && t < s.end ? [i] : []));
+    const key = on.join(",");
+    let state = states.get(key);
+    if (!state) {
+      state = on.map((i) => shapes[i] as Shape);
+      states.set(key, state);
+    }
+    return state;
+  });
+}
+
+export function paintShapes(shapes: Shape[], box: Box): Pixels {
+  const canvas = transparent(box.width, box.height);
+  for (const s of shapes) fillPath(canvas, s.path, s.color, s.opacity, [box.x, box.y]);
+  return canvas;
 }

@@ -1,12 +1,17 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, link, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { PRODUCT, probeMedia, tail } from "@marketingagent/engine";
 import {
   CutError,
   type CutPlan,
   captionCues,
-  overlayAss,
+  encodePng,
+  overlayBox,
+  overlayFrames,
+  overlayShapes,
+  paintShapes,
   planCut,
+  type Shape,
   type Transcript,
   toSrt,
 } from "@marketingagent/project";
@@ -79,6 +84,34 @@ export function frameFilter({ size, focus, zoom, fps }: Framing): string {
   const zw = Math.round((w * zoom) / 2) * 2;
   const zh = Math.round((h * zoom) / 2) * 2;
   return `${rate},scale=${zw}:${zh}:force_original_aspect_ratio=increase:force_divisible_by=2,crop=${w}:${h}:x='(iw-${w})*${focus}':y='(ih-${h})*0.4',setsar=1`;
+}
+
+/**
+ * One transparent picture per frame of the film, in `dir`. Frames that look the same share one file.
+ * Returns where on the picture they go.
+ */
+async function writeOverlay(
+  dir: string,
+  shapes: Shape[],
+  canvas: { width: number; height: number },
+  fps: number,
+  seconds: number,
+): Promise<{ x: number; y: number }> {
+  await mkdir(dir);
+  const box = overlayBox(shapes, canvas);
+  const painted = new Map<Shape[], string>();
+  for (const [n, state] of overlayFrames(shapes, fps, seconds).entries()) {
+    const frame = join(dir, `f${String(n).padStart(6, "0")}.png`);
+    const same = painted.get(state);
+    if (same) {
+      // Some disks have no hard links.
+      await link(same, frame).catch(() => copyFile(same, frame));
+    } else {
+      await writeFile(frame, encodePng(paintShapes(state, box)));
+      painted.set(state, frame);
+    }
+  }
+  return box;
 }
 
 async function loudnessFilter(
@@ -362,22 +395,20 @@ export const cutCommand: Command = {
       const maxChars = aspect === "9:16" ? 18 : aspect === "1:1" ? 24 : 34;
       const cues = captionCues(plan.words, maxChars);
       const written: Record<string, string> = {};
-      let overlay = false;
+      let overlay: { x: number; y: number } | undefined;
       if (video && (pack || title)) {
         const first = await probeMedia(join(work, "p0000.mkv"), deps.runner);
         const canvas = { width: first.video?.width ?? 0, height: first.video?.height ?? 0 };
         const [name, role] = (title ?? "").split("|").map((s) => s.trim());
-        await writeFile(
-          join(work, "overlay.ass"),
-          overlayAss({
-            style,
-            canvas,
-            cues: pack ? cues : [],
-            namePlate: name ? { title: name, subtitle: role || undefined } : undefined,
-            seconds: plan.seconds,
-          }),
-        );
-        overlay = true;
+        const shapes = overlayShapes({
+          style,
+          canvas,
+          cues: pack ? cues : [],
+          namePlate: name ? { title: name, subtitle: role || undefined } : undefined,
+          seconds: plan.seconds,
+        });
+        if (shapes.length > 0)
+          overlay = await writeOverlay(join(work, "overlay"), shapes, canvas, fps, plan.seconds);
       }
       const music = await makeMusic(args, io, deps, plan.seconds, work);
       written.srt = `${stem}.srt`;
@@ -397,7 +428,12 @@ export const cutCommand: Command = {
       }
       const level =
         loudness === 0 ? "anull" : await loudnessFilter(deps, inputs, graph, audio, loudness);
-      const videoChain = video ? `[0:v]${overlay ? "ass=overlay.ass" : "null"}[v];` : "";
+      let videoChain = video ? "[0:v]null[v];" : "";
+      if (overlay) {
+        const index = music ? 2 : 1;
+        inputs.push("-framerate", String(fps), "-i", "overlay/f%06d.png");
+        videoChain = `[0:v]fps=${fps}[base];[base][${index}:v]overlay=${overlay.x}:${overlay.y}:eof_action=pass[v];`;
+      }
       await ffmpeg(
         deps,
         [
@@ -427,7 +463,7 @@ export const cutCommand: Command = {
           "+faststart",
           out,
         ],
-        // The subtitle filter takes a path inside its own syntax; a bare name in the folder needs no escaping.
+        // A "%" in the folder's name would be read as part of the frame pattern.
         work,
       );
       const result = await probeMedia(out, deps.runner);

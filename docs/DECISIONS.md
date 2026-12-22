@@ -1115,8 +1115,10 @@ and `sherpa-onnx` wheels link espeak-ng, so only the model files are taken from 
 SHA-256. Word times come from the PocketSphinx aligner used for our own voice lines: no timestamp decoding to
 implement, and one way of timing words in the project.
 
-### D129. Captions on footage are drawn outlines, not fonts
+### D129. Captions on footage are outlines we draw ourselves
 
-`cut` burns captions with FFmpeg's libass. The pack fonts are WOFF2 and libass would fall back to whatever the machine
-has, so every letter is written as a drawing from the pack's own font (fontkit). The type is the pack's on every
-machine and the same input gives the same file.
+`cut` draws captions and name plates as filled shapes from the pack's own font outlines (fontkit), rasterizes them to
+transparent PNGs (`packages/project/src/raster.ts`) and lays them on with FFmpeg's `overlay` filter. The first version
+used libass, which Homebrew's FFmpeg and some other builds do not include, so captions failed on a default Mac. Now any
+FFmpeg works, the type is the pack's on every machine and the same input gives the same pixels. Only frames that differ
+are painted; the rest are hard links to them.
