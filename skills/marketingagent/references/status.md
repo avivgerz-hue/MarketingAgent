@@ -114,6 +114,12 @@ user about anything marked **not built**, and offer the closest thing that works
 | The library of outside skills, `references/studio.md` | text is in place and searchable. The picks were chosen from descriptions, not from trying each one |
 | Python scripts that came with library skills (FFmpeg toolkit, Blender, previs, soundexpert) | **not run by this project**. Blender skills also need Blender installed by the user |
 
+Two faults seen on 2026-12-22 that `check` does not report, so look at the frames:
+
+- In a master render, `zoom-through` can leave a thin bright line at the left edge for two frames. The
+  draft does not show it. Use `dissolve` or `light-sweep` if you see it.
+- Captions can sit on top of large `kinetic-stack` text. Turn captions off or use another template.
+
 ## Story formats (works)
 
 | What | State |
