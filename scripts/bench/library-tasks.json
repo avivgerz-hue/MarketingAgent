@@ -1,0 +1,177 @@
+{
+  "about": "Plain requests and what a right answer must mention, written before any of them was searched. A result counts when its name or description matches the pattern.",
+  "tasks": [
+    {
+      "area": "marketing",
+      "ask": "write a cold email to get meetings",
+      "want": "cold[ -]?(e-?mail|outreach|outbound)|outbound"
+    },
+    {
+      "area": "marketing",
+      "ask": "why is my site not showing up on google",
+      "want": "\\bseo\\b|search engine|organic (search|traffic)|indexing"
+    },
+    {
+      "area": "marketing",
+      "ask": "people visit my landing page but do not sign up",
+      "want": "conversion|\\bcro\\b|landing page"
+    },
+    { "area": "marketing", "ask": "help me decide what to charge", "want": "pricing" },
+    { "area": "marketing", "ask": "plan the launch of my new app", "want": "launch" },
+    {
+      "area": "marketing",
+      "ask": "write facebook ads that sell",
+      "want": "\\bads?\\b|advertis|paid (social|media)"
+    },
+    {
+      "area": "marketing",
+      "ask": "set up an email sequence for new subscribers",
+      "want": "(e-?mail).*(sequence|drip|onboard|lifecycle|nurture|flow)|(sequence|drip|lifecycle|nurture).*(e-?mail)"
+    },
+    { "area": "marketing", "ask": "see what my competitors are doing", "want": "competit" },
+    {
+      "area": "marketing",
+      "ask": "interview customers to learn what they need",
+      "want": "customer (research|interview|discovery)|user (research|interview)|interview"
+    },
+    {
+      "area": "marketing",
+      "ask": "get my customers to invite their friends",
+      "want": "referral|word[ -]of[ -]mouth|viral"
+    },
+    { "area": "social", "ask": "write a linkedin post", "want": "linkedin" },
+    {
+      "area": "social",
+      "ask": "turn this into a twitter thread",
+      "want": "twitter|\\bthreads?\\b|\\bx \\("
+    },
+    {
+      "area": "social",
+      "ask": "a tiktok that stops people scrolling",
+      "want": "tiktok|short[ -]form|reels|shorts|scroll"
+    },
+    { "area": "social", "ask": "youtube title and thumbnail ideas", "want": "thumbnail|youtube" },
+    {
+      "area": "social",
+      "ask": "plan a month of social posts",
+      "want": "content (calendar|plan|strategy)|social (media )?(calendar|strategy|plan)"
+    },
+    { "area": "story", "ask": "write a script for a product video", "want": "script" },
+    { "area": "story", "ask": "draw up a storyboard before we animate", "want": "storyboard" },
+    { "area": "story", "ask": "make the first three seconds grab attention", "want": "hook" },
+    {
+      "area": "motion",
+      "ask": "words animating on screen to the voice",
+      "want": "kinetic|typograph|text animation|caption|subtitle"
+    },
+    {
+      "area": "motion",
+      "ask": "my animation feels stiff and robotic",
+      "want": "easing|spring|animation principles|motion (design|principles|craft)"
+    },
+    {
+      "area": "motion",
+      "ask": "make an animated chart from my numbers",
+      "want": "chart|data (vis|animation|stor)|infographic"
+    },
+    { "area": "motion", "ask": "smooth transitions between scenes", "want": "transition" },
+    {
+      "area": "motion",
+      "ask": "export an animation my website can play",
+      "want": "lottie|\\bsvg\\b|css animation|web animation|\\bgif\\b"
+    },
+    { "area": "3d", "ask": "light a product shot in blender", "want": "light" },
+    {
+      "area": "3d",
+      "ask": "model a 3d object from a reference photo",
+      "want": "model(l)?ing|\\bmesh|3d model|hard[ -]surface"
+    },
+    {
+      "area": "3d",
+      "ask": "make the material look like brushed metal",
+      "want": "material|shader|texture|shading"
+    },
+    { "area": "3d", "ask": "move the camera around the product", "want": "camera" },
+    {
+      "area": "3d",
+      "ask": "rig a character so it can walk",
+      "want": "rig|armature|character anim"
+    },
+    {
+      "area": "sound",
+      "ask": "add a voiceover to my video",
+      "want": "voice[ -]?over|narrat|text[ -]to[ -]speech|\\btts\\b|voice"
+    },
+    {
+      "area": "sound",
+      "ask": "add whooshes and clicks",
+      "want": "sound (effect|design)|\\bsfx\\b|foley"
+    },
+    { "area": "sound", "ask": "make background music for the film", "want": "music|score|compos" },
+    {
+      "area": "sound",
+      "ask": "clean up the noise in my podcast",
+      "want": "noise|denois|podcast|loudness|audio (clean|restor|master)"
+    },
+    { "area": "sound", "ask": "put subtitles on my video", "want": "subtitle|caption" },
+    {
+      "area": "editing",
+      "ask": "cut the silences out of my talking video",
+      "want": "silence|jump[ -]?cut|talking[ -]head|pauses|rough cut"
+    },
+    {
+      "area": "editing",
+      "ask": "turn my wide video into a vertical one",
+      "want": "vertical|reframe|9:16|aspect|crop"
+    },
+    { "area": "editing", "ask": "color grade my footage", "want": "grad(e|ing)|colou?r|\\blut\\b" },
+    {
+      "area": "editing",
+      "ask": "get a transcript of a recording",
+      "want": "transcri|whisper|speech[ -]to[ -]text"
+    },
+    {
+      "area": "editing",
+      "ask": "pull short clips out of a long video",
+      "want": "clip|highlight|repurpos"
+    },
+    {
+      "area": "editing",
+      "ask": "make the video file small enough to email",
+      "want": "compress|encod|ffmpeg|transcod|file size"
+    },
+    { "area": "design", "ask": "create a brand identity for my startup", "want": "brand" },
+    { "area": "design", "ask": "pick a color palette", "want": "colou?r|palette" },
+    {
+      "area": "design",
+      "ask": "choose fonts that go together",
+      "want": "font|typograph|type (pairing|system|scale)"
+    },
+    { "area": "design", "ask": "design a logo", "want": "logo" },
+    {
+      "area": "design",
+      "ask": "check my page works for blind users",
+      "want": "accessib|wcag|a11y|screen reader"
+    },
+    {
+      "area": "design",
+      "ask": "make a poster for an event",
+      "want": "poster|flyer|canvas|graphic design|visual (art|design)"
+    },
+    {
+      "area": "design",
+      "ask": "a pitch deck for investors",
+      "want": "deck|slides|presentation|pptx|fundrais|investor"
+    },
+    {
+      "area": "strategy",
+      "ask": "figure out who my customer is",
+      "want": "\\bicp\\b|persona|ideal customer|target (audience|customer|market)|audience"
+    },
+    {
+      "area": "strategy",
+      "ask": "write a one line positioning statement",
+      "want": "position|messaging|value prop"
+    }
+  ]
+}
