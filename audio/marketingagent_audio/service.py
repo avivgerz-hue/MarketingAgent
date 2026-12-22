@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 from . import analysis, inspect_audio, models, verify
@@ -18,11 +19,14 @@ from .music.provider import ProceduralProvider, get_provider
 from .sfx import auto as sfx_auto
 from .sfx import place as sfx_place
 from .sfx import synth as sfx_synth
+from .speech import transcript
+from .speech.whisper import SR as WHISPER_RATE
+from .speech.whisper import Whisper
 from .voice.base import VoiceProvider
 from .voice.catalog import CATALOG, DEFAULT_VOICE
 from .voice.g2p import load_lexicon
 from .voice.synth import VoiceLineSpec, build_voice_track
-from .wavio import AudioError, write_wav
+from .wavio import AudioError, load_mono, write_wav
 
 
 def _need(req: dict, key: str):
@@ -425,11 +429,42 @@ def run_inspect(req: dict) -> dict:
     return {"image": str(out), **inspect_audio.stats(file)}
 
 
+def run_transcribe(req: dict) -> dict:
+    """What a recording says and when, written as a transcript the editor reads."""
+    source = Path(_need(req, "file"))
+    fix = "marketingagent doctor --install-models --speech"
+    paths = [models.require(m, fix) for m in models.REQUIRED_FOR_SPEECH]
+    model = Whisper(*paths)
+
+    def progress(done: int, total: int) -> None:
+        sys.stderr.write(
+            json.dumps({"type": "progress", "stage": "transcribe", "done": done, "total": total})
+            + "\n"
+        )
+        sys.stderr.flush()
+
+    audio = load_mono(source, WHISPER_RATE)
+    lexicon = load_lexicon(req.get("lexicon"))
+    result = transcript.build(audio, model.transcribe, lexicon, progress)
+    result["source"] = str(source.resolve())
+    result["model"] = "whisper base.en"
+    out = req.get("out")
+    if out:
+        target = Path(out)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", "utf8")
+        result["out"] = str(target)
+    return result
+
+
 def run_doctor(req: dict) -> dict:
     installed = None
     if req.get("installModels"):
         installed = models.install()
+        if req.get("speech"):
+            installed += models.install_archive(models.WHISPER_ARCHIVE)
     status = models.status(verify=bool(req.get("verify")))
+    speech = models.status(bool(req.get("verify")), models.REQUIRED_FOR_SPEECH)
     ace_ok, ace_why = get_provider("acestep").available()
     try:
         from .voice.chatterbox import gpu_device
@@ -440,9 +475,11 @@ def run_doctor(req: dict) -> dict:
     voice_ready = all(m["installed"] for m in status)
     return {
         "models": status,
+        "speechModels": speech,
         "installed": installed,
         "capabilities": {
             "voice": voice_ready,
+            "transcribe": all(m["installed"] for m in speech),
             "captions": True,
             "musicProcedural": True,
             "musicAceStep": ace_ok,
@@ -466,6 +503,7 @@ def _has(module: str) -> bool:
 
 COMMANDS = {
     "voice": run_voice,
+    "transcribe": run_transcribe,
     "captions": run_captions,
     "lexicon": run_lexicon,
     "music": run_music,

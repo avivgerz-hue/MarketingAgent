@@ -45,6 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument(
                 "--install-models", action="store_true", help="download the voice model once"
             )
+            p.add_argument("--speech", action="store_true", help="also the speech recognizer")
             p.add_argument("--verify", action="store_true", help="check model checksums")
     return parser
 
@@ -74,6 +75,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "doctor":
             request["installModels"] = request.get("installModels") or args.install_models
             request["verify"] = request.get("verify") or args.verify
+            request["speech"] = request.get("speech") or args.speech
         data = COMMANDS[args.command](request)
         envelope = {"ok": True, **envelope, "data": data}
         code = 0
