@@ -706,8 +706,8 @@
     {
      "label": "hook",
      "frame": 14,
-     "dhash": "0323031323171400",
-     "color": "222443554222222543554222111554444111000222222000"
+     "dhash": "3e3e3e1518141400",
+     "color": "112242312002112232212002001444112000000222222000"
     },
     {
      "label": "prompt",
@@ -718,8 +718,8 @@
     {
      "label": "wall",
      "frame": 135,
-     "dhash": "85d4d48400408a10",
-     "color": "645877aaabaa544766888998011123345886011023345886"
+     "dhash": "dbdbdb9bdbdbdb9b",
+     "color": "564465635444334334223333454354534443445445323434"
     },
     {
      "label": "stats",
@@ -748,8 +748,8 @@
     {
      "label": "wall>stats",
      "frame": 164,
-     "dhash": "4504550500410a01",
-     "color": "766777877777656666667666011112234665001013234865"
+     "dhash": "dbdbdb9bdbdbdb9b",
+     "color": "443454534333223334223223333343323332333334213323"
     },
     {
      "label": "stats>score",
@@ -1156,26 +1156,26 @@
     {
      "label": "show-1",
      "frame": 129,
-     "dhash": "008400a4ac000000",
-     "color": "febfdbedaeebbb9a98a98dcabb9a97a87dcaffbffbffbffb"
+     "dhash": "008400fcbc000000",
+     "color": "febfdbedaeebeea9d8d89dcbccabba987dcaffbffbffbffb"
     },
     {
      "label": "show-2",
      "frame": 155,
-     "dhash": "00d000d163000000",
-     "color": "febfdbedaeebfeceecfecffcffcfdcfedffcffbffbffbffb"
+     "dhash": "00d000fcbc000000",
+     "color": "febfdbedaeebeea9d8d89dcbccabba987dcbffbffbffbffb"
     },
     {
      "label": "show-3",
      "frame": 182,
-     "dhash": "0094008084000000",
-     "color": "fdbfdbedaeebfecfecfecfecfecfecfecfecffbffbffbffb"
+     "dhash": "009400fcbc000000",
+     "color": "fdbfdbedaeebeea9d8d89dcbccabba987dcaffbffbffbffb"
     },
     {
      "label": "show-4",
      "frame": 208,
-     "dhash": "008400cca0000000",
-     "color": "fdbfdbedbedbfebfdbfdbffbfebfdbfdbffbffbffbffbffb"
+     "dhash": "008400fcbc000000",
+     "color": "fdbfdbedbedbeea9d8d89dcbccabba987dcbffbffbffbffb"
     },
     {
      "label": "price",

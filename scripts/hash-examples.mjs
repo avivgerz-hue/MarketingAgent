@@ -5,11 +5,24 @@
  * bit shape hash and a coarse color signature with evals/hashes.json. A few bits of difference is
  * noise; more is a change somebody did not mean.
  *
+ * Each film is hashed from a copy holding only what a checkout would: ignored files are left out.
+ * Footage cut from other films is ignored, so a stand-in picture takes its place, here and in CI.
+ *
  *   node scripts/hash-examples.mjs --check [--only hello,launch-30s]
  *   node scripts/hash-examples.mjs --update [--only ...]     after a change that is meant
  */
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildMotion } from "@marketingagent/compiler";
 import {
@@ -42,8 +55,53 @@ const films = readdirSync(join(root, "examples"), { withFileTypes: true })
   .filter((n) => n !== "style-showcase")
   .filter((n) => !only || only.includes(n));
 
+const scratch = mkdtempSync(join(tmpdir(), "ma-hash-"));
+process.on("exit", () => rmSync(scratch, { recursive: true, force: true }));
+
+async function command(program, programArgs) {
+  const made = await run(program, programArgs, { timeoutMs: 60_000 });
+  if (made.code !== 0) throw new Error(`${program} failed: ${made.stderr || made.spawnError}`);
+  return made.stdout;
+}
+
+const standIn = join(scratch, "stand-in.jpg");
+await command("ffmpeg", [
+  ..."-v error -f lavfi -i smptebars=size=800x450 -frames:v 1".split(" "),
+  standIn,
+]);
+
+/** Every "clip" layer's props, wherever in video.json the layer sits. */
+function clips(node, found = []) {
+  if (!node || typeof node !== "object") return found;
+  if (node.component === "clip" && node.props?.dir) found.push(node.props);
+  for (const child of Object.values(node)) clips(child, found);
+  return found;
+}
+
+async function stage(name) {
+  const from = `examples/${name}/`;
+  const listed = await command("git", [
+    ...["-C", root, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", from],
+  ]);
+  const dir = join(scratch, name);
+  for (const path of listed.split("\0").filter(Boolean)) {
+    if (!existsSync(join(root, path))) continue;
+    const to = join(dir, path.slice(from.length));
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(join(root, path), to);
+  }
+  for (const clip of clips(JSON.parse(readFileSync(join(dir, "video.json"), "utf8")))) {
+    mkdirSync(join(dir, clip.dir), { recursive: true });
+    for (let n = 1; n <= clip.count; n += 1) {
+      const frame = join(dir, clip.dir, `${String(n).padStart(4, "0")}.jpg`);
+      if (!existsSync(frame)) copyFileSync(standIn, frame);
+    }
+  }
+  return dir;
+}
+
 async function hashFilm(name) {
-  const project = await loadProject(join(root, "examples", name));
+  const project = await loadProject(await stage(name));
   const aspect = project.video.meta.aspects[0];
   const settings = modeSettings("draft", project.video);
   const film = compileProjectLoose(project, aspect, settings);
