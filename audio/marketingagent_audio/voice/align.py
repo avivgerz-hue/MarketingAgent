@@ -154,7 +154,8 @@ def align_script(
     decoder.end_utt()
     index_of = {key: word for key, word, _ in pseudo}
     spans: dict[int, list[float]] = {}
-    for seg in decoder.seg():
+    # Nothing at all comes back when the audio cannot be matched to the words.
+    for seg in decoder.seg() or []:
         word = index_of.get(seg.word)
         if word is None:
             continue
