@@ -78,6 +78,20 @@ describe("measurement with the real fonts", () => {
 });
 
 describe("layoutText", () => {
+  it("sets type a little smaller so that no line ends on a small word", () => {
+    const text = "It hides in averages";
+    const size = 100;
+    const runs = (word: string) => measureRun(MeasuredFont.of(bricolage), word, size, 0).width;
+    // Wide enough for "It hides in" and not for "in averages" beside each other at full size.
+    const maxWidth = runs("in averages") * 0.93;
+    const options = { ...base, font: bricolage, sizePx: size, maxWidth, text };
+    const fixed = layoutText({ ...options, fit: "none" });
+    expect(fixed.lines[0]?.words.at(-1)?.text).toBe("in");
+    const shrunk = layoutText({ ...options, fit: "shrink" });
+    expect(shrunk.lines[0]?.words.at(-1)?.text).toBe("hides");
+    expect(shrunk.scale).toBeGreaterThanOrEqual(0.8);
+  });
+
   it("keeps a short line on one line and places words left to right", () => {
     const layout = layoutText({ ...base, text: "Hello world" });
     expect(layout.lines).toHaveLength(1);
