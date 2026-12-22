@@ -1,144 +1,138 @@
 #!/usr/bin/env node
+// Copies permissively licensed agent skills into skills/marketingagent/library, with each source's
+// license and notice kept next to them. Sources and what is taken from each: library-sources.mjs. Every
+// file passes lib/library-safety.mjs first. Nothing from a source is executed here.
+// Usage: node scripts/vendor-library.mjs <folder that holds the cloned repositories as owner/repo>
 import { execFileSync } from "node:child_process";
-// Copies the text of permissively licensed agent skills into skills/marketingagent/library, with each
-// source's license and notice kept next to it. Only Markdown is copied. A file that tells the agent to
-// use Remotion or GSAP is left out (rule 1), and so is any evals or tooling folder.
-// Usage: node scripts/vendor-library.mjs <folder that holds the cloned repositories>
+import { createHash } from "node:crypto";
 import {
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { unsafeReasons, usesBannedEngine } from "./lib/library-safety.mjs";
+import { SOURCES } from "./library-sources.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "skills/marketingagent/library");
 const from = resolve(process.argv[2] ?? "/home/user");
 
-const SOURCES = [
-  {
-    id: "marketingskills",
-    dir: "coreyhaines31/marketingskills",
-    repo: "coreyhaines31/marketingskills",
-    license: "MIT",
-    holder: "Corey Haines",
-    about: "Marketing: copy, CRO, SEO, ads, launch, pricing, email, referrals, analytics, strategy",
-  },
-  {
-    id: "motion-skills",
-    dir: "iart-ai/motion-skills",
-    repo: "iart-ai/motion-skills",
-    license: "MIT",
-    holder: "iart.ai",
-    about: "Motion: animation principles, lower thirds, art direction, chart animation, B-roll",
-  },
-  {
-    id: "motion-graphics-skills",
-    dir: "charlie947/motion-graphics-skills",
-    repo: "charlie947/motion-graphics-skills",
-    license: "MIT",
-    holder: "Charlie Hills",
-    about: "Motion graphics briefs: launch films, reveals, title sequences, loops, reels",
-  },
-  {
-    id: "claude-animation-skills",
-    dir: "artemnovitckii/claude-animation-skills",
-    repo: "artemnovitckii/claude-animation-skills",
-    license: "MIT",
-    holder: "Artem Novitckii",
-    about: "Animation looks for reels: Kurzgesagt, Vox, sims, low poly, graphs, maps",
-  },
-  {
-    id: "video-agent-skills",
-    dir: "Melvynx/video-agent-skills",
-    repo: "Melvynx/video-agent-skills",
-    license: "MIT",
-    holder: "Melvyn Malherbe",
-    about: "Shorts and reels: scripts, editing, clips, b-roll, publishing, outlier research",
-  },
-  {
-    id: "brag",
-    dir: "latent-spaces/brag",
-    repo: "latent-spaces/brag",
-    license: "MIT",
-    holder: "Shunit Haviv Hakimi",
-    about: "A project or site in, a 20 second launch video and share copy out",
-  },
-  {
-    id: "html-video",
-    dir: "nexu-io/html-video",
-    repo: "nexu-io/html-video",
-    license: "Apache-2.0",
-    holder: "nexu-io",
-    about: "Video directions written as HTML: logo outros, stat cards, glitch titles, light leaks",
-  },
-  {
-    id: "motionmaxxing",
-    dir: "Tejashmakwana/motionmaxxing",
-    repo: "Tejashmakwana/motionmaxxing",
-    license: "Apache-2.0",
-    holder: "Tejashmakwana",
-    about: "Review and direction of motion: what separates a film from a slideshow",
-  },
-];
-const BANNED = /remotion|gsap/i;
 const SKIP_DIRS = new Set([
   "node_modules",
-  ".git",
+  "__pycache__",
   "evals",
   "tests",
-  "tools",
-  "scripts",
+  "test",
   "assets",
   "examples",
+  "benchmarks",
+  "demos",
+  "site",
 ]);
+const TEXT = /\.(?:md|txt)$/i;
+const CODE = /\.(?:md|txt|py|json|csv|ya?ml)$/i;
+const MAX_BYTES = 400_000;
+/** A skill that needs a paid service's key this many times over is a wrapper for that service. */
+const KEY_MENTIONS = /\b[A-Z][A-Z0-9]+_API_(?:KEY|TOKEN)\b|\bFAL_KEY\b/g;
+const MAX_KEY_MENTIONS = 2;
 
-function walk(dir, acc = []) {
-  for (const name of readdirSync(dir)) {
-    if (SKIP_DIRS.has(name) || name.startsWith(".")) continue;
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) walk(p, acc);
-    else if (/\.md$/i.test(name)) acc.push(p);
+function list(dir) {
+  return readdirSync(dir)
+    .filter((name) => !SKIP_DIRS.has(name) && !name.startsWith("."))
+    .sort()
+    .map((name) => ({ name, path: join(dir, name), stat: lstatSync(join(dir, name)) }))
+    .filter((e) => !e.stat.isSymbolicLink());
+}
+
+function files(dir, accept, acc = []) {
+  for (const e of list(dir)) {
+    if (e.stat.isDirectory()) files(e.path, accept, acc);
+    else if (accept.test(e.name) && e.stat.size <= MAX_BYTES) acc.push(e.path);
   }
   return acc;
 }
-function skillRoots(base) {
-  const roots = [];
-  const visit = (dir, depth) => {
-    if (existsSync(join(dir, "SKILL.md"))) return void roots.push(dir);
-    if (depth > 4) return;
-    for (const name of readdirSync(dir)) {
-      if (SKIP_DIRS.has(name) || name.startsWith(".")) continue;
-      const p = join(dir, name);
-      if (statSync(p).isDirectory()) visit(p, depth + 1);
-    }
-  };
-  visit(base, 0);
-  return roots;
-}
-function frontmatter(text) {
-  const m = /^---\n([\s\S]*?)\n---/.exec(text);
-  if (!m) return {};
-  const out = {};
-  for (const line of m[1].split("\n")) {
-    const kv = /^(name|description):\s*(.*)$/.exec(line);
-    if (kv) out[kv[1]] = kv[2].replace(/^["']|["']$/g, "");
+
+function skillDirs(base, depth = 0, acc = []) {
+  if (existsSync(join(base, "SKILL.md")) && depth > 0) {
+    acc.push(base);
+    return acc;
   }
-  return out;
+  if (depth > 4) return acc;
+  for (const e of list(base)) if (e.stat.isDirectory()) skillDirs(e.path, depth + 1, acc);
+  return acc;
+}
+
+/** Name and description from a SKILL.md, including folded and block values. */
+function frontmatter(text) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  const result = {};
+  if (m) {
+    const lines = m[1].split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const kv = /^(name|description):\s*(.*)$/.exec(lines[i]);
+      if (!kv) continue;
+      let value = kv[2].trim();
+      if (value === "" || /^[>|][+-]?$/.test(value)) {
+        const block = [];
+        while (i + 1 < lines.length && /^(\s+\S|\s*$)/.test(lines[i + 1]))
+          block.push(lines[++i].trim());
+        value = block.join(" ").trim();
+      }
+      result[kv[1]] = value.replace(/^["']|["']$/g, "").replace(/\s+/g, " ");
+    }
+  }
+  if (!result.description) {
+    const body = text.slice(m ? m[0].length : 0);
+    result.description =
+      body
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .find((l) => l !== "" && !/^[#>|`<\-*!]/.test(l)) ?? "";
+  }
+  return result;
+}
+
+const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+
+/** The folders of one source that hold a skill, with the files that belong to each. */
+function collect(src, base) {
+  const found = [];
+  const accept = src.code ? CODE : TEXT;
+  for (const rootName of src.roots ?? ["."]) {
+    const rootDir = resolve(base, rootName);
+    if (!existsSync(rootDir)) continue;
+    if (rootName === "." && existsSync(join(base, "SKILL.md"))) {
+      const own = [join(base, "SKILL.md")];
+      for (const sub of src.whole ?? ["references"]) {
+        if (existsSync(join(base, sub))) files(join(base, sub), accept, own);
+      }
+      found.push({ slug: src.id, dir: base, files: own });
+      continue;
+    }
+    const self = rootName !== "." && existsSync(join(rootDir, "SKILL.md"));
+    for (const dir of self ? [rootDir] : skillDirs(rootDir)) {
+      found.push({ slug: dir.split("/").pop(), dir, files: files(dir, accept) });
+    }
+  }
+  return found;
 }
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const index = [];
 const sources = [];
+const refused = [];
+const seen = new Set();
+
 for (const src of SOURCES) {
-  const base = join(from, src.dir);
+  const base = join(from, src.repo);
   if (!existsSync(base)) {
     console.error(`missing ${base}`);
     process.exit(1);
@@ -146,67 +140,138 @@ for (const src of SOURCES) {
   const sha = execFileSync("git", ["-C", base, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const dest = join(out, src.id);
   mkdirSync(dest, { recursive: true });
-  for (const f of ["LICENSE", "NOTICE"])
+  for (const f of ["LICENSE", "LICENSE.md", "LICENSE.txt", "NOTICE", "NOTICE.md"]) {
     if (existsSync(join(base, f))) cpSync(join(base, f), join(dest, f));
+  }
   let kept = 0;
   let dropped = 0;
-  for (const sr of skillRoots(base)) {
-    const slug = sr === base ? src.id : relative(base, sr).split("/").pop();
-    for (const file of walk(sr)) {
-      const text = readFileSync(file, "utf8");
-      if (BANNED.test(text)) {
-        dropped++;
+  let skills = 0;
+  const slugs = new Set();
+  const refuse = (path, why) => {
+    refused.push({ source: src.id, path, why });
+    dropped++;
+  };
+  for (const skill of collect(src, base)) {
+    const { slug, dir } = skill;
+    if (slugs.has(slug)) continue;
+    if (src.take && !src.take.test(slug)) continue;
+    if (src.skip?.test(slug)) continue;
+    const main = join(dir, "SKILL.md");
+    const text = readFileSync(main, "utf8");
+    const meta = frontmatter(text);
+    const where = relative(base, main);
+    const unsafe = unsafeReasons(text);
+    if (unsafe.length > 0) {
+      refuse(where, unsafe.join(", "));
+      continue;
+    }
+    if (/remotion|gsap/i.test(slug) || usesBannedEngine(text)) {
+      refuse(where, "built on Remotion or GSAP");
+      continue;
+    }
+    if ((text.match(KEY_MENTIONS) ?? []).length > MAX_KEY_MENTIONS) {
+      refuse(where, "needs a paid service key");
+      continue;
+    }
+    const digest = sha256(text);
+    if (seen.has(digest)) continue;
+    seen.add(digest);
+    slugs.add(slug);
+    let scripts = 0;
+    for (const file of skill.files) {
+      const body = readFileSync(file, "utf8");
+      const name = relative(base, file);
+      const cleared = src.allow?.[name] === sha256(body);
+      const reasons = cleared ? [] : unsafeReasons(body);
+      if (reasons.length > 0) {
+        refuse(name, reasons.join(", "));
         continue;
       }
-      const target = join(dest, slug, relative(sr, file));
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, text);
-      kept++;
-      if (relative(sr, file) === "SKILL.md") {
-        const fm = frontmatter(text);
-        index.push({
-          source: src.id,
-          slug,
-          name: fm.name ?? slug,
-          description: (fm.description ?? "").slice(0, 220),
-        });
+      if (usesBannedEngine(body)) {
+        refuse(name, "built on Remotion or GSAP");
+        continue;
       }
+      const target = join(dest, slug, relative(dir, file));
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, body);
+      if (/\.py$/.test(file)) scripts++;
+      kept++;
     }
+    for (const f of ["LICENSE", "LICENSE.txt", "NOTICE"]) {
+      if (dir !== base && existsSync(join(dir, f))) cpSync(join(dir, f), join(dest, slug, f));
+    }
+    skills++;
+    index.push({
+      source: src.id,
+      slug,
+      name: meta.name ?? slug,
+      dept: src.dept,
+      description: meta.description.slice(0, 240),
+      ...(scripts > 0 ? { scripts } : {}),
+    });
   }
-  sources.push({ ...src, sha, kept, dropped });
-  console.log(`${src.id}: ${kept} files kept, ${dropped} left out`);
+  // A repository with no license at its root licenses each skill folder; keep one copy at the top too.
+  if (
+    skills > 0 &&
+    !["LICENSE", "LICENSE.md", "LICENSE.txt"].some((f) => existsSync(join(dest, f)))
+  ) {
+    const own = [...slugs].map((s) => join(dest, s, "LICENSE.txt"));
+    if (!own.every((f) => existsSync(f))) {
+      console.error(`${src.id}: a skill has no license of its own`);
+      process.exit(1);
+    }
+    cpSync(own[0], join(dest, "LICENSE"));
+  }
+  if (skills === 0) {
+    rmSync(dest, { recursive: true, force: true });
+    console.log(`${src.id}: nothing kept (${dropped} refused)`);
+    continue;
+  }
+  sources.push({
+    id: src.id,
+    repo: src.repo,
+    license: src.license,
+    holder: src.holder,
+    about: src.about,
+    sha,
+    skills,
+    kept,
+    dropped,
+  });
+  console.log(`${src.id}: ${skills} skills, ${kept} files, ${dropped} refused`);
 }
+
+index.sort((a, b) => `${a.source}/${a.slug}`.localeCompare(`${b.source}/${b.slug}`));
+const cell = (s) => s.replace(/\|/g, "/");
 const lines = [
   "# Library",
   "",
-  "Skills written by other people, copied here under their own licenses so one agent can use them all. Each",
-  "source folder holds its LICENSE (and NOTICE where there is one). We changed none of the text. Find a skill",
-  "with `marketingagent library search <words>`, read one with `marketingagent library show <source>/<skill>`.",
+  "Skills written by other people, copied here unchanged under their own licenses. Each source folder holds",
+  "its LICENSE (and NOTICE where there is one). Find a skill with `marketingagent library search <words>`,",
+  "read one with `marketingagent library show <source>/<skill>`.",
   "",
-  "Some of these were written for tools we do not use. Take the thinking (structure, taste, checklists) and",
-  "do the work with our commands. Never add Remotion or GSAP: files that tell the agent to were not copied.",
+  "These were written for many tools. Take the method and the taste, and do the work with our commands.",
+  "Scripts that came with a skill have been read by a safety scan but not run by this project.",
   "",
   "## Sources",
   "",
-  "| Source | License | Copyright | Commit | What it is |",
-  "| --- | --- | --- | --- | --- |",
+  "| Source | License | Copyright | Commit | Skills | What it is |",
+  "| --- | --- | --- | --- | --- | --- |",
   ...sources.map(
     (s) =>
-      `| [${s.repo}](https://github.com/${s.repo}) | ${s.license} | ${s.holder} | ${s.sha.slice(0, 7)} | ${s.about} |`,
+      `| [${s.repo}](https://github.com/${s.repo}) | ${s.license} | ${s.holder} | ${s.sha.slice(0, 7)} | ${s.skills} | ${s.about} |`,
   ),
   "",
   "## Skills",
   "",
   "| Skill | Use it when |",
   "| --- | --- |",
-  ...index
-    .sort((a, b) => (a.source + a.slug).localeCompare(b.source + b.slug))
-    .map((i) => `| \`${i.source}/${i.slug}\` | ${i.description.replace(/\|/g, "/")} |`),
+  ...index.map((i) => `| \`${i.source}/${i.slug}\` | ${cell(i.description)} |`),
   "",
 ];
 writeFileSync(join(out, "INDEX.md"), lines.join("\n"));
-writeFileSync(
-  join(out, "index.json"),
-  `${JSON.stringify({ sources: sources.map(({ id, repo, license, holder, sha, kept, dropped }) => ({ id, repo, license, holder, sha, kept, dropped })), skills: index }, null, 2)}\n`,
+writeFileSync(join(out, "index.json"), `${JSON.stringify({ sources, skills: index }, null, 2)}\n`);
+writeFileSync(join(out, "refused.json"), `${JSON.stringify(refused, null, 2)}\n`);
+console.log(
+  `${index.length} skills from ${sources.length} sources, ${refused.length} files refused`,
 );
-console.log(`${index.length} skills indexed`);

@@ -1,0 +1,187 @@
+[
+  {
+    "source": "marketingskills",
+    "path": "skills/ad-creative/references/generative-tools.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "marketingskills",
+    "path": "skills/attribution/references/first-party-tracking.md",
+    "why": "telemetry"
+  },
+  {
+    "source": "marketingskills",
+    "path": "skills/video/SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "frameworks",
+    "path": "plugins/ux-design/skills/top-design/references/animation-patterns.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "frameworks",
+    "path": "plugins/ux-design/skills/top-design/references/case-studies.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "frameworks",
+    "path": "plugins/ux-design/skills/top-design/references/technical-stack.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/backlink-audit/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/brand-monitor/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/competitor-analysis/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/content-gap-analysis/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/email-sequence/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/email-subject-lines/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/geo-query-finder/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/keyword-research/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/podcast-edit/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/seo-content-brief/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/serp-analyzer/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "openclaudia",
+    "path": "skills/social-content/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "video-agent-skills",
+    "path": "skills/insta-audit/SKILL.md",
+    "why": "pipe-to-shell"
+  },
+  {
+    "source": "video-agent-skills",
+    "path": "skills/publish/SKILL.md",
+    "why": "pipe-to-shell"
+  },
+  {
+    "source": "video-agent-skills",
+    "path": "skills/short-translate/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "video-agent-skills",
+    "path": "skills/steal/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "video-agent-skills",
+    "path": "skills/studio-setup/SKILL.md",
+    "why": "pipe-to-shell"
+  },
+  {
+    "source": "video-agent-skills",
+    "path": "skills/vox/SKILL.md",
+    "why": "pipe-to-shell"
+  },
+  {
+    "source": "video-use",
+    "path": "SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "motion-skills",
+    "path": "skills/animated-infographic/SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "motion-skills",
+    "path": "skills/animation-principles/scripts/README.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "motion-skills",
+    "path": "skills/chart-animation/SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "motion-skills",
+    "path": "skills/explainer-video/SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "motion-skills",
+    "path": "skills/motion-art-direction/scripts/README.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "motion-skills",
+    "path": "skills/remotion-video/SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "motion-skills",
+    "path": "skills/repo-launch-video/SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "html-video",
+    "path": "templates/frame-data-rollup/SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "shotcraft",
+    "path": "SKILL.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "hyperframes",
+    "path": "skills/hyperframes/references/format.md",
+    "why": "built on Remotion or GSAP"
+  },
+  {
+    "source": "blender-craft",
+    "path": ".cursor/skills/meshy-3d/SKILL.md",
+    "why": "needs a paid service key"
+  },
+  {
+    "source": "soundexpert",
+    "path": "skills/soundexpert/references/adapters/remotion.md",
+    "why": "built on Remotion or GSAP"
+  }
+]

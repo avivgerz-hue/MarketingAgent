@@ -1043,13 +1043,19 @@ export const researchCommand: Command = {
 export const libraryCommand: Command = {
   name: "library",
   summary:
-    "Skills by other people, kept under their own licenses: marketing, copy, ads, SEO, launch, motion and short video. Search them, then read the one that fits.",
-  usage: `${PRODUCT.cli} library [--list] | library search "<words>" [--limit 8] | library show <source>/<skill> [--file <path>] | library sources [--json]`,
+    "Skills by other people, kept under their own licenses: marketing, social, story, motion, 3D, design, editing and sound. Search them, then read the one that fits.",
+  usage: `${PRODUCT.cli} library [--list] | library search "<words>" [--limit 8] [--dept <name>] | library show <source>/<skill> [--file <path>] | library sources [--json]`,
   positionals: [0, 2],
   options: {
     json: JSON_OPTION,
     list: { type: "boolean", description: "List every skill in the library." },
     limit: { type: "string", value: "<n>", description: "search: how many to show. Default 8." },
+    dept: {
+      type: "string",
+      value: "<name>",
+      description:
+        "search: one department only: marketing, strategy, social, story, motion, 3d, design, edit, sound.",
+    },
     file: {
       type: "string",
       value: "<path>",
@@ -1087,7 +1093,12 @@ export const libraryCommand: Command = {
       const query = args.positionals[1];
       if (!query) throw new UsageError(`Usage: ${PRODUCT.cli} library search "<words>"`);
       const limit = Number(stringOption(args, "limit") ?? 8);
-      const hits = searchLibrary(index, query, Number.isFinite(limit) ? limit : 8);
+      const dept = stringOption(args, "dept");
+      if (dept && !index.skills.some((s) => s.dept === dept)) {
+        const known = [...new Set(index.skills.map((s) => s.dept))].sort().join(", ");
+        throw new UsageError(`No department "${dept}". Use one of: ${known}.`);
+      }
+      const hits = searchLibrary(index, query, Number.isFinite(limit) ? limit : 8, dept);
       return {
         ok: true,
         data: { query, hits },
@@ -1107,7 +1118,7 @@ export const libraryCommand: Command = {
         const doc = await showLibrarySkill(dir, id, stringOption(args, "file"));
         const others = doc.files.filter((f) => f !== (stringOption(args, "file") ?? "SKILL.md"));
         const source = index.sources.find((x) => x.id === id.split("/")[0]);
-        const banner = `[Library skill by ${source?.holder ?? "another author"}, ${source?.license ?? "open"} license, from https://github.com/${source?.repo ?? ""}. It was written for other tools: take the thinking, do the work with ${PRODUCT.cli} commands. Never run the hyperframes command line, and never use Remotion or GSAP.]`;
+        const banner = `[Library skill by ${source?.holder ?? "another author"}, ${source?.license ?? "open"} license, from https://github.com/${source?.repo ?? ""}. It was written for other tools: take the thinking, do the work with ${PRODUCT.cli} commands. Never run the hyperframes command line, never use Remotion or GSAP, and ask the user before installing anything or running a script that came with it.]`;
         return {
           ok: true,
           data: { ...doc, notice: banner },
